@@ -1525,17 +1525,17 @@ body.maxed .dice-wrap { max-width: none; }
 .sl-players span { color: var(--muted); font-size: 14px; }
 
 /* ---------- Ludo ---------- */
-.lu-board { width: 100%; aspect-ratio: 1; border-radius: 12px; background: #E4D4B8; box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.4); display: block; }
-.lu-board .trk { stroke: #C9B79A; stroke-width: .35; }
-.lu-board rect:not(.trk) { stroke: rgba(0,0,0,.12); stroke-width: .3; }
-.lu-board .star { font-size: 7px; text-anchor: middle; fill: rgba(60,40,30,.45); }
-.lu-board .tok circle:first-child { stroke: #1A1214; stroke-width: .6; }
+.lu-board { width: 100%; aspect-ratio: 1; border-radius: 16px; background: #FFFFFF; box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 5px rgba(0,0,0,.08), 0 16px 36px rgba(0,0,0,.28); display: block; overflow: hidden; }
+.lu-board .trk { stroke: #9AA0A6; stroke-width: .35; }
+.lu-board .yard { filter: drop-shadow(0 .6px .6px rgba(0,0,0,.25)); }
+.lu-board .star { fill: #FFFFFF; }
+.lu-board .pw-sh { fill: rgba(0,0,0,.28); }
 .lu-board .tok.can { cursor: pointer; }
-.lu-board .tok.can circle:first-child { stroke: #fff; stroke-width: 1; animation: lu-pulse 1s ease-in-out 3; }   /* three pulses, then the white ring stays */
+.lu-board .tok.can .pw { animation: lu-hop .7s ease-in-out infinite; filter: drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 .6px rgba(0,0,0,.6)); }
 .lu-board .tok:focus-visible { outline: none; }
-.lu-board .tok:focus-visible circle:first-child { stroke: var(--accent-text); stroke-width: 1.4; }
-@keyframes lu-pulse { 50% { stroke-width: .3; } }
-@media (prefers-reduced-motion: reduce) { .lu-board .tok.can circle:first-child { animation: none; } }
+.lu-board .tok:focus-visible .pw { filter: drop-shadow(0 0 1.4px var(--accent-text)); }
+@keyframes lu-hop { 50% { transform: translateY(-1.6px); } }
+@media (prefers-reduced-motion: reduce) { .lu-board .tok.can .pw { animation: none; } }
 
 /* ---------- Backgammon ---------- */
 .bg-wrap { max-width: 720px; display: flex; flex-direction: column; gap: 12px; }
