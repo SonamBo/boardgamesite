@@ -17,11 +17,12 @@ const TRACK = [];
 const run = (r, c, dr, dc, k) => { for (let i = 0; i < k; i++) TRACK.push([r + dr * i, c + dc * i]); };
 run(6, 1, 0, 1, 5); run(5, 6, -1, 0, 6); run(0, 7, 0, 1, 2); run(1, 8, 1, 0, 5); run(6, 9, 0, 1, 6); run(7, 14, 1, 0, 2);
 run(8, 13, 0, -1, 5); run(9, 8, 1, 0, 6); run(14, 7, 0, -1, 2); run(13, 6, -1, 0, 5); run(8, 5, 0, -1, 6); run(7, 0, -1, 0, 2);
+// Classic bright colours: blue top left, green top right, yellow bottom right, red bottom left.
 const COLOURS = [
-  { name: 'Red', fill: '#B0405F', light: '#E8B7C4', start: 0, home: [[7, 1], [7, 2], [7, 3], [7, 4], [7, 5]], base: [1, 1] },
-  { name: 'Green', fill: '#4E9A8F', light: '#B6DCD6', start: 13, home: [[1, 7], [2, 7], [3, 7], [4, 7], [5, 7]], base: [1, 10] },
-  { name: 'Yellow', fill: '#CFAA62', light: '#F0DEB4', start: 26, home: [[7, 13], [7, 12], [7, 11], [7, 10], [7, 9]], base: [10, 10] },
-  { name: 'Blue', fill: '#5B83B5', light: '#BFD0E6', start: 39, home: [[13, 7], [12, 7], [11, 7], [10, 7], [9, 7]], base: [10, 1] }
+  { name: 'Blue', fill: '#1E88E5', dark: '#0B4FA8', light: '#7FC0F7', start: 0, home: [[7, 1], [7, 2], [7, 3], [7, 4], [7, 5]], base: [1, 1] },
+  { name: 'Green', fill: '#43A047', dark: '#1B6B22', light: '#8FD493', start: 13, home: [[1, 7], [2, 7], [3, 7], [4, 7], [5, 7]], base: [1, 10] },
+  { name: 'Yellow', fill: '#FBC02D', dark: '#D98200', light: '#FFE38A', start: 26, home: [[7, 13], [7, 12], [7, 11], [7, 10], [7, 9]], base: [10, 10] },
+  { name: 'Red', fill: '#E53935', dark: '#A31515', light: '#F59A98', start: 39, home: [[13, 7], [12, 7], [11, 7], [10, 7], [9, 7]], base: [10, 1] }
 ];
 const SAFE = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
 const END = 56; // 0–50 track, 51–55 home column, 56 home
@@ -33,14 +34,14 @@ const label = (s) => (opp === 'cpu' ? (s === 0 ? 'You' : COLOURS[seats[s]].name)
 
 animationSwitch();
 // ---------- Counters on the move ----------
-const tokEl = (s, k) => document.querySelector('#lu-tokens .tok[data-s="' + s + '"][data-k="' + k + '"] circle');
+const tokEl = (s, k) => document.querySelector('#lu-tokens .tok[data-s="' + s + '"][data-k="' + k + '"]');
 // the screen point at the centre of the square a counter at position p is drawn on
 function cellPt(c, p, k) {
   const [r, cc] = cellOf(c, p, k), m = $('lu-board').getScreenCTM();
   return { x: m.a * (cc * 10 + 5) + m.e, y: m.d * (r * 10 + 5) + m.f };
 }
-// hop: slide the whole counter (both circles) one square
-const hop = (s, k, to, ms) => { const g = tokEl(s, k)?.parentNode; return g ? slide(g, [to], ms) : Promise.resolve(); };
+// hop: slide the whole counter one square
+const hop = (s, k, to, ms) => { const g = tokEl(s, k); return g ? slide(g, [to], ms) : Promise.resolve(); };
 
 function cellOf(c, p, k) {
   const col = COLOURS[c];
@@ -50,25 +51,44 @@ function cellOf(c, p, k) {
   return [7, 7];
 }
 
+// a glossy pawn centred on (x, y): its shape is symmetric about that point, so sliding it lines up with squares
+const pawn = (x, y, ci) => '<ellipse class="pw-sh" cx="' + x + '" cy="' + (y + 3.5) + '" rx="2.9" ry=".7"/>' +
+  '<path d="M' + (x - 3) + ' ' + (y + 3.4) + 'Q' + (x - 3) + ' ' + (y + 1.4) + ' ' + (x - 1.3) + ' ' + (y + .2) + 'L' + (x - 1.1) + ' ' + (y - 1.2) + 'L' + (x + 1.1) + ' ' + (y - 1.2) +
+  'L' + (x + 1.3) + ' ' + (y + .2) + 'Q' + (x + 3) + ' ' + (y + 1.4) + ' ' + (x + 3) + ' ' + (y + 3.4) + 'Z" fill="url(#lu-g' + ci + ')" stroke="' + COLOURS[ci].dark + '" stroke-width=".3"/>' +
+  '<circle cx="' + x + '" cy="' + (y - 2.3) + '" r="1.9" fill="url(#lu-g' + ci + ')" stroke="' + COLOURS[ci].dark + '" stroke-width=".3"/>' +
+  '<ellipse cx="' + (x - .6) + '" cy="' + (y - 2.9) + '" rx=".7" ry=".5" fill="#fff" opacity=".8"/>' +
+  '<ellipse cx="' + (x - 1.2) + '" cy="' + (y + 2) + '" rx=".5" ry="1" fill="#fff" opacity=".45"/>';
+
+// counters waiting in the yard are drawn larger, like pieces standing in their box
+const big = (x, y, svg) => '<g transform="translate(' + x + ' ' + y + ') scale(1.55) translate(' + -x + ' ' + -y + ')">' + svg + '</g>';
+
 function drawBoard() {
-  let h = '';
-  const cell = (r, c, fill, cls = '') => { h += '<rect x="' + c * 10 + '" y="' + r * 10 + '" width="10" height="10" fill="' + fill + '" class="' + cls + '"/>'; };
-  for (let r = 0; r < 15; r++) for (let c = 0; c < 15; c++) if ((r >= 6 && r <= 8) || (c >= 6 && c <= 8)) cell(r, c, '#F7F0E4', 'trk');
+  let h = '<defs>' + COLOURS.map((col, ci) => '<radialGradient id="lu-g' + ci + '" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="' + col.light + '"/><stop offset=".55" stop-color="' + col.fill + '"/><stop offset="1" stop-color="' + col.dark + '"/></radialGradient>').join('') + '</defs>';
+  const cell = (r, c, fill, cls = 'trk') => { h += '<rect x="' + c * 10 + '" y="' + r * 10 + '" width="10" height="10" fill="' + fill + '" class="' + cls + '"/>'; };
+  for (let r = 0; r < 15; r++) for (let c = 0; c < 15; c++) if ((r >= 6 && r <= 8) || (c >= 6 && c <= 8)) cell(r, c, '#FFFFFF');
   COLOURS.forEach((col, ci) => {
     const [r0, c0] = col.base;
     const x = (c0 - 1) * 10, y = (r0 - 1) * 10;
-    h += '<rect x="' + x + '" y="' + y + '" width="60" height="60" fill="' + col.fill + '"/>';
-    h += '<rect x="' + (x + 8) + '" y="' + (y + 8) + '" width="44" height="44" rx="6" fill="#F7F0E4"/>';
-    for (let k = 0; k < 4; k++) { const [rr, cc] = cellOf(ci, -1, k); h += '<circle cx="' + (cc * 10 + 5) + '" cy="' + (rr * 10 + 5) + '" r="6.5" fill="' + col.light + '"/>'; }
-    col.home.forEach(([r, c]) => cell(r, c, col.light));
+    h += '<rect x="' + x + '" y="' + y + '" width="60" height="60" fill="' + col.fill + '" class="base"/>';
+    h += '<rect x="' + (x + 9) + '" y="' + (y + 9) + '" width="42" height="42" rx="7" fill="#FFFFFF" class="yard"/>';
+    for (let k = 0; k < 4; k++) { const [rr, cc] = cellOf(ci, -1, k); h += '<circle cx="' + (cc * 10 + 5) + '" cy="' + (rr * 10 + 5) + '" r="6.6" fill="' + col.fill + '" opacity=".12"/>'; }
+    col.home.forEach(([r, c]) => cell(r, c, col.fill));
     const [sr, sc] = TRACK[col.start];
-    cell(sr, sc, col.light);
+    cell(sr, sc, col.fill);
   });
-  for (const i of SAFE) { const [r, c] = TRACK[i]; h += '<text x="' + (c * 10 + 5) + '" y="' + (r * 10 + 7.6) + '" class="star">★</text>'; }
+  // the other safe squares are grey; every safe square carries a star (white on colour, white on grey)
+  for (const i of SAFE) {
+    const [r, c] = TRACK[i];
+    if (!COLOURS.some((col) => col.start === i)) cell(r, c, '#B8BCC2');
+    h += '<path class="star" transform="translate(' + (c * 10 + 5) + ' ' + (r * 10 + 5.3) + ')" d="M0-3.6L1.06-1.2L3.4-1.1L1.6.5L2.2 2.9L0 1.6L-2.2 2.9L-1.6.5L-3.4-1.1L-1.06-1.2Z"/>';
+  }
+  // an arrow on the square where each colour turns off the track towards home
+  [[7, 0, 0], [0, 7, 90], [7, 14, 180], [14, 7, 270]].forEach(([r, c, deg], ci) => {
+    h += '<path transform="translate(' + (c * 10 + 5) + ' ' + (r * 10 + 5) + ') rotate(' + deg + ')" d="M-1.2-2.4L1.4 0L-1.2 2.4" fill="none" stroke="' + COLOURS[ci].fill + '" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>';
+  });
   // centre home triangles
   h += '<polygon points="60,60 75,75 60,90" fill="' + COLOURS[0].fill + '"/><polygon points="60,60 75,75 90,60" fill="' + COLOURS[1].fill + '"/>';
   h += '<polygon points="90,60 75,75 90,90" fill="' + COLOURS[2].fill + '"/><polygon points="60,90 75,75 90,90" fill="' + COLOURS[3].fill + '"/>';
-  for (let r = 0; r <= 15; r++) h += '';
   h += '<g id="lu-tokens"></g>';
   $('lu-board').innerHTML = h;
 }
@@ -99,8 +119,7 @@ function drawTokens() {
       const off = list.length > 1 ? (idx - (list.length - 1) / 2) * 2.6 : 0;
       const live = s === turn && can.includes(k);
       h += '<g class="tok' + (live ? ' can' : '') + '" data-s="' + s + '" data-k="' + k + '" role="button" tabindex="' + (live ? 0 : -1) + '" aria-label="' + COLOURS[seats[s]].name + ' counter ' + (k + 1) + '">' +
-        '<circle cx="' + (c * 10 + 5 + off) + '" cy="' + (r * 10 + 5) + '" r="3.6" fill="' + COLOURS[seats[s]].fill + '"/>' +
-        '<circle cx="' + (c * 10 + 5 + off) + '" cy="' + (r * 10 + 5) + '" r="1.5" fill="#fff" opacity=".55"/></g>';
+        '<g class="pw">' + (tokens[s][k] < 0 ? big(c * 10 + 5, r * 10 + 5, pawn(c * 10 + 5, r * 10 + 5, seats[s])) : pawn(c * 10 + 5 + off, r * 10 + 5, seats[s])) + '</g></g>';
     });
   }
   g.innerHTML = h;
