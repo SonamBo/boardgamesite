@@ -246,3 +246,41 @@ if (new URLSearchParams(location.search).get('mode') === 'daily') {
   const back = document.querySelector('a.back');
   if (back) { back.href = '/daily'; back.lastChild.textContent = ' Today’s challenges'; }
 }
+
+// ---------- Game over: the result card pops up over the game ----------
+// Every game shows its result in #result. On its own that sits in the side panel (below the board on a phone),
+// so a game could end without the player noticing. When it appears, it now floats over the game with the board
+// dimmed behind it, after a short pause so the last move is seen. "See the board" puts it back in the panel.
+const resultBox = document.getElementById('result');
+if (resultBox && !resultBox.closest('.sol-result')) {
+  const scrim = document.createElement('div');
+  scrim.className = 'result-scrim';
+  scrim.hidden = true;
+  document.body.appendChild(scrim);
+  const peek = document.createElement('button');
+  peek.type = 'button';
+  peek.className = 'link-btn result-peek';
+  peek.textContent = 'See the board';
+  resultBox.appendChild(peek);
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'result-x';
+  close.setAttribute('aria-label', 'Close and see the board');
+  close.textContent = '✕';
+  resultBox.prepend(close);
+  const dock = () => { resultBox.classList.remove('as-pop'); scrim.hidden = true; document.body.classList.remove('result-open'); };
+  const pop = () => {
+    resultBox.classList.add('as-pop'); scrim.hidden = false; document.body.classList.add('result-open');
+    setTimeout(() => (resultBox.querySelector('#again, .btn') || resultBox).focus({ preventScroll: true }), 700);
+  };
+  let was = !resultBox.hidden;
+  new MutationObserver(() => {
+    const shown = !resultBox.hidden;
+    if (shown && !was) pop(); else if (!shown) dock();
+    was = shown;
+  }).observe(resultBox, { attributes: true, attributeFilter: ['hidden'] });
+  [scrim, peek, close].forEach((el) => el.addEventListener('click', dock));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && resultBox.classList.contains('as-pop')) dock(); });
+  // a button inside the card that starts a new game (Play again, Next level...) closes it as well
+  resultBox.addEventListener('click', (e) => { if (e.target.closest('.btn')) dock(); });
+}
