@@ -2756,14 +2756,14 @@ body.returning .hero { display: none; }
 
 /* Game over: the result card floats over the game (see site.js). The pause lets the last move land first. */
 .result-x, .result-peek { display: none; }
-.result.as-pop { position: fixed; left: 50%; top: 50%; z-index: 70; width: min(360px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto;
+.result.as-pop { position: fixed; left: 50%; top: 50%; z-index: 1001; width: min(360px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto;
   transform: translate(-50%, -50%); padding: 28px 22px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, .35); animation: result-pop .35s cubic-bezier(.2, .9, .3, 1.2) .55s both; order: 0 !important; }
 .result.as-pop .result-x { display: grid; place-items: center; position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%;
   background: var(--surface-2); color: var(--text-2); font-size: 16px; cursor: pointer; }
 .result.as-pop .result-peek { display: inline-block; margin-top: 2px; }
 .result.as-pop img { width: 170px; }
-.result-scrim { position: fixed; inset: 0; z-index: 69; background: rgba(20, 12, 8, .45); animation: result-fade .3s ease-out .5s both; }
+.result-scrim { position: fixed; inset: 0; z-index: 1000; background: rgba(20, 12, 8, .45); animation: result-fade .3s ease-out .5s both; }
 @keyframes result-pop { from { opacity: 0; transform: translate(-50%, -44%) scale(.92); } }
 @keyframes result-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .result.as-pop, .result-scrim { animation-duration: .01s; } }
