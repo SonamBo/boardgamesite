@@ -58,8 +58,9 @@ cardGame({
     if (g.sel == null || g.sel === id) { g.sel = g.sel === id ? null : id; g.play('select'); return g.render(); }
     if (g.rank(g.sel) + g.rank(id) === 13) return remove([g.sel, id]);
     g.shake(id);
-    // the first card stays selected: tap another card to pair it, or tap it again to let go
+    // not a pair: say why and let go of both, so the next two taps start a fresh pair
     g.status(g.rank(g.sel) + ' and ' + g.rank(id) + ' make ' + (g.rank(g.sel) + g.rank(id)) + ', not 13', 'neutral');
+    g.sel = null;
     g.render();
   },
   check(S, g) {
