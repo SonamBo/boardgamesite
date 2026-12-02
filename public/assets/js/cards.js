@@ -106,4 +106,18 @@ export function slotEl(area, cls = '', html = '', label = '') {
   area.appendChild(el);
   return el;
 }
+// The height left for a card table: from its top to the bottom of the window (above the phone tab bar), so a
+// game can size its cards to fit the screen. Never less than 240px.
+export function roomBelow(el) {
+  const maxed = document.body.classList.contains('maxed');
+  const top = el.getBoundingClientRect().top + (maxed ? 0 : window.scrollY);
+  const bar = document.querySelector('.tabbar');
+  const below = !maxed && bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().height : 0;
+  return Math.max(240, Math.floor(window.innerHeight - top - below - (maxed ? 12 : 16)));
+}
+// The biggest card width up to `cw` (but not under `min`) for which height(width) fits in `room`
+export function fitWidth(cw, min, room, height) {
+  while (cw > min && height(cw) > room) cw--;
+  return cw;
+}
 export function placeSlot(el, x, y, w, h) { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px'; }

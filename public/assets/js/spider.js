@@ -4,7 +4,7 @@ import { setStatus, levelSwitch, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
-import { Table, slotEl, placeSlot, suit, rank, shuffle, faceHTML, faceClass, stackUp, stackDown, stackMin } from './cards.js';
+import { Table, slotEl, placeSlot, suit, rank, shuffle, faceHTML, faceClass, stackUp, stackDown, stackMin, roomBelow, fitWidth } from './cards.js';
 
 const $ = (id) => document.getElementById(id);
 const SAVE = 'bgs-spider-game';
@@ -92,7 +92,9 @@ function bestDest(from, k) {
 function measure() {
   const W = area.clientWidth;
   L.gap = Math.max(3, Math.round(W * 0.01));
-  L.cw = Math.floor(Math.min(96, (W - 9 * L.gap) / 10));
+  L.room = roomBelow(area);
+  // as wide as the columns allow, but small enough that a new deal (deck row and columns) fits the window
+  L.cw = fitWidth(Math.floor(Math.min(112, (W - 9 * L.gap) / 10)), 26, L.room, (c) => Math.round(c * 1.4) * 4.4 + L.gap * 3);
   L.ch = Math.round(L.cw * 1.4);
   L.left = Math.floor((W - (10 * L.cw + 9 * L.gap)) / 2);
   L.top = L.ch + L.gap * 3;
@@ -114,7 +116,7 @@ function render() {
     placeSlot(colSlots[i], colX(i), L.top, L.cw, L.ch);
     colSlots[i].classList.toggle('drop', !col.length && dests.includes(i));
     const down = col.filter((x) => !x.up).length, up = col.length - down;
-    const room = Math.max(L.ch * 3.4, window.innerHeight * 0.66) - L.ch;
+    const room = Math.max(L.ch * 3.4, L.room - L.top) - L.ch;
     const fd = stackDown(L.cw);
     // the corner spacing, squeezed for a long column but never so far that a card's corner is hidden
     const fu = up > 1 ? Math.max(stackMin(L.cw), Math.min(stackUp(L.cw), Math.floor((room - down * fd) / (up - 1)))) : 0;

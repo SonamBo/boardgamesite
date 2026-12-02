@@ -4,7 +4,7 @@ import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgr
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { shake } from './solo.js';
-import { Table, slotEl, placeSlot, deck, suit, rank, shuffle, SUIT_NAMES, suitIcon } from './cards.js';
+import { Table, slotEl, placeSlot, deck, suit, rank, shuffle, SUIT_NAMES, suitIcon, roomBelow, fitWidth } from './cards.js';
 import { sortHand } from './tricks.js';
 import { wait } from './dice-ui.js';
 import { online, roomInLink } from './online.js';
@@ -39,7 +39,8 @@ const playable = (s) => hands[s].filter(fits);
 function measure() {
   const W = area.clientWidth;
   L.W = W;
-  L.cw = Math.floor(Math.min(84, Math.max(46, W / 7.2)));
+  const tall = (c) => Math.round(Math.round(c * 1.4) * 2.4 + Math.round(c * 0.6) * 1.4 + 70);
+  L.cw = fitWidth(Math.floor(Math.min(96, Math.max(46, W / 7.2))), 40, roomBelow(area), tall);
   L.ch = Math.round(L.cw * 1.4);
   L.small = Math.round(L.cw * 0.6);
   L.H = Math.round(L.ch * 2.4 + L.small * 1.4 + 70);

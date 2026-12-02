@@ -215,7 +215,7 @@
   </nav>
 </header>
 
-<main class="content" id="main">
+<main class="content game-main" id="main">
   <div class="topbar">
   <a class="stats-chip" href="/dashboard" data-stats-chip aria-label="Votre série et vos XP">
     <span class="sc sc-streak" title="Série de jours">🔥 <b>0</b></span><span class="sc sc-xp" title="XP des leçons">⭐ <b>0</b></span>
@@ -226,13 +226,13 @@
   </button>
   </div>
 <div class="container">
-<div style="display: flex; flex-direction: column; gap: 20px; margin-top: -16px">
+<div class="game-page">
   <a class="back" href="/fr">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
     Tous les jeux
   </a>
 
-  <div class="game-layout" data-max-root data-fit-height style="--board-ratio: 0.85">
+  <div class="game-layout" data-max-root data-fit-height style="--board-ratio: 0.85; --fit-extra: 76px">
     <section class="board-col" aria-labelledby="board-title">
       <div class="board-head">
         <h1 id="board-title">Snakes and Ladders</h1>

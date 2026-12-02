@@ -1,6 +1,6 @@
 // Shared table for four-player card games (Hearts, Spades): your hand at the bottom, the computer players
 // around the table, and the trick in the middle. Seats: 0 you (south), 1 west, 2 north, 3 east. Play goes 0 → 1 → 2 → 3.
-import { Table, suit, rank } from './cards.js';
+import { Table, suit, rank, roomBelow, fitWidth } from './cards.js';
 
 export const SEAT_NAMES = ['You', 'West', 'North', 'East'];
 // sort a hand: by suit (spades, hearts, clubs, diamonds alternate colours), high to low
@@ -32,7 +32,8 @@ export class TrickTable {
     const W = this.area.clientWidth;
     const L = this.L;
     L.W = W;
-    L.cw = Math.floor(Math.min(84, Math.max(46, W / 7.2)));
+    const tall = (c) => { const ch = Math.round(c * 1.4), small = Math.round(c * 0.62); return Math.round(ch * 1.15 + small * 1.4 * 2 + ch * 1.3 + 30); };
+    L.cw = fitWidth(Math.floor(Math.min(96, Math.max(46, W / 7.2))), 40, roomBelow(this.area), tall);
     L.ch = Math.round(L.cw * 1.4);
     L.small = Math.round(L.cw * 0.62);
     L.H = Math.round(L.ch * 1.15 + L.small * 1.4 * 2 + L.ch * 1.3 + 30);

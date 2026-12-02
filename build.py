@@ -693,6 +693,8 @@ for page, meta, body in pages:
     html = html.replace("{{description}}", meta["description"])
     html = html.replace("{{path}}", "" if meta["path"] == "/" else meta["path"])
     html = html.replace("{{body}}", body)
+    if meta.get("kind") == "game":
+        html = html.replace('<main class="content" id="main">', '<main class="content game-main" id="main">', 1)
     html = re.sub(r" +>", ">", html)
     if lang != "en":
         # keep readers in their language wherever a translation exists

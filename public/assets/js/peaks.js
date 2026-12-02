@@ -5,7 +5,7 @@ import { setStatus, MASCOT } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
-import { Table, slotEl, placeSlot, rank, deck } from './cards.js';
+import { Table, slotEl, placeSlot, rank, deck, roomBelow, fitWidth } from './cards.js';
 
 export function cardGame(cfg) {
   const $ = (id) => document.getElementById(id);
@@ -28,7 +28,8 @@ export function cardGame(cfg) {
   function measure() {
     const W = area.clientWidth;
     const L = g.L;
-    L.cw = Math.floor(Math.min(cfg.maxCw || 96, W / cfg.cols));
+    const tall = (c) => { const ch = Math.round(c * 1.4); return cfg.bottomY({ ...L, cw: c, ch }) + ch + 4; };
+    L.cw = fitWidth(Math.floor(Math.min(cfg.maxCw || 96, W / cfg.cols)), 28, roomBelow(area), tall);
     L.ch = Math.round(L.cw * 1.4);
     L.left = Math.floor((W - cfg.cols * L.cw) / 2);
     T.size(Math.round(L.cw * (cfg.scale || 1)));

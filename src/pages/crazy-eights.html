@@ -6,7 +6,7 @@
 <!-- script: /assets/js/crazy-eights.js -->
 <!-- kind: game -->
 <!-- game: crazy-eights -->
-<div style="display: flex; flex-direction: column; gap: 20px; margin-top: -16px">
+<div class="game-page">
   <a class="back" href="/">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
     All games
@@ -22,6 +22,7 @@
         <p id="status" class="status neutral" role="status" aria-live="polite">Your turn: match the suit or number</p>
       </div>
       <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">New game</button>
         <p id="ce-suit" class="ce-suit"></p>
         <div id="suit-pick" class="ce-pick" hidden><span>New suit:</span><button type="button" data-suit="0" class="btn btn-outline" aria-label="Spades"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-0"/></svg></button><button type="button" data-suit="1" class="btn btn-outline" aria-label="Hearts"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-1"/></svg></button><button type="button" data-suit="2" class="btn btn-outline" aria-label="Diamonds"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-2"/></svg></button><button type="button" data-suit="3" class="btn btn-outline" aria-label="Clubs"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-3"/></svg></button></div>
         <button id="pass-btn" type="button" class="btn btn-outline" hidden>Pass</button>
@@ -53,7 +54,6 @@
         <button id="again" type="button" class="btn btn-gold raised">Play again</button>
       </div>
 
-      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">New game</button>
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>

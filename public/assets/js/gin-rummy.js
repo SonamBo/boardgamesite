@@ -4,7 +4,7 @@ import { setStatus, levelSwitch, record, showResult } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { shake } from './solo.js';
-import { Table, slotEl, placeSlot, deck, suit, rank, short } from './cards.js';
+import { Table, slotEl, placeSlot, deck, suit, rank, short, roomBelow, fitWidth } from './cards.js';
 import * as G from './gin-engine.js';
 import { wait } from './dice-ui.js';
 
@@ -24,7 +24,8 @@ let hands, stock, discard, turn, phase, sel, took, totals, over, busy, reveal, L
 function measure() {
   const W = area.clientWidth;
   L.W = W;
-  L.cw = Math.floor(Math.min(80, Math.max(42, W / 8)));
+  const tall = (c) => Math.round(Math.round(c * 1.4) * 2.5 + Math.round(c * 0.6) * 1.4 + 60);
+  L.cw = fitWidth(Math.floor(Math.min(92, Math.max(42, W / 8))), 38, roomBelow(area), tall);
   L.ch = Math.round(L.cw * 1.4);
   L.small = Math.round(L.cw * 0.6);
   L.H = Math.round(L.ch * 2.5 + L.small * 1.4 + 60);
