@@ -18,9 +18,9 @@ window.addEventListener('hashchange', () => location.reload());
 
 const SAVE = 'bgs-c4-game';
 const MASCOT = {
-  win: '/assets/img/fox-trophy.webp',
-  lose: '/assets/img/fox-shrug.webp',
-  draw: '/assets/img/fox-three.webp'
+  win: '/assets/img/fox-trophy-sm.webp',
+  lose: '/assets/img/fox-shrug-sm.webp',
+  draw: '/assets/img/fox-three-sm.webp'
 };
 
 let board = E.emptyBoard();

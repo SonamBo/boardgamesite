@@ -18,3 +18,9 @@ node baseline.mjs out     # screenshots of every card game at 3 window sizes
   `test.fail()` line is removed so the test guards against the bug coming back.
 
 Every pull request runs these tests and gets its own preview link (see `.github/workflows/preview.yml`).
+
+## Load speed
+
+`node speed.mjs` (after `python3 build.py`) loads the home page and four game pages on a slowed connection
+(300 ms round trip, 1.6 Mbit/s, first visit, gzip as on Firebase) and prints requests, kilobytes and the
+time until the page is ready. Run it before and after a change that could affect loading.

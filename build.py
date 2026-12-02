@@ -72,6 +72,40 @@ ORG = {
 
 errors, warnings = [], []
 layout = (SRC / "layout.html").read_text(encoding="utf-8")
+
+# ---------- Module preloads ----------
+# A page's scripts import other modules, which import more: the browser only finds each wave once the one
+# before it has arrived, so a slow connection pays its delay three or four times over. Listing every module
+# the page will need up front (<link rel="modulepreload">) lets the browser fetch them all at once.
+# Only static imports are followed (import … from './x.js'); modules loaded with import() stay on demand.
+_IMPORT_RE = re.compile(r"""(?:^|[;\n])\s*(?:import|export)\s[^'"`;]*?from\s*['"](\./[^'"]+\.js)['"]|(?:^|[;\n])\s*import\s*['"](\./[^'"]+\.js)['"]""")
+_JS_DIR = OUT / "assets" / "js"
+_deps_cache = {}
+SOUND_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>'
+def _module_deps(name):
+    if name in _deps_cache:
+        return _deps_cache[name]
+    _deps_cache[name] = []
+    try:
+        text = (_JS_DIR / name).read_text(encoding="utf-8")
+    except OSError:
+        return []
+    found = [a or b for a, b in _IMPORT_RE.findall(text)]
+    _deps_cache[name] = [f[2:] for f in found]
+    return _deps_cache[name]
+def module_preloads(entries):
+    seen, order = set(), []
+    def walk(name):
+        for d in _module_deps(name):
+            if d not in seen:
+                seen.add(d)
+                order.append(d)
+                walk(d)
+    roots = [e.rsplit("/", 1)[-1] for e in entries if e.startswith("/assets/js/")]
+    seen.update(roots)
+    for r in roots:
+        walk(r)
+    return "".join(f'<link rel="modulepreload" href="/assets/js/{n}">\n' for n in order)
 meta_re = re.compile(r"^<!--\s*([a-z]+):\s*(.*?)\s*-->\s*$")
 
 # ---------- Languages ----------
@@ -681,6 +715,7 @@ for page, meta, body in pages:
         html = html.replace("{{cur_%s}}" % item, 'aria-current="page"' if meta.get("nav") == item else "")
     script = meta.get("script")
     html = html.replace("{{scripts}}", f'<script type="module" src="{script}"></script>' if script else "")
+    html = html.replace("{{preload}}", module_preloads(["/assets/js/site.js"] + ([script] if script else [])))
     robots = meta.get("robots", "max-image-preview:large")
     if meta.get("kind") == "category" and not in_cat(meta["cat"]):
         robots = "noindex"   # nothing to list yet
@@ -693,8 +728,13 @@ for page, meta, body in pages:
     html = html.replace("{{description}}", meta["description"])
     html = html.replace("{{path}}", "" if meta["path"] == "/" else meta["path"])
     html = html.replace("{{body}}", body)
+    # the sound button shows its icon before the scripts arrive (sound.js swaps it if sound is off), so the
+    # header isn't an empty box while the page loads
+    html = re.sub(r'(<button[^>]*data-sound-toggle[^>]*>)</button>', r'\1' + SOUND_ICON + '</button>', html)
     if meta.get("kind") == "game":
         html = html.replace('<main class="content" id="main">', '<main class="content game-main" id="main">', 1)
+        # the end-of-game picture stays hidden until the game ends: load it then, at the size it's shown
+        html = html.replace('<img id="result-img" src="/assets/img/fox-trophy.webp"', '<img id="result-img" src="/assets/img/fox-trophy-sm.webp" loading="lazy"')
     html = re.sub(r" +>", ">", html)
     if lang != "en":
         # keep readers in their language wherever a translation exists
@@ -779,3 +819,15 @@ games_js = [
     "export const GAMES = " + json.dumps(games_js, ensure_ascii=False, indent=1) + ";\n",
     encoding="utf-8",
 )
+
+# A small outline of every course (each lesson's slug and title), so the home page can show "next lesson"
+# without downloading a whole course's lesson data.
+_outline = {}
+for _f in sorted((OUT / "assets" / "learn").glob("*.json")):
+    if _f.name == "outline.json":
+        continue
+    _c = json.loads(_f.read_text(encoding="utf-8"))
+    if "units" in _c:
+        _outline[_f.stem] = [[l["slug"], l.get("title", "")] for u in _c["units"] for l in u["lessons"]]
+(OUT / "assets" / "learn" / "outline.json").write_text(json.dumps(_outline, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+print("built public/assets/learn/outline.json")

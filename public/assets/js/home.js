@@ -25,8 +25,9 @@ async function nextLesson() {
   const picked = store.get('bgs-onboarded', null);
   const game = started[0] || (LEARN_GAMES.includes(picked) ? picked : 'chess');
   try {
-    const course = await (await fetch('/assets/learn/' + game + '.json')).json();
-    const all = course.units.flatMap((u) => u.lessons);
+    // the outline of every course (slugs and titles only): a few KB instead of the course's full lessons
+    const outline = await (await fetch('/assets/learn/outline.json')).json();
+    const all = (outline[game] || []).map(([slug, title]) => ({ slug, title }));
     const done = progress(game).done;
     const next = all.find((l) => !done[l.slug]);
     const n = all.filter((l) => done[l.slug]).length;
@@ -70,7 +71,7 @@ async function paint() {
     ? (today ? '🔥 ' + days + '-day streak. Nice work today!' : '🔥 ' + days + '-day streak. Do one thing today to keep it going.')
     : 'Start a streak today: one lesson, puzzle or daily challenge.';
   paintGoal();
-  box.querySelector('.wb-fox').src = '/assets/img/' + (today ? 'fox-jump' : days ? 'fox-flame' : 'fox-wave') + '.webp';
+  box.querySelector('.wb-fox').src = '/assets/img/' + (today ? 'fox-jump' : days ? 'fox-flame' : 'fox-wave') + '-sm.webp';
 
   const cards = [];
   // 1. continue learning
