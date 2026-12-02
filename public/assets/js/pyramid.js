@@ -13,7 +13,7 @@ cardGame({
   wasteOpen: 2, fanWaste: true,
   emptyDeck: 'No passes left through the deck',
   intro: 'Remove pairs that add up to 13. Kings go alone',
-  recordText: (s) => (s.won || 0) + ' of ' + (s.played || 0) + ' pyramids cleared',
+  recordText: (s) => (s.won || 0) + ' of ' + (s.played || 0) + (s.played === 1 ? ' pyramid' : ' pyramids') + ' cleared',
   deal: (d) => ({ pyr: d.slice(0, 28), stock: d.slice(28), waste: [], pass: 1 }),
   canDraw: (S) => S.stock.length > 0 || (S.waste.length > 0 && S.pass < PASSES),
   draw: (S) => {

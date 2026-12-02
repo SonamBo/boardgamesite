@@ -474,11 +474,10 @@
 <section class="wb" id="welcome-back" hidden aria-labelledby="wb-h">
   <div class="wb-head">
     <img class="wb-fox" src="/assets/img/fox-wave-sm.webp" alt="Fox mascot waving hello" width="280" height="280">
-    <div class="wb-hi"><h2 id="wb-h">Welcome back</h2><p class="wb-streak text-2"></p>
+    <div class="wb-hi"><h2 id="wb-h">Welcome back</h2><p class="wb-streak text-2"></p><p class="wb-note muted" hidden></p>
       <div class="wb-goal" hidden><span class="wb-goal-bar" aria-hidden="true"><span></span></span><select class="wb-goal-pick" aria-label="Daily goal"></select><small class="muted"></small></div></div>
   </div>
   <div class="wb-cards"></div>
-  <div class="wb-recent" hidden><h3>Your games</h3><div class="wb-recent-row"></div></div>
 </section>
 
 <section class="hero">
@@ -502,20 +501,24 @@
 <section aria-labelledby="types-h" style="display: flex; flex-direction: column; gap: 18px">
   <h2 id="types-h" style="font-size: 30px">Browse by type</h2>
   <div class="cats">
-    <a class="cat card" href="/games/strategy"><img src="/assets/img/cat-strategy.svg" alt="Strategy" width="96" height="96"><span><b>Strategy</b><small class="live">12 games</small></span></a>
-    <a class="cat card" href="/games/cards"><img src="/assets/img/cat-cards.svg" alt="Cards" width="96" height="96"><span><b>Cards</b><small class="live">10 games</small></span></a>
-    <a class="cat card" href="/games/puzzles"><img src="/assets/img/cat-puzzles.svg" alt="Puzzles" width="96" height="96"><span><b>Puzzles</b><small class="live">10 games</small></span></a>
-    <a class="cat card" href="/games/dice"><img src="/assets/img/cat-dice.svg" alt="Dice" width="96" height="96"><span><b>Dice</b><small class="live">10 games</small></span></a>
-    <a class="cat card" href="/games/word"><img src="/assets/img/cat-word.svg" alt="Word" width="96" height="96"><span><b>Word</b><small class="live">10 games</small></span></a>
-    <a class="cat card" href="/games/multiplayer"><img src="/assets/img/cat-multiplayer.svg" alt="Multiplayer" width="96" height="96"><span><b>Multiplayer</b><small class="live">23 games</small></span></a>
+    <a class="cat card" href="/games/strategy"><img src="/assets/img/cat-strategy.svg" alt="" width="96" height="96"><span><b>Strategy</b><small class="live">12 games</small></span></a>
+    <a class="cat card" href="/games/cards"><img src="/assets/img/cat-cards.svg" alt="" width="96" height="96"><span><b>Cards</b><small class="live">10 games</small></span></a>
+    <a class="cat card" href="/games/puzzles"><img src="/assets/img/cat-puzzles.svg" alt="" width="96" height="96"><span><b>Puzzles</b><small class="live">10 games</small></span></a>
+    <a class="cat card" href="/games/dice"><img src="/assets/img/cat-dice.svg" alt="" width="96" height="96"><span><b>Dice</b><small class="live">10 games</small></span></a>
+    <a class="cat card" href="/games/word"><img src="/assets/img/cat-word.svg" alt="" width="96" height="96"><span><b>Word</b><small class="live">10 games</small></span></a>
+    <a class="cat card" href="/games/multiplayer"><img src="/assets/img/cat-multiplayer.svg" alt="" width="96" height="96"><span><b>Multiplayer</b><small class="live">23 games</small></span></a>
   </div>
 </section>
+
+<!-- your recent games: after the categories, so "Browse by type" stays near the top -->
+<div class="wb-recent" hidden><h3>Your games</h3><div class="wb-recent-row"></div></div>
+
 
 <section id="games" style="display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 80px">
   <h2 class="section-title">Play a game</h2>
   <div class="shelf" aria-labelledby="shelf-strategy">
   <div class="shelf-head"><h3 id="shelf-strategy">Strategy</h3><a class="link-green" href="/games/strategy">See all 12 games</a></div>
-  <div class="games">
+  <div class="games shelf-row">
     <article class="game-card card">
       <a class="game-art" href="/play/chess" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/chess.webp" alt="Chess game" width="480" height="360"></a>
       <div class="game-body">
@@ -552,11 +555,83 @@
         <a class="learn-link" href="/learn/go">How to play Go</a>
       </div>
     </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/reversi" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/reversi.webp" alt="Reversi game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Reversi</h3>
+        <div class="chips"><span class="chip">Strategy</span><span class="chip">vs Computer</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/reversi" aria-label="Play Reversi">Play</a>
+        <a class="learn-link" href="/learn/reversi">How to play Reversi</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/four-in-a-row" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/four-in-a-row.webp" alt="Four in a Row game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Four in a Row</h3>
+        <div class="chips"><span class="chip">Strategy</span><span class="chip">vs Computer</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/four-in-a-row" aria-label="Play Four in a Row">Play</a>
+        <a class="learn-link" href="/learn/four-in-a-row">How to play Four in a Row</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/tic-tac-toe" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/tic-tac-toe.webp" alt="Tic Tac Toe game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Tic Tac Toe</h3>
+        <div class="chips"><span class="chip">Strategy</span><span class="chip">vs Computer</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/tic-tac-toe" aria-label="Play Tic Tac Toe">Play</a>
+        <a class="learn-link" href="/learn/tic-tac-toe">How to play Tic Tac Toe</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/mancala" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/mancala.webp" alt="Mancala game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Mancala</h3>
+        <div class="chips"><span class="chip">Strategy</span><span class="chip">vs Computer</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/mancala" aria-label="Play Mancala">Play</a>
+        <a class="learn-link" href="/learn/mancala">How to play Mancala</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/five-in-a-row" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/five-in-a-row.webp" alt="Five in a Row game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Five in a Row</h3>
+        <div class="chips"><span class="chip">Strategy</span><span class="chip">vs Computer</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/five-in-a-row" aria-label="Play Five in a Row">Play</a>
+        <a class="learn-link" href="/learn/five-in-a-row">How to play Five in a Row</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/nine-mens-morris" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/nine-mens-morris.webp" alt="Nine Men’s Morris game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Nine Men’s Morris</h3>
+        <div class="chips"><span class="chip">Strategy</span><span class="chip">vs Computer</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/nine-mens-morris" aria-label="Play Nine Men’s Morris">Play</a>
+        <a class="learn-link" href="/learn/nine-mens-morris">How to play Nine Men’s Morris</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/dots-and-boxes" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/dots-and-boxes.webp" alt="Dots and Boxes game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Dots and Boxes</h3>
+        <div class="chips"><span class="chip">Strategy</span><span class="chip">vs Computer</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/dots-and-boxes" aria-label="Play Dots and Boxes">Play</a>
+        <a class="learn-link" href="/learn/dots-and-boxes">How to play Dots and Boxes</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/hex" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/hex.webp" alt="Hex game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Hex</h3>
+        <div class="chips"><span class="chip">Strategy</span><span class="chip">vs Computer</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/hex" aria-label="Play Hex">Play</a>
+        <a class="learn-link" href="/learn/hex">How to play Hex</a>
+      </div>
+    </article>
   </div>
 </div>
 <div class="shelf" aria-labelledby="shelf-cards">
   <div class="shelf-head"><h3 id="shelf-cards">Cards</h3><a class="link-green" href="/games/cards">See all 10 games</a></div>
-  <div class="games">
+  <div class="games shelf-row">
     <article class="game-card card">
       <a class="game-art" href="/play/solitaire" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/solitaire.webp" alt="Solitaire game" width="480" height="360" loading="lazy"></a>
       <div class="game-body">
@@ -593,11 +668,65 @@
         <a class="learn-link" href="/learn/hearts">How to play Hearts</a>
       </div>
     </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/spades" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/spades.webp" alt="Spades game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Spades</h3>
+        <div class="chips"><span class="chip">Cards</span><span class="chip">vs Computer</span><span class="chip">20 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/spades" aria-label="Play Spades">Play</a>
+        <a class="learn-link" href="/learn/spades">How to play Spades</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/gin-rummy" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/gin-rummy.webp" alt="Gin Rummy game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Gin Rummy</h3>
+        <div class="chips"><span class="chip">Cards</span><span class="chip">vs Computer</span><span class="chip">15 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/gin-rummy" aria-label="Play Gin Rummy">Play</a>
+        <a class="learn-link" href="/learn/gin-rummy">How to play Gin Rummy</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/crazy-eights" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/crazy-eights.webp" alt="Crazy Eights game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Crazy Eights</h3>
+        <div class="chips"><span class="chip">Cards</span><span class="chip">vs Computer</span><span class="chip">Online</span></div>
+        <a class="btn btn-green btn-block" href="/play/crazy-eights" aria-label="Play Crazy Eights">Play</a>
+        <a class="learn-link" href="/learn/crazy-eights">How to play Crazy Eights</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/tripeaks" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/tripeaks.webp" alt="TriPeaks game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>TriPeaks</h3>
+        <div class="chips"><span class="chip">Cards</span><span class="chip">Single player</span><span class="chip">5 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/tripeaks" aria-label="Play TriPeaks">Play</a>
+        <a class="learn-link" href="/learn/tripeaks">How to play TriPeaks</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/pyramid" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/pyramid.webp" alt="Pyramid game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Pyramid</h3>
+        <div class="chips"><span class="chip">Cards</span><span class="chip">Single player</span><span class="chip">5 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/pyramid" aria-label="Play Pyramid">Play</a>
+        <a class="learn-link" href="/learn/pyramid">How to play Pyramid</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/golf" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/golf.webp" alt="Golf game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Golf</h3>
+        <div class="chips"><span class="chip">Cards</span><span class="chip">Single player</span><span class="chip">4 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/golf" aria-label="Play Golf">Play</a>
+        <a class="learn-link" href="/learn/golf">How to play Golf</a>
+      </div>
+    </article>
   </div>
 </div>
 <div class="shelf" aria-labelledby="shelf-puzzles">
   <div class="shelf-head"><h3 id="shelf-puzzles">Puzzles</h3><a class="link-green" href="/games/puzzles">See all 10 games</a></div>
-  <div class="games">
+  <div class="games shelf-row">
     <article class="game-card card">
       <a class="game-art" href="/play/sudoku" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/sudoku.webp" alt="Sudoku game" width="480" height="360" loading="lazy"></a>
       <div class="game-body">
@@ -634,11 +763,65 @@
         <a class="learn-link" href="/learn/sliding-tiles">How to play Sliding Tiles</a>
       </div>
     </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/picture-logic" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/picture-logic.webp" alt="Picture Logic game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Picture Logic</h3>
+        <div class="chips"><span class="chip">Puzzle</span><span class="chip">Single player</span><span class="chip">8 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/picture-logic" aria-label="Play Picture Logic">Play</a>
+        <a class="learn-link" href="/learn/picture-logic">How to play Picture Logic</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/tile-match" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/tile-match.webp" alt="Tile Match game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Tile Match</h3>
+        <div class="chips"><span class="chip">Puzzle</span><span class="chip">Single player</span><span class="chip">10 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/tile-match" aria-label="Play Tile Match">Play</a>
+        <a class="learn-link" href="/learn/tile-match">How to play Tile Match</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/peg-solitaire" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/peg-solitaire.webp" alt="Peg Solitaire game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Peg Solitaire</h3>
+        <div class="chips"><span class="chip">Puzzle</span><span class="chip">Single player</span><span class="chip">5 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/peg-solitaire" aria-label="Play Peg Solitaire">Play</a>
+        <a class="learn-link" href="/learn/peg-solitaire">How to play Peg Solitaire</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/light-switch" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/light-switch.webp" alt="Light Switch game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Light Switch</h3>
+        <div class="chips"><span class="chip">Puzzle</span><span class="chip">Single player</span><span class="chip">3 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/light-switch" aria-label="Play Light Switch">Play</a>
+        <a class="learn-link" href="/learn/light-switch">How to play Light Switch</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/tower-of-hanoi" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/tower-of-hanoi.webp" alt="Tower of Hanoi game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Tower of Hanoi</h3>
+        <div class="chips"><span class="chip">Puzzle</span><span class="chip">Single player</span><span class="chip">3 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/tower-of-hanoi" aria-label="Play Tower of Hanoi">Play</a>
+        <a class="learn-link" href="/learn/tower-of-hanoi">How to play Tower of Hanoi</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/box-pusher" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/box-pusher.webp" alt="Box Pusher game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Box Pusher</h3>
+        <div class="chips"><span class="chip">Puzzle</span><span class="chip">Single player</span><span class="chip">5 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/box-pusher" aria-label="Play Box Pusher">Play</a>
+        <a class="learn-link" href="/learn/box-pusher">How to play Box Pusher</a>
+      </div>
+    </article>
   </div>
 </div>
 <div class="shelf" aria-labelledby="shelf-dice">
   <div class="shelf-head"><h3 id="shelf-dice">Dice</h3><a class="link-green" href="/games/dice">See all 10 games</a></div>
-  <div class="games">
+  <div class="games shelf-row">
     <article class="game-card card">
       <a class="game-art" href="/play/five-dice" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/five-dice.webp" alt="Five Dice game" width="480" height="360" loading="lazy"></a>
       <div class="game-body">
@@ -675,11 +858,65 @@
         <a class="learn-link" href="/learn/hot-dice">How to play Hot Dice</a>
       </div>
     </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/snakes-and-ladders" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/snakes-and-ladders.webp" alt="Snakes and Ladders game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Snakes and Ladders</h3>
+        <div class="chips"><span class="chip">Dice</span><span class="chip">vs Computer</span><span class="chip">2–4 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/snakes-and-ladders" aria-label="Play Snakes and Ladders">Play</a>
+        <a class="learn-link" href="/learn/snakes-and-ladders">How to play Snakes and Ladders</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/liars-dice" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/liars-dice.webp" alt="Liar’s Dice game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Liar’s Dice</h3>
+        <div class="chips"><span class="chip">Dice</span><span class="chip">vs Computer</span><span class="chip">10 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/liars-dice" aria-label="Play Liar’s Dice">Play</a>
+        <a class="learn-link" href="/learn/liars-dice">How to play Liar’s Dice</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/dice-poker" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/dice-poker.webp" alt="Dice Poker game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Dice Poker</h3>
+        <div class="chips"><span class="chip">Dice</span><span class="chip">vs Computer</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/dice-poker" aria-label="Play Dice Poker">Play</a>
+        <a class="learn-link" href="/learn/dice-poker">How to play Dice Poker</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/shut-the-box" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/shut-the-box.webp" alt="Shut the Box game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Shut the Box</h3>
+        <div class="chips"><span class="chip">Dice</span><span class="chip">Single player</span><span class="chip">3 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/shut-the-box" aria-label="Play Shut the Box">Play</a>
+        <a class="learn-link" href="/learn/shut-the-box">How to play Shut the Box</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/pig" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/pig.webp" alt="Pig game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Pig</h3>
+        <div class="chips"><span class="chip">Dice</span><span class="chip">vs Computer</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/pig" aria-label="Play Pig">Play</a>
+        <a class="learn-link" href="/learn/pig">How to play Pig</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/ship-captain-crew" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/ship-captain-crew.webp" alt="Ship, Captain and Crew game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Ship, Captain and Crew</h3>
+        <div class="chips"><span class="chip">Dice</span><span class="chip">vs Computer</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/ship-captain-crew" aria-label="Play Ship, Captain and Crew">Play</a>
+        <a class="learn-link" href="/learn/ship-captain-crew">How to play Ship, Captain and Crew</a>
+      </div>
+    </article>
   </div>
 </div>
 <div class="shelf" aria-labelledby="shelf-word">
   <div class="shelf-head"><h3 id="shelf-word">Word</h3><a class="link-green" href="/games/word">See all 10 games</a></div>
-  <div class="games">
+  <div class="games shelf-row">
     <article class="game-card card">
       <a class="game-art" href="/play/word-guess" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/word-guess.webp" alt="Five-Letter Guess game" width="480" height="360" loading="lazy"></a>
       <div class="game-body">
@@ -716,13 +953,67 @@
         <a class="learn-link" href="/learn/word-search">How to play Word Search</a>
       </div>
     </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/letter-tiles" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/letter-tiles.webp" alt="Letter Tiles game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Letter Tiles</h3>
+        <div class="chips"><span class="chip">Word</span><span class="chip">vs Computer</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/letter-tiles" aria-label="Play Letter Tiles">Play</a>
+        <a class="learn-link" href="/learn/letter-tiles">How to play Letter Tiles</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/hangman" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/hangman.webp" alt="Hangman game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Hangman</h3>
+        <div class="chips"><span class="chip">Word</span><span class="chip">Single player</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/hangman" aria-label="Play Hangman">Play</a>
+        <a class="learn-link" href="/learn/hangman">How to play Hangman</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/cryptogram" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/cryptogram.webp" alt="Cryptogram game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Cryptogram</h3>
+        <div class="chips"><span class="chip">Word</span><span class="chip">Single player</span><span class="chip">6 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/cryptogram" aria-label="Play Cryptogram">Play</a>
+        <a class="learn-link" href="/learn/cryptogram">How to play Cryptogram</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/word-ladder" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/word-ladder.webp" alt="Word Ladder game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Word Ladder</h3>
+        <div class="chips"><span class="chip">Word</span><span class="chip">Single player</span><span class="chip">3 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/word-ladder" aria-label="Play Word Ladder">Play</a>
+        <a class="learn-link" href="/learn/word-ladder">How to play Word Ladder</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/unscramble" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/unscramble.webp" alt="Unscramble game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Unscramble</h3>
+        <div class="chips"><span class="chip">Word</span><span class="chip">Single player</span><span class="chip">4 min</span></div>
+        <a class="btn btn-green btn-block" href="/play/unscramble" aria-label="Play Unscramble">Play</a>
+        <a class="learn-link" href="/learn/unscramble">How to play Unscramble</a>
+      </div>
+    </article>
+    <article class="game-card card">
+      <a class="game-art" href="/play/word-chain" tabindex="-1" aria-hidden="true"><img src="/assets/img/thumb/word-chain.webp" alt="Word Chain game" width="480" height="360" loading="lazy"></a>
+      <div class="game-body">
+        <h3>Word Chain</h3>
+        <div class="chips"><span class="chip">Word</span><span class="chip">vs Computer</span><span class="chip">2 players</span></div>
+        <a class="btn btn-green btn-block" href="/play/word-chain" aria-label="Play Word Chain">Play</a>
+        <a class="learn-link" href="/learn/word-chain">How to play Word Chain</a>
+      </div>
+    </article>
   </div>
 </div>
   <article class="soon-card soon-wide">
     <span class="bubble"><img src="/assets/img/fox-kneel-sm.webp" alt="Fox mascot" width="280" height="280" loading="lazy"></span>
     <div>
       <h3>More games on the way</h3>
-      <p>50 free games, with more on the way. New games show up here first.</p>
+      <p>52 free games, with more on the way. New games show up here first.</p>
       <a class="link-green" href="#newsletter">Get notified</a>
     </div>
   </article>

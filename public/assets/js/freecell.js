@@ -263,7 +263,7 @@ function win() {
   challengeWin({ seed: dealNo, t, m: moves });
 }
 function paintRecord(stats, best) {
-  $('record').textContent = (stats.won || 0) + ' of ' + (stats.played || 0) + ' deals solved' + (best.all ? ' · best time ' + fmt(best.all) : '');
+  $('record').textContent = (stats.won || 0) + ' of ' + (stats.played || 0) + (stats.played === 1 ? ' deal' : ' deals') + ' solved' + (best.all ? ' · best time ' + fmt(best.all) : '');
 }
 
 function newGame(n) {

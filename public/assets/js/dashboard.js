@@ -58,7 +58,7 @@ function paint() {
   const lapsed = !streak() && Object.keys(act0).length > 0;
   const tp0 = todayProgress();
   const pose = lapsed ? 'fox-yawn' : tp0.done === tp0.total ? 'fox-jump' : 'fox-kneel';
-  document.querySelector('.dash-hero img').src = '/assets/img/' + pose + '.webp';
+  document.querySelector('.dash-hero img').src = '/assets/img/' + pose + '-sm.webp';
   const cta = $('dash-cta');
   if (inProgress) {
     const s = st[inProgress], left = s.all.length - s.finished.length;
@@ -113,6 +113,8 @@ function paint() {
   const bars = $('dash-bars');
   bars.setAttribute('aria-label', 'Activity this week: ' + week.map((w) => w.d + ' ' + w.v).join(', '));
   bars.innerHTML = week.map((w) => '<div class="dash-bar' + (w.today ? ' today' : '') + '"><span class="v">' + (w.v || '') + '</span><span class="b" style="height:' + Math.max(3, Math.round((w.v / max) * 100)) + '%"></span><span class="d">' + w.d + '</span></div>').join('');
+  // nothing yet this week: say how the chart fills up, instead of seven empty bars
+  if (!week.some((w) => w.v)) bars.insertAdjacentHTML('beforeend', '<p class="dash-empty muted">Play a lesson, a daily challenge or a rated game to start your chart.</p>');
 
   // ---- share of activity by game, last 30 days ----
   const since = dayKey(new Date(Date.now() - 29 * 864e5));

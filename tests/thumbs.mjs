@@ -1,0 +1,53 @@
+// Game thumbnails made from the real game: opens each game, takes a picture of its board or card table as the
+// player sees it at the start, and saves it to thumbs-raw/<slug>.png. tests/thumbs.py then places each one on
+// the thumbnail background (480 × 360) in public/assets/img/thumb/. The board used for playing isn't changed.
+// Usage (after `python3 build.py`): node thumbs.mjs [slug …]   then   python3 thumbs.py
+import { chromium } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import { start } from './server.mjs';
+
+// what to photograph on each page: the board itself, without the buttons under it
+export const SHOTS = {
+  chess: '#chess-board', checkers: '.board-wrap', 'russian-checkers': '.board-wrap',
+  go: '#go-board', reversi: '.board-wrap', 'four-in-a-row': '.board-col > .board-head + *',
+  'five-in-a-row': '.board-fit > :first-child', 'nine-mens-morris': '.board-fit > :first-child', hex: '.board-fit > :first-child',
+  mancala: '.board-fit > :first-child', backgammon: '.board-fit > :first-child', 'dots-and-boxes': '.board-fit > :first-child',
+  'tic-tac-toe': '.board-fit > :first-child', ludo: '.board-fit > :first-child', 'snakes-and-ladders': '.board-fit > :first-child',
+  sudoku: '#grid',
+  solitaire: '#table', freecell: '.card-table', spider: '.card-table', hearts: '.card-table', spades: '.card-table',
+  'gin-rummy': '.card-table', 'crazy-eights': '.card-table', tripeaks: '.card-table', pyramid: '.card-table', golf: '.card-table'
+};
+
+// boards that start empty get a few moves first (yours, and the computer's replies), so the picture shows a game
+// under way: the n-th clickable point of the board, as a fraction of how many there are
+const MOVES = {
+  'tic-tac-toe': [0.5, 0.0], 'four-in-a-row': [0.45, 0.6, 0.45], go: [0.4, 0.62, 0.3], 'five-in-a-row': [0.5, 0.52, 0.47],
+  'dots-and-boxes': [0.1, 0.3, 0.5, 0.7], hex: [0.5, 0.45, 0.6]
+};
+const slugs = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SHOTS);
+const server = await start(8791);
+await mkdir('thumbs-raw', { recursive: true });
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+const ctx = await browser.newContext({ viewport: { width: 1074, height: 802 }, deviceScaleFactor: 2 });
+await ctx.addInitScript(() => { localStorage.setItem('bgs-consent', JSON.stringify('no')); localStorage.setItem('bgs-anim', JSON.stringify('off')); });
+for (const slug of slugs) {
+  const page = await ctx.newPage();
+  await page.goto('http://localhost:8791/play/' + slug, { waitUntil: 'load' });
+  await page.waitForTimeout(1500);
+  // no hover rings, selection or focus outlines in the picture
+  await page.mouse.move(0, 0);
+  await page.addStyleTag({ content: '*:focus { outline: none !important; } .resume-card { display: none !important; }' });
+  const el = page.locator(SHOTS[slug]).first();
+  for (const f of MOVES[slug] || []) {
+    const pts = el.locator('button, [role="button"], .hit');
+    const n = await pts.count();
+    if (n) await pts.nth(Math.min(n - 1, Math.floor(f * n))).click({ force: true }).catch(() => {});
+    await page.waitForTimeout(1800);
+  }
+  await page.mouse.move(0, 0);
+  await el.screenshot({ path: `thumbs-raw/${slug}.png`, animations: 'disabled' });
+  console.log('shot', slug);
+  await page.close();
+}
+await browser.close();
+server.close();

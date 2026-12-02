@@ -283,7 +283,8 @@ def cats_html():
         n = len(in_cat(key))
         label = f'<small class="live">{count_label(n)}</small>' if n else "<small>Coming soon</small>"
         tiles.append(
-            f'    <a class="cat card" href="/games/{key}"><img src="/assets/img/{c["icon"]}" alt="{c["name"]}" width="96" height="96">'
+            # the icon is decoration: the name is right next to it (alt="" so it isn't read twice)
+            f'    <a class="cat card" href="/games/{key}"><img src="/assets/img/{c["icon"]}" alt="" width="96" height="96">'
             f'<span><b>{c["name"]}</b>{label}</span></a>'
         )
     return '<div class="cats">\n' + "\n".join(tiles) + "\n  </div>"
@@ -298,13 +299,14 @@ def shelves_html():
         games = in_cat(key)
         if not games:
             continue
-        cards = "\n".join(game_card(s, g, lazy=not first, desc=False) for s, g in games[:4])
+        # every game in the category, in a row that scrolls sideways (only the first few pictures load straight away)
+        cards = "\n".join(game_card(s, g, lazy=not first or i >= 4, desc=False) for i, (s, g) in enumerate(games))
         first = False
-        more = f'<a class="link-green" href="/games/{key}">See all {count_label(len(games))}</a>' if len(games) > 4 else ""
+        more = f'<a class="link-green" href="/games/{key}">See all {count_label(len(games))}</a>'
         out.append(
             f'<div class="shelf" aria-labelledby="shelf-{key}">\n'
             f'  <div class="shelf-head"><h3 id="shelf-{key}">{c["name"]}</h3>{more}</div>\n'
-            f'  <div class="games">\n{cards}\n  </div>\n</div>'
+            f'  <div class="games shelf-row">\n{cards}\n  </div>\n</div>'
         )
     return "\n".join(out)
 
@@ -328,7 +330,7 @@ def learn_cats_html():
         if key == "multiplayer":
             continue
         n = len([1 for s, g in in_cat(key) if has_guide(s)])
-        tiles.append(f'    <a class="cat card" href="#learn-{key}"><img src="/assets/img/{c["icon"]}" alt="{c["name"]}" width="96" height="96">'
+        tiles.append(f'    <a class="cat card" href="#learn-{key}"><img src="/assets/img/{c["icon"]}" alt="" width="96" height="96">'
                      f'<span><b>{c["name"]}</b><small class="live">{n} guides</small></span></a>')
     return '<div class="cats">\n' + "\n".join(tiles) + "\n  </div>"
 
@@ -654,7 +656,7 @@ for page, lang in SOURCES:
     body = "\n".join(lines).strip()
     body = re.sub(r"\{\{related:([a-z0-9-]+)\}\}", lambda m: related_html(m.group(1), lang), body)
     body = re.sub(r"\{\{gamegrid:([a-z0-9-]+)\}\}", lambda m: gamegrid_html(m.group(1)), body)
-    body = body.replace("{{cats}}", cats_html()).replace("{{shelves}}", shelves_html())
+    body = body.replace("{{cats}}", cats_html()).replace("{{shelves}}", shelves_html()).replace("{{gamecount}}", str(len(GAMES)))
     body = re.sub(r"\{\{course:([a-z0-9-]+)\}\}", lambda m: course_html(m.group(1)), body)
     body = re.sub(r"\{\{cards:([a-z0-9,-]+)\}\}", lambda m: cards_html(m.group(1), lang), body)
     body = re.sub(r"\{\{articles(?::(\d+))?\}\}", lambda m: articles_html(int(m.group(1)) if m.group(1) else None), body)
