@@ -81,14 +81,14 @@ export function record(gameKey, { draws = true } = {}) {
 let hintsUsed = 0;
 export const hintCount = () => hintsUsed;
 const HINT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/></svg>';
-export function hintButton({ shown, find }) {
+export function hintButton({ shown, find, label = 'Show hint' }) {
   const undo = $('undo');
   if (!undo || $('hint')) return { reset() {}, paint() {} };
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.id = 'hint';
   btn.className = undo.className.replace(/\bonline-hide\b/, '').trim() + ' online-hide';
-  btn.innerHTML = (undo.classList.contains('tool-btn') ? HINT_ICON : '') + 'Show hint';
+  btn.innerHTML = (undo.classList.contains('tool-btn') ? HINT_ICON : '') + label;
   undo.after(btn);
   let lit = [], timer = 0;
   const unlight = () => { lit.forEach((el) => el.classList.remove('hinted')); lit = []; };

@@ -60,19 +60,19 @@ export class Table {
     suitSprite();
     this.area = area;
     this.els = new Map();
+    this.idOf = new WeakMap();   // element → card id (a face-down card carries no id or face in the page)
+    keyNav(area);
     const list = ids || Array.from({ length: count }, (_, i) => i);
     for (const id of list) {
-      const c = id % 52;
       const el = document.createElement('div');
-      el.className = faceClass(c);
-      el.dataset.id = String(id);
-      el.innerHTML = faceHTML(c);
+      el.className = 'pc back';
       el.style.display = 'none';
       area.appendChild(el);
       this.els.set(id, el);
+      this.idOf.set(el, id);
     }
   }
-  // place(id, x, y, { up, z, cls, label, tab })
+  // place(id, x, y, { up, z, sel, lit, dim, label, tab })
   place(id, x, y, o = {}) {
     const el = this.els.get(id);
     if (!el) return;
@@ -80,21 +80,30 @@ export class Table {
     el.style.left = x + 'px';
     el.style.top = y + 'px';
     el.style.zIndex = String(o.z || 1);
-    el.classList.toggle('back', !o.up);
+    if (!o.up) {
+      // face down: nothing in the page says which card it is (no suit colour, rank or id to inspect)
+      if (el.className !== 'pc back' || el.firstChild) { el.className = 'pc back'; el.textContent = ''; el.removeAttribute('data-id'); }
+    } else {
+      // face up: draw the face, unless the game has just drawn its own (Spider's one- and two-suit faces)
+      if (!el.firstChild) { el.className = faceClass(id % 52); el.innerHTML = faceHTML(id % 52); }
+      el.dataset.id = String(id);
+      el.classList.remove('back');
+    }
     el.classList.toggle('face', !!o.up);
     el.classList.toggle('sel', !!o.sel);
     el.classList.toggle('lit', !!o.lit);
     el.classList.toggle('dim', !!o.dim);
-    el.setAttribute('aria-label', o.up ? name(id % 52) + (o.label || '') : 'Face-down card');
-    if (o.tab) { el.tabIndex = 0; el.setAttribute('role', 'button'); } else { el.removeAttribute('tabindex'); el.removeAttribute('role'); }
+    el.setAttribute('aria-label', o.up ? (o.name || name(id % 52)) + (o.label || '') : 'Face-down card');
+    if (o.tab) { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-pressed', String(!!o.sel)); }
+    else { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-pressed'); }
   }
   hide(id) { const el = this.els.get(id); if (el) el.style.display = 'none'; }
-  hideAll() { this.els.forEach((el) => { el.style.display = 'none'; }); }
+  hideAll() { this.els.forEach((el) => { el.style.display = 'none'; el.classList.remove('sel', 'lit'); }); }
   size(cw) {
     this.area.style.setProperty('--cw', cw + 'px');
     this.els.forEach((el) => { el.style.width = cw + 'px'; el.style.height = Math.round(cw * 1.4) + 'px'; });
   }
-  idFrom(e) { const el = e.target.closest && e.target.closest('.pc'); return el ? Number(el.dataset.id) : null; }
+  idFrom(e) { const el = e.target.closest && e.target.closest('.pc'); return el && this.idOf.has(el) ? this.idOf.get(el) : null; }
 }
 // A dashed empty space on the table. Give it a `label` when tapping it does something (the deck):
 // it is then a real button, so it can be reached with Tab and used with Enter or Space.
@@ -121,3 +130,64 @@ export function fitWidth(cw, min, room, height) {
   return cw;
 }
 export function placeSlot(el, x, y, w, h) { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px'; }
+
+// ---------- Keyboard order on a card table ----------
+// Tab and Shift+Tab move through the cards and spaces you can use in the order they sit on the table (the top
+// row left to right, then each column top to bottom, or a hand left to right), not the order the cards were
+// made in. The arrow keys move to the nearest one in that direction. Tab past the last one leaves the table.
+export function keyNav(area) {
+  if (area.dataset.keynav) return;
+  area.dataset.keynav = '1';
+  const items = () => [...area.querySelectorAll('[tabindex="0"], button.slot')]
+    .filter((el) => !el.disabled && el.tabIndex >= 0 && el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden')
+    .map((el) => ({ el, r: el.getBoundingClientRect() }));
+  const ordered = () => {
+    const list = items();
+    if (!list.length) return [];
+    const top = Math.min(...list.map((o) => o.r.top));
+    const band = (o) => (o.r.top < top + o.r.height / 2 ? 0 : 1);
+    return list.sort((a, b) => band(a) - band(b) || (band(a) === 0 ? a.r.left - b.r.left : Math.round(a.r.left - b.r.left) || a.r.top - b.r.top)).map((o) => o.el);
+  };
+  // Tabbing in from outside lands on the first one in table order (or the last, with Shift+Tab),
+  // whichever card happens to come first in the page.
+  let back = false, tabbing = false;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Tab') { back = e.shiftKey; tabbing = true; } }, true);
+  document.addEventListener('pointerdown', () => { tabbing = false; }, true);
+  area.addEventListener('focusin', (e) => {
+    if (!tabbing || (e.relatedTarget && area.contains(e.relatedTarget))) return;
+    const list = ordered();
+    const want = back ? list[list.length - 1] : list[0];
+    if (want && want !== e.target && list.includes(e.target)) want.focus();
+  });
+  area.addEventListener('keydown', (e) => {
+    const cur = e.target.closest('[tabindex="0"], button.slot');
+    if (!cur || !area.contains(cur)) return;
+    if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      const list = ordered();
+      const i = list.indexOf(cur);
+      if (i < 0) return;
+      const j = i + (e.shiftKey ? -1 : 1);
+      if (j >= 0 && j < list.length) { e.preventDefault(); list[j].focus(); return; }
+      // leaving the table: only this element stays in the tab order for a moment, so the browser moves on from it
+      const others = list.filter((el) => el !== cur);
+      const saved = others.map((el) => [el, el.getAttribute('tabindex')]);
+      others.forEach((el) => { el.tabIndex = -1; });
+      setTimeout(() => saved.forEach(([el, t]) => { if (el.tabIndex === -1) { if (t == null) el.removeAttribute('tabindex'); else el.setAttribute('tabindex', t); } }));
+      return;
+    }
+    const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!dir) return;
+    const a = cur.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+    let best = null, bestD = Infinity;
+    for (const o of items()) {
+      if (o.el === cur) continue;
+      const dx = o.r.left + o.r.width / 2 - ax, dy = o.r.top + o.r.height / 2 - ay;
+      const along = dx * dir[0] + dy * dir[1];
+      if (along <= 2) continue;
+      const across = Math.abs(dir[0] ? dy : dx);
+      const d = along + across * 2.5;
+      if (d < bestD) { bestD = d; best = o.el; }
+    }
+    if (best) { e.preventDefault(); best.focus(); }
+  });
+}

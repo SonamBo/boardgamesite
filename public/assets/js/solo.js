@@ -10,18 +10,24 @@ export const fmt = (ms) => {
   return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
 };
 
-// A clock that keeps going across page reloads (via elapsed()) and can be paused.
+// A clock that keeps going across page reloads (via elapsed()) and can be paused. It also stops while the page
+// is hidden (another tab, a locked phone) and carries on when the player comes back, so times stay fair.
 export function clock(el) {
-  let start = 0, base = 0, id = 0, running = false;
+  let start = 0, base = 0, id = 0, running = false, away = false;
   const paint = () => { if (el) el.textContent = fmt(elapsed()); };
   function elapsed() { return base + (running ? Date.now() - start : 0); }
-  return {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { if (running) { api.stop(); away = true; } }
+    else if (away) { away = false; if (!running) api.start(base); }
+  });
+  const api = {
     start(from = 0) { this.stop(); base = from; start = Date.now(); running = true; paint(); id = setInterval(paint, 1000); },
-    stop() { if (running) base += Date.now() - start; running = false; clearInterval(id); paint(); },
+    stop() { if (running) base += Date.now() - start; running = false; away = false; clearInterval(id); paint(); },
     reset() { this.stop(); base = 0; paint(); },
     elapsed,
-    get running() { return running; }
+    get running() { return running || away; }
   };
+  return api;
 }
 
 // played / won are synced with the account; best[level] (ms, lower is better) or top[level]

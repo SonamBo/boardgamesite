@@ -108,9 +108,11 @@ export function autoDest(s, src) {
 
 export const isWon = (s) => s.found.every((f) => f.length === 13);
 
-// Everything is face up and the stock is empty: the rest can be played to the foundations.
+// Everything in the columns is face up, so the game is certain to be won: the rest can be played to the
+// foundations. In Draw 1 the deck can still hold cards (every card comes to the top of the waste in turn);
+// in Draw 3 some might never reach the top, so the deck must be empty too.
 export function canAutoFinish(s) {
-  return !s.stock.length && !s.waste.length && s.tab.every((p) => p.every((x) => x.up)) && !isWon(s);
+  return s.tab.every((p) => p.every((x) => x.up)) && !isWon(s) && (s.draw !== 3 || (!s.stock.length && !s.waste.length));
 }
 
 // One step of auto-finish: the lowest card that can go up.
@@ -123,5 +125,7 @@ export function nextFinishMove(s) {
     if (canGoToFoundation(s, c) && (!best || rank(c) < best.r)) best = { r: rank(c), src: { from: 'tab', col, idx: pile.length - 1 } };
   }
   if (!best && s.waste.length && canGoToFoundation(s, top(s.waste))) best = { src: { from: 'waste' } };
-  return best ? { src: best.src, dest: { to: 'found' } } : null;
+  if (best) return { src: best.src, dest: { to: 'found' } };
+  // nothing can go up yet: turn the next card from the deck
+  return canDraw(s) ? { draw: true } : null;
 }

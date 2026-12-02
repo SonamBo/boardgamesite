@@ -6,7 +6,7 @@ const DECKS = {
   'gin-rummy': 'Draw from the deck',
   'crazy-eights': 'Draw a card',
   tripeaks: 'Draw from the deck',
-  pyramid: 'Draw from the deck, or turn it over',
+  pyramid: 'Draw from the deck',
   golf: 'Draw from the deck',
   spider: /^Deal \d+ more cards/,
   solitaire: 'Draw from the deck',

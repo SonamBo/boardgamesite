@@ -4,7 +4,7 @@ import { setStatus, levelSwitch, gameInProgress, confirmNewGame } from './game-u
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
-import { Table, slotEl, placeSlot, suit, rank, shuffle, faceHTML, faceClass, stackUp, stackDown, stackMin, roomBelow, fitWidth } from './cards.js';
+import { Table, slotEl, placeSlot, suit, rank, name, shuffle, faceHTML, faceClass, stackUp, stackDown, stackMin, roomBelow, fitWidth } from './cards.js';
 
 const $ = (id) => document.getElementById(id);
 const SAVE = 'bgs-spider-game';
@@ -17,6 +17,8 @@ const timer = clock($('time'));
 const rec = soloRecord('bgs-spider-stats', { onPaint: paintRecord });
 
 let S, history, moves, sel, started, done, level, L = {};
+// the last tap-to-move: tapping the same card again straight away sends it to the next place instead
+let cycle = null;
 // card id → its face: with fewer suits, the 104 cards are spades (and hearts) only
 const face = (id) => {
   const r = id % 13;
@@ -51,6 +53,7 @@ function move(from, k, to) {
   S.cols[to].push(...run);
   moves++;
   if (!started) { started = true; timer.start(0); rec.played(); track('game_start', { game: 'spider', level }); }
+  else if (!timer.running) timer.start(timer.elapsed());
   play('card');
   settle();
 }
@@ -71,6 +74,7 @@ function dealRow() {
   S.cols.forEach((c) => c.push({ id: S.stock.pop(), up: true }));
   moves++;
   if (!started) { started = true; timer.start(0); rec.played(); }
+  else if (!timer.running) timer.start(timer.elapsed());
   play('shuffle');
   settle();
   after();
@@ -114,7 +118,11 @@ function render() {
   let tallest = 0;
   S.cols.forEach((col, i) => {
     placeSlot(colSlots[i], colX(i), L.top, L.cw, L.ch);
-    colSlots[i].classList.toggle('drop', !col.length && dests.includes(i));
+    const drop = !col.length && dests.includes(i);
+    colSlots[i].classList.toggle('drop', drop);
+    // an empty column you can move the selected run to is a button, so it can be chosen with the keyboard too
+    if (drop) { colSlots[i].tabIndex = 0; colSlots[i].setAttribute('role', 'button'); colSlots[i].setAttribute('aria-label', 'Empty column ' + (i + 1)); }
+    else { colSlots[i].removeAttribute('tabindex'); colSlots[i].removeAttribute('role'); colSlots[i].removeAttribute('aria-label'); }
     const down = col.filter((x) => !x.up).length, up = col.length - down;
     const room = Math.max(L.ch * 3.4, L.room - L.top) - L.ch;
     const fd = stackDown(L.cw);
@@ -123,9 +131,9 @@ function render() {
     let y = L.top;
     col.forEach((x, k) => {
       const f = face(x.id);
-      T.els.get(x.id).className = faceClass(f);
-      setFace(x.id, f);
-      T.place(x.id, colX(i), y, { up: x.up, z: 10 + k, sel: sel && sel.i === i && k >= sel.k, lit: k === col.length - 1 && dests.includes(i), tab: x.up && movable(col, k) });
+      if (x.up) setFace(x.id, f);
+      // the name read out is the card's face here (with one or two suits, a card shows a different suit than its id)
+      T.place(x.id, colX(i), y, { up: x.up, name: name(f), z: 10 + k, sel: sel && sel.i === i && k >= sel.k, lit: k === col.length - 1 && dests.includes(i), tab: x.up && movable(col, k) });
       y += x.up ? fu : fd;
     });
     tallest = Math.max(tallest, y - (col.length ? (col[col.length - 1].up ? fu : fd) : 0) + L.ch);
@@ -137,9 +145,11 @@ function render() {
 // cards change face depending on the number of suits, so draw the face when needed
 const drawn = new Map();
 function setFace(id, f) {
-  if (drawn.get(id) === f) return;
+  const el = T.els.get(id);
+  if (drawn.get(id) === f && el.firstChild) return;   // a face-down card has its face removed
   drawn.set(id, f);
-  T.els.get(id).innerHTML = faceHTML(f);
+  el.className = faceClass(f);
+  el.innerHTML = faceHTML(f);
 }
 
 // ---------- Input ----------
@@ -161,22 +171,37 @@ area.addEventListener('click', (e) => {
     }
   }
   if (id == null) { sel = null; return render(); }
+  // tapped again right after it moved: try the next place for it
+  if (cycle && cycle.id === id && cycle.hist === history.length && cycle.opts.length > 1) {
+    S = history.pop(); moves = Math.max(0, moves - 1);
+    cycle.n = (cycle.n + 1) % cycle.opts.length;
+    move(cycle.i, cycle.k, cycle.opts[cycle.n]);
+    cycle.hist = history.length;
+    return after(true);
+  }
+  cycle = null;
   const at = locate(id);
   if (!at || !S.cols[at.i][at.k].up) return;
   if (!movable(S.cols[at.i], at.k)) { shake(T.els.get(id), play); setStatus('Only a same-suit run can move together', 'neutral'); return; }
   const d = bestDest(at.i, at.k);
   if (!d.length) { shake(T.els.get(id), play); setStatus('No place to put that', 'neutral'); sel = null; return render(); }
-  // one obvious place: move it
+  // one obvious place: move it (tap it again to send it to the next place, an empty column for example)
   const strong = d.filter((i) => S.cols[i].length);
-  if (d.length === 1 || strong.length === 1) { move(at.i, at.k, d.length === 1 ? d[0] : strong[0]); return after(); }
+  if (d.length === 1 || strong.length === 1) {
+    const opts = d.length === 1 ? d : [strong[0], ...d.filter((i) => i !== strong[0])];
+    move(at.i, at.k, opts[0]);
+    cycle = { id, i: at.i, k: at.k, opts, n: 0, hist: history.length };
+    return after(true);
+  }
   sel = at;
   play('select');
   setStatus('Tap where it goes, or tap it again', 'neutral');
   render();
 });
-area.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pc')) { e.preventDefault(); e.target.click(); } });
+area.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pc, .slot[role="button"]')) { e.preventDefault(); e.target.click(); } });
 
-function after() {
+function after(keepCycle) {
+  if (!keepCycle) cycle = null;
   render();
   if (S.done === 8) return win();
   setStatus(LEVEL_NAME[level] + ': build King to Ace in one suit', 'neutral');
@@ -208,18 +233,24 @@ function newGame() {
   render();
   setStatus(LEVEL_NAME[level] + ': build King to Ace in one suit', 'neutral');
 }
-function save() { if (started && !done) store.set(SAVE, { level, S, moves, elapsed: timer.elapsed() }); }
+// the last 60 positions are kept for Undo, so Undo still works after a reload
+function save() { if (started && !done) store.set(SAVE, { level, S, moves, elapsed: timer.elapsed(), history: history.slice(-60) }); }
+const validState = (s) => s && Array.isArray(s.cols) && s.cols.length === 10 && Array.isArray(s.stock)
+  && s.cols.flat().length + s.stock.length + (s.done | 0) * 13 === 104;
 function resume() {
   const g = store.get(SAVE, null);
-  if (!g || g.level !== level || !g.S) return false;
-  S = g.S; moves = g.moves | 0; history = []; sel = null; started = true; done = false;
-  timer.start(Number(g.elapsed) || 0);
+  if (!g || g.level !== level || !validState(g.S)) return false;
+  S = g.S; moves = g.moves | 0; history = Array.isArray(g.history) ? g.history.filter(validState) : []; sel = null; cycle = null; started = true; done = false;
+  // the clock shows the saved time and waits for the next move
+  timer.start(Number(g.elapsed) || 0); timer.stop();
   render();
   setStatus('Your game is where you left it', 'neutral');
   return true;
 }
 window.addEventListener('pagehide', save);
-$('undo').addEventListener('click', () => { if (!history.length || done) return; S = history.pop(); moves++; sel = null; play('card'); render(); save(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
+// Undo takes the move back, so it takes it off the move count too
+$('undo').addEventListener('click', () => { if (!history.length || done) return; S = history.pop(); moves = Math.max(0, moves - 1); sel = null; cycle = null; play('card'); render(); save(); });
 $('new-game').addEventListener('click', async () => { if (!(await confirmNewGame())) return; play('shuffle'); newGame(); });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
 let raf = 0;

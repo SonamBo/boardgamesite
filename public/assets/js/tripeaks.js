@@ -9,7 +9,8 @@ const free = (S, i) => S.peaks[i] != null && COVER[i].every((j) => S.peaks[j] ==
 const near = (a, b, rank) => { const d = Math.abs(rank(a) - rank(b)); return d === 1 || d === 12; };
 
 cardGame({
-  slug: 'tripeaks', key: 'bgs-tri-stats', save: 'bgs-tri-game', cols: 10, maxCw: 88,
+  slug: 'tripeaks', key: 'bgs-tri-stats', save: 'bgs-tri-game', cols: 10, maxCw: 88, fanWaste: true,
+  emptyDeck: 'The deck is empty. TriPeaks has no second pass',
   intro: 'Play a card one higher or lower than the waste card',
   recordText: (s, b, store) => (s.won || 0) + ' of ' + (s.played || 0) + ' games won' + (store.get('bgs-tri-chain', 0) ? ' · longest chain ' + store.get('bgs-tri-chain', 0) : ''),
   deal: (d) => ({ peaks: d.slice(0, 28), stock: d.slice(29), waste: [d[28]], chain: 0, best: 0 }),
@@ -27,6 +28,7 @@ cardGame({
   },
   bottomY: (L) => Math.round(L.ch * 0.5) * 3 + L.ch + Math.round(L.ch * 0.35),
   stockX: 3,
+  hint: (S, g) => S.peaks.filter((id, i) => id != null && free(S, i) && near(id, S.waste[S.waste.length - 1], g.rank)),
   afterRender(g) { document.getElementById('chain').textContent = String(g.S.chain); },
   tap(id, g) {
     const S = g.S, i = S.peaks.indexOf(id);
