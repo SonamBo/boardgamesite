@@ -547,6 +547,8 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 }
 .sol-area { position: relative; }
 .slot { position: absolute; border-radius: 8px; border: 2px dashed rgba(233,239,230,.25); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: rgba(233,239,230,.35); }
+button.slot { background: transparent; padding: 0; margin: 0; font: inherit; appearance: none; }
+button.slot:focus-visible { outline: 3px solid var(--brand); outline-offset: 8px; }   /* clear of the cards stacked on the deck */
 .slot svg { width: 40%; height: 40%; fill: currentColor; }
 .slot.stock { cursor: pointer; border-style: solid; }
 .slot.stock svg { stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }

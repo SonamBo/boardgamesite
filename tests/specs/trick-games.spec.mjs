@@ -34,7 +34,6 @@ test('Spades: a round of legal play wins exactly 13 tricks', async ({ page }) =>
 });
 
 test('Spades: bidding the moment the bid box appears keeps one game loop (audit issue 1)', async ({ page }) => {
-  test.fail(true, 'Known bug, fixed in Phase 1: a fast Bid runs the game loop twice');
   const errors = await open(page, 'spades');
   await drive(page, spadesStep, { arg: false });            // round 1: you bid first
   await myPlays(page);
@@ -48,9 +47,7 @@ test('Spades: bidding the moment the bid box appears keeps one game loop (audit 
   expect(errors).toEqual([]);
 });
 
-test('Hearts: a round with passing and legal play ends cleanly', async ({ page }) => {
-  const errors = await open(page, 'hearts');
-  await drive(page, () => {
+const heartsStep = () => {
     const $ = (id) => document.getElementById(id);
     if (!$('next-round').hidden || !$('result').hidden) return 'done';
     const hand = [...document.querySelectorAll('#area .pc[role=button]')];
@@ -61,6 +58,35 @@ test('Hearts: a round with passing and legal play ends cleanly', async ({ page }
     }
     if (hand.length) { hand[Math.floor(Math.random() * hand.length)].click(); return 'play'; }
     return 'wait';
-  });
+};
+
+test('Hearts: a round with passing and legal play ends cleanly', async ({ page }) => {
+  const errors = await open(page, 'hearts');
+  await drive(page, heartsStep);
   expect(errors).toEqual([]);
 });
+
+for (const slug of ['spades', 'hearts']) {
+  test(`${slug}: New game during the computer's turn starts one clean game`, async ({ page }) => {
+    const errors = await open(page, slug);
+    // let the computer players start, then press New game while one of them is "thinking"
+    if (slug === 'spades') await page.evaluate(() => document.getElementById('bid-btn').click());   // you bid first
+    else await drive(page, () => {   // pass 3 cards
+      const btn = document.getElementById('pass-btn');
+      if (btn.hidden) return 'done';
+      const free = [...document.querySelectorAll('#area .pc[role=button]')].filter((c) => !c.classList.contains('sel') && !c.classList.contains('picked'));
+      if (document.querySelectorAll('#area .pc.sel, #area .pc.picked').length < 3) free[0].click(); else btn.click();
+      return 'pick';
+    }, { ms: 100 });
+    // wait until a computer player is "thinking" (it has just bid or passed), then press New game
+    await drive(page, () => (/bids|received/i.test(document.getElementById('status').textContent) ? 'done' : 'wait'), { ms: 100 });
+    await page.evaluate(() => document.getElementById('new-game').click());
+    if (slug === 'spades') {
+      await drive(page, spadesStep, { arg: false });
+      expect(await tricksWon(page)).toBe(13);
+      expect(await myPlays(page)).toBe(13);
+    } else await drive(page, heartsStep);
+    await page.clock.runFor(5000);
+    expect(errors).toEqual([]);
+  });
+}

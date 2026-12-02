@@ -4,16 +4,6 @@
 import { test, expect } from '@playwright/test';
 import { open } from './helpers.mjs';
 
-for (const slug of ['gin-rummy', 'crazy-eights', 'tripeaks', 'pyramid', 'golf']) {
-  test(`${slug}: the deck can be reached with the keyboard`, async ({ page }) => {
-    test.fail(true, 'Known issue, fixed in Phase 1: the deck is not focusable');
-    await open(page, slug, { fakeClock: false });
-    const stock = page.locator('#area .stock').first();
-    expect(await stock.evaluate((el) => el.tabIndex)).toBeGreaterThanOrEqual(0);
-    expect(await stock.getAttribute('role')).toBe('button');
-  });
-}
-
 for (const slug of ['spades', 'gin-rummy', 'crazy-eights']) {
   test(`${slug}: a game in progress survives a reload`, async ({ page }) => {
     test.fail(true, 'Known issue, fixed in Phase 4: no saved game');

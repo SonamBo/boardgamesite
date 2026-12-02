@@ -334,6 +334,10 @@ if (mode === 'daily' && store.get(DAILY, {}).lastSolved === DATE) {
   $('result-sub').textContent = 'A new daily puzzle arrives at midnight. Until then, try a classic puzzle.';
   $('again').textContent = 'Play a classic puzzle';
   $('result').hidden = false;
-} else if (CH || !resume()) newGame();
+} else if (CH) {
+  // a challenge link: carry on with the same puzzle after a reload, otherwise start it
+  const g = store.get(SAVE, null);
+  if (g && g.seed === CH.s && resume()) takeSeed(); else newGame();
+} else if (!resume()) newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first
 gameInProgress(() => started && !done);

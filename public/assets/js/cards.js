@@ -74,9 +74,11 @@ export class Table {
   }
   idFrom(e) { const el = e.target.closest && e.target.closest('.pc'); return el ? Number(el.dataset.id) : null; }
 }
-// A dashed empty space on the table.
-export function slotEl(area, cls = '', html = '') {
-  const el = document.createElement('div');
+// A dashed empty space on the table. Give it a `label` when tapping it does something (the deck):
+// it is then a real button, so it can be reached with Tab and used with Enter or Space.
+export function slotEl(area, cls = '', html = '', label = '') {
+  const el = document.createElement(label ? 'button' : 'div');
+  if (label) { el.type = 'button'; el.setAttribute('aria-label', label); }
   el.className = 'slot ' + cls;
   el.innerHTML = html;
   area.appendChild(el);

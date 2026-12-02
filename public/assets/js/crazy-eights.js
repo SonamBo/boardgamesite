@@ -16,7 +16,7 @@ const N_KEY = 'bgs-eights-n';
 const NAMES = ['You', 'Rosa', 'Otto', 'Mei'];
 const area = $('area');
 const T = new Table(area);
-const drawSlot = slotEl(area, 'click stock');
+const drawSlot = slotEl(area, 'click stock', '', 'Draw a card');
 let n = [2, 3, 4].includes(store.get(N_KEY, 2)) ? store.get(N_KEY, 2) : 2;
 let hands, pile, discard, current, turn, over, busy, drewThisTurn, choosing, L = {};
 

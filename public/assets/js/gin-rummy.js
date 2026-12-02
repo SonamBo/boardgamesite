@@ -14,7 +14,7 @@ const score = record('gin');
 const getLevel = levelSwitch('gin');
 const area = $('area');
 const T = new Table(area);
-const stockSlot = slotEl(area, 'click stock');
+const stockSlot = slotEl(area, 'click stock', '', 'Draw from the deck');
 const discSlot = slotEl(area, '');
 const labels = [0, 1].map(() => { const d = document.createElement('p'); d.className = 'table-note seat'; area.appendChild(d); return d; });
 

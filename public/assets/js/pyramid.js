@@ -8,7 +8,7 @@ const free = (S, k) => { const { r, i } = POS[k]; return S.pyr[k] != null && (r 
 const PASSES = 3;
 
 cardGame({
-  slug: 'pyramid', key: 'bgs-pyr-stats', save: 'bgs-pyr-game', cols: 7, maxCw: 96, wasteTappable: true,
+  slug: 'pyramid', deckLabel: 'Draw from the deck, or turn it over', key: 'bgs-pyr-stats', save: 'bgs-pyr-game', cols: 7, maxCw: 96, wasteTappable: true,
   intro: 'Remove pairs that add up to 13. Kings go alone',
   recordText: (s) => (s.won || 0) + ' of ' + (s.played || 0) + ' pyramids cleared',
   deal: (d) => ({ pyr: d.slice(0, 28), stock: d.slice(28), waste: [], pass: 1 }),
