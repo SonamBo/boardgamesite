@@ -20,7 +20,8 @@ import { RULES } from './lesson-rules.js';
 import * as BGE from './backgammon-engine.js';
 import { makeDie, paintDie } from './dice-ui.js';   // Go, Reversi, Four in a Row (positions and move names documented there)
 import { play as sound } from './sound.js';
-import { slideIn, popIn } from './game-ui.js';   // moves slide and stones pop in, as in the games
+import { slideIn, popIn } from './game-ui.js';
+import { faceHTML, faceClass } from './cards.js';   // the same card faces as the card games   // moves slide and stones pop in, as in the games
 
 const FILES = 'abcdefgh';
 const nameOf = (i) => FILES[i % 8] + (8 - Math.floor(i / 8));
@@ -575,11 +576,10 @@ function solitaireBoard(el) {
   el.className = 'sol-lesson lp-board';
   el.innerHTML = '<div class="sl-top"></div><div class="sl-tab"></div>';
   // card width comes from the CSS (--cw, sized to the table with container units)
-  const R = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
   const face = (n) => {
-    const r = R[n % 13], su = Math.floor(n / 13), code = A.cardCode(n);
-    return '<button type="button" class="pc face' + (su === 1 || su === 2 ? ' red' : '') + (sel === code ? ' sel' : '') + (lastCard === code ? ' moved' : '') + '" data-at="' + code + '" data-mark="' + (b.marks[code] || '') + '" aria-label="' + code + '">' +
-      '<span class="ix"><span>' + r + '</span>' + suitIcon(su) + '</span>' + suitIcon(su, 'pip') + '</button>';
+    const code = A.cardCode(n);
+    return '<button type="button" class="' + faceClass(n) + ' face' + (sel === code ? ' sel' : '') + (lastCard === code ? ' moved' : '') + '" data-at="' + code + '" data-mark="' + (b.marks[code] || '') + '" aria-label="' + code + '">' +
+      faceHTML(n) + '</button>';
   };
   const slot = (at, inner, label) => '<button type="button" class="sl-slot" data-at="' + at + '" data-mark="' + (b.marks[at] || '') + '" aria-label="' + label + '">' + (inner || '') + '</button>';
   function render() {
@@ -845,11 +845,9 @@ function dotsBoard(el) {
 
 
 // ---------- Card tables: Spades and Hearts tricks, Gin Rummy hands, FreeCell ----------
-const CARD_R = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 function cardFace(n, code, b, extra = '', tag = 'button') {
-  const r = CARD_R[n % 13], su = Math.floor(n / 13);
-  return '<' + tag + (tag === 'button' ? ' type="button"' : '') + ' class="pc face' + (su === 1 || su === 2 ? ' red' : '') + extra + '" data-at="' + code + '" data-mark="' + (b.marks[code] || '') + '" aria-label="' + code + '">' +
-    '<span class="ix"><span>' + r + '</span>' + suitIcon(su) + '</span>' + suitIcon(su, 'pip') + '</' + tag + '>';
+  return '<' + tag + (tag === 'button' ? ' type="button"' : '') + ' class="' + faceClass(n) + ' face' + extra + '" data-at="' + code + '" data-mark="' + (b.marks[code] || '') + '" aria-label="' + code + '">' +
+    faceHTML(n) + '</' + tag + '>';
 }
 const SEATS = ['West', 'North', 'East'];
 function tricksBoard(el) {

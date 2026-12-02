@@ -16,6 +16,13 @@
   font-display: swap;
 }
 @font-face {
+  font-family: 'Card Ranks';   /* Libre Baskerville Bold, only A 2–10 J Q K: the card corners (2 KB) */
+  src: url('/assets/fonts/libre-baskerville-card-ranks.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: 'Fredoka';
   src: url('/assets/fonts/fredoka-latin.woff2') format('woff2');
   font-weight: 400 700;
@@ -553,21 +560,38 @@ button.slot:focus-visible { outline: 3px solid var(--brand); outline-offset: 8px
 .slot.stock { cursor: pointer; border-style: solid; }
 .slot.stock svg { stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .pc {
-  position: absolute; border-radius: 8px; box-sizing: border-box; background: #FBF8EF; border: 1px solid #CFC6AE;
-  box-shadow: 0 1px 2px rgba(0,0,0,.25); color: #1C1F1D;
+  --ix: max(11px, calc(var(--cw) * 0.22));   /* corner rank size */
+  position: absolute; border-radius: calc(var(--cw) * 0.1); box-sizing: border-box; overflow: hidden; isolation: isolate;   /* keeps the corner index inside its own card when cards overlap */
+  background: #FFFAF0; border: 1px solid #CDBB9E; color: #1E1A1A;
+  box-shadow: 0 -1px 2px rgba(0,0,0,.14), 0 1px 2px rgba(0,0,0,.3);   /* a soft edge on top too, so overlapping cards stay apart */
   transition: left .18s ease, top .18s ease; will-change: left, top;
 }
-.pc.red { color: #C23B22; }
-.pc .ix { position: absolute; left: 7%; top: 4%; display: flex; flex-direction: column; align-items: center; line-height: 1; font-weight: 700; font-family: var(--body); }
-.pc .ix span { font-size: calc(var(--cw) * 0.24); letter-spacing: -0.04em; }
-.pc .ix svg { width: calc(var(--cw) * 0.17); height: calc(var(--cw) * 0.17); margin-top: 2px; fill: currentColor; }
-.pc .ix.br { left: auto; top: auto; right: 7%; bottom: 4%; transform: rotate(180deg); }
-.pc .pip { position: absolute; left: 50%; top: 55%; width: 42%; height: 42%; transform: translate(-50%, -50%); fill: currentColor; }
-.pc.face { cursor: grab; touch-action: none; }
-.pc.back {
-  background: repeating-linear-gradient(45deg, var(--brand) 0 6px, var(--brand-lo) 6px 12px);
-  border: 3px solid #F3EBD6; box-shadow: inset 0 0 0 2px var(--brand-hi), 0 1px 2px rgba(0,0,0,.3);
+:root:not([data-theme="light"]) .pc { box-shadow: 0 -1px 2px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.6); }
+.pc.red { color: #B3122E; }
+.pc .ix { position: absolute; left: max(3px, calc(var(--cw) * 0.05)); top: calc(var(--cw) * 0.04); display: flex; align-items: center; gap: max(1px, calc(var(--ix) * 0.06)); line-height: 1; }
+.pc .ix b { font: 700 var(--ix)/1 'Card Ranks', 'Libre Baskerville', Georgia, serif; }
+.pc.ten .ix b { letter-spacing: -0.08em; }
+.pc .ix svg { width: calc(var(--ix) * 0.78); height: calc(var(--ix) * 0.78); flex: none; fill: currentColor; }
+.pc .ix.br { left: auto; top: auto; right: max(3px, calc(var(--cw) * 0.05)); bottom: calc(var(--cw) * 0.04); transform: rotate(180deg); }
+.pc .cpip { position: absolute; left: 50%; top: 50%; width: calc(var(--cw) * 0.44); height: calc(var(--cw) * 0.44); transform: translate(-50%, -50%); fill: currentColor; }
+/* Jack, Queen, King: the rank with a small suit beside it, then the picture in a framed box */
+.pc.court { --rc: max(11px, calc(var(--cw) * 0.2)); --ss: max(8px, calc(var(--cw) * 0.13)); }
+.pc.court .ix { left: max(2px, calc(var(--cw) * 0.04)); align-items: flex-start; gap: max(1px, calc(var(--rc) * 0.1)); z-index: 2; }
+.pc.court .ix.br { left: auto; right: max(2px, calc(var(--cw) * 0.04)); }
+.pc.court .ix b { font-size: var(--rc); }
+.pc.court .ix svg { width: var(--ss); height: var(--ss); margin-top: calc(var(--rc) * 0.08); }
+.pc .art {
+  --side: calc(max(2px, calc(var(--cw) * 0.04)) + var(--rc) * 0.8 + 1px);
+  --end: calc(var(--cw) * 0.04 + var(--rc) * 0.08 + var(--ss) + 2px);
+  position: absolute; left: var(--side); right: var(--side); top: var(--end); bottom: var(--end); box-sizing: border-box;
+  border: 1.5px solid #5A1A2B; border-radius: max(2px, calc(var(--cw) * 0.06)); overflow: hidden; display: flex; flex-direction: column; background: #FFFAF0;
 }
+.pc .art i { flex: 1; min-height: 0; background-size: cover; background-position: center top; }
+.pc .art i:first-child { border-bottom: 1px solid #5A1A2B; }
+.pc .art i:last-child { transform: rotate(180deg); }
+.pc.face { cursor: grab; touch-action: none; }
+.pc.back { background: #F9EEDF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Crect x='5.5' y='5.5' width='89' height='129' rx='7' fill='%23DFC5A0'/%3E%3Crect x='10.75' y='10.75' width='78.5' height='118.5' rx='4' fill='none' stroke='%234B1220' stroke-width='1.5'/%3E%3Ccircle cx='50' cy='70' r='28.5' fill='none' stroke='%234B1220' stroke-width='1'/%3E%3Ccircle cx='50' cy='70' r='24' fill='none' stroke='%234B1220' stroke-width='2'/%3E%3Cg fill='%234B1220'%3E%3Cpath transform='translate(35.5 55.5) scale(.12)' d='M50 6C40 24 8 40 8 60C8 74 19 82 31 82C39 82 45 78 48 74C47 84 43 90 36 95L64 95C57 90 53 84 52 74C55 78 61 82 69 82C81 82 92 74 92 60C92 40 60 24 50 6Z'/%3E%3Cpath transform='translate(52.5 55.5) scale(.12)' d='M50 90C20 66 6 50 6 31C6 17 17 7 30 7C40 7 47 13 50 21C53 13 60 7 70 7C83 7 94 17 94 31C94 50 80 66 50 90Z'/%3E%3Cpath transform='translate(35.5 72.5) scale(.12)' d='M50 4L86 50L50 96L14 50Z'/%3E%3Cpath transform='translate(52.5 72.5) scale(.12)' d='M50 8A19 19 0 0 1 66 39A19 19 0 1 1 55 69C56 80 60 88 67 94L33 94C40 88 44 80 45 69A19 19 0 1 1 34 39A19 19 0 0 1 50 8Z'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; border: 1px solid #CDBB9E; }
+.pc.back > * { display: none; }
 .pc.dragging { transition: none; cursor: grabbing; box-shadow: 0 10px 22px rgba(0,0,0,.45); }
 .pc.shake { animation: shake .3s; }
 @keyframes shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }

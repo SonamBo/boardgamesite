@@ -6,7 +6,7 @@ import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
 import { challengeFor, takeSeed, challengeWin } from './challenge.js';
-import { Table, slotEl, placeSlot, suit, rank, isRed, suitIcon } from './cards.js';
+import { Table, slotEl, placeSlot, suit, rank, isRed, suitIcon, stackUp, stackMin } from './cards.js';
 
 const $ = (id) => document.getElementById(id);
 const SAVE = 'bgs-fc-game';
@@ -140,7 +140,8 @@ function render() {
   S.cols.forEach((col, i) => {
     placeSlot(colSlots[i], colX(i), L.colY, L.cw, L.ch);
     colSlots[i].classList.toggle('drop', !col.length && isDest('col', i));
-    const step = Math.min(Math.round(L.ch * 0.27), col.length > 1 ? Math.floor((Math.max(L.ch * 3.2, window.innerHeight * 0.62) - L.ch) / (col.length - 1)) : 99);
+    // the corner spacing, squeezed for a long column but never so far that a card's corner is hidden
+    const step = Math.max(stackMin(L.cw), Math.min(stackUp(L.cw), col.length > 1 ? Math.floor((Math.max(L.ch * 3.2, window.innerHeight * 0.62) - L.ch) / (col.length - 1)) : 99));
     col.forEach((c, k) => {
       const isSel = sel && sel.type === 'col' && sel.i === i && k >= sel.k;
       T.place(c, colX(i), L.colY + k * step, { up: true, z: 10 + k, sel: isSel, lit: k === col.length - 1 && col.length && isDest('col', i), tab: runFrom(col, k) });

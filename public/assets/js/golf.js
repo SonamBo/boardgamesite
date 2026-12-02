@@ -1,5 +1,6 @@
 // Golf Solitaire: clear seven columns by playing cards one higher or lower than the waste card. Nothing goes on a King.
 import { cardGame } from './peaks.js';
+import { stackUp } from './cards.js';
 
 const LOW = 'bgs-golf-low';
 const ok = (a, top, rank) => rank(top) !== 13 && Math.abs(rank(a) - rank(top)) === 1;
@@ -12,11 +13,11 @@ cardGame({
   canDraw: (S) => S.stock.length > 0,
   draw: (S) => { S.waste.push(S.stock.pop()); },
   layout(S, L) {
-    const out = [], fu = Math.round(L.ch * 0.26), gap = Math.round(L.cw * 0.1);
+    const out = [], fu = stackUp(Math.round(L.cw * 0.9)), gap = Math.round(L.cw * 0.1);   // cards are drawn at 90%
     S.cols.forEach((col, i) => col.forEach((id, k) => out.push({ id, x: L.left + i * L.cw + gap / 2, y: k * fu, up: true, z: 1 + k, tab: k === col.length - 1 })));
     return out;
   },
-  bottomY: (L) => Math.round(L.ch * 0.26) * 4 + L.ch + Math.round(L.ch * 0.4),
+  bottomY: (L) => stackUp(Math.round(L.cw * 0.9)) * 4 + L.ch + Math.round(L.ch * 0.4),
   stockX: 2,
   afterRender(g) { document.getElementById('left').textContent = String(g.S.cols.flat().length); },
   tap(id, g) {
