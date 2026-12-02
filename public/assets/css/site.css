@@ -2312,7 +2312,8 @@ body.returning .hero { display: none; }
    so "Browse by type" is in view without scrolling (your item 3) */
 body.returning #welcome-back { margin-bottom: -28px; }   /* the page's usual 64px gap is too much here */
 .wb-head { display: flex; align-items: center; gap: 12px; }
-.wb-fox { width: 52px; height: auto; flex: none; margin: -6px 0; }
+/* as tall as the greeting and the line under it, so the fox doesn't look shrunk next to the heading */
+.wb-fox { width: 80px; height: auto; flex: none; margin: -10px 0 -12px; }
 .wb-hi { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 2px; min-width: 0; flex: 1; }
 .wb-head h2 { font-size: clamp(24px, 2.6vw, 30px); }
 .wb-streak { font-size: 15px; }
@@ -2350,7 +2351,7 @@ body.returning #daily { display: none; }
   .wb-cards::-webkit-scrollbar { display: none; }
   .wb-card { flex: 0 0 min(300px, 82%); scroll-snap-align: start; }
   .wb-recent-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .wb-fox { width: 44px; }
+  .wb-fox { width: 60px; }
 }
 
 /* ---------- Phone tab bar (replaces the menu on phones, like the Duolingo and chess.com apps) ---------- */
