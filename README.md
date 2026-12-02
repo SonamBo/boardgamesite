@@ -27,9 +27,11 @@ Every push to `main` builds the pages and deploys the site and the database rule
 | `public/assets/js/account-page.js` | The `/account` page: record, name change, log out, delete account |
 | `public/assets/js/store.js` | Browser storage helper; tells `accounts.js` when progress changes |
 | `public/assets/js/firebase-config.js` | Firebase web app settings (fill in once, see below) |
+| `tests/` | Automated checks that play the card games in Chrome, plus before/after screenshots (see `tests/README.md`) |
+| `.github/workflows/preview.yml` | Every pull request: runs the tests and deploys a private preview link (7 days) without touching the live site |
 | `firestore.rules` | Database rules: visitors can only add newsletter signups and contact messages; signed-in players can read and change only their own record (`users/{id}`) |
 
-To change a page, edit its file in `src/pages/` (or `src/layout.html` for the menu/footer), run `python3 build.py`, and push.
+To change a page, edit its file in `src/pages/` (or `src/layout.html` for the menu/footer), run `python3 build.py`, and push. For bigger changes, push a branch and open a pull request: it gets a preview link and a test run before anything reaches the live site.
 
 ## SEO
 

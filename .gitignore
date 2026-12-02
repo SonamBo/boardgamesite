@@ -6,3 +6,10 @@ node_modules/
 service-account*.json
 dist/
 __pycache__/
+
+# test tools (tests/)
+tests/node_modules/
+tests/test-results/
+tests/playwright-report/
+tests/screenshots/
+tests/baseline-out/
