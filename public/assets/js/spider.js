@@ -12,7 +12,7 @@ const LEVEL_NAME = { easy: '1 suit', medium: '2 suits', hard: '4 suits' };
 const area = $('area');
 const T = new Table(area, { ids: Array.from({ length: 104 }, (_, i) => i) });
 const colSlots = Array.from({ length: 10 }, () => slotEl(area, 'click'));
-const stockSlot = slotEl(area, 'click stock');
+const stockSlot = slotEl(area, 'click stock', '', 'Deal a new row');
 const timer = clock($('time'));
 const rec = soloRecord('bgs-spider-stats', { onPaint: paintRecord });
 

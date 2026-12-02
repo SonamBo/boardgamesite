@@ -11,7 +11,7 @@ export function cardGame(cfg) {
   const $ = (id) => document.getElementById(id);
   const area = $('area');
   const T = new Table(area);
-  const stockSlot = slotEl(area, 'click stock', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>');
+  const stockSlot = slotEl(area, 'click stock', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>', cfg.deckLabel || 'Draw from the deck');
   const wasteSlot = slotEl(area, '');
   const timer = clock($('time'));
   const rec = soloRecord(cfg.key, { onPaint: (s, b) => { $('record').textContent = cfg.recordText(s, b, store); } });

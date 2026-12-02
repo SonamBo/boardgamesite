@@ -18,6 +18,10 @@ const table = new TrickTable($('area'));
 const PASS_DIR = ['left', 'right', 'across', 'none'];
 
 let hands, totals, roundPts, round, phase, trick, leader, turn, broken, picked, seen, busy, over, firstTrick, history;
+// Only one chain of turns may run. Every pause checks `loop` when it wakes: a new round or game bumps it,
+// so a step left over from before stops instead of playing a second set of moves.
+let loop = 0;
+const pause = async (ms) => { const id = loop; await wait(ms); return id === loop; };
 
 const pts = (c) => (suit(c) === 1 ? 1 : c === QS ? 13 : 0);
 function legal(seat) {
@@ -51,6 +55,7 @@ function draw() {
 }
 
 function newRound() {
+  loop++;
   const d = deck();
   hands = [0, 1, 2, 3].map((s) => sortHand(d.slice(s * 13, s * 13 + 13)));
   roundPts = [0, 0, 0, 0]; trick = []; broken = false; picked = new Set(); seen = new Set(); firstTrick = true;
@@ -82,7 +87,7 @@ function doPass() {
   phase = 'passed';
   setStatus('You received ' + got.map(short).join(', '), 'neutral');
   draw();
-  setTimeout(() => { picked = new Set(); startPlay(); }, 1600);
+  pause(1600).then((still) => { if (still) { picked = new Set(); startPlay(); } });
 }
 
 function startPlay() {
@@ -97,7 +102,7 @@ async function next() {
   if (over) return;
   if (turn === 0) { setStatus(trick.length ? 'Your turn: follow suit if you can' : firstTrick ? 'Lead the 2 of clubs' : 'Your lead', ''); draw(); return; }
   busy = true; draw();
-  await wait(550);
+  if (!(await pause(550))) return;
   busy = false;
   playCard(turn, aiPlay(turn));
 }
@@ -142,7 +147,7 @@ async function playCard(seat, c) {
   draw();
   if (trick.length < 4) { turn = (turn + 1) % 4; return next(); }
   busy = true;
-  await wait(900);
+  if (!(await pause(900))) return;
   const w = trickWinner(trick);
   const p = trick.reduce((a, x) => a + pts(x.card), 0);
   roundPts[w] += p;
@@ -205,7 +210,7 @@ $('area').addEventListener('click', (e) => {
 $('area').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pc')) { e.preventDefault(); e.target.click(); } });
 $('pass-btn').addEventListener('click', () => { if (picked.size === 3 && phase === 'pass') doPass(); });
 $('next-round').addEventListener('click', () => { $('next-round').hidden = true; newRound(); });
-$('new-game').addEventListener('click', () => { if (!busy) newGame(); });
+$('new-game').addEventListener('click', newGame);   // safe at any time: newRound() stops any turn still pending
 $('again').addEventListener('click', newGame);
 let raf = 0;
 window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { table.measure(); draw(); }); });

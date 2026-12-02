@@ -16,6 +16,10 @@ const table = new TrickTable($('area'));
 const team = (s) => s % 2; // 0: you + North, 1: West + East
 
 let hands, bids, tricks, totals, bags, dealer, phase, trick, turn, broken, busy, over, myBid, history, seen;
+// Only one chain of turns may run. Every pause checks `loop` when it wakes: a new round or game bumps it,
+// so a step left over from before stops instead of playing a second set of moves.
+let loop = 0, bidTimer = 0;
+const pause = async (ms) => { const id = loop; await wait(ms); return id === loop; };
 
 function legal(seat) {
   const h = hands[seat];
@@ -63,6 +67,7 @@ function aiBid(h) {
 }
 
 function newRound() {
+  loop++; clearTimeout(bidTimer);
   const d = deck();
   hands = [0, 1, 2, 3].map((s) => sortHand(d.slice(s * 13, s * 13 + 13)));
   bids = [null, null, null, null]; tricks = [0, 0, 0, 0]; trick = []; broken = false; seen = new Set();
@@ -78,27 +83,27 @@ async function nextBid() {
     turn = (dealer + 1) % 4;
     setStatus('Your team bid ' + teamBid(0) + '. They bid ' + teamBid(1), 'neutral');
     draw();
-    await wait(800);
+    if (!(await pause(800))) return;
     phase = 'play';
     return nextPlay();
   }
   if (bids[turn] != null) { turn = (turn + 1) % 4; return nextBid(); }
   if (turn === 0) { setStatus('How many tricks will you take? North bid ' + (bids[2] ?? '–'), ''); draw(); return; }
   busy = true; draw();
-  await wait(500);
+  if (!(await pause(500))) return;
   busy = false;
   bids[turn] = aiBid(hands[turn]);
   setStatus(SEAT_NAMES[turn] + ' bids ' + bids[turn], team(turn) ? 'cpu' : '');
   turn = (turn + 1) % 4;
   draw();
-  setTimeout(nextBid, 400);
+  bidTimer = setTimeout(nextBid, 400);
 }
 
 async function nextPlay() {
   if (over) return;
   if (turn === 0) { setStatus(trick.length ? 'Your turn: follow suit if you can' : 'Your lead', ''); draw(); return; }
   busy = true; draw();
-  await wait(550);
+  if (!(await pause(550))) return;
   busy = false;
   playCard(turn, aiPlay(turn));
 }
@@ -138,7 +143,7 @@ async function playCard(seat, c) {
   draw();
   if (trick.length < 4) { turn = (turn + 1) % 4; return nextPlay(); }
   busy = true;
-  await wait(900);
+  if (!(await pause(900))) return;
   const w = trickWinner(trick, SPADE);
   tricks[w]++;
   trick = []; turn = w; busy = false;
@@ -194,10 +199,11 @@ $('bid-up').addEventListener('click', () => { myBid = Math.min(13, myBid + 1); d
 $('bid-btn').addEventListener('click', () => {
   if (phase !== 'bid' || turn !== 0) return;
   bids[0] = myBid; play('place');
-  turn = 1; draw(); setTimeout(nextBid, 300);
+  clearTimeout(bidTimer);   // the computer's next bid may still be queued: this one takes over
+  turn = 1; draw(); bidTimer = setTimeout(nextBid, 300);
 });
 $('next-round').addEventListener('click', () => { if (phase === 'between') newRound(); });
-$('new-game').addEventListener('click', () => { if (!busy) newGame(); });
+$('new-game').addEventListener('click', newGame);   // safe at any time: newRound() stops any turn still pending
 $('again').addEventListener('click', newGame);
 let raf = 0;
 window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { table.measure(); draw(); }); });
