@@ -1,12 +1,12 @@
 // Sudoku keeps your progress when the page is reloaded, including on a challenge link.
 import { test, expect } from '@playwright/test';
 
-const grid = (page) => page.evaluate(() => [...document.querySelectorAll('#grid > *')].map((c) => c.textContent.trim() || '.').join('|'));
+const grid = (page) => page.evaluate(() => [...document.querySelectorAll('#grid .sdk-cell')].map((c) => c.textContent.trim() || '.').join('|'));
 
 async function fillOne(page) {
   await expect(page.locator('#status')).not.toHaveText('Fill every row, column and box with 1 to 9');   // the page's script is running
-  const empty = await page.evaluate(() => [...document.querySelectorAll('#grid > *')].findIndex((c) => !c.textContent.trim()));
-  await page.locator('#grid > *').nth(empty).click();
+  const empty = await page.evaluate(() => [...document.querySelectorAll('#grid .sdk-cell')].findIndex((c) => !c.textContent.trim()));
+  await page.locator('#grid .sdk-cell').nth(empty).click();
   await page.keyboard.press('5');
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('bgs-sdk-game') || 'null'))).not.toBeNull();
 }

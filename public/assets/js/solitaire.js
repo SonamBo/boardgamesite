@@ -1,5 +1,6 @@
 // Klondike Solitaire page: tap a card to auto-move it, or drag it.
 import * as S from './solitaire-engine.js';
+import { faceHTML, faceClass, stackUp, stackDown } from './cards.js';
 import { store } from './site.js';
 import { onProgressLoaded } from './store.js';
 import { setStatus } from './game-ui.js';
@@ -30,11 +31,9 @@ const locOf = new Map();      // card → where it is right now
 const cardEls = [];
 for (let c = 0; c < 52; c++) {
   const el = document.createElement('div');
-  const r = S.RANKS[S.rank(c) - 1], s = S.suit(c);
-  const ix = '<span class="ix' + '%"><span>' + r + '</span><svg><use href="#suit-' + s + '"/></svg></span>';
-  el.className = 'pc' + (S.isRed(c) ? ' red' : '');
+  el.className = faceClass(c);
   el.dataset.c = String(c);
-  el.innerHTML = ix.replace('%', '') + '<svg class="pip"><use href="#suit-' + s + '"/></svg>' + ix.replace('%', ' br');
+  el.innerHTML = faceHTML(c);
   area.appendChild(el);
   cardEls.push(el);
 }
@@ -61,8 +60,8 @@ function measure() {
   L.cw = Math.floor(Math.min(cap, (W - 6 * L.gap) / 7));
   L.ch = Math.round(L.cw * 1.4);
   L.left0 = Math.max(0, Math.floor((W - (7 * L.cw + 6 * L.gap)) / 2));
-  L.fd = Math.round(L.ch * 0.11);
-  L.fu = Math.round(L.ch * 0.27);
+  L.fd = stackDown(L.cw);   // face-down cards show a thin edge
+  L.fu = stackUp(L.cw);     // face-up cards show their whole corner
   L.tabY = L.ch + Math.round(L.gap * 2.5);
   L.fan = Math.round(L.cw * 0.24);
   table.style.setProperty('--cw', L.cw + 'px');

@@ -4,7 +4,7 @@ import { setStatus, levelSwitch, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
-import { Table, slotEl, placeSlot, suit, rank, shuffle } from './cards.js';
+import { Table, slotEl, placeSlot, suit, rank, shuffle, faceHTML, faceClass, stackUp, stackDown, stackMin } from './cards.js';
 
 const $ = (id) => document.getElementById(id);
 const SAVE = 'bgs-spider-game';
@@ -115,12 +115,13 @@ function render() {
     colSlots[i].classList.toggle('drop', !col.length && dests.includes(i));
     const down = col.filter((x) => !x.up).length, up = col.length - down;
     const room = Math.max(L.ch * 3.4, window.innerHeight * 0.66) - L.ch;
-    const fd = Math.round(L.ch * 0.08);
-    const fu = up > 1 ? Math.min(Math.round(L.ch * 0.25), Math.floor((room - down * fd) / (up - 1))) : 0;
+    const fd = stackDown(L.cw);
+    // the corner spacing, squeezed for a long column but never so far that a card's corner is hidden
+    const fu = up > 1 ? Math.max(stackMin(L.cw), Math.min(stackUp(L.cw), Math.floor((room - down * fd) / (up - 1)))) : 0;
     let y = L.top;
     col.forEach((x, k) => {
       const f = face(x.id);
-      T.els.get(x.id).className = 'pc' + ((suit(f) === 1 || suit(f) === 2) ? ' red' : '');
+      T.els.get(x.id).className = faceClass(f);
       setFace(x.id, f);
       T.place(x.id, colX(i), y, { up: x.up, z: 10 + k, sel: sel && sel.i === i && k >= sel.k, lit: k === col.length - 1 && dests.includes(i), tab: x.up && movable(col, k) });
       y += x.up ? fu : fd;
@@ -136,10 +137,7 @@ const drawn = new Map();
 function setFace(id, f) {
   if (drawn.get(id) === f) return;
   drawn.set(id, f);
-  const el = T.els.get(id);
-  const r = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'][rank(f) - 1], s = suit(f);
-  const ix = '<span class="ix%"><span>' + r + '</span><svg><use href="#suit-' + s + '"/></svg></span>';
-  el.innerHTML = ix.replace('%', '') + '<svg class="pip"><use href="#suit-' + s + '"/></svg>' + ix.replace('%', ' br');
+  T.els.get(id).innerHTML = faceHTML(f);
 }
 
 // ---------- Input ----------

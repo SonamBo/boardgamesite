@@ -15,19 +15,43 @@ export function shuffle(arr, rand = Math.random) {
 }
 export const deck = (rand) => shuffle(Array.from({ length: 52 }, (_, i) => i), rand);
 
-// The four suit shapes, added to the page once.
+// The four suit shapes (the Classic Clear design), added to the page once. 100 × 100 each.
 const SYMBOLS = [
-  'M12 2C9 6 3 9.5 3 14a4.5 4.5 0 0 0 7.6 3.2c-.3 1.9-1 3.3-2.6 4.8h8c-1.6-1.5-2.3-2.9-2.6-4.8A4.5 4.5 0 0 0 21 14c0-4.5-6-8-9-12z',
-  'M12 21.5s-7.6-4.8-9.7-9.4C.7 8.5 2.7 4 6.7 4c2.3 0 3.8 1.3 5.3 3.2C13.5 5.3 15 4 17.3 4c4 0 6 4.5 4.4 8.1-2.1 4.6-9.7 9.4-9.7 9.4z',
-  'M12 1.5l8.5 10.5L12 22.5 3.5 12z',
-  'M12 2.5a4.3 4.3 0 0 0-3.7 6.5A4.3 4.3 0 1 0 10.6 16c-.3 2.3-1.1 4-2.8 5.5h8.4c-1.7-1.5-2.5-3.2-2.8-5.5a4.3 4.3 0 1 0 2.3-7A4.3 4.3 0 0 0 12 2.5z'
+  'M50 6C40 24 8 40 8 60C8 74 19 82 31 82C39 82 45 78 48 74C47 84 43 90 36 95L64 95C57 90 53 84 52 74C55 78 61 82 69 82C81 82 92 74 92 60C92 40 60 24 50 6Z',
+  'M50 90C20 66 6 50 6 31C6 17 17 7 30 7C40 7 47 13 50 21C53 13 60 7 70 7C83 7 94 17 94 31C94 50 80 66 50 90Z',
+  'M50 4L86 50L50 96L14 50Z',
+  'M50 8A19 19 0 0 1 66 39A19 19 0 1 1 55 69C56 80 60 88 67 94L33 94C40 88 44 80 45 69A19 19 0 1 1 34 39A19 19 0 0 1 50 8Z'
 ];
 export function suitSprite() {
   if (document.getElementById('suit-0')) return;
   const d = document.createElement('div');
-  d.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + SYMBOLS.map((p, i) => '<symbol id="suit-' + i + '" viewBox="0 0 24 24"><path d="' + p + '"/></symbol>').join('') + '</svg>';
+  d.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + SYMBOLS.map((p, i) => '<symbol id="suit-' + i + '" viewBox="0 0 100 100"><path d="' + p + '"/></symbol>').join('') + '</svg>';
   document.body.prepend(d.firstChild);
 }
+
+// A card face, Classic Clear: the rank and suit in two corners, then one large suit in the middle,
+// or for a Jack, Queen or King its picture, shown twice (top half and upside-down bottom half).
+// Shared by every card game and the lessons, so all cards look the same.
+export function faceHTML(c) {
+  suitSprite();
+  const r = rank(c), s = suit(c), R = RANKS[r - 1];
+  const sym = (cls) => '<svg' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true"><use href="#suit-' + s + '"/></svg>';
+  const ix = (br) => '<span class="ix' + (br ? ' br' : '') + '"><b>' + R + '</b>' + sym() + '</span>';
+  if (r > 10) {
+    const half = '<i style="background-image:url(/assets/img/cards/' + R + 'shdc'[s] + '.webp)"></i>';
+    return ix(false) + '<span class="art">' + half + half + '</span>' + ix(true);
+  }
+  return ix(false) + sym('cpip') + ix(true);
+}
+export const faceClass = (c) => 'pc' + (isRed(c) ? ' red' : '') + (rank(c) > 10 ? ' court' : rank(c) === 10 ? ' ten' : '');
+
+// How far apart overlapping cards sit in a column, for a card `cw` wide: a face-up card shows its
+// whole corner (rank and suit) with a little room; a face-down card shows a thin edge.
+export const stackUp = (cw) => Math.round(cw * 0.04) + Math.max(11, Math.round(cw * 0.22)) + Math.max(4, Math.round(cw * 0.06));
+export const stackDown = (cw) => Math.max(5, Math.round(cw * 1.4 * 0.08));
+// The tightest a face-up card may be squeezed when a column runs long: the corner index still shows.
+export const stackMin = (cw) => Math.round(cw * 0.04) + Math.max(11, Math.round(cw * 0.22)) + 2;
+
 export const suitIcon = (s, cls = '') => '<svg class="' + cls + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-' + s + '"/></svg>';
 
 // A card table: one element per card, placed by x/y in pixels inside `area`.
@@ -40,11 +64,9 @@ export class Table {
     for (const id of list) {
       const c = id % 52;
       const el = document.createElement('div');
-      const r = RANKS[rank(c) - 1], s = suit(c);
-      const ix = '<span class="ix%"><span>' + r + '</span><svg><use href="#suit-' + s + '"/></svg></span>';
-      el.className = 'pc' + (isRed(c) ? ' red' : '');
+      el.className = faceClass(c);
       el.dataset.id = String(id);
-      el.innerHTML = ix.replace('%', '') + '<svg class="pip"><use href="#suit-' + s + '"/></svg>' + ix.replace('%', ' br');
+      el.innerHTML = faceHTML(c);
       el.style.display = 'none';
       area.appendChild(el);
       this.els.set(id, el);
