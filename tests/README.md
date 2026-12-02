@@ -24,3 +24,10 @@ Every pull request runs these tests and gets its own preview link (see `.github/
 `node speed.mjs` (after `python3 build.py`) loads the home page and four game pages on a slowed connection
 (300 ms round trip, 1.6 Mbit/s, first visit, gzip as on Firebase) and prints requests, kilobytes and the
 time until the page is ready. Run it before and after a change that could affect loading.
+
+## Game thumbnails
+
+The thumbnails of the board and card games are pictures of the real games. After changing how a board or the
+cards look, run `node thumbs.mjs [slug …]` (after `python3 build.py`) and then `python3 thumbs.py`: the first
+photographs each game's board in Chrome, the second puts it on the thumbnail background in
+`public/assets/img/thumb/`.

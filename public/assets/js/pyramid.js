@@ -13,7 +13,7 @@ cardGame({
   wasteOpen: 2, fanWaste: true,
   emptyDeck: 'No passes left through the deck',
   intro: 'Remove pairs that add up to 13. Kings go alone',
-  recordText: (s) => (s.won || 0) + ' of ' + (s.played || 0) + ' pyramids cleared',
+  recordText: (s) => (s.won || 0) + ' of ' + (s.played || 0) + (s.played === 1 ? ' pyramid' : ' pyramids') + ' cleared',
   deal: (d) => ({ pyr: d.slice(0, 28), stock: d.slice(28), waste: [], pass: 1 }),
   canDraw: (S) => S.stock.length > 0 || (S.waste.length > 0 && S.pass < PASSES),
   draw: (S) => {
@@ -58,8 +58,9 @@ cardGame({
     if (g.sel == null || g.sel === id) { g.sel = g.sel === id ? null : id; g.play('select'); return g.render(); }
     if (g.rank(g.sel) + g.rank(id) === 13) return remove([g.sel, id]);
     g.shake(id);
-    // the first card stays selected: tap another card to pair it, or tap it again to let go
+    // not a pair: say why and let go of both, so the next two taps start a fresh pair
     g.status(g.rank(g.sel) + ' and ' + g.rank(id) + ' make ' + (g.rank(g.sel) + g.rank(id)) + ', not 13', 'neutral');
+    g.sel = null;
     g.render();
   },
   check(S, g) {

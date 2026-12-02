@@ -6,6 +6,7 @@ import { RATED_GAMES } from './rating.js';
 import { todayProgress } from './daily.js';
 import { GAMES } from './games-data.js';
 import { shouldWelcome, welcome, GOALS } from './welcome.js';
+import { whenReady } from './accounts.js';
 
 const box = document.getElementById('welcome-back');
 const NAME = LEARN_NAME;
@@ -71,41 +72,49 @@ async function paint() {
     ? (today ? '🔥 ' + days + '-day streak. Nice work today!' : '🔥 ' + days + '-day streak. Do one thing today to keep it going.')
     : 'Start a streak today: one lesson, puzzle or daily challenge.';
   paintGoal();
+  // not signed in: progress lives only in this browser, so say so
+  whenReady().then((u) => {
+    const note = box.querySelector('.wb-note');
+    if (!note) return;
+    note.hidden = !!(u && !u.isAnonymous);
+    note.innerHTML = 'Saved on this device only. <button type="button" class="link-btn" data-open-accounts="welcome-back">Sign up to keep it</button>';
+  });
   box.querySelector('.wb-fox').src = '/assets/img/' + (today ? 'fox-jump' : days ? 'fox-flame' : 'fox-wave') + '-sm.webp';
 
   const cards = [];
   // 1. continue learning
   const L = await nextLesson();
   if (L.next) {
-    cards.push('<a class="wb-card wb-learn card" href="/learn/' + L.game + '/' + L.next.slug + '?from=path">' +
-      '<span class="wb-kicker">' + (L.started ? 'Continue learning · ' + NAME[L.game] : 'Learn ' + NAME[L.game] + ' step by step') + '</span>' +
+    cards.push('<a class="wb-card wb-learn card" href="/learn/' + L.game + '/' + L.next.slug + '?from=path"><span class="wb-text">' +
+      '<span class="wb-kicker">' + (L.started ? 'Continue learning · ' + NAME[L.game] : 'Learn ' + NAME[L.game]) + '</span>' +
       '<b>' + esc(L.next.title) + '</b>' +
-      '<span class="wb-bar" aria-hidden="true"><span style="width:' + Math.round((L.n / Math.max(1, L.total)) * 100) + '%"></span></span>' +
-      '<span class="wb-sub">' + (L.started ? 'Lesson ' + (L.n + 1) + ' of ' + L.total : L.total + ' hands-on lessons') + '</span>' +
-      '<span class="btn btn-gold">' + (L.started ? 'Continue' : 'Start') + '</span></a>');
+      '<span class="wb-sub">' + (L.started ? 'Lesson ' + (L.n + 1) + ' of ' + L.total : L.total + ' hands-on lessons') +
+      (L.started ? '<span class="wb-bar" aria-hidden="true"><span style="width:' + Math.round((L.n / Math.max(1, L.total)) * 100) + '%"></span></span>' : '') + '</span>' +
+      '</span><span class="btn btn-gold">' + (L.started ? 'Continue' : 'Start') + '</span></a>');
   } else if (!RATED_GAMES.includes(L.game)) {
-    cards.push('<a class="wb-card wb-learn card" href="/play/' + L.game + '"><span class="wb-kicker">' + NAME[L.game] + ' path complete</span><b>Put it into practice</b>' +
-      '<span class="wb-sub">Try the ideas against the computer</span><span class="btn btn-gold">Play ' + NAME[L.game] + '</span></a>');
+    cards.push('<a class="wb-card wb-learn card" href="/play/' + L.game + '"><span class="wb-text"><span class="wb-kicker">' + NAME[L.game] + ' path complete</span><b>Put it into practice</b>' +
+      '<span class="wb-sub">Try the ideas against the computer</span></span><span class="btn btn-gold">Play</span></a>');
   } else {
-    cards.push('<a class="wb-card wb-learn card" href="/learn/' + L.game + '/path"><span class="wb-kicker">' + NAME[L.game] + ' path complete</span><b>Climb the practice ladder</b>' +
-      '<span class="wb-sub">Rated games for your BGS Rating</span><span class="btn btn-gold">Open the path</span></a>');
+    cards.push('<a class="wb-card wb-learn card" href="/learn/' + L.game + '/path"><span class="wb-text"><span class="wb-kicker">' + NAME[L.game] + ' path complete</span><b>Climb the practice ladder</b>' +
+      '<span class="wb-sub">Rated games for your BGS Rating</span></span><span class="btn btn-gold">Open</span></a>');
   }
   // 2. today's challenges
   const tp = todayProgress();
-  cards.push('<a class="wb-card wb-daily card" href="/daily"><span class="wb-kicker">Today’s challenges · ' + tp.done + ' of ' + tp.total + ' done</span>' +
-    '<b>' + (tp.done === tp.total ? 'All done for today!' : tp.games.filter((g) => !g.done).map((g) => g.name).join(', ')) + '</b>' +
-    '<span class="wb-ticks">' + tp.games.map((g) => '<span class="' + (g.solved ? 'ok' : g.done ? 'miss' : '') + '">' + (g.solved ? '✓' : g.done ? '✗' : '') + '<small>' + esc(g.name) + '</small></span>').join('') + '</span>' +
-    '<span class="btn ' + (tp.done === tp.total ? 'btn-outline' : 'btn-gold') + '">' + (tp.done === tp.total ? 'See results' : 'Play today’s challenges') + '</span></a>');
+  // the three games with a tick or cross once played, on one line
+  cards.push('<a class="wb-card wb-daily card" href="/daily"><span class="wb-text"><span class="wb-kicker">Today’s challenges · ' + tp.done + ' of ' + tp.total + ' done</span>' +
+    '<b>' + (tp.done === tp.total ? 'All done for today!' : 'Daily challenges') + '</b>' +
+    '<span class="wb-sub wb-ticks">' + tp.games.map((g) => '<span class="' + (g.solved ? 'ok' : g.done ? 'miss' : '') + '">' + (g.solved ? '✓ ' : g.done ? '✗ ' : '') + esc(g.name) + '</span>').join(' · ') + '</span>' +
+    '</span><span class="btn ' + (tp.done === tp.total ? 'btn-outline' : 'btn-gold') + '">' + (tp.done === tp.total ? 'Results' : 'Play') + '</span></a>');
   // 3. play again
   const recent = (store.get('bgs-recent', []) || []).filter((s) => gameBySlug[s]);
   if (recent.length) {
     const g = gameBySlug[recent[0]];
     cards.push('<a class="wb-card wb-again card" href="/play/' + g.slug + '"><img src="/assets/img/thumb/' + g.slug + '.webp" alt="" width="480" height="360">' +
-      '<span class="wb-kicker">Play again</span><b>' + esc(g.name) + '</b><span class="btn btn-gold">Play</span></a>');
+      '<span class="wb-text"><span class="wb-kicker">Play again</span><b>' + esc(g.name) + '</b></span><span class="btn btn-gold">Play</span></a>');
   }
   box.querySelector('.wb-cards').innerHTML = cards.join('');
   if (recent.length > 1) {
-    const row = box.querySelector('.wb-recent');
+    const row = document.querySelector('.wb-recent');
     row.hidden = false;
     row.querySelector('.wb-recent-row').innerHTML = recent.slice(1, 7).map((s) => {
       const g = gameBySlug[s];

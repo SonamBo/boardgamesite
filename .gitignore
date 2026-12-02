@@ -13,3 +13,4 @@ tests/test-results/
 tests/playwright-report/
 tests/screenshots/
 tests/baseline-out/
+tests/thumbs-raw/

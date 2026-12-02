@@ -12,7 +12,7 @@ cardGame({
   slug: 'tripeaks', key: 'bgs-tri-stats', save: 'bgs-tri-game', cols: 10, maxCw: 88, fanWaste: true,
   emptyDeck: 'The deck is empty. TriPeaks has no second pass',
   intro: 'Play a card one higher or lower than the waste card',
-  recordText: (s, b, store) => (s.won || 0) + ' of ' + (s.played || 0) + ' games won' + (store.get('bgs-tri-chain', 0) ? ' · longest chain ' + store.get('bgs-tri-chain', 0) : ''),
+  recordText: (s, b, store) => (s.won || 0) + ' of ' + (s.played || 0) + (s.played === 1 ? ' game' : ' games') + ' won' + (store.get('bgs-tri-chain', 0) ? ' · longest chain ' + store.get('bgs-tri-chain', 0) : ''),
   deal: (d) => ({ peaks: d.slice(0, 28), stock: d.slice(29), waste: [d[28]], chain: 0, best: 0 }),
   canDraw: (S) => S.stock.length > 0,
   draw: (S) => { S.waste.push(S.stock.pop()); S.chain = 0; },

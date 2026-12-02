@@ -722,6 +722,16 @@ button:disabled, input:disabled { opacity: .6; cursor: default; }
 .shelf + .shelf { margin-top: 18px; }
 .shelf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .shelf-head h3 { font-size: 28px; }
+/* Home: each category is one row of smaller cards that scrolls sideways, so every game is on the page without
+   each card taking half a screen */
+.shelf-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 210px); grid-template-columns: none; gap: 14px;
+  overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 10px; scrollbar-width: thin; }
+.shelf-row .game-card { scroll-snap-align: start; }
+.shelf-row .game-body { padding: 12px; gap: 8px; }
+.shelf-row .game-body h3 { font-size: 18px; }
+.shelf-row .chips, .shelf-row .learn-link { display: none; }
+.shelf-row .btn { min-height: 40px; }
+.shelf-head h3 { font-size: 24px; }
 .soon-card.soon-wide { flex-direction: row; min-height: 0; text-align: left; justify-content: flex-start; gap: 20px; padding: 22px 26px; margin-top: 8px; }
 .soon-card.soon-wide > div { display: flex; flex-direction: column; gap: 6px; }
 .soon-card.soon-wide p { max-width: none; }
@@ -1827,6 +1837,11 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .go-wrap { max-width: 580px; display: flex; flex-direction: column; gap: 10px; }
 .go-board { display: grid; grid-template-columns: repeat(9, 1fr); aspect-ratio: 1; padding: 5.5%; border-radius: 8px;
   background: linear-gradient(135deg, #E2BE84, #CFA567); box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.45); }
+/* The grid is drawn once as a picture snapped to whole screen pixels, so every line is the same weight at any
+   browser zoom (lines drawn per point could land between pixels and look thicker, UX review 5.7) */
+.go-board:not(.lp-board) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' preserveAspectRatio='none'%3E%3Cg stroke='%23321E0F' stroke-opacity='.7' stroke-width='1' vector-effect='non-scaling-stroke' shape-rendering='crispEdges' fill='none'%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 0.5H8.5M0.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 1.5H8.5M1.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 2.5H8.5M2.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 3.5H8.5M3.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 4.5H8.5M4.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 5.5H8.5M5.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 6.5H8.5M6.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 7.5H8.5M7.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 8.5H8.5M8.5 .5V8.5'/%3E%3C/g%3E%3C/svg%3E") content-box no-repeat, linear-gradient(135deg, #E2BE84, #CFA567); background-size: 100% 100%, auto; }
+.go-board:not(.lp-board) .gp::before, .go-board:not(.lp-board) .gp::after { display: none; }
+.go-board:not(.lp-board) .gp.tb::after, .go-board:not(.lp-board) .gp.tw::after { display: none; }
 .gp { position: relative; border: 0; padding: 0; margin: 0; aspect-ratio: 1; background: transparent; cursor: pointer; }
 .gp::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(50,30,15,.7); }
 .gp::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(50,30,15,.7); }
@@ -1969,12 +1984,15 @@ body.ladder #undo, body.ladder #new-game, body.ladder .online-box, body.ladder .
 /* ---------- Dashboard ---------- */
 .dash { max-width: 1120px; display: flex; flex-direction: column; gap: 20px; }
 .dash-title { margin: 0; }
-.dash-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 32px; overflow: hidden;
+.dash-hero { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 24px; overflow: hidden;
   background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--brand) 55%, transparent), transparent 60%), var(--surface); }
 .dash-hero > div { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; max-width: 560px; }
-.dash-hero img { width: 170px; height: auto; flex: none; }
-.dash-hi { margin: 0; font: 600 36px/1.1 var(--display); }
-.dash-next { margin: 0 0 6px; font-size: 17px; }
+.dash-hero > div { gap: 6px; }
+.dash-hero img { width: 104px; height: auto; flex: none; margin: -8px 0 -16px; }
+.dash-hi { margin: 0; font: 600 28px/1.1 var(--display); }
+.dash-next { margin: 0 0 4px; font-size: 16px; }
+.dash-bars { position: relative; }
+.dash-empty { position: absolute; inset: 0 0 24px; display: grid; place-items: center; text-align: center; padding: 0 16px; font-size: 15px; }
 .dash-hero .btn { color: var(--on-brand); text-decoration: none; }
 .dash-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .dash-stat { padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
@@ -2205,12 +2223,17 @@ canvas.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; z-inde
 .theme-learn { --brand: #1F6B5C; --brand-hi: #26806E; --brand-lo: #134338; --on-brand: #F2FBF8; --play: #1F6B5C; --play-hi: #26806E;
   --accent-text: #86D3BE; --accent-text-hi: #B0E6D7; display: flex; flex-direction: column; gap: 36px; }
 .theme-learn .eyebrow { color: var(--accent-text); }
-.learn-hero { position: relative; padding: 28px 32px; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--brand) 55%, var(--border));
+.learn-hero { position: relative; padding: 20px 28px; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--brand) 55%, var(--border));
   background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--brand) 60%, transparent), transparent 62%), var(--surface); }
-.learn-hero h1 { font-size: clamp(44px, 5.5vw, 70px); line-height: 1; }
+.learn-hero h1 { font-size: clamp(32px, 3.6vw, 44px); line-height: 1.05; }
+/* compact: the learning paths start in the first screen (UX review 4.5) */
+.learn-hero .hero-copy { gap: 10px; }
+.learn-hero .hero-lede { font-size: 16px; }
+.learn-hero .btn-lg { min-height: 48px; padding: 0 20px; font-size: 16px; }
 .learn-hero .btn-gold { color: var(--on-brand); }
 .learn-hero-art { flex: 0 1 300px; display: flex; justify-content: center; }
-.learn-hero-art img { width: 100%; max-width: 280px; height: auto; margin: -20px 0 -36px; }
+.learn-hero-art { flex: 0 1 170px; }
+.learn-hero-art img { width: 100%; max-width: 160px; height: auto; margin: -10px 0 -24px; }
 .learn-sec { display: flex; flex-direction: column; gap: 16px; }
 .learn-sec h2, .theme-learn .shelf-head h2 { font-size: 30px; margin: 0; }
 .theme-learn .shelf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -2241,7 +2264,7 @@ canvas.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; z-inde
 .gt-actions .btn-gold { color: var(--on-brand); }
 @media (max-width: 600px) {
   .learn-hero { padding: 22px 18px; }
-  .learn-hero-art img { max-width: 170px; margin: 0 auto -26px; }
+  .learn-hero-art { display: none; }   /* phones: the paths start right under the buttons */
   .gts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .gt-body p { display: none; }
   .gt-actions { flex-direction: column; gap: 6px; }
@@ -2284,44 +2307,50 @@ canvas.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; z-inde
 
 /* ---------- Home: welcome back (returning players) ---------- */
 body.returning .hero { display: none; }
-.wb { display: flex; flex-direction: column; gap: 18px; }
-.wb-head { display: flex; align-items: center; gap: 14px; }
-.wb-fox { width: 92px; height: auto; flex: none; margin: -14px 0 -10px; }
-.wb-head h2 { font-size: clamp(32px, 4vw, 44px); }
-.wb-streak { margin-top: 4px; font-size: 17px; }
-.wb-cards { display: grid; grid-template-columns: 1.3fr 1.2fr 1fr; gap: 16px; }
-.wb-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; text-decoration: none; color: var(--text); min-width: 0; }
+.wb { display: flex; flex-direction: column; gap: 14px; }
+/* Compact: the greeting is one line and the three cards are short rows (text on the left, button on the right),
+   so "Browse by type" is in view without scrolling (your item 3) */
+body.returning #welcome-back { margin-bottom: -28px; }   /* the page's usual 64px gap is too much here */
+.wb-head { display: flex; align-items: center; gap: 12px; }
+.wb-fox { width: 52px; height: auto; flex: none; margin: -6px 0; }
+.wb-hi { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 2px; min-width: 0; flex: 1; }
+.wb-head h2 { font-size: clamp(24px, 2.6vw, 30px); }
+.wb-streak { font-size: 15px; }
+.wb-note { flex-basis: 100%; font-size: 14px; }
+.wb-note .link-btn { font-size: inherit; }
+.wb-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.wb-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 92px; text-decoration: none; color: var(--text); min-width: 0; }
 .wb-card:hover { border-color: var(--brand); color: var(--text); }
-.wb-card b { font: 600 22px/1.2 var(--display); }
-.wb-card .btn { margin-top: auto; align-self: flex-start; min-height: 44px; }
+.wb-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.wb-card b { font: 600 18px/1.2 var(--display); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wb-card .btn { flex: none; min-height: 44px; padding: 0 16px; }
 .wb-card .btn-gold { color: var(--on-brand); }
-.wb-kicker { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
-.wb-sub { font-size: 14px; color: var(--muted); }
-.wb-bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.wb-kicker { font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--accent-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wb-sub { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; min-width: 0; }
+.wb-bar { flex: 1; max-width: 120px; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .wb-bar span { display: block; height: 100%; background: var(--brand); border-radius: inherit; }
-.wb-ticks { display: flex; gap: 8px; margin: 2px 0 6px; flex-wrap: wrap; }
-.wb-ticks > span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 76px; min-height: 58px; padding: 8px 4px;
-  border-radius: 14px; background: var(--surface-2); font-size: 18px; font-weight: 800; color: var(--muted); }
-.wb-ticks > span.ok { color: var(--good); } .wb-ticks > span.miss { color: var(--bad); }
-.wb-ticks small { font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; line-height: 1.2; }
+.wb-ticks { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wb-ticks > span.ok { color: var(--good); font-weight: 700; } .wb-ticks > span.miss { color: var(--bad); font-weight: 700; }
 .wb-learn { border-color: color-mix(in srgb, var(--brand) 45%, var(--border)); }
-.wb-again { padding: 0 0 16px; overflow: hidden; }
-.wb-again img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; margin-bottom: 6px; }
-.wb-again > :not(img) { margin-left: 16px; margin-right: 16px; }
+.wb-again img { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; }
+/* Your games: its own row after the categories; names can take two lines */
 .wb-recent h3 { font-size: 22px; margin-bottom: 10px; }
 .wb-recent-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .wb-mini { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: var(--text); font-weight: 700; font-size: 14px; }
 .wb-mini img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-.wb-mini span { padding: 8px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wb-mini span { padding: 8px 10px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* the daily challenge is already a card at the top for returning players */
+body.returning #daily { display: none; }
+@media (max-width: 1100px) {
+  .wb-card .btn { padding: 0 12px; }
+}
 @media (max-width: 900px) {
-  .wb-cards { grid-template-columns: 1fr; }
-  .wb-again { display: grid; grid-template-columns: 120px 1fr; grid-template-rows: auto auto auto; column-gap: 14px; padding: 0; align-items: center; }
-  .wb-again img { grid-row: 1 / 4; height: 100%; aspect-ratio: auto; margin: 0; }
-  .wb-again > :not(img) { margin: 0; }
-  .wb-again .btn { margin: 0 0 12px; }
-  .wb-again .wb-kicker { margin-top: 12px; }
+  /* phones and tablets: the three cards are one row that scrolls sideways */
+  .wb-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
+  .wb-cards::-webkit-scrollbar { display: none; }
+  .wb-card { flex: 0 0 min(300px, 82%); scroll-snap-align: start; }
   .wb-recent-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .wb-fox { width: 72px; }
+  .wb-fox { width: 44px; }
 }
 
 /* ---------- Phone tab bar (replaces the menu on phones, like the Duolingo and chess.com apps) ---------- */
@@ -2393,6 +2422,10 @@ body.returning .hero { display: none; }
   .brand span { font-size: 19px; overflow: hidden; text-overflow: ellipsis; }
   .stats-chip.on-phone { margin-right: 0; flex: none; }
   .theme-toggle.on-phone { margin-right: 0; flex: none; }
+}
+/* narrow phones: the logo alone, rather than a name cut off to "BoardGame…" (it stays the link's name for screen readers) */
+@media (max-width: 420px) {
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 370px) { .brand span { display: none; } }
 

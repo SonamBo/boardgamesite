@@ -221,7 +221,7 @@ function win() {
   track('game_end', { game: 'spider', result: 'win', level, moves });
 }
 function paintRecord(stats, best) {
-  const parts = [(stats.won || 0) + ' of ' + (stats.played || 0) + ' games won'];
+  const parts = [(stats.won || 0) + ' of ' + (stats.played || 0) + (stats.played === 1 ? ' game' : ' games') + ' won'];
   Object.keys(LEVEL_NAME).forEach((l) => { if (best[l]) parts.push(LEVEL_NAME[l] + ' best ' + fmt(best[l])); });
   $('record').textContent = parts.join(' · ');
 }
