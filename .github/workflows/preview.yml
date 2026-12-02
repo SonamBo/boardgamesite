@@ -1,0 +1,65 @@
+name: Preview and test
+
+# Every pull request gets its own private preview link (a Firebase preview channel that expires
+# after 7 days) and a run of the card-game tests. Nothing here touches the live site: only a push
+# to main (deploy.yml) does that.
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build pages and check SEO basics
+        run: python3 build.py
+      - name: Install test tools
+        working-directory: tests
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Play the card games
+        working-directory: tests
+        run: npx playwright test
+      - name: Screenshots of every card game
+        if: always()
+        working-directory: tests
+        run: node baseline.mjs screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: card-game-screenshots
+          path: tests/screenshots
+          retention-days: 14
+
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository   # secrets aren't shared with forks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the sitemap's "last changed" dates come from git
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build pages and check SEO basics
+        run: python3 build.py
+      - name: Deploy to a preview link
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: boardgamesite-80e80
+          expires: 7d
