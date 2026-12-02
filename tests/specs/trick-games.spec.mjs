@@ -9,7 +9,7 @@ const spadesStep = (fastBid) => {
   if (!$('next-round').hidden || !$('result').hidden) return 'done';
   if (!$('bid-box').hidden && (fastBid || /^How many/.test(st))) { $('bid-btn').click(); return 'bid'; }
   const legal = [...document.querySelectorAll('#area .pc[role=button]')];
-  if (legal.length && /^Your/.test(st)) {
+  if (legal.length && /Your (turn|lead)|Lead the/.test(st)) {
     const c = legal[Math.floor(Math.random() * legal.length)];
     const name = c.getAttribute('aria-label');
     c.click();

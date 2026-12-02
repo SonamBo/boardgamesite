@@ -1,7 +1,7 @@
 // Shared engine for the "build on the waste pile" solitaires: TriPeaks, Golf and Pyramid.
 // Each game describes its layout; this file handles the table, the deck, undo, saving and the end.
 import { store } from './site.js';
-import { setStatus, MASCOT } from './game-ui.js';
+import { setStatus, MASCOT, confirmNewGame, gameInProgress, hintButton, hintCount } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
@@ -15,11 +15,16 @@ export function cardGame(cfg) {
   const wasteSlot = slotEl(area, '');
   const timer = clock($('time'));
   const rec = soloRecord(cfg.key, { onPaint: (s, b) => { $('record').textContent = cfg.recordText(s, b, store); } });
-  const g = { S: null, history: [], sel: null, started: false, done: false, L: {} };
+  const g = { S: null, history: [], sel: null, started: false, done: false, won: false, L: {} };
 
-  g.save = () => { if (g.started && !g.done) store.set(cfg.save, { S: g.S, elapsed: timer.elapsed() }); };
+  // The last 60 positions are saved with the game, so Undo still works after a reload. Undo never goes back
+  // past a card drawn from the deck (drawing clears it), so it can't be used to look at what's coming.
+  g.save = () => { if (g.started && !g.done) store.set(cfg.save, { S: g.S, elapsed: timer.elapsed(), history: g.history.slice(-60), scored: g.scored }); };
   g.push = () => { g.history.push(JSON.parse(JSON.stringify(g.S))); };
-  g.start = () => { if (!g.started) { g.started = true; timer.start(0); rec.played(); track('game_start', { game: cfg.slug }); } };
+  g.start = () => {
+    if (!g.started) { g.started = true; timer.start(0); rec.played(); track('game_start', { game: cfg.slug }); }
+    else if (!timer.running) timer.start(timer.elapsed());   // a resumed game's clock waits for the first move
+  };
   g.shake = (id) => { const el = T.els.get(id); if (el) shake(el, play); };
   g.status = setStatus;
   g.play = play;
@@ -42,31 +47,41 @@ export function cardGame(cfg) {
     // stock and waste along the bottom
     const by = cfg.bottomY(L);
     const sx = L.left + (cfg.stockX || 0) * L.cw, wx = sx + L.cw + Math.round(L.cw * 0.3);
-    placeSlot(stockSlot, sx, by, L.cw, L.ch);
-    placeSlot(wasteSlot, wx, by, L.cw, L.ch);
-    stockSlot.classList.toggle('click', cfg.canDraw(g.S));
+    // the deck and waste outlines are the size of the cards (Golf draws its cards a little smaller)
+    const sw = Math.round(L.cw * (cfg.scale || 1)), sh = Math.round(sw * 1.4);
+    placeSlot(stockSlot, sx, by, sw, sh);
+    placeSlot(wasteSlot, wx, by, sw, sh);
+    const canDraw = cfg.canDraw(g.S);
+    stockSlot.classList.toggle('click', canDraw);
+    // the turn-over arrow shows only when the empty deck really can be turned over (Pyramid, with passes left)
+    stockSlot.classList.toggle('empty', !g.S.stock.length && canDraw);
+    stockSlot.classList.toggle('spent', !g.S.stock.length && !canDraw);
+    stockSlot.setAttribute('aria-label', g.S.stock.length ? (cfg.deckLabel || 'Draw from the deck') : canDraw ? 'Turn the deck over' : 'The deck is empty');
     g.S.stock.slice(-3).forEach((id, k, a) => T.place(id, sx + k * 3, by - k * 2, { up: false, z: 2 + k }));
     const w = g.S.waste;
-    w.slice(-3).forEach((id, k, a) => T.place(id, wx + k * Math.round(L.cw * (cfg.fanWaste ? 0.22 : 0)), by, { up: true, z: 5 + k, sel: g.sel === id, tab: k === a.length - 1 && !!cfg.wasteTappable }));
+    const open = cfg.wasteOpen || 1;   // how many waste cards can be played (Pyramid: the top two)
+    w.slice(-3).forEach((id, k, a) => T.place(id, wx + k * Math.round(L.cw * (cfg.fanWaste ? 0.22 : 0)), by, { up: true, z: 5 + k, sel: g.sel === id, tab: k >= a.length - open && !!cfg.wasteTappable }));
     area.style.height = (by + L.ch + 4) + 'px';
     const note = $('stock-left');
     if (note) note.textContent = String(g.S.stock.length);
-    $('undo').disabled = !g.history.length || g.done;
+    $('undo').disabled = !g.history.length || g.won;
     if (cfg.afterRender) cfg.afterRender(g);
   };
-  g.finish = (won, text, sub, extra) => {
-    g.done = true;
+  // mood: 'win', 'draw' or 'lose' for the mascot (Golf picks its own from the score)
+  g.finish = (won, text, sub, mood) => {
+    g.done = true; g.won = won;
     timer.stop();
     const t = timer.elapsed();
     let record = false;
     if (won) record = rec.won(cfg.bestLevel || 'all', t); else rec.lost();
-    if (extra) extra(rec);
-    store.set(cfg.save, null);
+    // a lost game can still be taken back with Undo, so it stays saved until a new game starts
+    if (won) store.set(cfg.save, null); else store.set(cfg.save, { S: g.S, elapsed: t, history: g.history.slice(-60), scored: g.scored, over: true });
     g.render();
-    setStatus(text, won ? '' : 'neutral');
-    $('result-img').src = MASCOT[won ? 'win' : cfg.nearWin && cfg.nearWin(g.S) ? 'draw' : 'lose'];
+    setStatus(won || !g.history.length ? text : text + '. Undo to try another way', won ? '' : 'neutral');
+    $('result-img').src = MASCOT[mood || (won ? 'win' : cfg.nearWin && cfg.nearWin(g.S) ? 'draw' : 'lose')];
     $('result-text').textContent = text;
-    $('result-sub').textContent = sub + (won ? ' Time ' + fmt(t) + '.' + (record ? ' A new best time!' : '') : '');
+    const hints = hintCount();
+    $('result-sub').textContent = sub + (won ? ' Time ' + fmt(t) + '.' + (record ? ' A new best time!' : '') : '') + (hints ? ' ' + (hints === 1 ? '1 hint used.' : hints + ' hints used.') : '');
     $('result').hidden = false;
     play(won ? 'win' : 'lose', 0.1);
     track('game_end', { game: cfg.slug, result: won ? 'win' : 'lose' });
@@ -81,8 +96,9 @@ export function cardGame(cfg) {
   area.addEventListener('click', (e) => {
     if (g.done) return;
     if (e.target.closest('.stock') || (T.idFrom(e) != null && g.S.stock.includes(T.idFrom(e)))) {
-      if (!cfg.canDraw(g.S)) { shake(stockSlot, play); return; }
-      g.push(); g.start(); g.sel = null;
+      if (!cfg.canDraw(g.S)) { shake(stockSlot, play); setStatus(cfg.emptyDeck || 'The deck is empty', 'neutral'); return; }
+      g.start(); g.sel = null;
+      g.history = [];   // a drawn card can't be taken back
       cfg.draw(g.S);
       play('flip');
       return g.after();
@@ -92,9 +108,21 @@ export function cardGame(cfg) {
     cfg.tap(id, g);
   });
   area.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pc')) { e.preventDefault(); e.target.click(); } });
+  // Hint: lights up a card you can play, or says to draw
+  const hint = hintButton({
+    label: 'Hint',
+    shown: () => true,
+    find: () => {
+      if (g.done) return 'The game is over';
+      const ids = cfg.hint ? cfg.hint(g.S, g) : [];
+      if (ids.length) return ids.map((id) => T.els.get(id));
+      return cfg.canDraw(g.S) ? 'Nothing to play: draw from the deck' : 'No moves left';
+    }
+  });
 
   g.newGame = () => {
-    g.S = cfg.deal(deck()); g.history = []; g.sel = null; g.started = false; g.done = false;
+    g.S = cfg.deal(deck()); g.history = []; g.sel = null; g.started = false; g.done = false; g.won = false; g.scored = null;
+    hint.reset();
     timer.reset();
     $('result').hidden = true;
     store.set(cfg.save, null);
@@ -103,24 +131,29 @@ export function cardGame(cfg) {
   };
   function resume() {
     const s = store.get(cfg.save, null);
-    if (!s || !s.S || !Array.isArray(s.S.stock)) return false;
-    g.S = s.S; g.history = []; g.sel = null; g.started = true; g.done = false;
-    timer.start(Number(s.elapsed) || 0);
+    if (!s || !s.S || !Array.isArray(s.S.stock) || !Array.isArray(s.S.waste)) return false;
+    g.S = s.S; g.history = Array.isArray(s.history) ? s.history.filter((h) => h && Array.isArray(h.stock)) : []; g.sel = null; g.started = true; g.done = false; g.won = false; g.scored = s.scored ?? null;
+    // the clock shows the saved time and waits for the next move
+    timer.start(Number(s.elapsed) || 0); timer.stop();
     g.render();
     setStatus('Your game is where you left it', 'neutral');
+    if (s.over) cfg.check(g.S, g, true);   // a lost game: show the result again (Undo still works)
     return true;
   }
   window.addEventListener('pagehide', g.save);
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') { g.save(); if (timer.running) timer.stop(); }
-    else if (g.started && !g.done && !timer.running) timer.start(timer.elapsed());
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') g.save(); });   // the clock pauses by itself
+  $('undo').addEventListener('click', () => {
+    if (!g.history.length || g.won) return;
+    if (g.done) { g.done = false; $('result').hidden = true; timer.start(timer.elapsed()); }   // back from a lost position
+    g.S = g.history.pop(); g.sel = null; play('card'); g.render(); setStatus(cfg.intro, 'neutral'); g.save();
   });
-  $('undo').addEventListener('click', () => { if (!g.history.length || g.done) return; g.S = g.history.pop(); g.sel = null; play('card'); g.render(); g.save(); });
-  $('new-game').addEventListener('click', () => { play('shuffle'); g.newGame(); });
+  $('new-game').addEventListener('click', async () => { if (!(await confirmNewGame())) return; play('shuffle'); g.newGame(); });
   $('again').addEventListener('click', () => { play('shuffle'); g.newGame(); });
   let raf = 0;
   window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { measure(); g.render(); }); });
   measure();
   if (!resume()) g.newGame();
+  // a game under way asks before a new one replaces it; it already counts as played
+  gameInProgress(() => g.started && !g.done, { note: 'It will count as played, not won.' });
   return g;
 }

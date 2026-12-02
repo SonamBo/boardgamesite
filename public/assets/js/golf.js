@@ -3,12 +3,20 @@ import { cardGame } from './peaks.js';
 import { stackUp } from './cards.js';
 
 const LOW = 'bgs-golf-low';
+const SCORES = 'bgs-golf-scores';   // { n: rounds finished, sum: their scores } for the average
+const readJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
 const ok = (a, top, rank) => rank(top) !== 13 && Math.abs(rank(a) - rank(top)) === 1;
 
 cardGame({
   slug: 'golf', key: 'bgs-golf-stats', save: 'bgs-golf-game', cols: 7, maxCw: 96, scale: 0.9,
+  emptyDeck: 'The deck is empty. Golf has no second pass',
   intro: 'Play a column’s bottom card one higher or lower than the waste card',
-  recordText: (s, b, store) => (s.won || 0) + ' of ' + (s.played || 0) + ' games cleared' + (store.get(LOW, null) != null ? ' · best score ' + store.get(LOW, null) : ''),
+  // Golf is scored like golf: what counts is your score, so the record leads with the best and the average
+  recordText: (s, b, store) => {
+    const low = store.get(LOW, null), sc = readJSON(SCORES, { n: 0, sum: 0 });
+    if (low == null) return '0 rounds played';
+    return 'best score ' + low + (sc.n ? ' · average ' + (Math.round((sc.sum / sc.n) * 10) / 10) + ' over ' + sc.n + (sc.n === 1 ? ' round' : ' rounds') : '') + ' · ' + (s.won || 0) + ' cleared';
+  },
   deal: (d) => ({ cols: Array.from({ length: 7 }, (_, i) => d.slice(i * 5, i * 5 + 5)), stock: d.slice(36), waste: [d[35]] }),
   canDraw: (S) => S.stock.length > 0,
   draw: (S) => { S.waste.push(S.stock.pop()); },
@@ -19,6 +27,7 @@ cardGame({
   },
   bottomY: (L) => stackUp(Math.round(L.cw * 0.9)) * 4 + L.ch + Math.round(L.ch * 0.4),
   stockX: 2,
+  hint: (S, g) => S.cols.filter((c) => c.length && ok(c[c.length - 1], S.waste[S.waste.length - 1], g.rank)).map((c) => c[c.length - 1]),
   afterRender(g) { document.getElementById('left').textContent = String(g.S.cols.flat().length); },
   tap(id, g) {
     const S = g.S, i = S.cols.findIndex((c) => c[c.length - 1] === id);
@@ -35,10 +44,20 @@ cardGame({
     const top = S.waste[S.waste.length - 1];
     const any = S.cols.some((c) => c.length && ok(c[c.length - 1], top, g.rank));
     if (!left || (!any && !S.stock.length)) {
-      let low = null; try { low = JSON.parse(localStorage.getItem(LOW)); } catch (e) { /* ignore */ }
-      if (low == null || left < low) try { localStorage.setItem(LOW, JSON.stringify(left)); } catch (e) { /* ignore */ }
+      const low = readJSON(LOW, null);
+      const best = low == null || left < low;
+      if (best) try { localStorage.setItem(LOW, JSON.stringify(left)); } catch (e) { /* ignore */ }
+      // the round's score counts once in the average; after an Undo and a better finish, the better score replaces it
+      const sc = readJSON(SCORES, { n: 0, sum: 0 });
+      if (g.scored == null) { sc.n++; sc.sum += left; } else sc.sum += left - g.scored;
+      g.scored = left;
+      try { localStorage.setItem(SCORES, JSON.stringify(sc)); } catch (e) { /* ignore */ }
       if (!left) g.finish(true, 'Every column cleared!', 'A perfect round of Golf.');
-      else g.finish(false, 'Score: ' + left, left + (left === 1 ? ' card is' : ' cards are') + ' left. Like golf, lower is better.');
+      else {
+        const good = best || left <= 10;
+        g.finish(false, (best && low != null ? 'New best score: ' : good ? 'Good round: ' : 'Score: ') + left,
+          left + (left === 1 ? ' card' : ' cards') + ' left. Like golf, lower is better.' + (low != null && !best ? ' Your best is ' + low + '.' : ''), good ? 'win' : 'draw');
+      }
       return true;
     }
     return false;

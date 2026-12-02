@@ -1,9 +1,9 @@
 // Klondike Solitaire page: tap a card to auto-move it, or drag it.
 import * as S from './solitaire-engine.js';
-import { faceHTML, faceClass, stackUp, stackDown, roomBelow, fitWidth } from './cards.js';
+import { faceHTML, faceClass, stackUp, stackDown, roomBelow, fitWidth, keyNav } from './cards.js';
 import { store } from './site.js';
 import { onProgressLoaded } from './store.js';
-import { setStatus } from './game-ui.js';
+import { setStatus, confirmNewGame, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { rng } from './solo.js';
@@ -18,6 +18,10 @@ const table = $('table');
 const statusEl = $('status');
 
 let state, history, moves, started, won, startTime, timerId, finishing;
+// The clock pauses while the page is hidden, and a resumed game's clock waits for the first move.
+let paused = false, pausedAt = 0;
+// the last tap-to-move: tapping the same card again straight away sends it to its next possible place
+let cycle = null;
 let drawMode = store.get('bgs-sol-draw', 1) === 3 ? 3 : 1;
 let seed = null;              // the deal's seed, for a challenge link
 // Opened from a friend's challenge: their draw setting and their deal.
@@ -28,15 +32,17 @@ const L = {};                 // layout numbers
 const locOf = new Map();      // card → where it is right now
 
 // ---------- Elements ----------
+// A face-down card carries no face, colour or id in the page; cardOf maps an element back to its card.
 const cardEls = [];
+const cardOf = new WeakMap();
 for (let c = 0; c < 52; c++) {
   const el = document.createElement('div');
-  el.className = faceClass(c);
-  el.dataset.c = String(c);
-  el.innerHTML = faceHTML(c);
+  el.className = 'pc back';
   area.appendChild(el);
   cardEls.push(el);
+  cardOf.set(el, c);
 }
+keyNav(area);
 function slot(cls, html, tag = 'div') {
   const el = document.createElement(tag);
   el.className = 'slot ' + cls;
@@ -81,8 +87,8 @@ function place(c, left, top, z, up, loc) {
   el.style.left = left + 'px';
   el.style.top = top + 'px';
   el.style.zIndex = String(z);
-  el.classList.toggle('back', !up);
-  el.classList.toggle('face', up);
+  if (!up) { if (el.firstChild || el.className !== 'pc back') { el.className = 'pc back'; el.textContent = ''; } }
+  else if (!el.firstChild) { el.className = faceClass(c) + ' face'; el.innerHTML = faceHTML(c); }
   locOf.set(c, loc);
   const movable = up && (loc.from === 'tab' || loc.top);
   el.tabIndex = movable ? 0 : -1;
@@ -111,10 +117,15 @@ function render() {
   });
   area.style.height = Math.max(bottom, L.tabY + L.ch * 2.6) + 'px';
   stockSlot.classList.toggle('empty', !state.stock.length);
+  stockSlot.setAttribute('aria-label', state.stock.length ? 'Draw from the deck' : 'Turn the waste pile over');
   stockSlot.style.visibility = state.stock.length || state.waste.length ? 'visible' : 'hidden';
   $('moves').textContent = String(moves);
   $('undo').disabled = !history.length || won || finishing;
-  $('finish').hidden = !S.canAutoFinish(state) || finishing || won;
+  // Finish keeps its place in the toolbar when it isn't needed, so nothing moves when it appears
+  const canFinish = S.canAutoFinish(state) && !finishing && !won;
+  $('finish').classList.toggle('off', !canFinish);
+  $('finish').disabled = !canFinish;
+  $('finish').setAttribute('aria-hidden', String(!canFinish));
 }
 
 // ---------- Moves ----------
@@ -124,6 +135,7 @@ function commit(next, sound) {
   moves++;
   if (sound) play(sound);
   if (statusEl.textContent !== DEFAULT_STATUS && !won) setStatus(DEFAULT_STATUS, 'neutral');
+  if (paused && !document.hidden) resumeClock();
   if (!started) {
     started = true;
     startTime = Date.now();
@@ -139,6 +151,7 @@ function commit(next, sound) {
 
 function draw() {
   if (won || finishing || !S.canDraw(state)) return;
+  cycle = null;
   commit(S.drawCards(state), state.stock.length ? 'card' : 'shuffle');
 }
 
@@ -157,15 +170,44 @@ function shake(el) {
   setTimeout(() => el.classList.remove('shake'), 320);
 }
 
+// Every place a card can go: the best first (the foundation, or a card it builds on), then the others.
+function destsFor(src) {
+  const first = S.autoDest(state, src);
+  if (!first) return [];
+  const out = [first];
+  const same = (a, b) => a.to === b.to && a.col === b.col;
+  if (!same(first, { to: 'found' }) && S.cardsAt(state, src).length === 1 && src.from !== 'found' && S.canMove(state, src, { to: 'found' })) out.push({ to: 'found' });
+  let empty = false;
+  for (let col = 0; col < 7; col++) {
+    const d = { to: 'tab', col };
+    if (out.some((o) => same(o, d)) || !S.canMove(state, src, d)) continue;
+    if (!state.tab[col].length) { if (empty || (src.from === 'tab' && src.idx === 0)) continue; empty = true; }
+    out.push(d);
+  }
+  return out;
+}
 function tapCard(c) {
+  // tapped again right after it moved: take that move back and send it to its next place
+  if (cycle && cycle.c === c && cycle.hist === history.length && cycle.opts.length > 1) {
+    state = history.pop(); moves = Math.max(0, moves - 1);
+    cycle.n = (cycle.n + 1) % cycle.opts.length;
+    const d = cycle.opts[cycle.n];
+    const hist = history.length + 1;
+    commit(S.move(state, cycle.src, d), d.to === 'found' ? 'found' : 'card');
+    if (cycle) cycle.hist = hist;
+    return;
+  }
+  cycle = null;
   const loc = locOf.get(c);
   if (!loc) return;
   if (loc.from === 'stock') return draw();
   const src = srcFor(loc);
   if (!src || !S.cardsAt(state, src)) return;
-  const dest = S.autoDest(state, src);
-  if (dest) commit(S.move(state, src, dest), dest.to === 'found' ? 'found' : 'card');
-  else shake(cardEls[c]);
+  const opts = destsFor(src);
+  if (!opts.length) { shake(cardEls[c]); setStatus('That card can’t move anywhere right now', 'neutral'); return; }
+  const next = { c, src, opts, n: 0, hist: history.length + 1 };
+  commit(S.move(state, src, opts[0]), opts[0].to === 'found' ? 'found' : 'card');
+  if (!won) cycle = next;
 }
 
 // ---------- Pointer: tap or drag ----------
@@ -175,8 +217,9 @@ area.addEventListener('pointerdown', (e) => {
   if (e.target.closest('.slot.stock')) { draw(); return; }
   const el = e.target.closest('.pc');
   if (!el) return;
-  const c = Number(el.dataset.c);
+  const c = cardOf.get(el);
   const loc = locOf.get(c);
+  if (!loc) return;
   if (loc.from === 'stock') { draw(); return; }
   const src = srcFor(loc);
   const cards = src && el.classList.contains('face') ? S.cardsAt(state, src) : null;
@@ -208,6 +251,7 @@ function endDrag(e, cancelled) {
   d.els.forEach((el) => el.classList.remove('dragging'));
   if (cancelled) return render();
   if (!d.moved) return tapCard(d.c);
+  cycle = null;
   const cx = d.starts[0][0] + (e.clientX - d.x0) + L.cw / 2;
   const cy = d.starts[0][1] + (e.clientY - d.y0) + L.ch / 2;
   const col = Math.max(0, Math.min(6, Math.floor((cx - L.left0 + L.gap / 2) / (L.cw + L.gap))));
@@ -224,13 +268,16 @@ area.addEventListener('keydown', (e) => {
   const el = e.target.closest('.pc');
   if (!el) return;
   e.preventDefault();
-  tapCard(Number(el.dataset.c));
+  tapCard(cardOf.get(el));
 });
 stockSlot.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); draw(); } });
 
 // ---------- Timer, win, stats ----------
 const fmt = (ms) => { const t = Math.floor(ms / 1000); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
-function tick() { $('time').textContent = fmt(Date.now() - startTime); }
+const elapsed = () => (paused ? pausedAt : Date.now()) - startTime;
+function tick() { $('time').textContent = fmt(elapsed()); }
+function pauseClock() { if (!started || won || paused) return; paused = true; pausedAt = Date.now(); clearInterval(timerId); tick(); }
+function resumeClock() { if (!paused) return; startTime += Date.now() - pausedAt; paused = false; clearInterval(timerId); timerId = setInterval(tick, 1000); tick(); }
 function paintRecord() {
   $('record').textContent = stats.won + ' of ' + stats.played + (stats.played === 1 ? ' game' : ' games') + ' won' +
     (stats.best ? ' · best time ' + fmt(stats.best) : '');
@@ -264,9 +311,9 @@ function autoFinish() {
     const m = S.nextFinishMove(state);
     if (!m) { finishing = false; render(); return; }
     history.push(state);
-    state = S.move(state, m.src, m.dest);
-    moves++;
-    play('found');
+    // the cards it plays aren't the player's moves, so the move count stays as it was
+    if (m.draw) { state = S.drawCards(state); play('card'); }
+    else { state = S.move(state, m.src, m.dest); play('found'); }
     render();
     if (S.isWon(state)) { finishing = false; onWin(); return; }
     setTimeout(step, 70);
@@ -274,7 +321,7 @@ function autoFinish() {
 }
 
 function newGame() {
-  clearInterval(timerId);
+  clearInterval(timerId); paused = false; cycle = null;
   seed = takeSeed().seed;
   state = S.deal(rng(seed), drawMode);
   history = []; moves = 0; started = false; won = false; finishing = false;
@@ -288,7 +335,7 @@ function newGame() {
 // ---------- Save and resume ----------
 function saveGame() {
   if (won || !started) return;
-  store.set(SAVE, { state, history: history.slice(-150), moves, elapsed: Date.now() - startTime, seed });
+  store.set(SAVE, { state, history: history.slice(-150), moves, elapsed: elapsed(), seed });
 }
 function validState(s) {
   if (!s || !Array.isArray(s.stock) || !Array.isArray(s.waste) || !Array.isArray(s.found) || !Array.isArray(s.tab)) return false;
@@ -306,9 +353,11 @@ function resume() {
   started = true; won = false; finishing = false;
   drawMode = state.draw === 3 ? 3 : 1;
   paintDraw();
+  // the clock shows the saved time and waits for the next move
   startTime = Date.now() - (Number(g.elapsed) || 0);
+  paused = true; pausedAt = Date.now(); cycle = null;
+  clearInterval(timerId);
   tick();
-  timerId = setInterval(tick, 1000);
   $('sol-result').hidden = true;
   setStatus('Your game is where you left it', 'neutral');
   render();
@@ -316,7 +365,12 @@ function resume() {
 }
 // Keep the clock right if the page is closed or hidden.
 window.addEventListener('pagehide', saveGame);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveGame(); });
+// the clock stops while the page is hidden and carries on when the player is back
+let hiddenPause = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { saveGame(); if (!paused && started && !won) { pauseClock(); hiddenPause = true; } }
+  else if (hiddenPause) { hiddenPause = false; resumeClock(); }
+});
 
 function paintDraw() {
   document.querySelectorAll('[data-draw]').forEach((o) => o.setAttribute('aria-pressed', String(Number(o.dataset.draw) === drawMode)));
@@ -324,21 +378,23 @@ function paintDraw() {
 
 paintDraw();
 document.querySelectorAll('[data-draw]').forEach((b) => {
-  b.addEventListener('click', () => {
+  b.addEventListener('click', async () => {
     const n = Number(b.dataset.draw);
-    if (n === drawMode) return;
+    if (n === drawMode || !(await confirmNewGame())) return;
     drawMode = n;
     store.set('bgs-sol-draw', n);
     paintDraw();
     newGame();
   });
 });
-$('new-game').addEventListener('click', newGame);
+$('new-game').addEventListener('click', async () => { if (await confirmNewGame()) newGame(); });
 $('again').addEventListener('click', newGame);
+// Undo takes the move back, so it takes it off the move count too
 $('undo').addEventListener('click', () => {
   if (!history.length || won || finishing) return;
   state = history.pop();
-  moves++;
+  moves = Math.max(0, moves - 1);
+  cycle = null;
   play('card');
   render();
   saveGame();
@@ -354,3 +410,5 @@ window.addEventListener('resize', () => {
 measure();
 paintRecord();
 if (CH || !resume()) newGame();
+// a game under way asks before a new one replaces it; it already counts as played
+gameInProgress(() => started && !won, { note: 'It will count as played, not won.' });

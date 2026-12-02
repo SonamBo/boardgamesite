@@ -1,7 +1,7 @@
 // FreeCell: every card face up. Move cards between eight columns using four free cells,
 // and build each suit up from Ace to King on the foundations. Deals are numbered like the classic game.
 import { store } from './site.js';
-import { setStatus } from './game-ui.js';
+import { setStatus, confirmNewGame, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
@@ -73,8 +73,9 @@ function doMove(src, dst, quiet) {
   if (dst.type === 'found') S.found[dst.i]++;
   else if (dst.type === 'cell') S.cells[dst.i] = cs[0];
   else S.cols[dst.i].push(...cs);
-  moves++;
+  if (!quiet) moves++;   // cards sent up automatically aren't the player's moves
   if (!started) { started = true; timer.start(0); rec.played(); track('game_start', { game: 'freecell', deal: dealNo }); }
+  else if (!timer.running) timer.start(timer.elapsed());   // a resumed game's clock waits for the first move
   if (!quiet) play(dst.type === 'found' ? 'found' : 'card');
 }
 // The best place for a card: foundation, then a column it builds on, then a free cell, then an empty column.
@@ -86,6 +87,19 @@ function bestDest(src) {
   if (cs.length === 1 && src.type !== 'cell') S.cells.forEach((x, i) => { if (x == null) opts.push({ type: 'cell', i }); });
   S.cols.forEach((col, i) => { if (!col.length) opts.push({ type: 'col', i }); });
   return opts.filter((d) => legalTo(src, d));
+}
+
+// Is any move left? (a card or run that can go somewhere useful)
+function anyMove() {
+  for (let i = 0; i < 4; i++) if (S.cells[i] != null && bestDest({ type: 'cell', i }).length) return true;
+  for (let i = 0; i < 8; i++) {
+    const col = S.cols[i];
+    for (let k = col.length - 1; k >= 0 && runFrom(col, k); k--) {
+      // moving a whole column into an empty one changes nothing
+      if (bestDest({ type: 'col', i, k }).some((d) => !(d.type === 'col' && !S.cols[d.i].length && k === 0))) return true;
+    }
+  }
+  return false;
 }
 
 // Cards that are safe to send up automatically: no lower card of the other colour still needs them.
@@ -121,26 +135,36 @@ function measure() {
   T.size(L.cw);
 }
 const colX = (i) => L.left + i * (L.cw + L.gap);
+// A free cell, foundation or empty column you can move the selected card to is a button, so it can be chosen
+// with the keyboard too (Tab or the arrow keys, then Enter).
+function asButton(el, on, label) {
+  if (on) { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', label); }
+  else { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); }
+}
+const SUITS = ['Spades', 'Hearts', 'Diamonds', 'Clubs'];
 function render() {
   const destSet = sel ? bestDest(sel) : [];
   const isDest = (t, i) => destSet.some((d) => d.type === t && d.i === i);
   S.cells.forEach((c, i) => {
     placeSlot(cellSlots[i], colX(i), 0, L.cw, L.ch);
     cellSlots[i].classList.toggle('drop', isDest('cell', i));
+    asButton(cellSlots[i], c == null && isDest('cell', i), 'Free cell ' + (i + 1) + ', empty');
     if (c != null) T.place(c, colX(i), 0, { up: true, z: 2, tab: true, sel: sel && sel.type === 'cell' && sel.i === i, label: ', free cell' });
   });
   S.found.forEach((n, s) => {
     placeSlot(foundSlots[s], colX(4 + s), 0, L.cw, L.ch);
     foundSlots[s].classList.toggle('drop', isDest('found', s));
+    asButton(foundSlots[s], !n && isDest('found', s), SUITS[s] + ' foundation, empty');
     for (let r = 1; r <= 13; r++) {
       const c = s * 13 + r - 1;
-      if (r <= n) T.place(c, colX(4 + s), 0, { up: true, z: r + 1 });
+      if (r <= n) T.place(c, colX(4 + s), 0, { up: true, z: r + 1, tab: r === n && isDest('found', s), lit: r === n && isDest('found', s), label: ', ' + SUITS[s].toLowerCase() + ' foundation' });
     }
   });
   let tallest = 0;
   S.cols.forEach((col, i) => {
     placeSlot(colSlots[i], colX(i), L.colY, L.cw, L.ch);
     colSlots[i].classList.toggle('drop', !col.length && isDest('col', i));
+    asButton(colSlots[i], !col.length && isDest('col', i), 'Empty column ' + (i + 1));
     // the corner spacing, squeezed for a long column but never so far that a card's corner is hidden
     const step = Math.max(stackMin(L.cw), Math.min(stackUp(L.cw), col.length > 1 ? Math.floor((Math.max(L.ch * 3.2, L.room - L.colY) - L.ch) / (col.length - 1)) : 99));
     col.forEach((c, k) => {
@@ -186,14 +210,21 @@ area.addEventListener('click', (e) => {
       if (ci >= 0) dst = { type: 'cell', i: ci }; if (fi >= 0) dst = { type: 'found', i: fi }; if (ki >= 0) dst = { type: 'col', i: ki };
     }
     const tappedSame = id != null && cardsOf(sel)[0] === id;
-    if (dst && !tappedSame && !(dst.type === sel.type && dst.i === sel.i)) { if (tryMove(sel, dst)) return; }
+    if (dst && !tappedSame && !(dst.type === sel.type && dst.i === sel.i)) {
+      if (tryMove(sel, dst)) return;
+      // not allowed there: keep the card selected and say why, rather than silently picking another card
+      const where = slotHit || (id != null ? T.els.get(id) : null);
+      if (where) shake(where, play);
+      if (!/free cells/.test($('status').textContent)) setStatus('It can’t go there. Tap another place, or tap it again', 'neutral');
+      return;
+    }
     if (tappedSame) {
       const opts = bestDest(sel);
       if (opts.length) { tryMove(sel, opts[0]); return; }
       shake(T.els.get(id), play); sel = null; render(); return;
     }
   }
-  if (id == null) { sel = null; render(); return; }
+  if (id == null) { if (sel) setStatus(STATUS(), 'neutral'); sel = null; render(); return; }
   const at = locate(id);
   if (!at) return;
   if (at.type === 'col' && !runFrom(S.cols[at.i], at.k)) { shake(T.els.get(id), play); setStatus('Only an ordered run can move together', 'neutral'); return; }
@@ -207,12 +238,13 @@ area.addEventListener('click', (e) => {
   setStatus('Tap where it goes, or tap it again', 'neutral');
   render();
 });
-area.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pc')) { e.preventDefault(); e.target.click(); } });
+area.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pc, .slot[role="button"]')) { e.preventDefault(); e.target.click(); } });
 
+const STATUS = () => 'Deal #' + dealNo + ': build each suit Ace to King';
 function after() {
   render();
   if (S.found.every((n) => n === 13)) return win();
-  setStatus('Deal #' + dealNo + ': build each suit Ace to King', 'neutral');
+  setStatus(anyMove() ? STATUS() : 'No moves left. Undo some moves or start a new game', anyMove() ? 'neutral' : 'cpu');
   save();
 }
 function win() {
@@ -236,7 +268,10 @@ function paintRecord(stats, best) {
 
 function newGame(n) {
   // a friend's challenge deal first, then the deal asked for, else a random one
-  const d = takeSeed(n || 1 + Math.floor(Math.random() * 32000)).seed;
+  // a random deal is never #11982, the one classic deal that can't be solved (you can still pick it)
+  let pick = 1 + Math.floor(Math.random() * 32000);
+  if (pick === 11982) pick = 11983;
+  const d = takeSeed(n || pick).seed;
   dealNo = d >= 1 && d <= 32000 ? d : 1 + Math.floor(Math.random() * 32000);
   S = dealCards(dealNo); history = []; moves = 0; sel = null; started = false; done = false;
   timer.reset();
@@ -246,24 +281,33 @@ function newGame(n) {
   render();
   setStatus('Deal #' + dealNo + ': build each suit Ace to King', 'neutral');
 }
-function save() { if (started && !done) store.set(SAVE, { dealNo, S, moves, elapsed: timer.elapsed() }); }
+// the last 100 positions are kept for Undo, so Undo still works after a reload
+function save() { if (started && !done) store.set(SAVE, { dealNo, S, moves, elapsed: timer.elapsed(), history: history.slice(-100) }); }
+// a saved position must hold every card exactly once
+function validState(s) {
+  if (!s || !Array.isArray(s.cols) || s.cols.length !== 8 || !Array.isArray(s.cells) || s.cells.length !== 4 || !Array.isArray(s.found) || s.found.length !== 4) return false;
+  const cards = [...s.cols.flat(), ...s.cells.filter((x) => x != null)];
+  s.found.forEach((n, su) => { for (let r = 0; r < n; r++) cards.push(su * 13 + r); });
+  return cards.length === 52 && new Set(cards).size === 52 && cards.every((c) => Number.isInteger(c) && c >= 0 && c < 52);
+}
 function resume() {
   const g = store.get(SAVE, null);
-  if (!g || !g.S || !Array.isArray(g.S.cols)) return false;
-  dealNo = g.dealNo; S = g.S; moves = g.moves | 0; history = []; sel = null; started = true; done = false;
-  timer.start(Number(g.elapsed) || 0);
+  if (!g || !validState(g.S) || !(g.dealNo >= 1 && g.dealNo <= 32000)) return false;
+  dealNo = g.dealNo; S = g.S; moves = g.moves | 0; history = Array.isArray(g.history) ? g.history.filter(validState) : []; sel = null; started = true; done = false;
+  // the clock shows the saved time and waits for the next move
+  timer.start(Number(g.elapsed) || 0); timer.stop();
   render();
   setStatus('Deal #' + dealNo, 'neutral');
   return true;
 }
 window.addEventListener('pagehide', save);
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') { save(); if (timer.running) timer.stop(); }
-  else if (started && !done && !timer.running) timer.start(timer.elapsed());
+  if (document.visibilityState === 'hidden') save();   // the clock pauses by itself while the page is hidden
 });
 
-$('undo').addEventListener('click', () => { if (!history.length || done) return; S = history.pop(); moves++; sel = null; play('card'); T.hideAll(); render(); save(); });
-$('new-game').addEventListener('click', () => { play('shuffle'); newGame(); });
+// Undo takes the move back, so it takes it off the move count too
+$('undo').addEventListener('click', () => { if (!history.length || done) return; S = history.pop(); moves = Math.max(0, moves - 1); sel = null; play('card'); T.hideAll(); render(); setStatus(STATUS(), 'neutral'); save(); });
+$('new-game').addEventListener('click', async () => { if (!(await confirmNewGame())) return; play('shuffle'); newGame(); });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
 // Pick a numbered deal: a small form under the button (no browser pop-up).
 const dealForm = document.createElement('form');
@@ -280,11 +324,12 @@ $('pick-deal').addEventListener('click', () => {
   if (!dealForm.hidden) { const i = dealForm.querySelector('input'); i.value = String(dealNo); i.select(); i.focus(); }
 });
 dealForm.querySelector('[data-cancel]').addEventListener('click', closeDeal);
-dealForm.addEventListener('submit', (e) => {
+dealForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const n = Math.floor(Number(dealForm.querySelector('input').value));
   if (!(n >= 1 && n <= 32000)) return;
   closeDeal();
+  if (!(await confirmNewGame())) return;
   play('shuffle');
   newGame(n);
 });
@@ -292,3 +337,5 @@ let raf = 0;
 window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { measure(); render(); }); });
 measure();
 if (CH || !resume()) newGame();
+// a game under way asks before a new one replaces it; it already counts as played
+gameInProgress(() => started && !done, { note: 'It will count as played, not won.' });

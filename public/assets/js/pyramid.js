@@ -8,7 +8,10 @@ const free = (S, k) => { const { r, i } = POS[k]; return S.pyr[k] != null && (r 
 const PASSES = 3;
 
 cardGame({
-  slug: 'pyramid', deckLabel: 'Draw from the deck, or turn it over', key: 'bgs-pyr-stats', save: 'bgs-pyr-game', cols: 7, maxCw: 96, wasteTappable: true,
+  slug: 'pyramid', deckLabel: 'Draw from the deck', key: 'bgs-pyr-stats', save: 'bgs-pyr-game', cols: 7, maxCw: 96, wasteTappable: true,
+  // the top two waste cards can both be played (pair a newly drawn card with the one under it), so both show
+  wasteOpen: 2, fanWaste: true,
+  emptyDeck: 'No passes left through the deck',
   intro: 'Remove pairs that add up to 13. Kings go alone',
   recordText: (s) => (s.won || 0) + ' of ' + (s.played || 0) + ' pyramids cleared',
   deal: (d) => ({ pyr: d.slice(0, 28), stock: d.slice(28), waste: [], pass: 1 }),
@@ -23,21 +26,30 @@ cardGame({
       if (id == null) return;
       const { r, i } = POS[k];
       const f = free(S, k);
-      out.push({ id, x: L.left + Math.round((3 - r / 2 + i) * L.cw), y: r * dy, up: true, z: 1 + r, sel: g.sel === id, tab: f, dim: !f });
+      // covered cards stay readable for planning ahead; the free ones can be tabbed to and tapped
+      out.push({ id, x: L.left + Math.round((3 - r / 2 + i) * L.cw), y: r * dy, up: true, z: 1 + r, sel: g.sel === id, tab: f });
     });
     return out;
   },
   bottomY: (L) => Math.round(L.ch * 0.45) * 6 + L.ch + Math.round(L.ch * 0.3),
   stockX: 2,
+  // a King, or a pair making 13 among the free cards and the top two waste cards
+  hint(S, g) {
+    const open = S.pyr.filter((x, k) => x != null && free(S, k)).concat(S.waste.slice(-2));
+    const king = open.find((a) => g.rank(a) === 13);
+    if (king != null) return [king];
+    for (const a of open) { const b = open.find((x) => x !== a && g.rank(a) + g.rank(x) === 13); if (b != null) return [a, b]; }
+    return [];
+  },
   afterRender(g) { document.getElementById('passes').textContent = g.S.pass + ' / ' + PASSES; },
   tap(id, g) {
     const S = g.S, k = S.pyr.indexOf(id);
-    const isWaste = S.waste[S.waste.length - 1] === id;
+    const isWaste = S.waste.slice(-2).includes(id);
     if (k < 0 && !isWaste) return;
     if (k >= 0 && !free(S, k)) return g.shake(id);
     const remove = (ids) => {
       g.push(); g.start();
-      ids.forEach((x) => { const j = S.pyr.indexOf(x); if (j >= 0) S.pyr[j] = null; else S.waste.pop(); });
+      ids.forEach((x) => { const j = S.pyr.indexOf(x); if (j >= 0) S.pyr[j] = null; else S.waste.splice(S.waste.lastIndexOf(x), 1); });
       g.sel = null;
       g.play('found');
       g.after();
@@ -46,15 +58,14 @@ cardGame({
     if (g.sel == null || g.sel === id) { g.sel = g.sel === id ? null : id; g.play('select'); return g.render(); }
     if (g.rank(g.sel) + g.rank(id) === 13) return remove([g.sel, id]);
     g.shake(id);
+    // the first card stays selected: tap another card to pair it, or tap it again to let go
     g.status(g.rank(g.sel) + ' and ' + g.rank(id) + ' make ' + (g.rank(g.sel) + g.rank(id)) + ', not 13', 'neutral');
-    g.sel = id;
     g.render();
   },
   check(S, g) {
-    if (S.pyr.every((x) => x == null)) { g.finish(true, 'Pyramid cleared!', 'Every card removed in ' + S.pass + (S.pass === 1 ? ' pass' : ' passes') + ' through the deck.'); return true; }
+    if (S.pyr.every((x) => x == null)) { g.finish(true, 'Pyramid cleared!', 'Cleared in ' + S.pass + (S.pass === 1 ? ' pass' : ' passes') + ' through the deck.'); return true; }
     // out of moves: nothing more to draw and no pair available
-    const open = S.pyr.filter((x, k) => x != null && free(S, k));
-    if (S.waste.length) open.push(S.waste[S.waste.length - 1]);
+    const open = S.pyr.filter((x, k) => x != null && free(S, k)).concat(S.waste.slice(-2));
     const pair = open.some((a) => g.rank(a) === 13 || open.some((b) => b !== a && g.rank(a) + g.rank(b) === 13));
     if (!pair && !S.stock.length && (S.pass >= PASSES || !S.waste.length)) {
       const left = S.pyr.filter((x) => x != null).length;

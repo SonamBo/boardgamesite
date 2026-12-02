@@ -561,6 +561,8 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 /* ---------- Solitaire ---------- */
 .sol-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .sol-bar .btn { min-height: 44px; padding: 0 16px; }
+/* Finish keeps its place when it isn't needed, so the toolbar doesn't shift when it appears */
+.sol-bar #finish.off { visibility: hidden; }
 .sol-stats { display: flex; gap: 16px; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; margin-left: auto; }
 .sol-stats b { color: var(--text); }
 .sol-table {
@@ -571,6 +573,12 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .slot { position: absolute; border-radius: 8px; border: 2px dashed rgba(233,239,230,.25); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: rgba(233,239,230,.35); }
 button.slot { background: transparent; padding: 0; margin: 0; font: inherit; appearance: none; }
 button.slot:focus-visible { outline: 3px solid var(--brand); outline-offset: 8px; }   /* clear of the cards stacked on the deck */
+/* an empty deck you can turn over: a clearly visible arrow (the slot shows only when the waste has cards) */
+.slot.stock.empty { color: rgba(233,239,230,.9); border-color: rgba(233,239,230,.6); }
+.slot.stock.empty svg { width: 46%; height: 46%; }
+/* an empty deck that can't be turned over (TriPeaks, Golf, Pyramid with no passes left): a plain empty space */
+.slot.stock.spent { cursor: default; border-style: dashed; }
+.slot.stock.spent svg { display: none; }
 .slot svg { width: 40%; height: 40%; fill: currentColor; }
 .slot.stock { cursor: pointer; border-style: solid; }
 .slot.stock svg { stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -1696,7 +1704,8 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .cs-moves li { padding: 2px 0; break-inside: avoid; } .cs-moves span { color: var(--muted); display: inline-block; min-width: 28px; }
 /* Resume your game? (game-ui.js askResume): a card over the board */
 .resume-card { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(2px); border-radius: 12px; }
-.resume-card .card { max-width: 340px; width: 100%; padding: 22px; display: flex; flex-direction: column; gap: 10px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.resume-card { align-items: start; }
+.resume-card .card { position: sticky; top: max(16px, calc(50vh - 130px)); bottom: 16px; margin-block: 8px; max-width: 340px; width: 100%; padding: 22px; display: flex; flex-direction: column; gap: 10px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
 .resume-card .big { font: 600 24px/1.2 var(--display); margin: 0; }
 .resume-card .text-2 { margin: 0; }
 .resume-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }

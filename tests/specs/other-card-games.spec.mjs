@@ -13,8 +13,8 @@ for (const players of [2, 4]) {
       if (!$('pass-btn').hidden) { $('pass-btn').click(); return 'pass'; }
       const st = $('status').textContent;
       const legal = [...document.querySelectorAll('#area .pc[role=button]')];
-      if (legal.length && !/^No match/.test(st)) { legal[Math.floor(Math.random() * legal.length)].click(); return 'play'; }
-      if (/^No match/.test(st)) { document.querySelector('#area .stock').click(); return 'draw'; }
+      if (legal.length && !/No match/.test(st)) { legal[Math.floor(Math.random() * legal.length)].click(); return 'play'; }
+      if (/No match/.test(st)) { document.querySelector('#area .stock').click(); return 'draw'; }
       return 'wait';
     });
     expect(await page.locator('#area .seat:not([hidden])').count()).toBe(players);
@@ -32,7 +32,7 @@ test('Gin Rummy: a hand plays to a knock, gin or draw and is scored', async ({ p
     const stock = document.querySelector('#area .stock').getBoundingClientRect();
     const hand = [...document.querySelectorAll('#area .pc.face')].filter((c) => vis(c) && c.getBoundingClientRect().top > stock.bottom + 5);
     const st = $('status').textContent;
-    if (/^Your turn: draw/.test(st)) { document.querySelector('#area .stock').click(); return 'draw'; }
+    if (/Your turn: draw/.test(st)) { document.querySelector('#area .stock').click(); return 'draw'; }
     if (!$('discard-btn').hidden && hand.length === 11) {
       const pick = E.bestDiscard(hand.map((c) => +c.dataset.id));
       hand.find((c) => +c.dataset.id === pick.card).click();
