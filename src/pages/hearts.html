@@ -6,7 +6,7 @@
 <!-- script: /assets/js/hearts.js -->
 <!-- kind: game -->
 <!-- game: hearts -->
-<div style="display: flex; flex-direction: column; gap: 20px; margin-top: -16px">
+<div class="game-page">
   <a class="back" href="/">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
     All games
@@ -22,6 +22,7 @@
         <p id="status" class="status neutral" role="status" aria-live="polite">Pick 3 cards to pass</p>
       </div>
       <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">New game</button>
         <button id="pass-btn" type="button" class="btn btn-gold raised" hidden disabled>Pick 3 cards to pass</button>
         <button id="next-round" type="button" class="btn btn-gold raised" hidden>Next round</button>
       </div>
@@ -49,7 +50,6 @@
         <button id="again" type="button" class="btn btn-gold raised">Play again</button>
       </div>
 
-      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">New game</button>
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>

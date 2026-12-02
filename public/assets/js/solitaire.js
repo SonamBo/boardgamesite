@@ -1,6 +1,6 @@
 // Klondike Solitaire page: tap a card to auto-move it, or drag it.
 import * as S from './solitaire-engine.js';
-import { faceHTML, faceClass, stackUp, stackDown } from './cards.js';
+import { faceHTML, faceClass, stackUp, stackDown, roomBelow, fitWidth } from './cards.js';
 import { store } from './site.js';
 import { onProgressLoaded } from './store.js';
 import { setStatus } from './game-ui.js';
@@ -57,7 +57,7 @@ function measure() {
   const W = area.clientWidth;
   L.gap = Math.max(4, Math.round(W * 0.014));
   const cap = document.body.classList.contains('maxed') ? 190 : 110; // full screen: cards grow with the table
-  L.cw = Math.floor(Math.min(cap, (W - 6 * L.gap) / 7));
+  L.cw = fitWidth(Math.floor(Math.min(cap, (W - 6 * L.gap) / 7)), 30, roomBelow(area), (c) => Math.round(c * 1.4) * 3.9 + L.gap * 2.5);
   L.ch = Math.round(L.cw * 1.4);
   L.left0 = Math.max(0, Math.floor((W - (7 * L.cw + 6 * L.gap)) / 2));
   L.fd = stackDown(L.cw);   // face-down cards show a thin edge
@@ -123,7 +123,7 @@ function commit(next, sound) {
   state = next;
   moves++;
   if (sound) play(sound);
-  if (statusEl.textContent !== DEFAULT_STATUS && !won) setStatus(DEFAULT_STATUS);
+  if (statusEl.textContent !== DEFAULT_STATUS && !won) setStatus(DEFAULT_STATUS, 'neutral');
   if (!started) {
     started = true;
     startTime = Date.now();
@@ -281,7 +281,7 @@ function newGame() {
   store.set(SAVE, null);
   $('time').textContent = '0:00';
   $('sol-result').hidden = true;
-  setStatus(DEFAULT_STATUS);
+  setStatus(DEFAULT_STATUS, 'neutral');
   render();
 }
 
@@ -310,7 +310,7 @@ function resume() {
   tick();
   timerId = setInterval(tick, 1000);
   $('sol-result').hidden = true;
-  setStatus('Your game is where you left it');
+  setStatus('Your game is where you left it', 'neutral');
   render();
   return true;
 }

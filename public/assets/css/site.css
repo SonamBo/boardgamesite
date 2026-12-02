@@ -431,15 +431,25 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-weight: 500; min-height: 44px; align-self: flex-start; }
 .back svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .back:hover { color: var(--text); }
-.game-layout { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
-.board-col { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-/* The board header: title and buttons on one row, then the status message on a row of its own with room for
-   two lines, so the board below never moves when the message changes length */
-.board-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title tools" "status status"; align-items: center; column-gap: 12px; row-gap: 2px; }
+/* One template for every game page (Phase 3): "All games" shares a row with the streak chip and theme button,
+   the title, status and icon buttons share the next row, then the toolbar and the board. */
+.game-main { padding-top: 12px; }
+.game-main .topbar { margin: 0 0 -44px; pointer-events: none; }   /* the back link sits on the same row */
+.game-main .topbar > * { pointer-events: auto; }
+.game-main .container > .game-page:first-child { margin-top: 0; }
+.game-page { display: flex; flex-direction: column; gap: 8px; }
+.game-page > .back { position: relative; }
+.game-layout { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.board-col { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 10px; isolation: isolate; }
+/* Card tables want the width: their settings go under the table unless the screen is wide */
+.game-layout:has(.card-table) .board-col { flex-basis: 640px; }
+/* The board header: title, status and buttons on one row. The status has room for two lines, so the board
+   below never moves when the message changes length. On phones the status gets a row of its own. */
+.board-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "title status tools"; align-items: center; column-gap: 16px; row-gap: 2px; }
 .board-head h1 { grid-area: title; min-width: 0; }
 .board-head .head-right { grid-area: tools; }
-.board-head > .status { grid-area: status; margin: 0; line-height: 1.3; min-height: 2.6em; display: flex; align-items: flex-start; }
-.board-head h1 { font-size: 40px; }
+.board-head > .status { grid-area: status; margin: 0; line-height: 1.3; min-height: 2.6em; display: flex; align-items: center; font-size: 15px; }
+.board-head h1 { font-size: 30px; line-height: 1.1; }
 .status { font-weight: 700; font-size: 17px; color: var(--brand-text); }
 .status.cpu { color: var(--rival-text); }
 .status.neutral { color: var(--nav-text); }
@@ -472,7 +482,7 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 [data-anim="off"] .game-layout *, [data-anim="off"] .lp-board * { animation: none !important; transition: none !important; }
 .board-hint { color: var(--muted); font-size: 14px; }
 
-.panel { flex: 1 1 300px; max-width: 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.panel { flex: 1 1 280px; max-width: 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .players { display: flex; flex-direction: column; gap: 10px; padding: 18px; }
 .player { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 2px solid transparent; }
 .player.turn-you { border-color: var(--you); background: var(--surface-2); }
@@ -500,7 +510,8 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
   font: inherit; font-weight: 700; cursor: pointer;
 }
 .seg button:hover { color: var(--text); }
-.seg button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); }
+/* the option that is on: a solid dark pill in the light theme, a light one in the dark theme (well over 3:1 against the track) */
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 .seg-label { font-size: 13px; color: var(--muted); font-weight: 500; margin-bottom: -8px; }
 
 /* ---------- 8×8 boards (Checkers, Reversi) ---------- */
@@ -541,7 +552,11 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .rv .move-dot { width: 26%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--you) 55%, transparent); }
 .rv .move-dot.p2 { background: rgba(10, 12, 11, .55); box-shadow: 0 0 0 2px #4C544E; }
 .board-wrap { width: 100%; max-width: 660px; padding: 10px; }
-@media (max-width: 600px) { .sol-table { padding: 8px; border-radius: 12px; } }
+/* cards keep their stacking inside the table, so they never draw over the sticky header on phones */
+.sol-table, .card-table { isolation: isolate; }
+@media (max-width: 600px) { .sol-table, .card-table { padding: 6px; border-radius: 12px; } .card-bar, .sol-bar { gap: 6px; } .card-bar .btn, .sol-bar .btn { padding: 0 12px; } .card-bar .sol-stats, .sol-bar .sol-stats { flex: 1 1 0; min-width: 0; flex-wrap: wrap; justify-content: flex-end; column-gap: 8px; row-gap: 0; font-size: 13px; line-height: 1.3; }
+  /* the bid box fits beside New game; "Your bid" is still read out */
+  .bid-box > span, .ce-pick > span, .deal-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 
 /* ---------- Solitaire ---------- */
 .sol-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -741,11 +756,18 @@ body.maxed .sol-table { min-height: calc(100dvh - 150px); }
 }
 .icon-btn { flex-shrink: 0; }
 
+/* phones and tablets: the Play tab in the bar at the bottom already leads back to the games */
+@media (max-width: 900px) { .game-page > a.back { display: none; } }
+@media (max-width: 760px) {
+  .board-head { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title tools" "status status"; }
+  .board-head > .status { align-items: flex-start; }
+}
+/* The result and "New game" come first in the panel, so they're right next to the board (beside it or under it) */
+.panel #result { order: -3; }
+.panel #new-game { order: -2; }
+
 /* ---------- Game pages on phones ---------- */
 @media (max-width: 900px) {
-  /* The panel sits under the board: put the result and "New game" first, so they're right under the board. */
-  .panel #result { order: -3; }
-  .panel #new-game { order: -2; }
   .game-layout { gap: 20px; }
   .panel { max-width: none; flex-basis: 100%; }
 }
@@ -757,6 +779,7 @@ body.maxed .sol-table { min-height: calc(100dvh - 150px); }
   /* Compact game header on phones: smaller title so title and buttons share one row */
   .board-head h1 { font-size: 26px; }
   a.back { min-height: 32px; margin-bottom: -8px; }
+
   .icon-btn { width: 44px; height: 44px; }
   .board-wrap { padding: 8px; }
   .players { padding: 12px; }
@@ -768,7 +791,15 @@ body.maxed .sol-table { min-height: calc(100dvh - 150px); }
    space left under the header and status line, so the status and the computer's reply stay in view without scrolling.
    game-ui.js measures that space into --fit-h (the calc is a fallback); --fit-ratio is the board's width ÷ height. */
 [data-fit-height] { --board-chrome: 240px; }
-[data-fit-height] .board-col > .board-head + *, [data-fit-height] .board-col > .board-head + * + .peg-tools { width: min(100%, max(240px, calc(var(--fit-h, 100dvh - var(--board-chrome)) * var(--fit-ratio, 1)))); }
+/* --fit-extra: height inside that element that doesn't grow with the board (an Undo row, a number pad) */
+[data-fit-height] { --fit-w: calc((var(--fit-h, 100dvh - var(--board-chrome)) - var(--fit-extra, 0px)) * var(--fit-ratio, 1)); }
+[data-fit-height] .board-col > .board-head + *, [data-fit-height] .board-col > .board-head + * + .peg-tools { width: min(100%, max(240px, calc((var(--fit-h, 100dvh - var(--board-chrome)) - var(--fit-extra, 0px)) * var(--fit-ratio, 1)))); }
+/* When there's room for a board at least 520px wide, the settings sit in a column beside it and the board
+   column is only as wide as the board, so there's no empty strip between them */
+@media (min-width: 901px) {
+  .game-layout[data-fit-height] > .board-col { flex: 1 1 520px; max-width: max(300px, var(--fit-w)); }
+  .game-layout[data-fit-height] > .panel { flex: 1 1 240px; max-width: 380px; }
+}
 @media (max-width: 900px) {
   [data-fit-height] { --board-chrome: calc(312px + env(safe-area-inset-bottom)); }
   [data-fit-height] .board-col > .board-head + *, [data-fit-height] .board-col > .board-head + * + .peg-tools { margin-inline: auto; }
@@ -1645,6 +1676,7 @@ body.maxed .dice-wrap { max-width: none; }
 .cs-promo span { color: var(--muted); font-size: 14px; }
 .cs-cap { display: flex; flex-wrap: wrap; gap: 0; min-height: 22px; padding-left: 34px; }
 .cs-cap .pz { width: 22px; height: 22px; }
+.cs-cap:empty { min-height: 0; margin-top: -10px; }   /* no captures yet: the two player rows sit together */
 /* Show hint (game-ui.js): the suggested move's squares pulse with a bright ring */
 .hinted { outline: 3px solid #3FB6A8; outline-offset: -3px; animation: hint-pulse 1s ease-in-out 3; z-index: 2; }
 svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6A8 !important; stroke-width: .2; animation: hint-pulse 1s ease-in-out 3; }
@@ -1691,6 +1723,7 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 /* Mancala fills the board column like the other games: the fit-height rule sizes it, the board being about
    3.7 times as wide as it's tall; seed counts grow with it (container units) */
 .mc-wrap { max-width: none; --fit-ratio: 3.7; }
+.game-layout:has(.mc-wrap) { --fit-ratio: 3.7; }
 .mc-board { display: grid; grid-template-columns: 1.1fr repeat(6, 1fr) 1.1fr; grid-template-rows: 1fr 1fr; gap: clamp(4px, 1.4vw, 10px); padding: clamp(8px, 2vw, 16px); border-radius: 999px / 40%;
   background: linear-gradient(180deg, #8B5E34, #6B4A2E 60%, #5A3C24); box-shadow: inset 0 3px 0 rgba(255,255,255,.12), 0 0 0 4px #3A2818, 0 18px 40px rgba(0,0,0,.45); container-type: inline-size; }
 .mc-row { display: contents; }
@@ -1802,6 +1835,8 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .gp:not(:disabled):hover { background: radial-gradient(circle closest-side, rgba(26,20,22,.25) 0 60%, transparent 65%); }
 .go-dot.bk { background: #1A1416; box-shadow: 0 0 0 2px #E8DCC8; } .go-dot.wh { background: #FFFFFF; }
 .go-wrap .dice-btns .btn-outline { background: transparent; }
+.go-wrap .dice-btns { flex-wrap: nowrap; gap: 8px; }
+.go-wrap .dice-btns .btn { min-width: 0; flex: 0 1 120px; padding: 0 12px; }
 
 /* ---------- Online play box ---------- */
 .online-box { gap: 10px; }

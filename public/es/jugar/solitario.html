@@ -213,7 +213,7 @@
   </nav>
 </header>
 
-<main class="content" id="main">
+<main class="content game-main" id="main">
   <div class="topbar">
   <a class="stats-chip" href="/dashboard" data-stats-chip aria-label="Tu racha y tu XP">
     <span class="sc sc-streak" title="Racha de días">🔥 <b>0</b></span><span class="sc sc-xp" title="XP de las lecciones">⭐ <b>0</b></span>
@@ -230,7 +230,7 @@
   <symbol id="suit-2" viewBox="0 0 100 100"><path d="M50 4L86 50L50 96L14 50Z"/></symbol>
   <symbol id="suit-3" viewBox="0 0 100 100"><path d="M50 8A19 19 0 0 1 66 39A19 19 0 1 1 55 69C56 80 60 88 67 94L33 94C40 88 44 80 45 69A19 19 0 1 1 34 39A19 19 0 0 1 50 8Z"/></symbol>
 </svg>
-<div style="display: flex; flex-direction: column; gap: 16px; margin-top: -16px">
+<div class="game-page">
   <a class="back" href="/es">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
     Todos los juegos
@@ -241,7 +241,7 @@
     <div class="head-right">
       <button type="button" class="icon-btn" data-sound-toggle aria-label="Sonido" aria-pressed="true"></button>
     </div>
-    <p id="status" class="status" role="status" aria-live="polite">Ordena cada palo del As al Rey</p>
+    <p id="status" class="status neutral" role="status" aria-live="polite">Ordena cada palo del As al Rey</p>
   </div>
 
   <div class="sol-bar">

@@ -6,7 +6,7 @@ import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
 import { challengeFor, takeSeed, challengeWin } from './challenge.js';
-import { Table, slotEl, placeSlot, suit, rank, isRed, suitIcon, stackUp, stackMin } from './cards.js';
+import { Table, slotEl, placeSlot, suit, rank, isRed, suitIcon, stackUp, stackMin, roomBelow, fitWidth } from './cards.js';
 
 const $ = (id) => document.getElementById(id);
 const SAVE = 'bgs-fc-game';
@@ -113,7 +113,8 @@ function autoPlay() {
 function measure() {
   const W = area.clientWidth;
   L.gap = Math.max(4, Math.round(W * 0.014));
-  L.cw = Math.floor(Math.min(104, (W - 7 * L.gap) / 8));
+  L.room = roomBelow(area);
+  L.cw = fitWidth(Math.floor(Math.min(116, (W - 7 * L.gap) / 8)), 30, L.room, (c) => Math.round(c * 1.4) * 4.2 + L.gap * 3);
   L.ch = Math.round(L.cw * 1.4);
   L.left = Math.floor((W - (8 * L.cw + 7 * L.gap)) / 2);
   L.colY = L.ch + L.gap * 3;
@@ -141,7 +142,7 @@ function render() {
     placeSlot(colSlots[i], colX(i), L.colY, L.cw, L.ch);
     colSlots[i].classList.toggle('drop', !col.length && isDest('col', i));
     // the corner spacing, squeezed for a long column but never so far that a card's corner is hidden
-    const step = Math.max(stackMin(L.cw), Math.min(stackUp(L.cw), col.length > 1 ? Math.floor((Math.max(L.ch * 3.2, window.innerHeight * 0.62) - L.ch) / (col.length - 1)) : 99));
+    const step = Math.max(stackMin(L.cw), Math.min(stackUp(L.cw), col.length > 1 ? Math.floor((Math.max(L.ch * 3.2, L.room - L.colY) - L.ch) / (col.length - 1)) : 99));
     col.forEach((c, k) => {
       const isSel = sel && sel.type === 'col' && sel.i === i && k >= sel.k;
       T.place(c, colX(i), L.colY + k * step, { up: true, z: 10 + k, sel: isSel, lit: k === col.length - 1 && col.length && isDest('col', i), tab: runFrom(col, k) });
