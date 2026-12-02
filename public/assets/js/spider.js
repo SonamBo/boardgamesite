@@ -1,6 +1,6 @@
 // Spider Solitaire: build runs from King down to Ace in the same suit to clear them away. Two decks, ten columns.
 import { store } from './site.js';
-import { setStatus, levelSwitch, gameInProgress } from './game-ui.js';
+import { setStatus, levelSwitch, gameInProgress, confirmNewGame } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
@@ -220,7 +220,7 @@ function resume() {
 }
 window.addEventListener('pagehide', save);
 $('undo').addEventListener('click', () => { if (!history.length || done) return; S = history.pop(); moves++; sel = null; play('card'); render(); save(); });
-$('new-game').addEventListener('click', () => { play('shuffle'); newGame(); });
+$('new-game').addEventListener('click', async () => { if (!(await confirmNewGame())) return; play('shuffle'); newGame(); });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
 let raf = 0;
 window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { measure(); render(); }); });
@@ -229,4 +229,4 @@ level = getLevel();
 measure();
 if (!resume()) newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first
-gameInProgress(() => started && !done);
+gameInProgress(() => started && !done, { note: 'It will count as played, not won.' });

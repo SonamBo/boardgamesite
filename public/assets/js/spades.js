@@ -1,6 +1,7 @@
 // Spades: you and North are partners against West and East. Bid how many tricks your team will take;
 // spades are always trumps. Make your bid to score 10 a trick, plus 1 for each extra (bags). First to 250.
-import { setStatus, levelSwitch, record, showResult } from './game-ui.js';
+import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress } from './game-ui.js';
+import { store } from './site.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { shake } from './solo.js';
@@ -10,12 +11,16 @@ import { wait } from './dice-ui.js';
 
 const $ = (id) => document.getElementById(id);
 const GOAL = 250, SPADE = 0;
-const score = record('spades');
-const getLevel = levelSwitch('spades');
+const SAVE = 'bgs-spades-game';
+// a game to 250 always has a winner, so the record has no draws
+const score = record('spades', { draws: false });
+// a new level starts a new game (after asking, if one is under way), so a game is played at one level
+const getLevel = levelSwitch('spades', () => newGame());
 const table = new TrickTable($('area'));
 const team = (s) => s % 2; // 0: you + North, 1: West + East
 
 let hands, bids, tricks, totals, bags, dealer, phase, trick, turn, broken, busy, over, myBid, history, seen;
+let acted = false;   // the player has bid or played: leaving now counts as a loss
 // Only one chain of turns may run. Every pause checks `loop` when it wakes: a new round or game bumps it,
 // so a step left over from before stops instead of playing a second set of moves.
 let loop = 0, bidTimer = 0;
@@ -49,6 +54,29 @@ function draw() {
   $('t1').textContent = totals[1] + ' (bags ' + bags[1] + ')';
   $('b0').textContent = phase === 'bid' && bids[0] == null ? '–' : teamTricks(0) + ' of ' + teamBid(0);
   $('b1').textContent = phase === 'bid' && (bids[1] == null || bids[3] == null) ? '–' : teamTricks(1) + ' of ' + teamBid(1);
+  save();
+}
+
+// ---------- Saved game: kept after every change, so a reload or a closed tab carries on where it was ----------
+function save() {
+  if (over || !hands) return store.set(SAVE, null);
+  store.set(SAVE, { v: 1, hands, bids, tricks, totals, bags, dealer, phase, trick, turn, broken, myBid, history, seen: [...seen], acted });
+}
+function resume() {
+  const g = store.get(SAVE, null);
+  const ok = g && g.v === 1 && Array.isArray(g.hands) && g.hands.length === 4 && Array.isArray(g.bids) && Array.isArray(g.trick)
+    && ['bid', 'starting', 'play', 'between'].includes(g.phase);
+  if (!ok) return false;
+  ({ hands, bids, tricks, totals, bags, dealer, phase, trick, turn, broken, myBid, history } = g);
+  seen = new Set(g.seen || []); acted = !!g.acted; over = false; busy = false;
+  loop++; clearTimeout(bidTimer);
+  $('result').hidden = true;
+  setStatus('Your game is where you left it', 'neutral');
+  if (phase === 'bid') { draw(); nextBid(); return true; }
+  if (phase === 'starting') phase = 'play';
+  draw();
+  if (phase === 'play') { if (trick.length === 4) endTrick(); else nextPlay(); }
+  return true;
 }
 
 // count likely tricks: high cards in side suits, and spades
@@ -135,6 +163,7 @@ function aiPlay(seat) {
 }
 
 async function playCard(seat, c) {
+  if (seat === 0) acted = true;
   hands[seat] = hands[seat].filter((x) => x !== c);
   trick.push({ seat, card: c });
   seen.add(c);
@@ -144,6 +173,9 @@ async function playCard(seat, c) {
   if (trick.length < 4) { turn = (turn + 1) % 4; return nextPlay(); }
   busy = true;
   if (!(await pause(900))) return;
+  endTrick();
+}
+function endTrick() {
   const w = trickWinner(trick, SPADE);
   tricks[w]++;
   trick = []; turn = w; busy = false;
@@ -173,6 +205,7 @@ function endRound() {
 function finish() {
   over = true; phase = 'over';
   draw();
+  store.set(SAVE, null);
   const won = totals[0] > totals[1];
   score.add(won ? 'win' : 'lose');
   showResult(won ? 'win' : 'lose', won ? 'Your team won!' : 'West and East won', 'You and North ' + totals[0] + ', West and East ' + totals[1] + '.');
@@ -181,7 +214,7 @@ function finish() {
 }
 
 function newGame() {
-  totals = [0, 0]; bags = [0, 0]; dealer = 3; over = false; busy = false; history = [];
+  totals = [0, 0]; bags = [0, 0]; dealer = 3; over = false; busy = false; history = []; acted = false;
   $('result').hidden = true;
   track('game_start', { game: 'spades' });
   newRound();
@@ -198,14 +231,18 @@ $('bid-down').addEventListener('click', () => { myBid = Math.max(1, myBid - 1); 
 $('bid-up').addEventListener('click', () => { myBid = Math.min(13, myBid + 1); draw(); });
 $('bid-btn').addEventListener('click', () => {
   if (phase !== 'bid' || turn !== 0) return;
-  bids[0] = myBid; play('place');
+  bids[0] = myBid; acted = true; play('place');
   clearTimeout(bidTimer);   // the computer's next bid may still be queued: this one takes over
   turn = 1; draw(); bidTimer = setTimeout(nextBid, 300);
 });
 $('next-round').addEventListener('click', () => { if (phase === 'between') newRound(); });
-$('new-game').addEventListener('click', newGame);   // safe at any time: newRound() stops any turn still pending
+// safe at any time: newRound() stops any turn still pending
+$('new-game').addEventListener('click', async () => { if (await confirmNewGame()) newGame(); });
 $('again').addEventListener('click', newGame);
+window.addEventListener('pagehide', save);
 let raf = 0;
 window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { table.measure(); draw(); }); });
-newGame();
+if (!resume()) newGame();
+// leaving a game you've played in counts as a loss, so the record can't be kept clean by starting again
+gameInProgress(() => acted && !over, { note: 'It will count as a loss.', onAbandon: () => { score.add('lose'); acted = false; } });
 void rank;

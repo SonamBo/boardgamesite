@@ -1,7 +1,7 @@
 // FreeCell: every card face up. Move cards between eight columns using four free cells,
 // and build each suit up from Ace to King on the foundations. Deals are numbered like the classic game.
 import { store } from './site.js';
-import { setStatus } from './game-ui.js';
+import { setStatus, confirmNewGame, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
@@ -263,7 +263,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 $('undo').addEventListener('click', () => { if (!history.length || done) return; S = history.pop(); moves++; sel = null; play('card'); T.hideAll(); render(); save(); });
-$('new-game').addEventListener('click', () => { play('shuffle'); newGame(); });
+$('new-game').addEventListener('click', async () => { if (!(await confirmNewGame())) return; play('shuffle'); newGame(); });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
 // Pick a numbered deal: a small form under the button (no browser pop-up).
 const dealForm = document.createElement('form');
@@ -280,11 +280,12 @@ $('pick-deal').addEventListener('click', () => {
   if (!dealForm.hidden) { const i = dealForm.querySelector('input'); i.value = String(dealNo); i.select(); i.focus(); }
 });
 dealForm.querySelector('[data-cancel]').addEventListener('click', closeDeal);
-dealForm.addEventListener('submit', (e) => {
+dealForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const n = Math.floor(Number(dealForm.querySelector('input').value));
   if (!(n >= 1 && n <= 32000)) return;
   closeDeal();
+  if (!(await confirmNewGame())) return;
   play('shuffle');
   newGame(n);
 });
@@ -292,3 +293,5 @@ let raf = 0;
 window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { measure(); render(); }); });
 measure();
 if (CH || !resume()) newGame();
+// a game under way asks before a new one replaces it; it already counts as played
+gameInProgress(() => started && !done, { note: 'It will count as played, not won.' });

@@ -1,7 +1,7 @@
 // Shared engine for the "build on the waste pile" solitaires: TriPeaks, Golf and Pyramid.
 // Each game describes its layout; this file handles the table, the deck, undo, saving and the end.
 import { store } from './site.js';
-import { setStatus, MASCOT } from './game-ui.js';
+import { setStatus, MASCOT, confirmNewGame, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
@@ -116,11 +116,13 @@ export function cardGame(cfg) {
     else if (g.started && !g.done && !timer.running) timer.start(timer.elapsed());
   });
   $('undo').addEventListener('click', () => { if (!g.history.length || g.done) return; g.S = g.history.pop(); g.sel = null; play('card'); g.render(); g.save(); });
-  $('new-game').addEventListener('click', () => { play('shuffle'); g.newGame(); });
+  $('new-game').addEventListener('click', async () => { if (!(await confirmNewGame())) return; play('shuffle'); g.newGame(); });
   $('again').addEventListener('click', () => { play('shuffle'); g.newGame(); });
   let raf = 0;
   window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { measure(); g.render(); }); });
   measure();
   if (!resume()) g.newGame();
+  // a game under way asks before a new one replaces it; it already counts as played
+  gameInProgress(() => g.started && !g.done, { note: 'It will count as played, not won.' });
   return g;
 }

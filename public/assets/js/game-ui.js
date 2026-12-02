@@ -161,7 +161,8 @@ export const modeName = (friend, level, extra = '') => (friend ? '2 players' : '
 // A question in a card over the board (the style of the Resume card). Resolves true for the first button.
 function askCard({ title, text, detail = '', yes, no, focusNo = false, closeOn = null }) {
   return new Promise((done) => {
-    const col = document.querySelector('[data-max-root] .board-col');
+    // over the board (Solitaire has no board column: over its whole table)
+    const col = document.querySelector('[data-max-root] .board-col') || document.querySelector('[data-max-root]');
     if (!col) return done(true);
     if (getComputedStyle(col).position === 'static') col.style.position = 'relative';
     const card = document.createElement('div');
@@ -177,6 +178,8 @@ function askCard({ title, text, detail = '', yes, no, focusNo = false, closeOn =
     card.querySelector('[data-r="0"]').textContent = no;
     col.appendChild(card);
     card.querySelector(focusNo ? '[data-r="0"]' : '[data-r="1"]').focus({ preventScroll: true });
+    // the question must be on screen even when the page is scrolled away from the board (a setting under it)
+    card.firstElementChild.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     const close = (ok) => { card.remove(); document.removeEventListener('click', other, true); document.removeEventListener('keydown', esc); done(ok); };
     card.addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) close(b.dataset.r === '1'); });
     const esc = (e) => { if (e.key === 'Escape') close(false); };
@@ -197,13 +200,18 @@ export function askResume(what) {
 // ---------- Changing a setting mid-game ----------
 // A game tells game-ui whether it's under way (a move made, not finished); a setting that would start a new
 // game then asks first. Cancel keeps the game and the setting as they were.
-let inProgress = () => false;
-export function gameInProgress(fn) { inProgress = fn; }
-export function confirmNewGame() {
+// Card games also pass { note, onAbandon }: the note says how a game left unfinished counts in the record
+// ("It will count as a loss."), and onAbandon() records it once the player says yes. So the record can't be
+// improved by starting again from a losing position.
+let inProgress = () => false, abandon = { note: '', onAbandon: null };
+export function gameInProgress(fn, { note = '', onAbandon = null } = {}) { inProgress = fn; abandon = { note, onAbandon }; }
+export async function confirmNewGame() {
   let busy = false;
   try { busy = !resuming && !!inProgress(); } catch (e) { busy = false; }
-  if (!busy) return Promise.resolve(true);
-  return askCard({ title: 'Start a new game?', text: 'Your current game will be lost.', yes: 'New game', no: 'Cancel', focusNo: true });
+  if (!busy) return true;
+  const ok = await askCard({ title: 'Start a new game?', text: 'Your current game will be lost.' + (abandon.note ? ' ' + abandon.note : ''), yes: 'New game', no: 'Cancel', focusNo: true });
+  if (ok && abandon.onAbandon) abandon.onAbandon();
+  return ok;
 }
 
 // ---------- Tap to confirm (boards with small points: Hex, Dots and Boxes, Five in a Row) ----------
@@ -580,3 +588,28 @@ function setupFitHeight() {
   window.addEventListener('load', fit);
 }
 setupFitHeight();
+
+// ---------- The end-of-game panel comes into view ----------
+// Every game shows #result (Solitaire inside #sol-result) at the end. When it appears it is scrolled into view
+// (it can sit under the board, out of sight) and Play again takes the focus, so keyboard and screen-reader
+// players land on it without hunting for it.
+function watchResult() {
+  const result = $('result');
+  if (!result) return;
+  const shown = () => !result.hidden && !result.closest('[hidden]');
+  let was = shown();
+  const check = () => {
+    const now = shown();
+    if (now && !was) {
+      requestAnimationFrame(() => {
+        result.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        const again = $('again');
+        if (again && !again.hidden && !again.closest('[hidden]')) again.focus({ preventScroll: true });
+      });
+    }
+    was = now;
+  };
+  const mo = new MutationObserver(check);
+  for (let el = result; el && el !== document.body; el = el.parentElement) mo.observe(el, { attributes: true, attributeFilter: ['hidden'] });
+}
+watchResult();

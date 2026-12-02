@@ -1696,7 +1696,8 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .cs-moves li { padding: 2px 0; break-inside: avoid; } .cs-moves span { color: var(--muted); display: inline-block; min-width: 28px; }
 /* Resume your game? (game-ui.js askResume): a card over the board */
 .resume-card { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(2px); border-radius: 12px; }
-.resume-card .card { max-width: 340px; width: 100%; padding: 22px; display: flex; flex-direction: column; gap: 10px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.resume-card { align-items: start; }
+.resume-card .card { position: sticky; top: max(16px, calc(50vh - 130px)); bottom: 16px; margin-block: 8px; max-width: 340px; width: 100%; padding: 22px; display: flex; flex-direction: column; gap: 10px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
 .resume-card .big { font: 600 24px/1.2 var(--display); margin: 0; }
 .resume-card .text-2 { margin: 0; }
 .resume-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }

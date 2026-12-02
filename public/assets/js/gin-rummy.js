@@ -1,6 +1,7 @@
 // Gin Rummy: draw, discard, and form melds (sets and runs). Knock when your deadwood is 10 or less,
 // or go gin with none. You against the computer; first to 100 points wins.
-import { setStatus, levelSwitch, record, showResult } from './game-ui.js';
+import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress } from './game-ui.js';
+import { store } from './site.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { shake } from './solo.js';
@@ -10,8 +11,11 @@ import { wait } from './dice-ui.js';
 
 const $ = (id) => document.getElementById(id);
 const GOAL = 100;
-const score = record('gin');
-const getLevel = levelSwitch('gin');
+const SAVE = 'bgs-gin-game';
+// a game to 100 always has a winner, so the record has no draws
+const score = record('gin', { draws: false });
+// a new level starts a new game (after asking, if one is under way), so a game is played at one level
+const getLevel = levelSwitch('gin', () => newGame());
 const area = $('area');
 const T = new Table(area);
 const stockSlot = slotEl(area, 'click stock', '', 'Draw from the deck');
@@ -19,6 +23,11 @@ const discSlot = slotEl(area, '');
 const labels = [0, 1].map(() => { const d = document.createElement('p'); d.className = 'table-note seat'; area.appendChild(d); return d; });
 
 let hands, stock, discard, turn, phase, sel, took, totals, over, busy, reveal, L = {};
+let starter = 0;     // who plays first this hand: the loser of the last hand (the same player again after a drawn hand)
+let acted = false;   // the player has drawn or discarded: leaving now counts as a loss
+// Only one chain of computer moves may run: a new game bumps `loop`, and a pause left over from before stops.
+let loop = 0;
+const pause = async (ms) => { const id = loop; await wait(ms); return id === loop; };
 // phase: 'draw' (pick a card up), 'discard' (throw one), 'end'
 
 function measure() {
@@ -82,6 +91,29 @@ function render() {
   $('row-you').classList.toggle('turn-you', turn === 0 && phase !== 'end');
   $('row-cpu').classList.toggle('turn-cpu', turn === 1 && phase !== 'end');
   $('next-hand').hidden = phase !== 'end' || over;
+  save();
+}
+
+// ---------- Saved game: kept after every change, so a reload or a closed tab carries on where it was ----------
+function save() {
+  if (over || !hands) return store.set(SAVE, null);
+  store.set(SAVE, { v: 1, hands, stock, discard, turn, phase, took, totals, reveal, starter, acted, note: $('hand-note').hidden ? '' : $('hand-note').textContent });
+}
+function resume() {
+  const g = store.get(SAVE, null);
+  const ok = g && g.v === 1 && Array.isArray(g.hands) && g.hands.length === 2 && Array.isArray(g.stock) && Array.isArray(g.discard)
+    && Array.isArray(g.totals) && ['draw', 'discard', 'end'].includes(g.phase);
+  if (!ok) return false;
+  ({ hands, stock, discard, turn, phase, took, totals, reveal } = g);
+  starter = g.starter | 0; acted = !!g.acted; sel = null; over = false; busy = false;
+  loop++;
+  $('result').hidden = true;
+  $('hand-note').textContent = g.note || ''; $('hand-note').hidden = !g.note;
+  render();
+  setStatus('Your game is where you left it', 'neutral');
+  if (turn === 1 && phase === 'draw') cpuTurn();
+  else if (turn === 1 && phase === 'discard') cpuDiscard();
+  return true;
 }
 
 function deal() {
@@ -89,7 +121,7 @@ function deal() {
   hands = [d.slice(0, 10), d.slice(10, 20)];
   discard = [d[20]];
   stock = d.slice(21);
-  turn = totals.reduce((a, b) => a + b, 0) % 2 === 0 ? 0 : 1; // simple alternation
+  turn = starter;
   phase = 'draw'; sel = null; took = null; reveal = false; busy = false;
   T.hideAll();
   render();
@@ -97,6 +129,7 @@ function deal() {
 }
 
 function draw(from) {
+  if (turn === 0) acted = true;
   if (from === 'stock') { if (stock.length <= 2) return endDraw(); hands[turn].push(stock.pop()); took = null; play('flip'); }
   else { const c = discard.pop(); hands[turn].push(c); took = c; play('card'); }
   phase = 'discard';
@@ -115,7 +148,7 @@ function doDiscard(c, knock) {
 
 async function cpuTurn() {
   busy = true; render();
-  await wait(700);
+  if (!(await pause(700))) return;
   const lvl = getLevel();
   const h = hands[1], top = discard[discard.length - 1];
   const now = G.best(h).score;
@@ -125,7 +158,12 @@ async function cpuTurn() {
   if (phase !== 'discard') return; // the hand ended in a draw
   setStatus('The computer ' + (takeTop ? 'took the ' + short(top) : 'drew from the deck'), 'cpu');
   render();
-  await wait(700);
+  cpuDiscard();
+}
+async function cpuDiscard() {
+  busy = true;
+  if (!(await pause(700))) return;
+  const lvl = getLevel();
   const pick = lvl === 'easy' && Math.random() < 0.3 ? { card: hands[1].filter((c) => c !== took)[Math.floor(Math.random() * 10)], score: 99 } : G.bestDiscard(hands[1], took);
   const after = G.best(hands[1].filter((c) => c !== pick.card)).score;
   const knock = after === 0 || (after <= 10 && (lvl !== 'hard' || after <= 6 || stock.length < 14));
@@ -151,6 +189,7 @@ function showdown(k) {
   else if (kb.score < dDead) { winner = k; pts = dDead - kb.score; text = (k === 0 ? 'You knocked and score ' : 'The computer knocked and scores ') + pts; }
   else { winner = d; pts = kb.score - dDead + 25; text = 'Undercut! ' + (d === 0 ? 'You score ' : 'The computer scores ') + pts; }
   totals[winner] += pts;
+  starter = 1 - winner;   // the loser of the hand plays first in the next
   play(winner === 0 ? 'found' : 'lose');
   render();
   setStatus(text, winner === 0 ? '' : 'cpu');
@@ -161,6 +200,7 @@ function showRound(text, sub) { $('hand-note').textContent = text + '. ' + sub; 
 
 function finish() {
   over = true;
+  store.set(SAVE, null);
   const won = totals[0] > totals[1];
   score.add(won ? 'win' : 'lose');
   render();
@@ -170,7 +210,8 @@ function finish() {
 }
 
 function newGame() {
-  totals = [0, 0]; over = false;
+  loop++;
+  totals = [0, 0]; over = false; starter = 0; acted = false; busy = false;
   $('result').hidden = true; $('hand-note').hidden = true;
   track('game_start', { game: 'gin-rummy' });
   deal();
@@ -195,9 +236,13 @@ area.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' 
 $('discard-btn').addEventListener('click', () => { if (sel != null && turn === 0 && phase === 'discard') doDiscard(sel, false); });
 $('knock-btn').addEventListener('click', () => { if (sel != null && turn === 0 && phase === 'discard' && G.best(hands[0].filter((x) => x !== sel)).score <= 10) doDiscard(sel, true); });
 $('next-hand').addEventListener('click', () => { $('hand-note').hidden = true; deal(); });
-$('new-game').addEventListener('click', () => { if (!busy) newGame(); });
+// works at any time: newGame() stops a computer turn still under way
+$('new-game').addEventListener('click', async () => { if (await confirmNewGame()) newGame(); });
+window.addEventListener('pagehide', save);
 $('again').addEventListener('click', newGame);
 let raf = 0;
 window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { measure(); render(); }); });
 measure();
-newGame();
+if (!resume()) newGame();
+// leaving a game you've played in counts as a loss, so the record can't be kept clean by starting again
+gameInProgress(() => acted && !over, { note: 'It will count as a loss.', onAbandon: () => { score.add('lose'); acted = false; } });

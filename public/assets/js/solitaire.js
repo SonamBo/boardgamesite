@@ -3,7 +3,7 @@ import * as S from './solitaire-engine.js';
 import { faceHTML, faceClass, stackUp, stackDown, roomBelow, fitWidth } from './cards.js';
 import { store } from './site.js';
 import { onProgressLoaded } from './store.js';
-import { setStatus } from './game-ui.js';
+import { setStatus, confirmNewGame, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { rng } from './solo.js';
@@ -324,16 +324,16 @@ function paintDraw() {
 
 paintDraw();
 document.querySelectorAll('[data-draw]').forEach((b) => {
-  b.addEventListener('click', () => {
+  b.addEventListener('click', async () => {
     const n = Number(b.dataset.draw);
-    if (n === drawMode) return;
+    if (n === drawMode || !(await confirmNewGame())) return;
     drawMode = n;
     store.set('bgs-sol-draw', n);
     paintDraw();
     newGame();
   });
 });
-$('new-game').addEventListener('click', newGame);
+$('new-game').addEventListener('click', async () => { if (await confirmNewGame()) newGame(); });
 $('again').addEventListener('click', newGame);
 $('undo').addEventListener('click', () => {
   if (!history.length || won || finishing) return;
@@ -354,3 +354,5 @@ window.addEventListener('resize', () => {
 measure();
 paintRecord();
 if (CH || !resume()) newGame();
+// a game under way asks before a new one replaces it; it already counts as played
+gameInProgress(() => started && !won, { note: 'It will count as played, not won.' });

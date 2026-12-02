@@ -1,6 +1,7 @@
 // Hearts: avoid taking hearts (1 point each) and the Queen of spades (13). Or take them all to shoot the moon.
 // You against three computer players; the game ends when someone reaches 100, and the lowest score wins.
-import { setStatus, levelSwitch, record, showResult } from './game-ui.js';
+import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress } from './game-ui.js';
+import { store } from './site.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { shake } from './solo.js';
@@ -12,12 +13,15 @@ const $ = (id) => document.getElementById(id);
 const QS = 11; // queen of spades: suit 0, rank 12 → id 11
 const TWO_C = 3 * 13 + 1;
 const GOAL = 100;
+const SAVE = 'bgs-hearts-game';
 const score = record('hearts');
-const getLevel = levelSwitch('hearts');
+// a new level starts a new game (after asking, if one is under way), so a game is played at one level
+const getLevel = levelSwitch('hearts', () => newGame());
 const table = new TrickTable($('area'));
 const PASS_DIR = ['left', 'right', 'across', 'none'];
 
 let hands, totals, roundPts, round, phase, trick, leader, turn, broken, picked, seen, busy, over, firstTrick, history;
+let acted = false;   // the player has passed or played: leaving now counts as a loss
 // Only one chain of turns may run. Every pause checks `loop` when it wakes: a new round or game bumps it,
 // so a step left over from before stops instead of playing a second set of moves.
 let loop = 0;
@@ -52,6 +56,29 @@ function draw() {
   const body = $('score-body');
   body.innerHTML = history.map((r, i) => '<tr><td>' + (i + 1) + '</td>' + r.map((v) => '<td>' + v + '</td>').join('') + '</tr>').join('');
   $('score-foot').innerHTML = '<td>Total</td>' + totals.map((v) => '<td>' + v + '</td>').join('');
+  save();
+}
+
+// ---------- Saved game: kept after every change, so a reload or a closed tab carries on where it was ----------
+function save() {
+  if (over || !hands) return store.set(SAVE, null);
+  store.set(SAVE, { v: 1, hands, totals, roundPts, round, phase, trick, leader, turn, broken, picked: [...picked], seen: [...seen], firstTrick, history, acted });
+}
+function resume() {
+  const g = store.get(SAVE, null);
+  const ok = g && g.v === 1 && Array.isArray(g.hands) && g.hands.length === 4 && Array.isArray(g.totals) && Array.isArray(g.trick)
+    && ['pass', 'passed', 'play', 'between'].includes(g.phase);
+  if (!ok) return false;
+  ({ hands, totals, roundPts, round, phase, trick, leader, turn, broken, firstTrick, history } = g);
+  picked = new Set(g.picked || []); seen = new Set(g.seen || []); acted = !!g.acted; over = false; busy = false;
+  loop++;
+  $('result').hidden = true;
+  $('next-round').hidden = phase !== 'between';
+  setStatus('Your game is where you left it', 'neutral');
+  if (phase === 'passed') { picked = new Set(); startPlay(); return true; }
+  draw();
+  if (phase === 'play') { if (trick.length === 4) endTrick(); else next(); }
+  return true;
 }
 
 function newRound() {
@@ -84,7 +111,7 @@ function doPass() {
   const got = gives[(4 - off) % 4];
   picked = new Set(got);
   play('shuffle');
-  phase = 'passed';
+  phase = 'passed'; acted = true;
   setStatus('You received ' + got.map(short).join(', '), 'neutral');
   draw();
   pause(1600).then((still) => { if (still) { picked = new Set(); startPlay(); } });
@@ -139,6 +166,7 @@ function aiPlay(seat) {
 }
 
 async function playCard(seat, c) {
+  if (seat === 0) acted = true;
   hands[seat] = hands[seat].filter((x) => x !== c);
   trick.push({ seat, card: c });
   seen.add(c);
@@ -148,6 +176,9 @@ async function playCard(seat, c) {
   if (trick.length < 4) { turn = (turn + 1) % 4; return next(); }
   busy = true;
   if (!(await pause(900))) return;
+  endTrick();
+}
+function endTrick() {
   const w = trickWinner(trick);
   const p = trick.reduce((a, x) => a + pts(x.card), 0);
   roundPts[w] += p;
@@ -176,17 +207,20 @@ function endRound() {
 function finish() {
   over = true;
   const low = Math.min(...totals);
-  const won = totals[0] === low;
-  score.add(won ? 'win' : 'lose');
+  // sharing the lowest score is a draw, not a win
+  const tied = totals[0] === low && totals.filter((t) => t === low).length > 1;
+  const won = totals[0] === low && !tied;
+  score.add(won ? 'win' : tied ? 'draw' : 'lose');
+  save();
   const order = [0, 1, 2, 3].sort((a, b) => totals[a] - totals[b]);
-  showResult(won ? 'win' : 'lose', won ? 'You won!' : SEAT_NAMES[order[0]] + ' won', 'Final scores: ' + order.map((s) => SEAT_NAMES[s] + ' ' + totals[s]).join(', ') + '.');
-  setStatus(won ? 'You won with ' + totals[0] + '!' : 'Game over', won ? '' : 'cpu');
-  play(won ? 'win' : 'lose', 0.1);
-  track('game_end', { game: 'hearts', result: won ? 'win' : 'lose' });
+  showResult(won ? 'win' : tied ? 'draw' : 'lose', won ? 'You won!' : tied ? 'A shared win' : SEAT_NAMES[order[0]] + ' won', 'Final scores: ' + order.map((s) => SEAT_NAMES[s] + ' ' + totals[s]).join(', ') + '.');
+  setStatus(won ? 'You won with ' + totals[0] + '!' : tied ? 'You share the lowest score' : 'Game over', won || tied ? '' : 'cpu');
+  play(won ? 'win' : tied ? 'found' : 'lose', 0.1);
+  track('game_end', { game: 'hearts', result: won ? 'win' : tied ? 'draw' : 'lose' });
 }
 
 function newGame() {
-  totals = [0, 0, 0, 0]; round = 1; over = false; busy = false; history = [];
+  totals = [0, 0, 0, 0]; round = 1; over = false; busy = false; history = []; acted = false;
   $('result').hidden = true; $('next-round').hidden = true;
   track('game_start', { game: 'hearts' });
   newRound();
@@ -210,8 +244,12 @@ $('area').addEventListener('click', (e) => {
 $('area').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pc')) { e.preventDefault(); e.target.click(); } });
 $('pass-btn').addEventListener('click', () => { if (picked.size === 3 && phase === 'pass') doPass(); });
 $('next-round').addEventListener('click', () => { $('next-round').hidden = true; newRound(); });
-$('new-game').addEventListener('click', newGame);   // safe at any time: newRound() stops any turn still pending
+// safe at any time: newRound() stops any turn still pending
+$('new-game').addEventListener('click', async () => { if (await confirmNewGame()) newGame(); });
 $('again').addEventListener('click', newGame);
+window.addEventListener('pagehide', save);
 let raf = 0;
 window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { table.measure(); draw(); }); });
-newGame();
+if (!resume()) newGame();
+// leaving a game you've played in counts as a loss, so the record can't be kept clean by starting again
+gameInProgress(() => acted && !over, { note: 'It will count as a loss.', onAbandon: () => { score.add('lose'); acted = false; } });
