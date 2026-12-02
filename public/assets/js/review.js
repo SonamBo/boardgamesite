@@ -2,7 +2,6 @@
 // better move, and a chance to find that move yourself. Opened from a game's result box.
 //   offerReview(() => ({ game, board, plies, me }))   adds a "Review game" button to the result box
 import { analyseGame, summarise, CLASSES } from './analysis.js';
-import { makeBoard } from './learn-boards.js';
 import * as C from './chess-engine.js';
 import { track } from './firebase.js';
 import { logActivity } from './learn-progress.js';
@@ -86,6 +85,9 @@ async function openReview(g) {
   box.querySelector('.jtest-x').focus();
 
   const $ = (s) => box.querySelector(s);
+  // the board code (shared with the lessons, with every game's rules) loads only when a review opens,
+  // so it doesn't slow down opening a game
+  const { makeBoard } = await import('./learn-boards.js');
   const board = makeBoard(g.board, $('.rv-board'));
   const last = g.plies[g.plies.length - 1];
   board.set(g.final || last.position);

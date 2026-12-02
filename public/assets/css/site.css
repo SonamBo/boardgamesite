@@ -651,6 +651,10 @@ button.slot:focus-visible { outline: 3px solid var(--brand); outline-offset: 8px
 
 /* ---------- Sound button ---------- */
 .head-right { display: flex; align-items: center; gap: 12px; }
+/* room for Full screen and Sound before the scripts add Full screen, so the title row doesn't shift */
+.board-head .head-right { min-width: 100px; justify-content: flex-end; }
+/* a card table keeps a sensible shape while its script loads, instead of a thin strip that then jumps open */
+.card-area:empty, .sol-area:empty { min-height: min(52vh, 420px); }
 .icon-btn {
   width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
   border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--text); cursor: pointer;
@@ -783,6 +787,7 @@ body.maxed .sol-table { min-height: calc(100dvh - 150px); }
   .board-head { column-gap: 8px; }
   .board-head h1 { font-size: 30px; }
   .head-right { gap: 8px; }
+  .board-head .head-right { min-width: 96px; }
   .board-head > .status { font-size: 15px; }
   /* Compact game header on phones: smaller title so title and buttons share one row */
   .board-head h1 { font-size: 26px; }

@@ -1,6 +1,6 @@
 // Offline helper. Always tries the network first, so visitors get the latest version;
 // falls back to the last copy it saw when there is no connection.
-const CACHE = 'bgs-v5';
+const CACHE = 'bgs-v6';
 const CORE = [
   '/',
   '/play/solitaire',
@@ -26,11 +26,12 @@ const CORE = [
   '/assets/js/reversi.js',
   '/assets/js/solitaire-engine.js',
   '/assets/js/solitaire.js',
-  '/assets/img/logo.webp',
-  '/assets/img/hero-fox.webp',
-  '/assets/img/fox-hello.webp',
-  '/assets/img/fox-away.webp',
-  '/assets/img/fox-wink.webp'
+  '/assets/img/logo-128.webp',
+  '/assets/img/fox-wave-sm.webp',
+  '/assets/img/fox-trophy-sm.webp',
+  '/assets/img/fox-shrug-sm.webp',
+  '/assets/img/fox-three-sm.webp',
+  '/assets/img/fox-away.webp'   // the offline page
 ];
 
 self.addEventListener('install', (event) => {

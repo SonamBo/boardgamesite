@@ -5,9 +5,10 @@ import { onProgressLoaded } from './store.js';
 const $ = (id) => document.getElementById(id);
 
 export const MASCOT = {
-  win: '/assets/img/fox-trophy.webp',
-  lose: '/assets/img/fox-shrug.webp',
-  draw: '/assets/img/fox-three.webp'
+  // shown at 150px: the 360px copies are sharp enough and half the size
+  win: '/assets/img/fox-trophy-sm.webp',
+  lose: '/assets/img/fox-shrug-sm.webp',
+  draw: '/assets/img/fox-three-sm.webp'
 };
 
 export function setStatus(text, kind) {

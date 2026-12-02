@@ -42,6 +42,15 @@
 <link rel="preload" href="/assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
+<link rel="modulepreload" href="/assets/js/firebase.js">
+<link rel="modulepreload" href="/assets/js/firebase-config.js">
+<link rel="modulepreload" href="/assets/js/store.js">
+<link rel="modulepreload" href="/assets/js/daily.js">
+<link rel="modulepreload" href="/assets/js/learn-progress.js">
+<link rel="modulepreload" href="/assets/js/accounts.js">
+<link rel="modulepreload" href="/assets/js/games-data.js">
+<link rel="modulepreload" href="/assets/js/rating.js">
+<link rel="modulepreload" href="/assets/js/welcome.js">
 
 <script type="module" src="/assets/js/home.js"></script>
 <script type="application/ld+json">
@@ -402,7 +411,7 @@
 <div class="layout">
 <header class="sidebar">
   <a class="brand" href="/">
-    <img src="/assets/img/logo.webp" alt="BoardGameSite" width="256" height="256">
+    <img src="/assets/img/logo-128.webp" alt="BoardGameSite" width="128" height="128">
     <span>BoardGameSite</span>
   </a>
   <a class="stats-chip on-phone" href="/dashboard" data-stats-chip aria-label="Your streak and XP">
@@ -464,7 +473,7 @@
 <div class="container">
 <section class="wb" id="welcome-back" hidden aria-labelledby="wb-h">
   <div class="wb-head">
-    <img class="wb-fox" src="/assets/img/fox-wave.webp" alt="Fox mascot waving hello" width="280" height="280">
+    <img class="wb-fox" src="/assets/img/fox-wave-sm.webp" alt="Fox mascot waving hello" width="280" height="280">
     <div class="wb-hi"><h2 id="wb-h">Welcome back</h2><p class="wb-streak text-2"></p>
       <div class="wb-goal" hidden><span class="wb-goal-bar" aria-hidden="true"><span></span></span><select class="wb-goal-pick" aria-label="Daily goal"></select><small class="muted"></small></div></div>
   </div>
@@ -486,7 +495,7 @@
     </div>
   </div>
   <div class="hero-art">
-    <img src="/assets/img/hero-fox.webp" alt="Our fox mascot in a maroon hoodie, kneeling beside a walnut chess board with a king, a knight, gold dice, game discs and a fan of cards" width="1200" height="896" fetchpriority="high">
+    <img src="/assets/img/hero-fox.webp" alt="Our fox mascot in a maroon hoodie, kneeling beside a walnut chess board with a king, a knight, gold dice, game discs and a fan of cards" width="1200" height="896" fetchpriority="high" loading="lazy">
   </div>
 </section>
 
@@ -710,7 +719,7 @@
   </div>
 </div>
   <article class="soon-card soon-wide">
-    <span class="bubble"><img src="/assets/img/fox-kneel.webp" alt="Fox mascot" width="280" height="280"></span>
+    <span class="bubble"><img src="/assets/img/fox-kneel-sm.webp" alt="Fox mascot" width="280" height="280" loading="lazy"></span>
     <div>
       <h3>More games on the way</h3>
       <p>50 free games, with more on the way. New games show up here first.</p>
@@ -721,7 +730,7 @@
 
 <section class="duo">
   <div id="daily" class="feature card">
-    <img src="/assets/img/fox-flame.webp" alt="Daily challenge flame" width="96" height="96">
+    <img src="/assets/img/fox-flame-sm.webp" alt="Daily challenge flame" width="96" height="96" loading="lazy">
     <div class="feature-body">
       <p class="eyebrow gold">Daily</p>
       <h2>Daily challenge</h2>
@@ -781,7 +790,7 @@
 
 <footer class="footer">
   <div class="footer-brand">
-    <img src="/assets/img/logo.webp" alt="BoardGameSite" width="256" height="256">
+    <img src="/assets/img/logo-128.webp" alt="BoardGameSite" width="128" height="128">
     <div><b>BoardGameSite</b><span>© <span data-year>2026</span> Pixel Art Games</span></div>
   </div>
   <nav class="footer-links" aria-label="Footer">

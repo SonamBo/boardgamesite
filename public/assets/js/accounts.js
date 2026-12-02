@@ -131,7 +131,7 @@ function askAboutReminders() {
   card.className = 'optin-ask card';
   card.setAttribute('role', 'dialog');
   card.setAttribute('aria-labelledby', 'optin-ask-title');
-  card.innerHTML = '<img src="/assets/img/fox-flame.webp" alt="" width="64" height="64">' +
+  card.innerHTML = '<img src="/assets/img/fox-flame-sm.webp" alt="" width="64" height="64">' +
     '<div><p id="optin-ask-title"><b>Want a nudge before your streak ends?</b></p>' +
     '<p class="text-2">We’ll email you when a streak is about to break or your next lesson is waiting. A few emails a week at most, and you can stop any time.</p>' +
     '<div class="optin-ask-btns"><button type="button" class="btn btn-gold" data-yes>Yes, remind me</button><button type="button" class="btn btn-outline" data-no>No thanks</button></div></div>';

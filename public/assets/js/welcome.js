@@ -76,7 +76,7 @@ export function welcome() {
     box.innerHTML = '<div class="onb-inner">' +
       '<div class="onb-top"><div class="onb-dots" aria-label="Step ' + step + ' of ' + of + '">' + Array.from({ length: of }, (_, k) => '<i class="' + (k < step ? 'on' : '') + '"></i>').join('') + '</div>' +
       '<button type="button" class="link-btn onb-skip">' + (back ? 'Back' : 'Skip') + '</button></div>' +
-      '<div class="onb-hello"><img src="/assets/img/' + img + '.webp" alt="" width="160" height="160"><div class="onb-bubble"><p class="onb-title">' + title + '</p><p class="onb-sub">' + sub + '</p></div></div>' +
+      '<div class="onb-hello"><img src="/assets/img/' + img + '-sm.webp" alt="" width="160" height="160"><div class="onb-bubble"><p class="onb-title">' + title + '</p><p class="onb-sub">' + sub + '</p></div></div>' +
       '<div class="onb-body">' + body + '</div></div>';
     box.querySelector('.onb-skip').addEventListener('click', () => (back ? back() : done('skip')));
     const first = box.querySelector('.onb-opt');
@@ -86,8 +86,8 @@ export function welcome() {
   function stepIntent() {
     frame(1, 4, null, 'fox-wave', 'Hi! Welcome to BoardGameSite.', 'What would you like to do today?',
       '<div class="onb-opts onb-intent">' +
-        '<button type="button" class="onb-opt card" data-v="play"><img src="/assets/img/fox-three.webp" alt="" width="120" height="120"><span><b>Play a game now</b><small>' + ALL.length + ' free games: cards, strategy, puzzles and words. No sign-up.</small></span></button>' +
-        '<button type="button" class="onb-opt card" data-v="learn"><img src="/assets/img/fox-study.webp" alt="" width="120" height="120"><span><b>Learn a game</b><small>Short hands-on lessons for Chess, Go, Sudoku, Solitaire and more.</small></span></button>' +
+        '<button type="button" class="onb-opt card" data-v="play"><img src="/assets/img/fox-three-sm.webp" alt="" width="120" height="120"><span><b>Play a game now</b><small>' + ALL.length + ' free games: cards, strategy, puzzles and words. No sign-up.</small></span></button>' +
+        '<button type="button" class="onb-opt card" data-v="learn"><img src="/assets/img/fox-study-sm.webp" alt="" width="120" height="120"><span><b>Learn a game</b><small>Short hands-on lessons for Chess, Go, Sudoku, Solitaire and more.</small></span></button>' +
       '</div><button type="button" class="link-btn onb-browse">I just want to look around</button>');
     box.querySelectorAll('.onb-opt').forEach((b) => b.addEventListener('click', () => { pick.intent = b.dataset.v; (pick.intent === 'play' ? stepPlay : stepGame)(); }));
     box.querySelector('.onb-browse').addEventListener('click', () => done('browse'));
