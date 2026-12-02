@@ -23,7 +23,11 @@ const discSlot = slotEl(area, '');
 const labels = [0, 1].map(() => { const d = document.createElement('p'); d.className = 'table-note seat'; area.appendChild(d); return d; });
 
 let hands, stock, discard, turn, phase, sel, took, totals, over, busy, reveal, L = {};
-let starter = 0;     // who plays first this hand: the loser of the last hand (the same player again after a drawn hand)
+let starter = 0;
+let fresh = null;    // the card you just drew, marked until you discard
+let endInfo = null;  // after a showdown: { dead: [your deadwood, computer's], laid: cards the defender laid off }
+let cpuNote = '';    // what the computer just did, kept in view until you act
+let lastHand = '';   // the summary of the hand that ended the game     // who plays first this hand: the loser of the last hand (the same player again after a drawn hand)
 let acted = false;   // the player has drawn or discarded: leaving now counts as a loss
 // Only one chain of computer moves may run: a new game bumps `loop`, and a pause left over from before stops.
 let loop = 0;
@@ -45,7 +49,11 @@ function arranged(h) {
   const b = G.best(h);
   const order = b.melds.flat().concat(b.dead.sort((a, c) => rank(a) - rank(c) || suit(a) - suit(c)));
   const inMeld = new Set(b.melds.flat());
-  return { order, inMeld, dead: b.score };
+  // where each group starts, so melds can be drawn as separate groups with deadwood set apart
+  const starts = new Set(); let n = 0;
+  b.melds.forEach((m) => { starts.add(n); n += m.length; });
+  starts.add(n);
+  return { order, inMeld, dead: b.score, starts };
 }
 function render() {
   T.hideAll();
@@ -58,8 +66,9 @@ function render() {
   const oOff = Math.min(reveal ? Math.round(ow * 0.62) : 12, Math.floor((W - ow) / Math.max(1, opp.length)));
   opp.forEach((c, k) => { sized(c, ow); T.place(c, Math.round(W / 2 - (ow + oOff * (opp.length - 1)) / 2 + k * oOff), 4, { up: reveal, z: 3 + k }); });
   const ar1 = arranged(hands[1]);
-  labels[1].textContent = 'Computer' + (reveal ? ' · deadwood ' + ar1.dead : ' · ' + hands[1].length + ' cards');
-  labels[1].style.left = Math.round(W / 2 - 80) + 'px'; labels[1].style.top = (Math.round(ow * 1.4) + 8) + 'px'; labels[1].style.width = '160px';
+  labels[1].textContent = 'Computer' + (endInfo ? ' · deadwood ' + endInfo.dead[1] + (endInfo.laid.length ? ' after laying off ' + endInfo.laid.map(short).join(' ') : '') : reveal ? ' · deadwood ' + ar1.dead : ' · ' + hands[1].length + ' cards');
+  labels[1].style.width = endInfo && endInfo.laid.length ? '260px' : '160px';
+  labels[1].style.left = Math.round(W / 2 - parseInt(labels[1].style.width, 10) / 2) + 'px'; labels[1].style.top = (Math.round(ow * 1.4) + 8) + 'px';
   labels[1].classList.toggle('now', turn === 1 && phase !== 'end');
   // stock and discard
   const my = Math.round(L.small * 1.4 + 40);
@@ -72,10 +81,13 @@ function render() {
   // your hand
   const ar = arranged(hands[0]);
   const h = ar.order;
-  const step = h.length > 1 ? Math.min(Math.round(cw * 0.66), Math.floor((W - cw) / (h.length - 1))) : 0;
-  const x0 = Math.round((W - (cw + step * (h.length - 1))) / 2);
+  const groups = [...ar.starts].filter((k) => k > 0 && k < h.length).length;
+  const gapX = Math.round(cw * 0.22);   // the space between one meld and the next, and before the deadwood
+  const step = h.length > 1 ? Math.min(Math.round(cw * 0.66), Math.floor((W - cw - groups * gapX) / (h.length - 1))) : 0;
+  const x0 = Math.round((W - (cw + step * (h.length - 1) + groups * gapX)) / 2);
+  let shift = 0;
   const yH = L.H - ch - 4;
-  h.forEach((c, k) => { sized(c, cw); T.place(c, x0 + k * step, yH - (sel === c ? Math.round(ch * 0.2) : 0) - (ar.inMeld.has(c) ? 0 : 0), { up: true, z: 20 + k, tab: turn === 0 && phase === 'discard' && !busy, sel: sel === c, dim: phase !== 'end' && !ar.inMeld.has(c) && false }); T.els.get(c).classList.toggle('meld', ar.inMeld.has(c)); });
+  h.forEach((c, k) => { if (k > 0 && ar.starts.has(k)) shift += gapX; sized(c, cw); T.place(c, x0 + k * step + shift, yH - (sel === c ? Math.round(ch * 0.2) : 0) - (ar.inMeld.has(c) ? 0 : 0), { up: true, z: 20 + k, tab: turn === 0 && phase === 'discard' && !busy, sel: sel === c, lit: c === fresh && phase === 'discard' }); T.els.get(c).classList.toggle('meld', ar.inMeld.has(c)); });
   labels[0].textContent = 'You · deadwood ' + ar.dead;
   labels[0].style.left = Math.round(W / 2 - 80) + 'px'; labels[0].style.top = (yH - 24) + 'px'; labels[0].style.width = '160px';
   labels[0].classList.toggle('now', turn === 0 && phase !== 'end');
@@ -86,6 +98,7 @@ function render() {
   $('knock-btn').hidden = !(turn === 0 && phase === 'discard');
   $('knock-btn').disabled = sel == null || after > 10 || busy;
   $('knock-btn').textContent = sel != null && after === 0 ? 'Gin!' : 'Knock';
+  $('knock-btn').title = sel == null ? 'Pick a card to discard first' : after > 10 ? 'You need 10 or less deadwood to knock' : '';
   $('score-you').textContent = String(totals[0]);
   $('score-cpu').textContent = String(totals[1]);
   $('row-you').classList.toggle('turn-you', turn === 0 && phase !== 'end');
@@ -97,7 +110,7 @@ function render() {
 // ---------- Saved game: kept after every change, so a reload or a closed tab carries on where it was ----------
 function save() {
   if (over || !hands) return store.set(SAVE, null);
-  store.set(SAVE, { v: 1, hands, stock, discard, turn, phase, took, totals, reveal, starter, acted, note: $('hand-note').hidden ? '' : $('hand-note').textContent });
+  store.set(SAVE, { v: 1, hands, stock, discard, turn, phase, took, totals, reveal, starter, acted, fresh, endInfo, lastHand, note: $('hand-note').hidden ? '' : $('hand-note').textContent });
 }
 function resume() {
   const g = store.get(SAVE, null);
@@ -105,7 +118,7 @@ function resume() {
     && Array.isArray(g.totals) && ['draw', 'discard', 'end'].includes(g.phase);
   if (!ok) return false;
   ({ hands, stock, discard, turn, phase, took, totals, reveal } = g);
-  starter = g.starter | 0; acted = !!g.acted; sel = null; over = false; busy = false;
+  starter = g.starter | 0; acted = !!g.acted; fresh = g.fresh ?? null; endInfo = g.endInfo || null; lastHand = g.lastHand || ''; cpuNote = ''; sel = null; over = false; busy = false;
   loop++;
   $('result').hidden = true;
   $('hand-note').textContent = g.note || ''; $('hand-note').hidden = !g.note;
@@ -122,7 +135,7 @@ function deal() {
   discard = [d[20]];
   stock = d.slice(21);
   turn = starter;
-  phase = 'draw'; sel = null; took = null; reveal = false; busy = false;
+  phase = 'draw'; sel = null; took = null; reveal = false; busy = false; fresh = null; endInfo = null; cpuNote = '';
   T.hideAll();
   render();
   if (turn === 1) cpuTurn(); else setStatus('Your turn: draw, or take the discard', '');
@@ -130,11 +143,12 @@ function deal() {
 
 function draw(from) {
   if (turn === 0) acted = true;
-  if (from === 'stock') { if (stock.length <= 2) return endDraw(); hands[turn].push(stock.pop()); took = null; play('flip'); }
-  else { const c = discard.pop(); hands[turn].push(c); took = c; play('card'); }
+  if (from === 'stock') { if (stock.length <= 2) return endDraw(); const c = stock.pop(); hands[turn].push(c); took = null; if (turn === 0) fresh = c; play('flip'); }
+  else { const c = discard.pop(); hands[turn].push(c); took = c; if (turn === 0) fresh = c; play('card'); }
   phase = 'discard';
 }
 function doDiscard(c, knock) {
+  if (turn === 0) { fresh = null; cpuNote = ''; }
   hands[turn] = hands[turn].filter((x) => x !== c);
   discard.push(c);
   sel = null;
@@ -143,7 +157,7 @@ function doDiscard(c, knock) {
   if (stock.length <= 2) return endDraw();
   turn = 1 - turn; phase = 'draw';
   render();
-  if (turn === 1) cpuTurn(); else setStatus('Your turn: draw, or take the ' + short(discard[discard.length - 1]), '');
+  if (turn === 1) cpuTurn(); else setStatus(cpuNote + 'Your turn: draw, or take the ' + short(discard[discard.length - 1]), '');
 }
 
 async function cpuTurn() {
@@ -156,7 +170,8 @@ async function cpuTurn() {
   const takeTop = lvl !== 'easy' ? withTop.score < now - (lvl === 'hard' ? 0 : 2) : Math.random() < 0.3;
   draw(takeTop ? 'discard' : 'stock');
   if (phase !== 'discard') return; // the hand ended in a draw
-  setStatus('The computer ' + (takeTop ? 'took the ' + short(top) : 'drew from the deck'), 'cpu');
+  cpuNote = 'The computer ' + (takeTop ? 'took your ' + short(top) : 'drew from the deck');
+  setStatus(cpuNote, 'cpu');
   render();
   cpuDiscard();
 }
@@ -168,6 +183,7 @@ async function cpuDiscard() {
   const after = G.best(hands[1].filter((c) => c !== pick.card)).score;
   const knock = after === 0 || (after <= 10 && (lvl !== 'hard' || after <= 6 || stock.length < 14));
   busy = false;
+  cpuNote += ' and threw the ' + short(pick.card) + '. ';
   doDiscard(pick.card, knock);
 }
 
@@ -184,7 +200,9 @@ function showdown(k) {
   const kb = G.best(hands[k]), db = G.best(hands[d]);
   let dDead = db.score, text, pts = 0, winner;
   const gin = kb.score === 0;
-  if (!gin) { const left = G.layOff(kb.melds, db.dead); dDead = left.reduce((a, c) => a + G.value(c), 0); }
+  let laid = [];
+  if (!gin) { const left = G.layOff(kb.melds, db.dead); laid = db.dead.filter((c) => !left.includes(c)); dDead = left.reduce((a, c) => a + G.value(c), 0); }
+  endInfo = { dead: k === 0 ? [kb.score, dDead] : [dDead, kb.score], laid: k === 0 ? laid : [] };
   if (gin) { winner = k; pts = 25 + dDead; text = (k === 0 ? 'Gin! You score ' : 'Gin for the computer: ') + pts; }
   else if (kb.score < dDead) { winner = k; pts = dDead - kb.score; text = (k === 0 ? 'You knocked and score ' : 'The computer knocked and scores ') + pts; }
   else { winner = d; pts = kb.score - dDead + 25; text = 'Undercut! ' + (d === 0 ? 'You score ' : 'The computer scores ') + pts; }
@@ -193,8 +211,10 @@ function showdown(k) {
   play(winner === 0 ? 'found' : 'lose');
   render();
   setStatus(text, winner === 0 ? '' : 'cpu');
+  const laidText = laid.length ? ' (' + (k === 0 ? 'the computer' : 'you') + ' laid off ' + laid.map(short).join(' ') + ')' : '';
+  lastHand = text + '. Deadwood: you ' + (k === 0 ? kb.score : dDead) + ', computer ' + (k === 1 ? kb.score : dDead) + laidText + '.';
   if (totals[0] >= GOAL || totals[1] >= GOAL) return finish();
-  showRound(text, 'Deadwood: you ' + (k === 0 ? kb.score : dDead) + ', computer ' + (k === 1 ? kb.score : dDead) + '.', winner === 0 ? 'win' : 'lose');
+  showRound(text, 'Deadwood: you ' + (k === 0 ? kb.score : dDead) + ', computer ' + (k === 1 ? kb.score : dDead) + laidText + '.', winner === 0 ? 'win' : 'lose');
 }
 function showRound(text, sub) { $('hand-note').textContent = text + '. ' + sub; $('hand-note').hidden = false; render(); }
 
@@ -204,7 +224,7 @@ function finish() {
   const won = totals[0] > totals[1];
   score.add(won ? 'win' : 'lose');
   render();
-  showResult(won ? 'win' : 'lose', won ? 'You won!' : 'The computer won', 'Final score: you ' + totals[0] + ', computer ' + totals[1] + '.');
+  showResult(won ? 'win' : 'lose', won ? 'You won!' : 'The computer won', 'Last hand: ' + lastHand + ' Final score: you ' + totals[0] + ', computer ' + totals[1] + '.');
   play(won ? 'win' : 'lose', 0.1);
   track('game_end', { game: 'gin-rummy', result: won ? 'win' : 'lose' });
 }
@@ -229,7 +249,7 @@ area.addEventListener('click', (e) => {
   if (c === took) { shake(T.els.get(c), play); setStatus('You can’t throw back the card you took', 'neutral'); return; }
   sel = sel === c ? null : c;
   play('select');
-  if (sel != null) { const after = G.best(hands[0].filter((x) => x !== sel)).score; setStatus('Discard the ' + short(sel) + '? Deadwood after: ' + after, ''); }
+  if (sel != null) { const after = G.best(hands[0].filter((x) => x !== sel)).score; setStatus('Discard the ' + short(sel) + '? Deadwood after: ' + after + (after === 0 ? '. You can go gin' : after <= 10 ? '. You can knock' : ' (knock needs 10 or less)'), ''); }
   render();
 });
 area.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pc')) { e.preventDefault(); e.target.click(); } });

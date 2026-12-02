@@ -26,6 +26,10 @@ export class TrickTable {
     this.area = area;
     this.T = new Table(area);
     this.L = {};
+    // focus is only moved for players using the keyboard
+    this.keyboard = false;
+    document.addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key.startsWith('Arrow')) this.keyboard = true; }, true);
+    document.addEventListener('pointerdown', () => { this.keyboard = false; }, true);
     this.measure();
   }
   measure() {
@@ -52,7 +56,7 @@ export class TrickTable {
     const yHand = L.H - ch - 4;
     mine.forEach((c, k) => {
       const legal = !st.legal || st.legal.has(c);
-      T.place(c, x0 + k * step, yHand - (st.picked && st.picked.has(c) ? Math.round(ch * 0.22) : 0), { up: true, z: 20 + k, tab: legal && st.active, dim: st.active && !legal, sel: st.picked && st.picked.has(c) });
+      T.place(c, x0 + k * step, yHand - (st.picked && st.picked.has(c) ? Math.round(ch * 0.22) : 0), { up: true, z: 20 + k, tab: legal && st.active, dim: st.active && !legal, sel: st.picked && st.picked.has(c), lit: !!(st.fresh && st.fresh.has(c)) });
     });
     // computer hands: small fans of card backs
     const smallW = L.small, smallH = Math.round(L.small * 1.4);
@@ -95,6 +99,26 @@ export class TrickTable {
       d.style.top = Math.round(pos[s][1] - 10) + 'px';
       d.style.width = '140px';
     });
+    if (st.active) this.focusHand();
+  }
+  // Read out what just happened at the table ("West plays the Queen of spades") without changing the status line.
+  say(text) {
+    if (!this.voice) {
+      this.voice = document.createElement('p');
+      this.voice.className = 'sr-only';
+      this.voice.setAttribute('aria-live', 'polite');
+      this.area.after(this.voice);
+    }
+    this.voice.textContent = text;
+  }
+  // Your turn: keyboard focus goes to your first playable card if it was lost (after Bid, Pass, or the card
+  // you just played leaving your hand), so you don't have to Tab back into the table every turn.
+  focusHand() {
+    const a = document.activeElement;
+    const lost = !a || a === document.body || !a.isConnected || a.offsetParent === null || a.closest('[hidden]') || (this.area.contains(a) && a.tabIndex < 0);
+    if (!lost) return;
+    const first = [...this.area.querySelectorAll('.pc[tabindex="0"]')].sort((x, y) => parseFloat(x.style.left) - parseFloat(y.style.left))[0];
+    if (first && this.keyboard) first.focus({ preventScroll: true });
   }
   idFrom(e) { return this.T.idFrom(e); }
   els() { return this.T.els; }

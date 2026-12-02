@@ -5,7 +5,8 @@ import { store } from './site.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { shake } from './solo.js';
-import { deck, suit, rank } from './cards.js';
+import { deck, suit, rank, name } from './cards.js';
+const ALL = Array.from({ length: 52 }, (_, i) => i);
 import { TrickTable, sortHand, trickWinner, rankHi, SEAT_NAMES } from './tricks.js';
 import { wait } from './dice-ui.js';
 
@@ -17,6 +18,9 @@ const score = record('spades', { draws: false });
 // a new level starts a new game (after asking, if one is under way), so a game is played at one level
 const getLevel = levelSwitch('spades', () => newGame());
 const table = new TrickTable($('area'));
+const bidLabel = $('bid-box').querySelector('span');
+$('bid-n').setAttribute('aria-live', 'polite');   // a screen reader hears the new bid after − or +
+let suggested = 3;
 const team = (s) => s % 2; // 0: you + North, 1: West + East
 
 let hands, bids, tricks, totals, bags, dealer, phase, trick, turn, broken, busy, over, myBid, history, seen;
@@ -24,6 +28,7 @@ let acted = false;   // the player has bid or played: leaving now counts as a lo
 // Only one chain of turns may run. Every pause checks `loop` when it wakes: a new round or game bumps it,
 // so a step left over from before stops instead of playing a second set of moves.
 let loop = 0, bidTimer = 0;
+let lastWin = '';   // who took the last trick, said with your next turn
 const pause = async (ms) => { const id = loop; await wait(ms); return id === loop; };
 
 function legal(seat) {
@@ -39,7 +44,13 @@ function legal(seat) {
 const teamBid = (t) => bids.reduce((a, b, s) => a + (team(s) === t && b != null ? b : 0), 0);
 const teamTricks = (t) => tricks.reduce((a, b, s) => a + (team(s) === t ? b : 0), 0);
 
+// the tip under the table: what to do now
+const hintEl = document.querySelector('.board-hint');
+function setHint(text) { if (hintEl && hintEl.firstChild && hintEl.firstChild.nodeType === 3) hintEl.firstChild.nodeValue = text + ' Your record: '; }
+// your bid can't take the team past 13 tricks
+const maxBid = () => 13 - (bids[2] ?? 0);
 function draw() {
+  setHint(phase === 'bid' ? 'Choose how many tricks you’ll take with − and +, then tap Bid. The suggestion counts your aces, kings and spades.' : 'Tap a card to play it. Cards you can’t play are dimmed.');
   table.draw({
     hands, trick, legal: phase === 'play' && turn === 0 && !busy ? new Set(legal(0)) : new Set(),
     active: phase === 'play' && turn === 0 && !busy,
@@ -49,6 +60,9 @@ function draw() {
   });
   $('bid-box').hidden = phase !== 'bid' || turn !== 0;
   $('bid-n').textContent = String(myBid);
+  $('bid-up').disabled = myBid >= maxBid();
+  $('bid-down').disabled = myBid <= 1;
+  bidLabel.textContent = 'Your bid (suggested ' + suggested + ')';
   $('next-round').hidden = phase !== 'between';
   $('t0').textContent = totals[0] + ' (bags ' + bags[0] + ')';
   $('t1').textContent = totals[1] + ' (bags ' + bags[1] + ')';
@@ -101,7 +115,7 @@ function newRound() {
   bids = [null, null, null, null]; tricks = [0, 0, 0, 0]; trick = []; broken = false; seen = new Set();
   phase = 'bid';
   turn = (dealer + 1) % 4;
-  myBid = Math.max(1, Math.min(13, aiBid(hands[0])));
+  myBid = suggested = Math.max(1, Math.min(13, aiBid(hands[0])));
   draw();
   nextBid();
 }
@@ -116,7 +130,10 @@ async function nextBid() {
     return nextPlay();
   }
   if (bids[turn] != null) { turn = (turn + 1) % 4; return nextBid(); }
-  if (turn === 0) { setStatus('How many tricks will you take? North bid ' + (bids[2] ?? '–'), ''); draw(); return; }
+  if (turn === 0) {
+    myBid = suggested = Math.min(suggested, maxBid());
+    setStatus('How many tricks will you take?' + (bids[2] != null ? ' North bid ' + bids[2] : ''), ''); draw(); return;
+  }
   busy = true; draw();
   if (!(await pause(500))) return;
   busy = false;
@@ -129,7 +146,7 @@ async function nextBid() {
 
 async function nextPlay() {
   if (over) return;
-  if (turn === 0) { setStatus(trick.length ? 'Your turn: follow suit if you can' : 'Your lead', ''); draw(); return; }
+  if (turn === 0) { setStatus(lastWin + (trick.length ? 'Your turn: follow suit if you can' : 'Your lead'), ''); lastWin = ''; draw(); return; }
   busy = true; draw();
   if (!(await pause(550))) return;
   busy = false;
@@ -147,6 +164,11 @@ function aiPlay(seat) {
     const aces = opts.filter((c) => suit(c) !== SPADE && rankHi(c) === 14);
     if (aces.length) return aces[0];
     if (broken && lvl === 'hard') { const sp = opts.filter((c) => suit(c) === SPADE && rankHi(c) >= 13); if (sp.length) return sp[0]; }
+    // Hard counts the cards played: lead a card that is now the highest left in its suit (a sure trick)
+    if (lvl === 'hard' && needMore) {
+      const top = opts.filter((c) => suit(c) !== SPADE && rankHi(c) < 14 && !ALL.some((x) => suit(x) === suit(c) && rankHi(x) > rankHi(c) && !seen.has(x) && !hands[seat].includes(x)));
+      if (top.length) return top[0];
+    }
     return lo(opts)[0];
   }
   const winner = trickWinner(trick, SPADE);
@@ -154,7 +176,8 @@ function aiPlay(seat) {
   const partnerWinning = team(winner) === t;
   const beats = (c) => trickWinner(trick.concat([{ seat, card: c }]), SPADE) === seat;
   const winners = opts.filter(beats);
-  if (partnerWinning && (trick.length === 3 || rankHi(winCard) >= 13 || suit(winCard) === SPADE)) return lo(opts)[0];
+  // don't overtake your partner: play low. Hard steps in only when the partner's card is low and an opponent still has to play
+  if (partnerWinning && !(lvl === 'hard' && trick.length === 2 && rankHi(winCard) < 11 && suit(winCard) !== SPADE && needMore)) return lo(opts)[0];
   if (winners.length && (needMore || lvl === 'easy')) {
     // win as cheaply as possible
     return winners.sort((a, b) => (suit(a) === SPADE) - (suit(b) === SPADE) || rankHi(a) - rankHi(b))[0];
@@ -168,6 +191,7 @@ async function playCard(seat, c) {
   trick.push({ seat, card: c });
   seen.add(c);
   if (suit(c) === SPADE) broken = true;
+  if (seat !== 0) table.say(SEAT_NAMES[seat] + ' plays the ' + name(c));
   play(suit(c) === SPADE && trick.length > 1 && suit(trick[0].card) !== SPADE ? 'capture' : 'card');
   draw();
   if (trick.length < 4) { turn = (turn + 1) % 4; return nextPlay(); }
@@ -178,6 +202,8 @@ async function playCard(seat, c) {
 function endTrick() {
   const w = trickWinner(trick, SPADE);
   tricks[w]++;
+  lastWin = (w === 0 ? 'You won' : SEAT_NAMES[w] + ' won') + ' the trick. ';
+  table.say(lastWin);
   trick = []; turn = w; busy = false;
   draw();
   if (!hands[0].length) return endRound();
@@ -208,7 +234,8 @@ function finish() {
   store.set(SAVE, null);
   const won = totals[0] > totals[1];
   score.add(won ? 'win' : 'lose');
-  showResult(won ? 'win' : 'lose', won ? 'Your team won!' : 'West and East won', 'You and North ' + totals[0] + ', West and East ' + totals[1] + '.');
+  const rounds = history.map((r, i) => 'round ' + (i + 1) + ': ' + (r[0] >= 0 ? '+' : '') + r[0] + ' / ' + (r[1] >= 0 ? '+' : '') + r[1]).join(', ');
+  showResult(won ? 'win' : 'lose', won ? 'Your team won!' : 'West and East won', 'You and North ' + totals[0] + ', West and East ' + totals[1] + '. By round (you / them): ' + rounds + '.');
   play(won ? 'win' : 'lose', 0.1);
   track('game_end', { game: 'spades', result: won ? 'win' : 'lose' });
 }
@@ -228,10 +255,10 @@ $('area').addEventListener('click', (e) => {
 });
 $('area').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pc')) { e.preventDefault(); e.target.click(); } });
 $('bid-down').addEventListener('click', () => { myBid = Math.max(1, myBid - 1); draw(); });
-$('bid-up').addEventListener('click', () => { myBid = Math.min(13, myBid + 1); draw(); });
+$('bid-up').addEventListener('click', () => { myBid = Math.min(maxBid(), myBid + 1); draw(); });
 $('bid-btn').addEventListener('click', () => {
   if (phase !== 'bid' || turn !== 0) return;
-  bids[0] = myBid; acted = true; play('place');
+  bids[0] = Math.min(myBid, maxBid()); acted = true; play('place');
   clearTimeout(bidTimer);   // the computer's next bid may still be queued: this one takes over
   turn = 1; draw(); bidTimer = setTimeout(nextBid, 300);
 });
