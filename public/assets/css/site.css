@@ -3001,3 +3001,10 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
 /* text that sat on the felt in the page's text colour (unreadable in the light theme) */
 .ornate .scc-slots b, .ornate .dp-label b, .ornate .ld-seat b, .ornate .ld-qty b { color: var(--o-cream); }
 .ornate .scc-slots b, .ornate .ld-qty b { font-family: var(--serif); }
+.ornate .btn .btn-ico { width: 1.15em; height: 1.15em; margin-right: 8px; vertical-align: -0.18em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ornate .btn .btn-ico circle { fill: currentColor; stroke: none; }
+.ornate .dice-felt .btn[aria-disabled="true"] { opacity: .45; filter: saturate(.6); cursor: default; }
+.ornate .dice-felt .btn[aria-disabled="true"]:active { transform: none; }
+.ornate .race p.now b { background: linear-gradient(180deg, var(--o-gold-hi), var(--o-gold)); box-shadow: inset 0 0 0 1.5px var(--o-gold-lo), 0 0 0 2px color-mix(in srgb, var(--o-gold-hi) 45%, transparent); }
+.ornate .pig-board { gap: 12px; }
+.ornate .pig-board .dice-btns .btn { min-width: 140px; }

@@ -250,20 +250,20 @@
         </div>
         <p id="status" class="status" role="status" aria-live="polite">Your turn: roll the die</p>
       </div>
-      <div class="board-fit dice-felt" style="max-width: 520px">
+      <div class="board-fit dice-felt pig-board" style="max-width: 520px">
         <div id="pig-die" class="dice-row pig-die"></div>
-        <p class="note">This turn</p>
+        <p class="plaque laurels">This turn</p>
         <p id="pot" class="big-num">0</p>
         <div class="dice-btns">
-          <button id="roll" type="button" class="btn btn-gold raised">Roll</button>
-          <button id="hold" type="button" class="btn btn-outline">Hold</button>
+          <button id="roll" type="button" class="btn btn-gold flame raised"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg>Roll</button>
+          <button id="hold" type="button" class="btn btn-gold flame"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4a1.5 1.5 0 0 1 3 0v6M14 10V5.5a1.5 1.5 0 0 1 3 0V13M17 9.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L3.3 15.4a1.6 1.6 0 0 1 2.4-2.1L8 15.5V12"/></svg>Hold</button>
         </div>
         <div class="race" aria-label="Race to 100">
-          <p><b id="name0">You</b><span><i id="bar0"></i></span><em id="num0">0</em></p>
-          <p><b id="name1">Computer</b><span><i id="bar1" class="p2"></i></span><em id="num1">0</em></p>
+          <p id="race0"><b id="name0">You</b><span><i id="bar0"></i></span><em id="num0">0</em></p>
+          <p id="race1"><b id="name1">Computer</b><span><i id="bar1" class="p2"></i></span><em id="num1">0</em></p>
         </div>
       </div>
-      <p class="board-hint">Press R or Space to roll and H to hold. Your record: <span id="record">0 wins · 0 losses</span></p>
+      <p class="board-hint">Press R or Space to roll and H to hold. Who starts takes turns from game to game. Your record: <span id="record">0 wins · 0 losses</span></p>
     </section>
 
     <aside class="panel">
