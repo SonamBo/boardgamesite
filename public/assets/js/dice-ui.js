@@ -4,6 +4,19 @@ import { play } from './sound.js';
 const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export const d6 = () => 1 + Math.floor(Math.random() * 6);
+// A computer's pauses follow the Animation speed setting: half on Fast, a short beat on Off.
+export function pace(ms) {
+  const s = document.documentElement.dataset.anim;
+  return wait(s === 'off' ? Math.min(ms, 150) : s === 'fast' ? Math.round(ms / 2) : ms);
+}
+
+// One per game, so a computer turn or timer left over from an old game can tell it's stale:
+// newGame() calls guard.start(); a turn keeps `const t = guard.now()` and stops once `!guard.live(t)`.
+export function gameGuard() {
+  let n = 0;
+  return { start: () => ++n, now: () => n, live: (t) => t === n };
+}
+
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.anim === 'off';
 
 // A die button. `keep` shows a Keep/Kept label underneath for games where you hold dice.
