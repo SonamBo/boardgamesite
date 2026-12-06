@@ -248,7 +248,7 @@
   </a>
 
   <div class="game-layout" data-max-root data-fit-height style="--board-ratio: 0.85; --fit-extra: 76px">
-    <section class="board-col" aria-labelledby="board-title">
+    <section class="board-col ornate" aria-labelledby="board-title">
       <div class="board-head">
         <h1 id="board-title">Ludo</h1>
         <div class="head-right">
@@ -256,14 +256,14 @@
         </div>
         <p id="status" class="status" role="status" aria-live="polite">Your turn: roll</p>
       </div>
-      <div class="board-fit sl-wrap">
+      <div class="board-fit ornate-board sl-wrap lu-wrap">
         <svg id="lu-board" class="lu-board" viewBox="0 0 150 150" role="group" aria-label="Ludo board. After rolling, tap one of your lit counters to move it."></svg>
         <div class="sl-controls">
           <div id="lu-die" class="dice-row"></div>
-          <button id="roll" type="button" class="btn btn-gold raised">Roll</button>
+          <button id="roll" type="button" class="btn btn-gold raised"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg><span>Roll</span></button>
         </div>
       </div>
-      <p class="board-hint">Roll, then tap a lit counter to move it. A 6 brings a counter out and earns another roll. Your record: <span id="record">0 wins · 0 losses</span></p>
+      <p class="board-hint">Roll (or press R), then tap a lit counter to move it; with the keyboard, the arrows move between lit counters and Enter moves one. A 6 brings a counter out and earns another roll. Your record: <span id="record">0 wins · 0 losses</span></p>
     </section>
 
     <aside class="panel">
@@ -278,6 +278,12 @@
         <div class="seg" role="group" aria-label="Number of players (starts a new game)">
           <button type="button" data-ln="2">2</button>
           <button type="button" data-ln="4">4</button>
+        </div>
+        <p class="seg-label" data-cpu-only>Computer level</p>
+        <div class="seg" role="group" aria-label="Computer level (starts a new game)" data-cpu-only>
+          <button type="button" data-level="easy">Easy</button>
+          <button type="button" data-level="medium">Medium</button>
+          <button type="button" data-level="hard">Hard</button>
         </div>
       </div>
 
