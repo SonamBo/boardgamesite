@@ -171,3 +171,111 @@ test.describe('Hot Dice', () => {
     expect(r).toEqual([[0, 1], [0], [0]]);
   });
 });
+
+test.describe('Dice Poker', () => {
+  // starter 1 → this game starts with you; starter 0 → with the computer
+  const DP = { 'bgs-poker-opp': 'cpu', 'bgs-poker-level': 'medium', 'bgs-poker-starter': 1 };
+  const CPU_FIRST = { ...DP, 'bgs-poker-starter': 0 };
+  const logStatus = (page) => page.evaluate(() => {
+    window.__st = [];
+    new MutationObserver(() => window.__st.push(document.getElementById('status').textContent)).observe(document.getElementById('status'), { childList: true, characterData: true, subtree: true });
+  });
+  const myTurn = async (page) => { for (let i = 0; i < 30 && !(await text(page, '#status')).startsWith('Your turn'); i++) await tick(page, 1000); };
+
+  for (const delay of [100, 800, 1500, 2300, 3200]) test(`changing level ${delay} ms into the computer's turn starts a clean game (DP1, DP6)`, async ({ page }) => {
+    const errors = await open(page, 'dice-poker', CPU_FIRST);
+    await tick(page, delay);
+    await page.click('[data-level="hard"]');
+    if (await page.locator('.resume-card').isVisible()) await answer(page, 'New game');
+    await tick(page, 8000);
+    await expect(page.locator('#status')).toHaveText('Your turn: roll');
+    expect((await text(page, '#hand0')).trim()).toBe('');
+    expect(errors).toEqual([]);
+  });
+
+  test('a round\'s hands stay until Next round; New game then starts one clean game (DP2, DP5, DP12)', async ({ page }) => {
+    await open(page, 'dice-poker', DP);
+    await page.click('#roll'); await tick(page, 1200);
+    await page.click('#stand'); await tick(page, 12000);
+    await expect(page.locator('#roll-text')).toHaveText('Next round');
+    expect((await text(page, '#hand0')).trim()).not.toBe('');
+    expect((await text(page, '#hand1')).trim()).not.toBe('');
+    await tick(page, 10000);
+    await expect(page.locator('#roll-text')).toHaveText('Next round');   // nothing moves on by itself
+    await page.click('#new-game');
+    await answer(page, 'New game');
+    await logStatus(page);
+    await tick(page, 15000);
+    // the computer starts this game: one turn, then yours, with your dice untouched
+    await expect(page.locator('#status')).toContainText('Your turn: roll');
+    expect((await text(page, '#hand0')).trim()).toBe('');
+    const log = await page.evaluate(() => window.__st);
+    expect(log.filter((s) => s.startsWith('Computer rolled')).length).toBe(1);
+  });
+
+  test('"Your turn", and the computer describes its own turn (DP7, DP16)', async ({ page }) => {
+    await open(page, 'dice-poker', CPU_FIRST);
+    await logStatus(page);
+    await myTurn(page);
+    const log = await page.evaluate(() => window.__st);
+    expect(log.some((s) => s.includes('You’s'))).toBeFalsy();
+    expect(log.some((s) => /^Computer rolled /.test(s))).toBeTruthy();
+    expect(log.some((s) => /^Computer (keeps|stands|rolls all)/.test(s))).toBeTruthy();
+    expect(log.some((s) => s.startsWith('Computer') && /or stand/.test(s))).toBeFalsy();
+  });
+
+  test('a reload offers to resume, and New game asks and counts a loss (DP3, DP4, DP11)', async ({ page }) => {
+    await open(page, 'dice-poker', DP);
+    await page.click('#roll'); await tick(page, 1200);
+    await page.click('#stand'); await tick(page, 12000);
+    await expect(page.locator('#roll-text')).toHaveText('Next round');
+    const before = [await text(page, '#score-you'), await text(page, '#score-cpu')];
+    await page.reload();
+    await page.clock.runFor(300);
+    await expect(page.locator('.resume-card')).toBeVisible();
+    await answer(page, 'Resume game');
+    expect([await text(page, '#score-you'), await text(page, '#score-cpu')]).toEqual(before);
+    await page.click('#new-game');
+    await expect(page.locator('.resume-card')).toContainText('count as a loss');
+    await answer(page, 'New game');
+    await expect(page.locator('#record')).toHaveText('0 wins · 1 loss');
+  });
+
+  test('R rolls, 1–5 keep, S stands; Roll keeps focus (DP8, DP15)', async ({ page }) => {
+    await open(page, 'dice-poker', DP);
+    await page.focus('#roll');
+    await page.keyboard.press('Enter');
+    await tick(page, 1200);
+    expect(await page.evaluate(() => document.activeElement.id)).toBe('roll');
+    await page.keyboard.press('2');
+    await expect(page.locator('#dp-dice0 .die').nth(1)).toHaveAttribute('aria-label', /^Your die 2: \d, kept$/);
+    await expect(page.locator('#stand')).toBeVisible();
+    await page.keyboard.press('s');
+    await tick(page, 300);
+    await expect(page.locator('#status')).toContainText('Computer');
+  });
+
+  test('game length can be 3, 5 or 7 rounds (DP13)', async ({ page }) => {
+    await open(page, 'dice-poker', DP);
+    await page.click('[data-target="5"]');
+    await expect(page.locator('#dp-target-note')).toContainText('First to 5');
+    await page.reload();
+    await page.clock.runFor(300);
+    await expect(page.locator('[data-target="5"]')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('Hard stands when already ahead and works out its keep otherwise (DP14)', async ({ page }) => {
+    await open(page, 'dice-poker', DP);
+    const r = await page.evaluate(async () => {
+      const m = await import('/assets/js/dice-poker.js');
+      return [
+        m.bestKeep([6, 6, 6, 2, 3], m.handValue([5, 5, 5, 4, 1])).keep,
+        m.bestKeep([2, 2, 3, 4, 6], m.handValue([6, 6, 6, 4, 4])).keep,
+        m.bestKeep([4, 4, 1, 3, 6], null).keep,
+      ];
+    });
+    expect(r[0]).toEqual([true, true, true, true, true]);
+    expect(r[1].every(Boolean)).toBeFalsy();
+    expect(r[2]).toEqual([true, true, false, false, false]);
+  });
+});

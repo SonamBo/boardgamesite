@@ -1549,11 +1549,11 @@ body.maxed .dice-wrap { max-width: none; }
 .scc-dice .die { position: relative; }
 .scc-dice .die[data-role]:not([data-role=""])::after { content: attr(data-role); position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); font-size: 12px; font-weight: 700; color: var(--you-hi); white-space: nowrap; }
 .scc-dice { padding-bottom: 18px; }
-.dp-wrap { max-width: 560px; gap: 18px; }
+.dp-wrap { max-width: 600px; gap: 8px; }
 .dp-row { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.dp-label { display: flex; gap: 10px; align-items: baseline; }
-.dp-label b { color: var(--text); }
-.dp-label span { color: var(--you-hi); font-weight: 700; }
+.dp-label { display: flex; gap: 10px; align-items: center; width: 100%; margin: 0; }
+.dp-label b { color: var(--o-cream, var(--text)); }
+.dp-hand { margin: 0; min-height: 1.3em; color: var(--you-hi); font-weight: 700; }
 
 /* ---------- Hot Dice ---------- */
 .hd-dice { flex-wrap: nowrap; }
@@ -2998,7 +2998,7 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
 .ornate .race p em { color: var(--o-cream); font: 700 18px/1 var(--serif); }
 
 /* text that sat on the felt in the page's text colour (unreadable in the light theme) */
-.ornate .scc-slots b, .ornate .dp-label b, .ornate .ld-seat b, .ornate .ld-qty b { color: var(--o-cream); }
+.ornate .scc-slots b, .ornate .ld-seat b, .ornate .ld-qty b { color: var(--o-cream); }
 .ornate .scc-slots b, .ornate .ld-qty b { font-family: var(--serif); }
 .ornate .btn .btn-ico { width: 1.15em; height: 1.15em; margin-right: 8px; vertical-align: -0.18em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ornate .btn .btn-ico circle { fill: currentColor; stroke: none; }
@@ -3044,4 +3044,25 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
   .hd-sheet b { min-width: 60px; font-size: 12px; }
   .hd-chips { gap: 2px; }
   .ornate .hd-play .btn { min-width: 0; flex: 1; font-size: 18px; padding-inline: 10px; gap: 6px; }
+}
+
+/* Dice Poker: a plaque over each row between gold rules; your dice gold, the computer's ivory */
+.ornate .dp-label::before, .ornate .dp-label::after { content: ''; flex: 1; height: 1.5px; background: linear-gradient(90deg, transparent, var(--o-gold)); }
+.ornate .dp-label::after { background: linear-gradient(90deg, var(--o-gold), transparent); }
+.ornate .dp-label .plaque { margin: 0 24px; font-size: 16px; padding: 3px 16px; }
+.ornate .dp-row.now .plaque { background: linear-gradient(180deg, var(--o-gold-hi), var(--o-gold)); color: var(--o-ink); border-color: var(--o-gold-lo); }
+.ornate .dp-hand { color: var(--o-gold-hi); font: italic 700 16px/1.3 var(--serif); }
+.ornate .dp-you .die .face { background: linear-gradient(155deg, #FFF1C4, #F2C764 50%, #D49B33); box-shadow: inset 0 0 0 2px #B9862E, inset 0 -4px 0 rgba(120,70,10,.25), 0 5px 10px rgba(0,0,0,.4); }
+.ornate .dp-you .die .face i.on { background: radial-gradient(circle at 40% 35%, #6A1A2F, #3A0716 75%); }
+.ornate .dp-you .die.held .face { box-shadow: inset 0 0 0 2px #B9862E, 0 0 0 3px #FFF6DA, 0 10px 16px rgba(0,0,0,.45); }
+.ornate .dp-wrap .dice-row { min-height: calc(clamp(48px, 15vw, 76px) + 26px); }
+.ornate .dp-row.won .dp-hand::before { content: '★ '; }
+.ornate .dp-row.won .dice-row .face { box-shadow: inset 0 0 0 2px #D9B062, 0 0 0 3px var(--o-gold-hi), 0 0 18px color-mix(in srgb, var(--o-gold-hi) 60%, transparent); }
+.ornate .dp-row.lost .dice-row .face { opacity: .55; }
+.ornate .dp-wrap .dice-btns .btn { width: 190px; min-width: 0; white-space: nowrap; }
+@media (max-width: 420px) {
+  .ornate .dp-wrap .die { width: 13vw; }
+  .ornate .dp-wrap .dice-row { gap: 2.4vw; min-height: calc(13vw + 26px); }
+  .ornate .dp-wrap .dice-btns { flex-wrap: nowrap; margin-top: 6px; }
+  .ornate .dp-wrap .dice-btns .btn { width: auto; flex: 1; font-size: 16px; padding-inline: 8px; gap: 6px; }
 }
