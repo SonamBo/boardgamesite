@@ -44,6 +44,7 @@ function mergeStats(a, b) {
   const bests = [a.best, b.best].filter((x) => typeof x === 'number' && x > 0);
   out.best = bests.length ? Math.min(...bests) : null;
   if ('top' in a || 'top' in b) out.top = Math.max(n(a.top), n(b.top));
+  if ('drawn' in a || 'drawn' in b) out.drawn = Math.max(n(a.drawn), n(b.drawn));
   return out;
 }
 function mergeDaily(a, b) {

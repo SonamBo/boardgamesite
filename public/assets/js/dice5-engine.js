@@ -23,9 +23,18 @@ const counts = (d) => { const c = [0, 0, 0, 0, 0, 0, 0]; d.forEach((v) => c[v]++
 const sum = (d) => d.reduce((a, b) => a + b, 0);
 function run(c) { let best = 0, cur = 0; for (let v = 1; v <= 6; v++) { cur = c[v] ? cur + 1 : 0; best = Math.max(best, cur); } return best; }
 
-export function scoreFor(id, d) {
+// The joker: a second Five of a kind, with the Five of a kind box already filled, counts as a Full house
+// or either straight at full value (the usual "free choice" joker rule).
+export const isJoker = (d, card) => !!card && card.five != null && Math.max(...counts(d)) === 5;
+
+export function scoreFor(id, d, card) {
   const c = counts(d);
   const max = Math.max(...c);
+  if (isJoker(d, card)) {
+    if (id === 'full') return 25;
+    if (id === 'small') return 30;
+    if (id === 'large') return 40;
+  }
   switch (id) {
     case 'ones': return c[1] * 1;
     case 'twos': return c[2] * 2;
@@ -46,7 +55,12 @@ export function scoreFor(id, d) {
 
 export function upperTotal(card) { return CATS.filter((k) => k.upper).reduce((a, k) => a + (card[k.id] ?? 0), 0); }
 export function bonus(card) { return upperTotal(card) >= UPPER_TARGET ? UPPER_BONUS : 0; }
-export function total(card) { return CATS.reduce((a, k) => a + (card[k.id] ?? 0), 0) + bonus(card); }
+// 100 for each extra Five of a kind, once Five of a kind has been scored for 50
+export const FIVE_BONUS = 100;
+export const extraFives = (card) => card.extra | 0;
+// Scoring a box with these dice: did they earn a Five of a kind bonus?
+export const earnsBonus = (d, card) => card.five === 50 && Math.max(...counts(d)) === 5;
+export function total(card) { return CATS.reduce((a, k) => a + (card[k.id] ?? 0), 0) + bonus(card) + extraFives(card) * FIVE_BONUS; }
 export const full = (card) => CATS.every((k) => card[k.id] != null);
 
 // ---------- The computer ----------
@@ -54,8 +68,8 @@ export const full = (card) => CATS.every((k) => card[k.id] != null);
 const PAR = { ones: 2, twos: 5, threes: 8, fours: 11, fives: 14, sixes: 17, three: 16, four: 8, full: 14, small: 20, large: 16, five: 10, chance: 21 };
 
 function valueOf(id, d, card) {
-  const s = scoreFor(id, d);
-  let v = s - PAR[id];
+  const s = scoreFor(id, d, card);
+  let v = s - PAR[id] + (earnsBonus(d, card) ? FIVE_BONUS : 0);
   const k = CATS.find((x) => x.id === id);
   if (k.upper) {
     // Three or more of a number keeps the upper bonus on track.
@@ -82,7 +96,12 @@ export function bestBox(d, card) {
 // Which dice to keep, trying every combination and sampling the re-rolls.
 export function chooseHolds(d, card, rollsLeft, rand = Math.random, samples = 160) {
   let bestMask = 31, bestV = -Infinity;
+  const seen = new Set();
   for (let mask = 0; mask < 32; mask++) {
+    // keeping the first or the second of two 3s comes to the same thing: try each set of kept values once
+    const kept = d.filter((_, i) => mask & (1 << i)).sort().join('');
+    if (seen.has(kept)) continue;
+    seen.add(kept);
     let total = 0;
     for (let s = 0; s < samples; s++) {
       let dd = d.map((v, i) => (mask & (1 << i) ? v : 1 + Math.floor(rand() * 6)));
@@ -101,8 +120,8 @@ export function chooseHolds(d, card, rollsLeft, rand = Math.random, samples = 16
   return bestMask;
 }
 
-// A fast rule-of-thumb hold used inside the simulation.
-function quickHold(d) {
+// A fast rule-of-thumb hold used inside the simulation (and by the Easy computer).
+export function quickHold(d) {
   const c = counts(d);
   let most = 1;
   for (let v = 2; v <= 6; v++) if (c[v] >= c[most]) most = v;

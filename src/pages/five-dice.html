@@ -14,19 +14,25 @@
 
   <div class="game-layout" data-max-root style="--board-ratio: .62">
     <section class="board-col ornate" aria-labelledby="board-title">
-      <div class="board-head">
+      <div class="board-head stack">
         <h1 id="board-title">Five Dice</h1>
         <div class="head-right">
           <button type="button" class="icon-btn" data-sound-toggle aria-label="Sound" aria-pressed="true"></button>
         </div>
         <p id="status" class="status" role="status" aria-live="polite">Your turn: roll the dice</p>
       </div>
+      <div class="seg fd-mode" role="group" aria-label="Who you play (starts a new game)">
+        <button type="button" data-dmode="solo">Solo</button>
+        <button type="button" data-dmode="cpu">Computer</button>
+        <button type="button" data-dmode="friend">2 players</button>
+      </div>
       <div class="board-fit dice-wrap">
         <div class="dice-tray">
           <div id="tray" class="dice-row" role="group" aria-label="Dice. Tap a die to keep it for the next roll."></div>
           <div class="dice-actions">
-            <button id="roll" type="button" class="btn btn-gold raised"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/></svg><span>Roll</span></button>
-            <p id="rolls-left" class="text-2">3 rolls this turn</p>
+            <button id="roll" type="button" class="btn btn-gold raised"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg><span>Roll</span></button>
+            <p id="rolls-left" class="fd-rolls">3 rolls this turn</p>
+            <button id="undo" type="button" class="btn btn-outline fd-undo" disabled><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span></button>
           </div>
         </div>
         <div class="score-scroll">
@@ -36,7 +42,7 @@
           </table>
         </div>
       </div>
-      <p class="board-hint">Roll, tap dice to keep them (or press 1–5 and R), then tap a box in your column to score. Your record: <span id="record">0 wins</span></p>
+      <p class="board-hint">Roll, tap dice to keep them (or press 1–5 and R), then tap a box in your column to score. A 0 takes a second tap. <span id="record-label">Your record against the computer:</span> <span id="record">0 wins</span></p>
     </section>
 
     <aside class="panel">
@@ -44,14 +50,14 @@
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b id="name-you">You</b><small id="score-you">0</small></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b id="name-cpu">Computer</b><small id="score-cpu">0</small></div>
         <p class="muted" style="font-size: 14px" id="turns-left">13 boxes left</p>
+        <p class="muted fd-last" style="font-size: 14px" id="last-move" hidden></p>
       </div>
-
-      <div style="display: flex; flex-direction: column; gap: 16px">
-        <p class="seg-label">Play</p>
-        <div class="seg" role="group" aria-label="Who you play (starts a new game)">
-          <button type="button" data-dmode="solo">Solo</button>
-          <button type="button" data-dmode="cpu">Computer</button>
-          <button type="button" data-dmode="friend">2 players</button>
+      <div style="display: flex; flex-direction: column; gap: 16px" data-cpu-only>
+        <p class="seg-label">Computer level</p>
+        <div class="seg" role="group" aria-label="Computer level (starts a new game)">
+          <button type="button" data-level="easy">Easy</button>
+          <button type="button" data-level="medium">Medium</button>
+          <button type="button" data-level="hard">Hard</button>
         </div>
       </div>
 
@@ -66,7 +72,7 @@
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>
-        <p>Each turn, roll up to three times, keeping any dice you like between rolls. Then score the dice in one empty box. After 13 turns, the highest total wins.</p>
+        <p>Each turn, roll up to three times, keeping any dice you like between rolls. Then score the dice in one empty box. After 13 turns, the highest total wins. A second Five of a kind earns a 100 bonus and can count as a Full house or straight.</p>
       </div>
 
       <div class="panel-box card-dark">
@@ -116,7 +122,7 @@
     <h3>Can I play with a friend?</h3>
     <p>Yes. Choose 2 players and pass the device between turns. Each player has their own column on the scorecard.</p>
     <h3>Is Five Dice the same as Yahtzee?</h3>
-    <p>It uses the same classic rules as Yahtzee and other scorecard dice games like Yacht: five dice, three rolls a turn and 13 boxes to fill.</p>
+    <p>It uses the same classic rules as Yahtzee and other scorecard dice games like Yacht: five dice, three rolls a turn and 13 boxes to fill, with the 100-point bonus for each extra Five of a kind and the joker rule that lets it count as a Full house or straight.</p>
   </section>
 </section>
 

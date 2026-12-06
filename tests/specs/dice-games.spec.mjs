@@ -441,3 +441,89 @@ test.describe('Shut the Box', () => {
     });
   });
 });
+
+test.describe('Five Dice', () => {
+  const CPU = { 'bgs-dice5-mode': 'cpu', 'bgs-dice5-level': 'hard' };
+  const allBut = (skip, v = 0) => Object.fromEntries(['ones', 'twos', 'threes', 'fours', 'fives', 'sixes', 'three', 'four', 'full', 'small', 'large', 'five', 'chance'].filter((k) => !skip.includes(k)).map((k) => [k, v]));
+  // every die lands on 1
+  const ones = (page) => page.addInitScript(() => { Math.random = () => 0; });
+  const diceShown = (page) => page.locator('#tray .die').evaluateAll((d) => d.map((b) => b.getAttribute('aria-label')));
+
+  test('R during the computer\'s turn leaves its dice alone (FD1)', async ({ page }) => {
+    await open(page, 'five-dice', { ...CPU, 'bgs-dice5-game': { mode: 'cpu', cards: [{ ones: 3 }, {}], turn: 1, dice: [1, 2, 3, 4, 6], held: [], rollsLeft: 2 } });
+    const before = await diceShown(page);
+    await page.keyboard.press('r');
+    await tick(page, 100);
+    expect(await diceShown(page)).toEqual(before);
+  });
+
+  test('New game during the computer\'s turn asks, and starts one clean game (FD2, FD8, FD18)', async ({ page }) => {
+    const errors = await open(page, 'five-dice', { ...CPU, 'bgs-dice5-game': { mode: 'cpu', cards: [{ ones: 3 }, {}], turn: 1, dice: [1, 2, 3, 4, 6], held: [], rollsLeft: 2 } });
+    await tick(page, 900);
+    await page.click('#new-game');
+    await expect(page.locator('.resume-card')).toContainText('count as a loss');
+    await answer(page, 'New game');
+    await tick(page, 8000);
+    await expect(page.locator('#status')).toHaveText('Your turn: roll the dice');
+    await expect(page.locator('#rolls-left')).toHaveText('3 rolls this turn');
+    expect(await text(page, '#score-cpu')).toBe('0');
+    expect(errors).toEqual([]);
+  });
+
+  test('a tie with the computer is recorded as a draw (FD3)', async ({ page }) => {
+    await ones(page);
+    await open(page, 'five-dice', { ...CPU, 'bgs-dice5-stats': { played: 1, won: 0, drawn: 0 }, 'bgs-dice5-game': { mode: 'cpu', cards: [allBut(['chance']), { ...allBut([]), chance: 5 }], turn: 0, dice: [0, 0, 0, 0, 0], held: [], rollsLeft: 3 } });
+    // the computer has 5; your Chance of five 1s makes 5 too
+    await page.click('#roll'); await tick(page, 800);
+    await page.click('.box[data-box="chance"][data-p="0"]');
+    await tick(page, 300);
+    await expect(page.locator('#record')).toContainText('0 wins · 0 losses · 1 draw');
+  });
+
+  test('a 0 takes a second tap; Solo games stay out of the computer record, and Undo takes a score back (FD4, FD19)', async ({ page }) => {
+    await ones(page);
+    await open(page, 'five-dice', { 'bgs-dice5-mode': 'solo', 'bgs-dice5-stats': { played: 2, won: 1 } });
+    await page.click('#roll'); await tick(page, 800);
+    const twos = page.locator('.box[data-box="twos"][data-p="0"]');
+    await twos.click();
+    await expect(twos).toHaveText('0?');
+    await expect(page.locator('#status')).toContainText('again to score 0');
+    await page.locator('.box[data-box="ones"][data-p="0"]').click();
+    await expect(page.locator('.box[data-box="ones"][data-p="0"]')).toHaveText('5');
+    await page.click('#undo');
+    await expect(page.locator('.box[data-box="ones"][data-p="0"]')).toHaveClass(/maybe/);
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('bgs-dice5-stats')).played)).toBe(2);
+  });
+
+  test('a second Five of a kind earns 100 and works as a joker (FD9)', async ({ page }) => {
+    await ones(page);
+    await open(page, 'five-dice', { 'bgs-dice5-mode': 'solo', 'bgs-dice5-game': { mode: 'solo', cards: [{ five: 50 }], turn: 0, dice: [0, 0, 0, 0, 0], held: [], rollsLeft: 3 } });
+    await page.click('#roll'); await tick(page, 800);
+    await expect(page.locator('.box[data-box="large"][data-p="0"]')).toHaveText('40');
+    await page.locator('.box[data-box="large"][data-p="0"]').click();
+    await expect(page.locator('[data-extra="0"]')).toHaveText('100');
+    await expect(page.locator('[data-total="0"]')).toHaveText('190');
+  });
+
+  test('scoring from the keyboard puts focus back on Roll; Player 2 isn\'t in computer red (FD15, FD23)', async ({ page }) => {
+    await open(page, 'five-dice', { 'bgs-dice5-mode': 'friend' });
+    await page.click('#roll'); await tick(page, 800);
+    await page.locator('.box[data-box="chance"][data-p="0"]').focus();
+    await page.keyboard.press('Enter');
+    expect(await page.evaluate(() => document.activeElement.id)).toBe('roll');
+    await expect(page.locator('#status')).toContainText('Player 2');
+    await expect(page.locator('#status')).not.toHaveClass(/cpu/);
+  });
+
+  test('the computer says what it rolled and kept (FD24)', async ({ page }) => {
+    await open(page, 'five-dice', { ...CPU, 'bgs-dice5-game': { mode: 'cpu', cards: [{ ones: 3 }, {}], turn: 1, dice: [0, 0, 0, 0, 0], held: [], rollsLeft: 3 } });
+    await page.evaluate(() => {
+      window.__st = [];
+      new MutationObserver(() => window.__st.push(document.getElementById('status').textContent)).observe(document.getElementById('status'), { childList: true, characterData: true, subtree: true });
+    });
+    for (let i = 0; i < 20 && !(await text(page, '#status')).startsWith('Your'); i++) await tick(page, 1000);
+    const log = await page.evaluate(() => window.__st);
+    expect(log.some((s) => /^Computer rolled \d \d \d \d \d$/.test(s))).toBeTruthy();
+    expect(log.some((s) => /^Computer scores \d+ for /.test(s))).toBeTruthy();
+  });
+});
