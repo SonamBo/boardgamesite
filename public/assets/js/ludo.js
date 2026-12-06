@@ -46,7 +46,8 @@ function cellPt(c, p, k) {
 
 function cellOf(c, p, k) {
   const col = COLOURS[c];
-  if (p < 0) { const [r0, c0] = col.base; return [r0 + 1 + Math.floor(k / 2) * 2, c0 + 1 + (k % 2) * 2]; }
+  // the four places in the yard, centred on it (the yard's centre is half a square in from base + 1)
+  if (p < 0) { const [r0, c0] = col.base; return [r0 + 0.5 + Math.floor(k / 2) * 2, c0 + 0.5 + (k % 2) * 2]; }
   if (p <= 50) return TRACK[(col.start + p) % 52];
   if (p <= 55) return col.home[p - 51];
   return [7, 7];
@@ -117,13 +118,13 @@ function drawTokens() {
   const at = new Map();
   seats.forEach((c, s) => tokens[s].forEach((p, k) => {
     const [r, cc] = cellOf(c, p, k);
-    const key = r * 15 + cc;
+    const key = r + ',' + cc;
     if (!at.has(key)) at.set(key, []);
     at.get(key).push([s, k]);
   }));
   let h = '';
   for (const [key, list] of at) {
-    const r = Math.floor(key / 15), c = key % 15;
+    const [r, c] = key.split(',').map(Number);
     list.forEach(([s, k], idx) => {
       const off = list.length > 1 ? (idx - (list.length - 1) / 2) * 2.6 : 0;
       const live = s === turn && can.includes(k);

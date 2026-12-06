@@ -817,6 +817,20 @@ test.describe('Ludo', () => {
     expect(blue).toMatch(/(42|32) squares from home/);
   });
 
+  test('counters waiting in base sit in the middle of their yard', async ({ page }) => {
+    await open(page, 'ludo', LU);
+    const off = await page.evaluate(() => {
+      const yards = [...document.querySelectorAll('#lu-board .yard')].map((y) => y.getBoundingClientRect());
+      const toks = [...document.querySelectorAll('#lu-tokens .tok .pw')].map((t) => t.getBoundingClientRect());
+      return yards.map((y, i) => {
+        const m = toks.slice(i * 4, i * 4 + 4);
+        const cx = (Math.min(...m.map((t) => t.left)) + Math.max(...m.map((t) => t.right))) / 2, cy = (Math.min(...m.map((t) => t.top)) + Math.max(...m.map((t) => t.bottom))) / 2;
+        return Math.max(Math.abs(cx - (y.left + y.width / 2)), Math.abs(cy - (y.top + y.height / 2)));
+      });
+    });
+    off.forEach((d) => expect(d).toBeLessThan(1));
+  });
+
   test('the computers\' moves are announced, and the end shows the standings (LU12, LU16)', async ({ page }) => {
     await fixed(page, 0);   // 1s
     await open(page, 'ludo', { ...LU, 'bgs-ludo-n': 2, 'bgs-ludo-game': { opp: 'cpu', n: 2, tokens: [[56, 56, 56, 55], [56, 56, 40, 3]], turn: 1, sixes: 0 } });
