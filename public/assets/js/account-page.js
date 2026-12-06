@@ -36,8 +36,11 @@ function paintStats() {
     } else {
       const s = store.get(g.key, { played: 0, won: 0, best: null });
       const extra = s.best ? ' · best ' + fmtTime(s.best) : s.top ? ' · top ' + s.top : '';
-      cards.push({ played: s.played || 0, el: statCard(g.name, '/play/' + g.slug,
-        [plural(s.won || 0, 'win', 'wins'), 'of ' + plural(s.played || 0, 'game', 'games') + extra]) });
+      // games against the computer that can be drawn (Five Dice) keep a drawn count: show wins, losses and draws
+      const lines = 'drawn' in s
+        ? [plural(s.won || 0, 'win', 'wins'), plural(Math.max(0, (s.played || 0) - (s.won || 0) - (s.drawn || 0)), 'loss', 'losses') + ' · ' + plural(s.drawn || 0, 'draw', 'draws') + extra]
+        : [plural(s.won || 0, 'win', 'wins'), 'of ' + plural(s.played || 0, 'game', 'games') + extra];
+      cards.push({ played: s.played || 0, el: statCard(g.name, '/play/' + g.slug, lines) });
     }
   }
   // the daily challenge page's streak (any of the day's three challenges counts)
