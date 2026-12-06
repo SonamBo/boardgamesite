@@ -3099,3 +3099,35 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
 /* a long title puts the status on its own line */
 .board-head.stack { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title tools" "status status"; row-gap: 8px; }
 .board-head.stack > .status { justify-self: start; }
+
+/* Shut the Box: cream tiles in a gold-framed wooden tray; a shut tile is a dark slot. Two rows on a phone. */
+.ornate .sb-wrap { gap: 14px; }
+.ornate .sb-box { gap: 8px; padding: 12px; border-radius: 14px; background: linear-gradient(180deg, #5A3A22, #3B2413); border: 2.5px solid var(--o-gold); box-shadow: inset 0 0 0 2px #2A170A, inset 0 6px 14px rgba(0,0,0,.55), 0 6px 14px rgba(0,0,0,.35); perspective: none; }
+.ornate .sb-tile { aspect-ratio: auto; height: 80px; }
+.ornate .sb-tile span { border-radius: 8px; background: linear-gradient(180deg, #FFF8E6, #F2DFB6 70%, #E2C78E); color: #5B1529; font: 700 30px/1 var(--serif); box-shadow: inset 0 0 0 1.5px #C9A35A, inset 0 -5px 0 rgba(150,105,40,.3), 0 4px 6px rgba(0,0,0,.45); transform-origin: center; transition: transform .2s, background .2s, opacity .2s; }
+.ornate .sb-tile.pick span { background: linear-gradient(180deg, var(--o-gold-hi), var(--o-gold)); color: var(--o-ink); transform: translateY(-6px); box-shadow: inset 0 0 0 2px var(--o-gold-lo), 0 0 0 3px #FFF6DA, 0 10px 14px rgba(0,0,0,.45); }
+.ornate .sb-tile.shut span { transform: translateY(32%) scaleY(.3); background: linear-gradient(180deg, #24120A, #3A2213); color: transparent; box-shadow: inset 0 2px 4px rgba(0,0,0,.7), 0 1px 0 rgba(255,220,150,.12); }
+.ornate .sb-tile:focus-visible span { outline: 3px solid var(--o-gold-hi); outline-offset: 2px; }
+.ornate .sb-dice-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.ornate .sb-dice-row .dice-row { width: auto; }
+.ornate .sb-dice-row .die { width: clamp(52px, 12vw, 72px); }
+.ornate .sb-laurel { width: 22px; height: 44px; background: center / contain no-repeat var(--o-laurel-l); }
+.ornate .sb-laurel.r { background-image: var(--o-laurel-r); }
+.ornate .sb-wrap .dice-btns .btn { width: 200px; min-width: 0; white-space: nowrap; }
+.ornate .sb-stats { display: flex; gap: 8px; align-items: stretch; justify-content: center; width: 100%; flex-wrap: wrap; }
+.ornate .sb-stats p { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 86px; padding: 4px 10px; border-radius: 10px; background: linear-gradient(180deg, var(--o-cream), var(--o-cream-2)); box-shadow: inset 0 0 0 1.5px var(--o-gold); color: var(--o-ink); }
+.ornate .sb-stats span { font-size: 12px; color: #6A4A3A; }
+.ornate .sb-stats b { font: 700 22px/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+.ornate .sb-undo.btn { min-height: 0; padding: 4px 14px; font-size: 15px; gap: 6px; }
+.sb-record b { font-family: var(--serif, var(--display)); }
+@media (max-width: 600px) {
+  .ornate .sb-box { grid-template-columns: repeat(10, 1fr); gap: 8px; padding: 10px; }
+  .ornate .sb-tile { grid-column: span 2; height: auto; aspect-ratio: .85; }
+  .ornate .sb-tile:nth-child(6) { grid-column: 2 / span 2; }
+  .ornate .sb-tile span { font-size: 30px; }
+  .ornate .sb-wrap .dice-btns { flex-wrap: nowrap; }
+  .ornate .sb-wrap .dice-btns .btn { width: auto; flex: 1; font-size: 16px; padding-inline: 8px; gap: 6px; }
+  .ornate .sb-stats p { min-width: 0; flex: 1; padding: 4px 6px; }
+  .ornate .sb-undo.btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .ornate .sb-tile.pick span { transform: none; } }

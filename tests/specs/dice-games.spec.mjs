@@ -377,3 +377,67 @@ test.describe('Ship, Captain and Crew', () => {
     expect(r).toEqual([false, false, true, true, false, true]);
   });
 });
+
+test.describe('Shut the Box', () => {
+  const ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+  test('a reload brings back the same tiles and unused roll, without counting another game (SB1)', async ({ page }) => {
+    await open(page, 'shut-the-box', { 'bgs-box9-game': { open: ALL.filter((n) => n !== 9), roll: 7, vals: [3, 4] }, 'bgs-box9-stats': { played: 1, won: 0 } });
+    await expect(page.locator('.sb-tile[data-n="9"]')).toHaveClass(/shut/);
+    await expect(page.locator('#sb-roll-total')).toHaveText('7');
+    await expect(page.locator('#status')).toContainText('You rolled 7');
+    await page.reload(); await page.clock.runFor(300);
+    await expect(page.locator('#sb-roll-total')).toHaveText('7');
+    await expect(page.locator('#record')).toHaveText('0 of 1 boxes shut');
+  });
+
+  test('Undo reopens the tiles just shut, until the next roll (SB6)', async ({ page }) => {
+    await open(page, 'shut-the-box', { 'bgs-box9-game': { open: ALL, roll: 7, vals: [3, 4] }, 'bgs-box9-stats': { played: 1, won: 0 } });
+    await page.click('.sb-tile[data-n="7"]');
+    await expect(page.locator('.sb-tile[data-n="7"]')).toHaveClass(/shut/);
+    await page.click('#sb-undo');
+    await expect(page.locator('.sb-tile[data-n="7"]')).not.toHaveClass(/shut/);
+    await expect(page.locator('#sb-roll-total')).toHaveText('7');
+    await page.keyboard.press('4'); await page.keyboard.press('3');
+    await expect(page.locator('.sb-tile[data-n="4"]')).toHaveClass(/shut/);
+    await page.keyboard.press('Shift+R');   // capital R rolls too (SB9)
+    await tick(page, 1200);
+    await expect(page.locator('#sb-undo')).toBeDisabled();
+  });
+
+  test('New game asks first (SB2)', async ({ page }) => {
+    await open(page, 'shut-the-box', { 'bgs-box9-game': { open: ALL.filter((n) => n !== 9), roll: 0, vals: [4, 5] }, 'bgs-box9-stats': { played: 1, won: 0 } });
+    await page.click('#new-game');
+    await expect(page.locator('.resume-card')).toContainText('game not shut');
+    await answer(page, 'Cancel');
+    await expect(page.locator('.sb-tile[data-n="9"]')).toHaveClass(/shut/);
+  });
+
+  test('after a roll from the keyboard, focus moves to the tiles (SB8)', async ({ page }) => {
+    await open(page, 'shut-the-box');
+    await page.focus('#sb-roll');
+    await page.keyboard.press('Enter');
+    await tick(page, 1200);
+    if ((await page.locator('#result').isHidden())) expect(await page.evaluate(() => document.activeElement.classList.contains('sb-tile'))).toBeTruthy();
+  });
+
+  test('O rolls one die once 7, 8 and 9 are shut (SB9)', async ({ page }) => {
+    await open(page, 'shut-the-box', { 'bgs-box9-game': { open: [1, 2, 3, 4, 5, 6], roll: 0, vals: [4, 5] } });
+    await expect(page.locator('#sb-one')).toBeEnabled();
+    await page.keyboard.press('o');
+    await tick(page, 1200);
+    await expect(page.locator('#sb-dice .die:not([hidden])')).toHaveCount(1);
+  });
+
+  test.describe('on a phone', () => {
+    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    test('tiles are at least 44 px wide, and the totals are on the board (SB3, SB5)', async ({ page }) => {
+      await open(page, 'shut-the-box');
+      const widths = await page.locator('.sb-tile').evaluateAll((t) => t.map((b) => b.getBoundingClientRect().width));
+      expect(Math.min(...widths)).toBeGreaterThanOrEqual(44);
+      const board = await page.locator('.sb-wrap').boundingBox();
+      const stats = await page.locator('.sb-stats').boundingBox();
+      expect(stats.y + stats.height).toBeLessThanOrEqual(board.y + board.height);
+    });
+  });
+});
