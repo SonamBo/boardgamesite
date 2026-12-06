@@ -14,34 +14,38 @@
 
   <div class="game-layout" data-max-root style="--board-ratio: 0.9">
     <section class="board-col ornate" aria-labelledby="board-title">
-      <div class="board-head">
+      <div class="board-head stack">
         <h1 id="board-title">Ship, Captain and Crew</h1>
         <div class="head-right">
           <button type="button" class="icon-btn" data-sound-toggle aria-label="Sound" aria-pressed="true"></button>
         </div>
         <p id="status" class="status" role="status" aria-live="polite">Your turn: roll</p>
       </div>
-      <div class="board-fit dice-felt" style="max-width: 560px">
-        <div id="scc-slots" class="scc-slots" aria-label="What you need, in order">
-          <span data-slot><b>6</b>Ship</span><span data-slot><b>5</b>Captain</span><span data-slot><b>4</b>Crew</span>
+      <div class="board-fit dice-felt scc-board" style="max-width: 580px">
+        <div id="scc-slots" class="scc-slots" role="list" aria-label="What you need, in order">
+          <span data-slot role="listitem"><b>6</b>Ship</span><i class="scc-link" aria-hidden="true"></i><span data-slot role="listitem"><b>5</b>Captain</span><i class="scc-link" aria-hidden="true"></i><span data-slot role="listitem"><b>4</b>Crew</span>
         </div>
         <div id="scc-dice" class="dice-row scc-dice"></div>
-        <p class="note">Cargo</p>
+        <p class="plaque scc-rule">Cargo</p>
         <p id="cargo" class="big-num">–</p>
         <div class="dice-btns">
-          <button id="roll" type="button" class="btn btn-gold raised">Roll</button>
-          <button id="stop" type="button" class="btn btn-outline" hidden>Keep this cargo</button>
+          <button id="roll" type="button" class="btn btn-gold flame raised"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg><span id="roll-text">Roll</span></button>
+          <button id="stop" type="button" class="btn btn-outline" disabled><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.5 11h-13zM8 9V6a4 4 0 0 1 8 0v3"/></svg><span>Keep cargo</span></button>
         </div>
-        <p class="note"><span id="rolls">3 rolls left</span>. <span id="round-info"></span></p>
+        <p class="scc-rolls"><span id="rolls">3 rolls left</span></p>
+        <div class="scc-results" aria-label="This round">
+          <p id="res0"><b>You</b><span>–</span></p>
+          <p id="res1"><b>Computer</b><span>–</span></p>
+        </div>
       </div>
-      <p class="board-hint">Your 6, 5 and 4 are set aside automatically, in order. Then decide whether to roll the cargo again. Your record: <span id="record">0 wins · 0 losses · 0 draws</span></p>
+      <p class="board-hint">Your 6, 5 and 4 are set aside automatically, in order. Then keep your cargo or roll it again. Keys: R to roll, K to keep. Your record: <span id="record">0 wins · 0 losses</span></p>
     </section>
 
     <aside class="panel">
       <div class="players card">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">You</b><small id="score-you">0</small></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computer</b><small id="score-cpu">0</small></div>
-        <p class="muted" style="font-size: 14px">Rounds won. First to 3 wins the game.</p>
+        <p id="scc-target-note" class="muted" style="font-size: 14px">Rounds won. First to 3 wins the game.</p>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 16px">
@@ -55,6 +59,12 @@
           <button type="button" data-level="easy">Easy</button>
           <button type="button" data-level="medium">Medium</button>
           <button type="button" data-level="hard">Hard</button>
+        </div>
+        <p class="seg-label">Game length</p>
+        <div class="seg" role="group" aria-label="Game length (starts a new game)">
+          <button type="button" data-target="3">First to 3</button>
+          <button type="button" data-target="5">First to 5</button>
+          <button type="button" data-target="7">First to 7</button>
         </div>
       </div>
 
@@ -90,7 +100,7 @@
     <li><strong>Load the cargo.</strong> Once you have 6, 5 and 4, the other two dice are your cargo, worth their total (2 to 12). If you have rolls left, you can roll the cargo again to try for more, or keep it.</li>
     <li><strong>No crew, no cargo.</strong> If you don’t have all three by the end of your turn, you score nothing.</li>
   </ol>
-  <p>Highest cargo wins the round, and the first player to win three rounds wins the game.</p>
+  <p>Highest cargo wins the round, and the first player to win three rounds wins the game (or five or seven, if you choose a longer game). A tied round is played again.</p>
 
   <h2>Quick tips for winning</h2>
   <ul>

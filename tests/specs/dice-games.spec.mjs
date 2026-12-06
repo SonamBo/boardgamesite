@@ -286,3 +286,94 @@ test.describe('Dice Poker', () => {
     expect(r[2]).toEqual([true, true, false, false, false]);
   });
 });
+
+test.describe('Ship, Captain and Crew', () => {
+  const SC = { 'bgs-scc-opp': 'cpu', 'bgs-scc-level': 'medium', 'bgs-scc-starter': 1 };
+  const CPU_FIRST = { ...SC, 'bgs-scc-starter': 0 };
+  const logStatus = (page) => page.evaluate(() => {
+    window.__st = [];
+    new MutationObserver(() => window.__st.push(document.getElementById('status').textContent)).observe(document.getElementById('status'), { childList: true, characterData: true, subtree: true });
+  });
+  // play your turn: roll until it's over (keeping any cargo on the last roll)
+  const playTurn = async (page) => {
+    for (let i = 0; i < 3; i++) {
+      if ((await page.locator('#rolls').textContent()).startsWith('0') || !(await page.locator('#roll').getAttribute('aria-disabled')).startsWith('f')) break;
+      await page.click('#roll'); await tick(page, 1500);
+    }
+    await tick(page, 1200);
+  };
+
+  for (const delay of [100, 900, 1800, 2700, 3600, 4500]) test(`changing level ${delay} ms into the computer's turn starts a clean game (SC1, SC6)`, async ({ page }) => {
+    const errors = await open(page, 'ship-captain-crew', CPU_FIRST);
+    await tick(page, delay);
+    await page.click('[data-level="hard"]');
+    if (await page.locator('.resume-card').isVisible()) await answer(page, 'New game');
+    await tick(page, 8000);
+    await expect(page.locator('#status')).toHaveText('Your turn: roll');
+    await expect(page.locator('#rolls')).toHaveText('3 rolls left');
+    expect([await text(page, '#score-you'), await text(page, '#score-cpu')]).toEqual(['0', '0']);
+    expect(errors).toEqual([]);
+  });
+
+  test('the round stays on the board until Next round, and New game then starts clean (SC2, SC5, SC12)', async ({ page }) => {
+    await open(page, 'ship-captain-crew', SC);
+    await playTurn(page);
+    await tick(page, 15000);   // the computer's turn
+    await expect(page.locator('#roll-text')).toHaveText('Next round');
+    await expect(page.locator('#res0 span')).not.toHaveText('–');
+    await expect(page.locator('#res1 span')).not.toHaveText('–');
+    await page.click('#new-game');
+    await answer(page, 'New game');
+    await tick(page, 15000);
+    await expect(page.locator('#status')).toContainText('Your turn');
+    await expect(page.locator('#rolls')).toHaveText('3 rolls left');
+  });
+
+  test('"Computer has", dice and slots say their roles (SC8, SC15)', async ({ page }) => {
+    await open(page, 'ship-captain-crew', CPU_FIRST);
+    await logStatus(page);
+    for (let i = 0; i < 20 && !(await text(page, '#status')).startsWith('Your'); i++) await tick(page, 1000);
+    const log = await page.evaluate(() => window.__st);
+    expect(log.some((s) => /Computer have|beat no crew/.test(s))).toBeFalsy();
+    await page.click('#roll'); await tick(page, 1500);
+    const labels = await page.locator('#scc-dice .die').evaluateAll((d) => d.map((b) => b.getAttribute('aria-label')));
+    expect(labels.every((l) => /^Die showing \d/.test(l))).toBeTruthy();
+    if (labels.some((l) => l.endsWith('ship'))) await expect(page.locator('[data-slot]').first()).toHaveAttribute('aria-label', 'Ship (6): found');
+    else await expect(page.locator('[data-slot]').first()).toHaveAttribute('aria-label', 'Ship (6): still needed');
+  });
+
+  test('a reload offers to resume, and New game asks and counts a loss (SC3, SC4, SC11)', async ({ page }) => {
+    await open(page, 'ship-captain-crew', SC);
+    await playTurn(page);
+    await tick(page, 15000);
+    await expect(page.locator('#roll-text')).toHaveText('Next round');
+    const before = [await text(page, '#score-you'), await text(page, '#score-cpu')];
+    await page.reload();
+    await page.clock.runFor(300);
+    await expect(page.locator('.resume-card')).toBeVisible();
+    await answer(page, 'Resume game');
+    expect([await text(page, '#score-you'), await text(page, '#score-cpu')]).toEqual(before);
+    await page.click('#new-game');
+    await expect(page.locator('.resume-card')).toContainText('count as a loss');
+    await answer(page, 'New game');
+    await expect(page.locator('#record')).toHaveText('0 wins · 1 loss');
+  });
+
+  test('R rolls and Roll keeps focus (SC14)', async ({ page }) => {
+    await open(page, 'ship-captain-crew', SC);
+    await page.focus('#roll');
+    await page.keyboard.press('r');
+    await tick(page, 1500);
+    await expect(page.locator('#rolls')).toHaveText('2 rolls left');
+    expect(await page.evaluate(() => document.activeElement.id)).toBe('roll');
+  });
+
+  test('second to play, Medium and Hard roll on until they are ahead (SC7)', async ({ page }) => {
+    await open(page, 'ship-captain-crew', SC);
+    const r = await page.evaluate(async () => {
+      const { cpuStops } = await import('/assets/js/ship-captain-crew.js');
+      return [cpuStops(10, 2, 11, 'hard'), cpuStops(10, 1, 11, 'medium'), cpuStops(9, 1, 8, 'medium'), cpuStops(10, 0, 11, 'hard'), cpuStops(9, 2, null, 'hard'), cpuStops(9, 1, null, 'hard')];
+    });
+    expect(r).toEqual([false, false, true, true, false, true]);
+  });
+});
