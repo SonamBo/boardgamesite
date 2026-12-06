@@ -2998,7 +2998,7 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
 .ornate .race p em { color: var(--o-cream); font: 700 18px/1 var(--serif); }
 
 /* text that sat on the felt in the page's text colour (unreadable in the light theme) */
-.ornate .scc-slots b, .ornate .ld-seat b, .ornate .ld-qty b { color: var(--o-cream); }
+.ornate .scc-slots b, .ornate .ld-seat b { color: var(--o-cream); }
 .ornate .scc-slots b, .ornate .ld-qty b { font-family: var(--serif); }
 .ornate .btn .btn-ico { width: 1.15em; height: 1.15em; margin-right: 8px; vertical-align: -0.18em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ornate .btn .btn-ico circle { fill: currentColor; stroke: none; }
@@ -3183,4 +3183,64 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
   .ornate .score-scroll { min-height: 640px; }
   .ornate .fd-ico { width: 22px; }
   .ornate .scorecard .md { width: 20px; height: 20px; padding: 2px; }
+}
+
+/* Liar's Dice: opponents in framed panels with laurelled names, a Current bid plaque, gold dice for you,
+   a cream quantity box and cream number tiles (the chosen one maroon) */
+.ornate .ld-wrap { gap: 14px; }
+.ornate .ld-seat { border-radius: 14px; border: 1.5px solid var(--o-gold); background: linear-gradient(180deg, #5E1427, #3E0818); box-shadow: inset 0 0 0 3px #3E0818, inset 0 0 0 4px color-mix(in srgb, var(--o-gold) 40%, transparent); padding: 8px 10px; gap: 6px; }
+.ornate .ld-seat.now { border-color: var(--o-gold-hi); box-shadow: inset 0 0 0 3px #3E0818, inset 0 0 0 4px var(--o-gold-hi), 0 0 14px color-mix(in srgb, var(--o-gold-hi) 45%, transparent); }
+.ornate .ld-seat .ld-name { position: relative; color: var(--o-cream); font: 700 16px/1.2 var(--serif); padding: 0 20px; }
+.ornate .ld-seat .ld-name::before, .ornate .ld-seat .ld-name::after { content: ''; position: absolute; top: 50%; width: 12px; height: 22px; transform: translateY(-50%); background: center / contain no-repeat var(--o-laurel-l); }
+.ornate .ld-seat .ld-name::before { left: 0; }
+.ornate .ld-seat .ld-name::after { right: 0; background-image: var(--o-laurel-r); }
+.ornate .ld-seat .cup { gap: 3px; flex-wrap: nowrap; color: var(--o-text-2); }
+.ornate .ld-said { min-height: 1.2em; color: var(--o-gold-hi); font: italic 700 13px/1.2 var(--serif); }
+.ornate .ld-md, .ornate .ld-seat .cup .ld-md { display: inline-grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); width: 20px; height: 20px; padding: 3px; border-radius: 5px; background: linear-gradient(155deg, #FFF8E6, #EBD4A2); box-shadow: inset 0 0 0 1px #C9A35A, 0 2px 3px rgba(0,0,0,.35); vertical-align: middle; }
+.ornate .ld-md b { width: 4px; height: 4px; margin: auto; border-radius: 50%; background: #1A1212; }
+.ornate .ld-md.hit, .ornate .ld-seat .cup .ld-md.hit { background: linear-gradient(180deg, var(--o-gold-hi), var(--o-gold)); box-shadow: inset 0 0 0 1px var(--o-gold-lo), 0 0 0 2px #FFF6DA; }
+.ornate .ld-mid { gap: 8px; }
+.ornate .ld-mid .plaque { margin: 0; font-size: 15px; padding: 2px 16px; }
+.ornate .ld-bid { min-width: 220px; min-height: 0; justify-content: center; align-items: center; padding: 6px 18px; border-radius: 12px; background: linear-gradient(180deg, var(--o-cream), var(--o-cream-2)); box-shadow: inset 0 0 0 1.5px var(--o-gold), 0 3px 8px rgba(0,0,0,.3); color: var(--o-ink); font: 700 30px/1 var(--serif); }
+.ornate .ld-bid .ld-md { width: 30px; height: 30px; padding: 4px; }
+.ornate .ld-bid .ld-md b { width: 5px; height: 5px; }
+.ornate .ld-bid small { font: italic 700 14px/1 var(--serif); color: #6A4A3A; }
+.ornate .ld-bid .ld-none { font-size: 17px; color: var(--o-ink); }
+.ornate .ld-result { margin: 0; padding: 3px 14px; border-radius: 99px; border: 1px solid var(--o-gold); background: rgba(0,0,0,.25); color: var(--o-text); font: italic 700 14px/1.3 var(--serif); text-align: center; }
+.ornate .ld-table { margin: 0; display: flex; align-items: center; gap: 10px; color: var(--o-text); font: 700 14px/1.3 var(--serif); }
+.ornate .ld-table::before, .ornate .ld-table::after { content: ''; width: 50px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--o-gold)); }
+.ornate .ld-table::after { background: linear-gradient(90deg, var(--o-gold), transparent); }
+.ornate .ld-mine .die .face { background: linear-gradient(155deg, #FFF1C4, #F2C764 50%, #D49B33); box-shadow: inset 0 0 0 2px #B9862E, inset 0 -4px 0 rgba(120,70,10,.25), 0 5px 10px rgba(0,0,0,.4); }
+.ornate .ld-mine .die .face i.on { background: radial-gradient(circle at 40% 35%, #6A1A2F, #3A0716 75%); }
+.ornate .ld-mine .die.hit .face { box-shadow: inset 0 0 0 2px #B9862E, 0 0 0 3px #FFF6DA, 0 0 16px color-mix(in srgb, var(--o-gold-hi) 70%, transparent); }
+.ornate .ld-controls { gap: 8px; }
+.ornate .ld-qty { gap: 6px; }
+.ornate .ld-step { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 10px; border: 1.5px solid var(--o-gold-lo); background: linear-gradient(180deg, #FFF8E6, #EBD4A2); color: var(--o-ink); cursor: pointer; box-shadow: 0 3px 0 #8C5A14; }
+.ornate .ld-step svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.ornate .ld-step:disabled { opacity: .45; cursor: default; }
+.ornate .ld-qty b { min-width: 52px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: #2E0612; box-shadow: inset 0 0 0 1.5px var(--o-gold); color: var(--o-cream); font: 700 26px/1 var(--serif); }
+.ornate .ld-x { color: var(--o-gold-hi); font: 700 22px/1 var(--serif); }
+.ornate .ld-faces { gap: 6px; }
+.ornate .ld-faces button { width: 44px; height: 44px; font: 700 22px/1 var(--serif); color: var(--o-ink); border: 1.5px solid #C9A35A; background: linear-gradient(180deg, #FFF8E6, #EBD4A2); box-shadow: 0 3px 0 #8C5A14; }
+.ornate .ld-faces button[aria-pressed="true"] { background: linear-gradient(180deg, #7A2238, #4E0F22); color: var(--o-gold-hi); border-color: var(--o-gold-hi); box-shadow: 0 0 0 2px var(--o-gold-lo), 0 3px 0 #2A0410; }
+.ornate .ld-faces button:disabled { opacity: .55; cursor: default; }
+.ornate .ld-wrap .dice-btns .btn { width: 190px; min-width: 0; white-space: nowrap; }
+.ornate .ld-wrap #do-liar span { font-style: italic; }
+@media (max-width: 480px) {
+  .ornate .ld-seats { gap: 6px; flex-wrap: nowrap; }
+  .ornate .ld-seat { flex: 1 1 0; min-width: 0; padding: 6px 4px; }
+  .ornate .ld-seat .ld-name { font-size: 14px; padding: 0 16px; }
+  .ornate .ld-seat .ld-name::before, .ornate .ld-seat .ld-name::after { width: 10px; height: 18px; }
+  .ornate .ld-seat .cup .ld-md { width: 15px; height: 15px; padding: 2px; }
+  .ornate .ld-x { display: none; }
+  .ornate .ld-table { font-size: 13px; gap: 6px; }
+  .ornate .ld-table::before, .ornate .ld-table::after { width: 20px; }
+  .ornate .ld-md b { width: 3px; height: 3px; }
+  .ornate .ld-seat .cup { gap: 2px; }
+  .ornate .ld-controls { gap: 6px; }
+  .ornate .ld-step, .ornate .ld-faces button { width: 38px; height: 40px; }
+  .ornate .ld-qty b { min-width: 40px; height: 40px; }
+  .ornate .ld-faces { gap: 4px; }
+  .ornate .ld-wrap .dice-btns { flex-wrap: nowrap; }
+  .ornate .ld-wrap .dice-btns .btn { width: auto; flex: 1; font-size: 17px; }
 }
