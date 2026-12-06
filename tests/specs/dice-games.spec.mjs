@@ -21,13 +21,20 @@ const text = (page, sel) => page.locator(sel).textContent();
 const answer = (page, label) => page.locator('.resume-card button', { hasText: label }).click();
 
 test.describe('Pig', () => {
+  // Roll until Hold can be pressed. A 1 passes the turn to the computer, so then wait for it to come back.
+  const rollUntilHold = async (page) => {
+    for (let i = 0; i < 60 && !(await page.locator('#hold').isEnabled()); i++) {
+      if ((await text(page, '#status')).startsWith('Your turn') || !(await page.locator('#roll').getAttribute('aria-disabled')).startsWith('t')) await page.click('#roll');
+      await tick(page, 1500);
+    }
+  };
   const PIG = { 'bgs-pig-opp': 'cpu', 'bgs-pig-level': 'medium', 'bgs-pig-starter': 1 };   // starter 1 → this game starts with you
 
   for (const delay of [100, 700, 1300, 1900, 2500]) test(`changing level ${delay} ms into the computer's turn starts a clean game (PG1)`, async ({ page }) => {
     {
       const errors = await open(page, 'pig', PIG);
       // roll until we have points, then hold, so the computer plays
-      for (let i = 0; i < 20 && (await text(page, '#pot')) === '0'; i++) { await page.click('#roll'); await tick(page, 500); }
+      await rollUntilHold(page);
       await page.click('#hold');
       await tick(page, delay);
       await page.click('[data-level="hard"]');
@@ -43,7 +50,7 @@ test.describe('Pig', () => {
 
   test('a reload offers to resume, and New game asks and counts a loss (PG2, PG3)', async ({ page }) => {
     await open(page, 'pig', PIG);
-    for (let i = 0; i < 20 && (await text(page, '#pot')) === '0'; i++) { await page.click('#roll'); await tick(page, 500); }
+    await rollUntilHold(page);
     await page.click('#hold');
     await tick(page, 15000);   // the computer's whole turn
     const before = [await text(page, '#num0'), await text(page, '#num1')];
