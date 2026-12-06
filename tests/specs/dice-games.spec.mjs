@@ -602,3 +602,63 @@ test.describe('Liar\'s Dice', () => {
     if (!(await page.locator('#bid-text').textContent()).startsWith('Next')) expect(await page.evaluate(() => document.activeElement.id)).toBe('do-bid');
   });
 });
+
+test.describe('Snakes and Ladders', () => {
+  const SL = { 'bgs-snakes-opp': 'cpu', 'bgs-snakes-n': 2 };
+  const squares = (page) => page.locator('#sl-players span').allTextContents();
+
+  test('New game straight after your move leaves both counters on 1 and Roll waiting (SL1, SL4, SL5)', async ({ page }) => {
+    for (const delay of [50, 400, 900]) {
+      await seeded(page, 11);
+      const errors = await open(page, 'snakes-and-ladders', SL);
+      await page.click('#roll');
+      await tick(page, 2500 + delay);   // your move, then into the computer's
+      await page.click('#new-game');
+      await answer(page, 'New game');
+      await tick(page, 6000);
+      expect(await squares(page)).toEqual(['Square 1', 'Square 1']);
+      await expect(page.locator('#status')).toHaveText('Your turn: roll');
+      expect(errors).toEqual([]);
+    }
+  });
+
+  test('a reload offers to resume, and New game asks and counts a loss (SL2, SL3)', async ({ page }) => {
+    await open(page, 'snakes-and-ladders', { ...SL, 'bgs-snakes-game': { opp: 'cpu', n: 2, pos: [14, 30], turn: 0 } });
+    await expect(page.locator('.resume-card')).toContainText('You on 14, Computer on 30');
+    await answer(page, 'Resume game');
+    expect(await squares(page)).toEqual(['Square 14', 'Square 30']);
+    await page.click('#new-game');
+    await expect(page.locator('.resume-card')).toContainText('count as a loss');
+    await answer(page, 'New game');
+    await expect(page.locator('#record')).toHaveText('0 wins · 1 loss');
+  });
+
+  test('the board is a checkerboard, counters are labelled, and the layout is described (SL6, SL8, SL12)', async ({ page }) => {
+    await open(page, 'snakes-and-ladders', { ...SL, 'bgs-snakes-n': 4 });
+    const bad = await page.evaluate(() => {
+      const cls = {};
+      document.querySelectorAll('#sl-board > rect[width="10"]').forEach((r) => { cls[r.getAttribute('x') + ',' + r.getAttribute('y')] = r.getAttribute('class'); });
+      let n = 0;
+      for (const [k, c] of Object.entries(cls)) {
+        const [x, y] = k.split(',').map(Number);
+        const right = cls[(x + 10) + ',' + y], down = cls[x + ',' + (y + 10)];
+        if ((c === 'sq1' || c === 'sq2') && ((right === c) || (down === c))) n++;
+      }
+      return n;
+    });
+    expect(bad).toBe(0);
+    await expect(page.locator('#sl-tokens .pl')).toHaveText(['C1', 'C2', 'C3', 'Y']);
+    const fills = await page.locator('#sl-tokens .pb').evaluateAll((p) => p.map((e) => getComputedStyle(e).fill));
+    expect(new Set(fills).size).toBe(4);
+    await expect(page.locator('#sl-layout')).toContainText('Ladders: 3 to 22');
+  });
+
+  test('messages say the square; R works with a button focused and in capitals (SL10, SL11)', async ({ page }) => {
+    await seeded(page, 5);
+    await open(page, 'snakes-and-ladders', { ...SL, 'bgs-snakes-opp': 'friend' });
+    await page.focus('#new-game');
+    await page.keyboard.press('Shift+R');
+    await tick(page, 3000);
+    await expect(page.locator('#status')).toContainText(/Player 1 rolled \d.*(square \d+|from \d+ to \d+)/);
+  });
+});

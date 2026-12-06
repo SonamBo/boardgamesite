@@ -13,19 +13,20 @@
   </a>
 
   <div class="game-layout" data-max-root data-fit-height style="--board-ratio: 0.85; --fit-extra: 76px">
-    <section class="board-col" aria-labelledby="board-title">
-      <div class="board-head">
+    <section class="board-col ornate" aria-labelledby="board-title">
+      <div class="board-head stack">
         <h1 id="board-title">Snakes and Ladders</h1>
         <div class="head-right">
           <button type="button" class="icon-btn" data-sound-toggle aria-label="Sound" aria-pressed="true"></button>
         </div>
         <p id="status" class="status" role="status" aria-live="polite">Your turn: roll</p>
       </div>
-      <div class="board-fit sl-wrap">
-        <svg id="sl-board" class="sl-board" viewBox="0 0 100 100" role="img" aria-label="Snakes and Ladders board"></svg>
+      <div class="board-fit ornate-board sl-wrap">
+        <svg id="sl-board" class="sl-board" viewBox="-0.6 -0.6 101.2 101.2" role="img" aria-label="Snakes and Ladders board, squares 1 to 100" aria-describedby="sl-layout"></svg>
+        <p id="sl-layout" class="sr-only"></p>
         <div class="sl-controls">
           <div id="sl-die" class="dice-row"></div>
-          <button id="roll" type="button" class="btn btn-gold raised">Roll</button>
+          <button id="roll" type="button" class="btn btn-gold raised"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg><span>Roll</span></button>
         </div>
       </div>
       <p class="board-hint">Press Roll, R or Space. A 6 earns another roll. Your record: <span id="record">0 wins · 0 losses</span></p>
