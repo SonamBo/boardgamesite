@@ -662,3 +662,100 @@ test.describe('Snakes and Ladders', () => {
     await expect(page.locator('#status')).toContainText(/Player 1 rolled \d.*(square \d+|from \d+ to \d+)/);
   });
 });
+
+test.describe('Backgammon', () => {
+  // animations off: the checkers' slides run on real time, not the test's clock
+  const BG = { 'bgs-backgammon-opp': 'cpu', 'bgs-backgammon-level': 'hard', 'bgs-anim': 'off' };
+  const START = { pts: [-2, 0, 0, 0, 0, 5, 0, 3, 0, 0, 0, -5, 5, 0, 0, 0, -3, 0, -5, 0, 0, 0, 0, 2], bar: [0, 0], off: [0, 0] };
+  const key = (page, p) => page.evaluate((q) => document.querySelector('#bg-keys button[data-p="' + q + '"]').click(), String(p));
+  const pipText = async (page) => [await text(page, '#score-you'), await text(page, '#score-cpu')];
+
+  for (const delay of [100, 700, 1400, 2200]) test(`New game ${delay} ms into the computer's turn starts one clean game (BG1, BG5, BG8)`, async ({ page }) => {
+    const errors = await open(page, 'backgammon', { ...BG, 'bgs-bg-game': { opp: 'cpu', st: START, turn: 1, dice: null } });
+    await answer(page, 'Resume game');
+    await tick(page, delay);
+    await page.click('#new-game');
+    await answer(page, 'New game');
+    await tick(page, 6000);
+    expect(await pipText(page)).toEqual(['Pips 167', 'Pips 167']);
+    await expect(page.locator('#roll-text')).toHaveText('Roll to start');
+    expect(errors).toEqual([]);
+  });
+
+  test('a reload keeps the dice of the roll, from the start of the turn (BG2)', async ({ page }) => {
+    await open(page, 'backgammon', { ...BG, 'bgs-bg-game': { opp: 'cpu', st: START, turn: 0, dice: [3, 1] } });
+    await answer(page, 'Resume game');
+    await expect(page.locator('#bg-dice .die').first()).toHaveAttribute('aria-label', /showing 3/);
+    await key(page, 7); await key(page, 4);   // 8 → 5
+    await tick(page, 800);
+    await page.reload(); await page.clock.runFor(300);
+    await answer(page, 'Resume game');
+    await expect(page.locator('#bg-dice .die').first()).toHaveAttribute('aria-label', /showing 3/);
+    await expect(page.locator('#bg-dice .die').nth(1)).toHaveAttribute('aria-label', /showing 1/);
+    expect(await pipText(page)).toEqual(['Pips 167', 'Pips 167']);
+  });
+
+  test('Done ends the turn, and Undo takes back one move at a time (BG13, BG14)', async ({ page }) => {
+    await open(page, 'backgammon', { ...BG, 'bgs-bg-game': { opp: 'cpu', st: START, turn: 0, dice: [3, 1] } });
+    await answer(page, 'Resume game');
+    await key(page, 7); await key(page, 4); await tick(page, 800);   // 8 → 5
+    await key(page, 5); await key(page, 4); await tick(page, 800);   // 6 → 5
+    await expect(page.locator('#roll-text')).toHaveText('Done');
+    await tick(page, 3000);
+    await expect(page.locator('#roll-text')).toHaveText('Done');   // it waits for you
+    await page.click('#undo');
+    await expect(page.locator('#roll-text')).toHaveText('Roll');
+    await expect(page.locator('#score-you')).toHaveText('Pips 164');   // the 3 is still played
+    await key(page, 5); await key(page, 4); await tick(page, 800);
+    await page.keyboard.press('d');
+    await expect(page.locator('#status')).toContainText('Computer');
+  });
+
+  test('New game asks and counts a loss; the opening roll decides who starts (BG4, BG6)', async ({ page }) => {
+    await open(page, 'backgammon', { ...BG, 'bgs-bg-game': { opp: 'cpu', st: START, turn: 0, dice: null } });
+    await answer(page, 'Resume game');
+    await page.click('#new-game');
+    await expect(page.locator('.resume-card')).toContainText('count as a loss');
+    await answer(page, 'New game');
+    await expect(page.locator('#record')).toHaveText('0 wins · 1 loss');
+    await page.click('#roll');
+    await tick(page, 3000);
+    // one die each, then the higher plays both (the computer may already have moved)
+    await expect(page.locator('#bg-log li').first()).toHaveText(/^Opening: You \d, Computer \d$/);
+    await expect(page.locator('#roll-text')).not.toHaveText('Roll to start');
+  });
+
+  test('the board can be played from the keyboard, and Ivory isn\'t in computer red (BG12, BG17)', async ({ page }) => {
+    await open(page, 'backgammon', { ...BG, 'bgs-backgammon-opp': 'friend', 'bgs-bg-game': { opp: 'friend', st: START, turn: 0, dice: [3, 1] } });
+    await answer(page, 'Resume game');
+    await page.locator('#bg-keys button[tabindex="0"]').focus();
+    // from point 13 (top left) go down to the bottom row and right to point 8
+    await page.keyboard.press('ArrowDown');
+    for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+    await expect(page.locator('#bg-keys button[tabindex="0"]')).toHaveAttribute('aria-label', /^Point 8, 3 Gold checkers, can move/);
+    await page.keyboard.press('Enter');
+    for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');   // past the bar to point 5
+    await expect(page.locator('#bg-keys button[tabindex="0"]')).toHaveAttribute('aria-label', /^Point 5, .*move here/);
+    await page.keyboard.press('Enter');
+    await tick(page, 800);
+    await expect(page.locator('#score-you')).toHaveText('Pips 164');
+    await key(page, 5); await key(page, 4); await tick(page, 800);
+    await page.click('#roll');   // Done
+    await expect(page.locator('#status')).toContainText('Ivory');
+    await expect(page.locator('#status')).not.toHaveClass(/cpu/);
+  });
+
+  test('the computer\'s moves are described and listed (BG18)', async ({ page }) => {
+    await open(page, 'backgammon', { ...BG, 'bgs-bg-game': { opp: 'cpu', st: START, turn: 1, dice: [6, 5] } });
+    await answer(page, 'Resume game');
+    await page.evaluate(() => {
+      window.__st = [];
+      new MutationObserver(() => window.__st.push(document.getElementById('status').textContent)).observe(document.getElementById('status'), { childList: true, characterData: true, subtree: true });
+    });
+    await tick(page, 8000);
+    const log = await page.evaluate(() => window.__st);
+    expect(log.some((s) => /^Computer (moved|entered|bore)/.test(s))).toBeTruthy();
+    await expect(page.locator('#bg-log li').first()).toContainText('Computer 6-5');
+  });
+});
