@@ -14,7 +14,7 @@
 
   <div class="game-layout" data-max-root style="--board-ratio: 1.1">
     <section class="board-col ornate" aria-labelledby="board-title">
-      <div class="board-head">
+      <div class="board-head stack">
         <h1 id="board-title">Shut the Box</h1>
         <div class="head-right">
           <button type="button" class="icon-btn" data-sound-toggle aria-label="Sound" aria-pressed="true"></button>
@@ -33,19 +33,29 @@
           <button type="button" class="sb-tile" data-n="8"><span>8</span></button>
           <button type="button" class="sb-tile" data-n="9"><span>9</span></button>
         </div>
-        <div id="sb-dice" class="dice-row"></div>
+        <div class="sb-dice-row">
+          <i class="sb-laurel l" aria-hidden="true"></i>
+          <div id="sb-dice" class="dice-row"></div>
+          <i class="sb-laurel r" aria-hidden="true"></i>
+        </div>
         <div class="dice-btns">
-          <button id="sb-roll" type="button" class="btn btn-gold raised">Roll two dice</button>
-          <button id="sb-one" type="button" class="btn btn-outline" hidden>Roll one die</button>
+          <button id="sb-roll" type="button" class="btn btn-gold raised"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg><span>Roll two dice</span></button>
+          <button id="sb-one" type="button" class="btn btn-outline" disabled title="Once 7, 8 and 9 are shut"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="2"/></svg><span>Roll one die</span></button>
+        </div>
+        <div class="sb-stats">
+          <p><span>This roll</span><b id="sb-roll-total">–</b></p>
+          <p><span>Still to shut</span><b id="sb-need">–</b></p>
+          <p><span>Open tiles</span><b id="sb-left">45</b></p>
+          <button id="sb-undo" type="button" class="btn btn-outline sb-undo" disabled><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span></button>
         </div>
       </div>
-      <p class="board-hint">Roll, then tap tiles that add up to the roll. Keys 1 to 9 pick tiles; R rolls. Your record: <span id="record">0 of 0 boxes shut</span></p>
+      <p class="board-hint">Roll, then tap tiles (or press 1 to 9) that add up to the roll. R rolls, O rolls one die and U undoes your last shut. Your record: <span id="record">0 of 0 boxes shut</span></p>
     </section>
 
     <aside class="panel">
-      <div class="players card solo-stats">
-        <p><span>Still to shut</span><b id="sb-need">–</b></p>
-        <p><span>Open tiles add up to</span><b id="sb-left">45</b></p>
+      <div class="players card solo-stats sb-record">
+        <p><span>Boxes shut</span><b id="sb-shut">0 of 0</b></p>
+        <p><span>Best score</span><b id="sb-best">–</b></p>
       </div>
 
       <div id="result" class="result" hidden aria-live="polite">
@@ -59,7 +69,7 @@
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>
-        <p>Roll two dice, then shut any open tiles that add up to the total. Keep going until you can’t. Shut all nine to win; otherwise your score is the tiles left open, and lower is better.</p>
+        <p>Roll two dice, then shut any open tiles that add up to the total. Keep going until you can’t. Shut all nine to win; otherwise your score is the tiles left open, and lower is better. Once 7, 8 and 9 are shut you may roll one die. Undo takes back your last shut until you roll again.</p>
       </div>
 
       <div class="panel-box card-dark">
