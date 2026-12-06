@@ -21,20 +21,39 @@
         </div>
         <p id="status" class="status" role="status" aria-live="polite">Your turn: roll</p>
       </div>
-      <div class="board-fit dice-felt" style="max-width: 600px">
-        <div id="hd-dice" class="dice-row hd-dice" role="group" aria-label="Dice. Tap scoring dice to set them aside."></div>
-        <p class="note">This turn</p>
-        <p id="pot" class="big-num">0</p>
-        <div class="dice-btns">
-          <button id="roll" type="button" class="btn btn-gold raised">Roll</button>
-          <button id="bank" type="button" class="btn btn-outline">Bank 0</button>
+      <div class="board-fit hd-wrap" style="max-width: 1000px">
+        <div class="dice-felt hd-play">
+          <div id="hd-dice" class="dice-row hd-dice" role="group" aria-label="Dice. Tap scoring dice to set them aside."></div>
+          <p class="plaque laurels">This turn</p>
+          <p id="pot" class="big-num">0</p>
+          <p id="final" class="hd-final" hidden></p>
+          <div class="dice-btns">
+            <button id="roll" type="button" class="btn btn-gold raised"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg><span id="roll-text">Roll</span></button>
+            <button id="bank" type="button" class="btn btn-outline"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg><span id="bank-text">Bank 0</span></button>
+          </div>
+          <div class="race" aria-label="Race to 4,000">
+            <p id="race0"><b id="name0">You</b><span><i id="bar0"></i></span><em id="num0">0</em></p>
+            <p id="race1"><b id="name1">Computer</b><span><i id="bar1" class="p2"></i></span><em id="num1">0</em></p>
+          </div>
         </div>
-        <div class="race" aria-label="Race to 4,000">
-          <p><b id="name0">You</b><span><i id="bar0"></i></span><em id="num0">0</em></p>
-          <p><b id="name1">Computer</b><span><i id="bar1" class="p2"></i></span><em id="num1">0</em></p>
+        <div class="ornate-board hd-score">
+          <h2 class="plaque laurels">Scoring</h2>
+          <div class="hd-sheet">
+          <p class="hd-key"><span><i class="ml x">X</i> the same number</span><span><i class="ml x">X</i><i class="ml y">Y</i><i class="ml z">Z</i> different numbers</span></p>
+          <p><span class="hd-chips" aria-hidden="true"><i class="md" data-v="1"></i></span><span class="hd-name">Each 1</span><b>100</b></p>
+          <p><span class="hd-chips" aria-hidden="true"><i class="md" data-v="5"></i></span><span class="hd-name">Each 5</span><b>50</b></p>
+          <p><span class="hd-chips" aria-hidden="true"><i class="md" data-v="1"></i><i class="md" data-v="1"></i><i class="md" data-v="1"></i></span><span class="hd-name">Three 1s</span><b>1,000</b></p>
+          <p><span class="hd-chips" aria-hidden="true"><i class="ml x">X</i><i class="ml x">X</i><i class="ml x">X</i></span><span class="hd-name">Three of a kind</span><b>X × 100</b></p>
+          <p><span class="hd-chips" aria-hidden="true"><i class="ml x">X</i><i class="ml x">X</i><i class="ml x">X</i><i class="ml x">X</i></span><span class="hd-name">Four of a kind</span><b>× 2</b></p>
+          <p><span class="hd-chips" aria-hidden="true"><i class="ml x">X</i><i class="ml x">X</i><i class="ml x">X</i><i class="ml x">X</i><i class="ml x">X</i></span><span class="hd-name">Five of a kind</span><b>× 3</b></p>
+          <p><span class="hd-chips" aria-hidden="true"><i class="ml x">X</i><i class="ml x">X</i><i class="ml x">X</i><i class="ml x">X</i><i class="ml x">X</i><i class="ml x">X</i></span><span class="hd-name">Six of a kind</span><b>× 4</b></p>
+          <p><span class="hd-chips" aria-hidden="true"><i class="md" data-v="1"></i><i class="md" data-v="2"></i><i class="md" data-v="3"></i><i class="md" data-v="4"></i><i class="md" data-v="5"></i><i class="md" data-v="6"></i></span><span class="hd-name">Straight 1–6</span><b>1,500</b></p>
+          <p><span class="hd-chips" aria-hidden="true"><i class="ml x">X</i><i class="ml x">X</i><i class="ml y">Y</i><i class="ml y">Y</i><i class="ml z">Z</i><i class="ml z">Z</i></span><span class="hd-name">Three pairs</span><b>750</b></p>
+          <p class="hd-foot">Four, five or six of a kind: the three-of-a-kind score × 2, × 3 or × 4.</p>
+          </div>
         </div>
       </div>
-      <p class="board-hint">Tap the dice you want to score, then roll the rest or bank. Your record: <span id="record">0 wins · 0 losses · 0 draws</span></p>
+      <p class="board-hint">Tap the dice that score, then roll the rest or bank. Keys: R to roll, B to bank, 1–6 to pick a die. Your record: <span id="record">0 wins · 0 losses</span></p>
     </section>
 
     <aside class="panel">
@@ -56,16 +75,6 @@
           <button type="button" data-level="hard">Hard</button>
         </div>
       </div>
-      <div class="panel-box card-dark hd-table">
-        <h2>Scoring</h2>
-        <p><span>Each 1</span><b>100</b></p>
-        <p><span>Each 5</span><b>50</b></p>
-        <p><span>Three 1s</span><b>1,000</b></p>
-        <p><span>Three of any other</span><b>number × 100</b></p>
-        <p><span>Four, five, six of a kind</span><b>× 2, × 3, × 4</b></p>
-        <p><span>1-2-3-4-5-6</span><b>1,500</b></p>
-        <p><span>Three pairs</span><b>750</b></p>
-      </div>
 
       <div id="result" class="result" hidden aria-live="polite">
         <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
@@ -78,7 +87,7 @@
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>
-        <p>Roll six dice and set aside at least one scoring die. Then roll the rest, or bank your points. Roll no scoring dice and you lose the turn’s points. First to 4,000 wins.</p>
+        <p>Roll six dice and set aside at least one scoring die. Then roll the rest, or bank your points. Roll no scoring dice (a Farkle) and you lose the turn’s points. When someone reaches 4,000, the other player gets one last turn to beat them. Who starts takes turns from game to game.</p>
       </div>
 
       <div class="panel-box card-dark">
@@ -98,7 +107,7 @@
     <li><strong>Roll the rest, or bank.</strong> Rolling adds to this turn’s points. Banking adds them to your total and ends your turn.</li>
     <li><strong>Roll nothing that scores and you lose the turn’s points.</strong> That’s a farkle.</li>
     <li><strong>Hot dice!</strong> If all six dice score, you get to roll all six again and keep building.</li>
-    <li><strong>First to 4,000 wins.</strong></li>
+    <li><strong>Race to 4,000.</strong> When one player reaches it, the other gets one last turn and must score more to win.</li>
   </ol>
 
   <h2>Scoring</h2>
