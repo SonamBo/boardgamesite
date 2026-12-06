@@ -1591,22 +1591,37 @@ body.maxed .dice-wrap { max-width: none; }
 /* ---------- Snakes and Ladders ---------- */
 .sl-wrap { max-width: 600px; display: flex; flex-direction: column; gap: 12px; }
 .sl-board { width: 100%; aspect-ratio: 1; border-radius: 12px; box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.4); display: block; }
-.sl-board .sq1 { fill: #EFE6D8; } .sl-board .sq2 { fill: #E2D2BA; }
-.sl-board .num { font: 700 2.4px var(--body); fill: #8E7E6C; }
-.sl-board .ladder line { stroke: #8B5E34; stroke-width: .9; stroke-linecap: round; }
-.sl-board .ladder line.rung { stroke-width: .6; }
-.sl-board .snake .body { fill: none; stroke: var(--brand); stroke-width: 2.6; stroke-linecap: round; }
-.sl-board .snake .stripe { fill: none; stroke: var(--you); stroke-width: .7; stroke-dasharray: 1.2 1.8; stroke-linecap: round; }
-.sl-board .snake circle { fill: var(--brand); } .sl-board .snake .eye { fill: #fff; }
-.sl-board .tok { stroke: #1A1214; stroke-width: .6; filter: drop-shadow(0 .6px .6px rgba(0,0,0,.5)); }
-.sl-board .tok.now { stroke: #fff; stroke-width: .8; }
+/* the board: cream checkerboard, wooden ladders, a colour for each snake, numbers always on top */
+.sl-board .frame { fill: #8B5A2B; }
+.sl-board .sq1 { fill: #FBF3E0; } .sl-board .sq2 { fill: #F1E1BF; }
+.sl-board .goal { fill: #F6D98A; } .sl-board .start { fill: #DCEBC4; }
+.sl-board .grid { stroke: #C9A97A; stroke-width: .25; fill: none; }
+.sl-board .num { font: 700 3.1px var(--serif, Georgia, serif); fill: #4A2A14; paint-order: stroke; stroke: #FBF3E0; stroke-width: .7px; stroke-linejoin: round; }
+.sl-board .mark { font: 700 1.7px var(--body); text-anchor: middle; fill: #8C1A2B; letter-spacing: .05px; }
+.sl-board .mark.start { fill: #2E6B2E; }
+.sl-board .trophy path { fill: #E3A81F; stroke: #8C5A14; stroke-width: .25; }
+.sl-board .flag .pole { stroke: #5A3A22; stroke-width: .35; }
+.sl-board .flag .cloth { fill: #3C9A3C; stroke: #24602A; stroke-width: .2; }
+.sl-board .ladder line { stroke-linecap: round; }
+.sl-board .ladder .edge { stroke: #6B3E17; stroke-width: 1.15; }
+.sl-board .ladder .wood { stroke: #D9A35E; stroke-width: .7; }
+.sl-board .ladder .edge.rung { stroke-width: .8; }
+.sl-board .ladder .wood.rung { stroke-width: .42; }
+.sl-board .snake .body { fill: var(--c); stroke: color-mix(in srgb, var(--c) 55%, #000); stroke-width: .3; stroke-linejoin: round; filter: drop-shadow(0 .4px .3px rgba(0,0,0,.35)); }
+.sl-board .snake .spots circle { fill: #F6D35A; stroke: color-mix(in srgb, var(--c) 60%, #000); stroke-width: .08; }
+.sl-board .snake .head { fill: var(--c); stroke: color-mix(in srgb, var(--c) 55%, #000); stroke-width: .3; }
+.sl-board .snake .eye { fill: #fff; } .sl-board .snake .pupil { fill: #111; }
+.sl-board .snake .tongue { stroke: #D3202E; stroke-width: .25; stroke-linecap: round; fill: none; }
+.sl-board .tok .pb { fill: var(--c); stroke: #fff; stroke-width: .45; filter: drop-shadow(0 .5px .5px rgba(0,0,0,.55)); }
+.sl-board .tok .pl { font: 800 1.6px var(--body); fill: #fff; text-anchor: middle; }
+.sl-board .tok.now .pb { stroke: #FFE28A; stroke-width: .6; }
 .sl-controls { display: flex; align-items: center; justify-content: center; gap: 18px; }
 .sl-controls .die { width: 64px; }
 .sl-controls .btn { min-width: 140px; min-height: 48px; }
 .sl-players { display: flex; flex-direction: column; gap: 8px; }
 .sl-players p { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; border: 2px solid transparent; }
 .sl-players p.now { border-color: var(--accent-text); }
-.sl-players i { width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(0,0,0,.4); }
+.sl-players i { width: 24px; height: 24px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,.3); display: grid; place-items: center; color: #fff; font: 800 10px/1 var(--body); font-style: normal; }
 .sl-players b { flex: 1; }
 .sl-players span { color: var(--muted); font-size: 14px; }
 
@@ -3244,3 +3259,9 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
   .ornate .ld-wrap .dice-btns { flex-wrap: nowrap; }
   .ornate .ld-wrap .dice-btns .btn { width: auto; flex: 1; font-size: 17px; }
 }
+
+/* Snakes and Ladders inside the ornate frame */
+.ornate .sl-wrap { gap: 14px; align-items: center; }
+.ornate .sl-board { box-shadow: 0 0 0 2px var(--o-gold), 0 6px 16px rgba(0,0,0,.4); border-radius: 8px; }
+.ornate .sl-controls .btn { min-width: 160px; }
+@media (max-width: 600px) { .ornate .sl-wrap.ornate-board { padding: 16px 10px 16px; } .ornate .sl-wrap.ornate-board::before { background-size: 16px; } }
