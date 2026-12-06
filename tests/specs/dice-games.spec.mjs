@@ -16,6 +16,11 @@ async function open(page, slug, init = {}) {
   return errors;
 }
 const tick = (page, ms = 400) => page.clock.runFor(ms);
+// the same dice every run: Math.random from a seeded generator (mulberry32)
+const seeded = (page, seed) => page.addInitScript((s0) => {
+  let a = s0 >>> 0;
+  Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}, seed);
 const text = (page, sel) => page.locator(sel).textContent();
 // click a button on the "Start a new game?" / "Welcome back" card
 const answer = (page, label) => page.locator('.resume-card button', { hasText: label }).click();
@@ -142,17 +147,20 @@ test.describe('Hot Dice', () => {
   });
 
   test('the computer says what it rolled and kept, never "Pick scoring dice" (HD16)', async ({ page }) => {
+    await seeded(page, 7);
     await open(page, 'hot-dice', CPU_FIRST);
     await logStatus(page);
     for (let i = 0; i < 40 && !(await text(page, '#status')).startsWith('Your'); i++) await tick(page, 1000);
     const log = await page.evaluate(() => window.__st);
-    expect(log.some((s) => /^Computer rolled \d/.test(s))).toBeTruthy();
+    // (a Farkle on its first roll leaves nothing to keep)
+    expect(log.some((s) => /^Computer rolled \d/.test(s)) || log.some((s) => s.startsWith('Farkle'))).toBeTruthy();
     expect(log.some((s) => /^Computer keeps .+ this turn$/.test(s)) || log.some((s) => s.startsWith('Farkle'))).toBeTruthy();
     expect(log.filter((s) => s.startsWith('Pick scoring'))).toEqual([]);
     expect(log.filter((s) => / 0 points/.test(s))).toEqual([]);   // HD13
   });
 
   test('R rolls, 1–6 pick dice, B banks; dice say whether they score (HD11, HD15)', async ({ page }) => {
+    await seeded(page, 3);
     await open(page, 'hot-dice', HD);
     await page.keyboard.press('r');
     await tick(page, 1200);
@@ -160,7 +168,9 @@ test.describe('Hot Dice', () => {
     if (st.startsWith('Farkle')) return;   // nothing to pick this time
     const labels = await page.locator('#hd-dice .die').evaluateAll((d) => d.map((b) => b.getAttribute('aria-label')));
     expect(labels.every((l) => /, (can score|doesn’t score)$/.test(l))).toBeTruthy();
-    const k = labels.findIndex((l) => l.endsWith('can score'));
+    // a 1 or a 5 scores on its own (one die of a triple doesn't)
+    const k = labels.findIndex((l) => /showing [15], can score$/.test(l));
+    if (k < 0) return;
     await page.keyboard.press(String(k + 1));
     await expect(page.locator('#hd-dice .die').nth(k)).toHaveAttribute('aria-pressed', 'true');
     await page.keyboard.press('b');
