@@ -3265,3 +3265,41 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
 .ornate .sl-board { box-shadow: 0 0 0 2px var(--o-gold), 0 6px 16px rgba(0,0,0,.4); border-radius: 8px; }
 .ornate .sl-controls .btn { min-width: 160px; }
 @media (max-width: 600px) { .ornate .sl-wrap.ornate-board { padding: 16px 10px 16px; } .ornate .sl-wrap.ornate-board::before { background-size: 16px; } }
+
+/* Backgammon: a polished wooden case, maroon felt, crimson and cream points with gold edges,
+   gold flourishes, gold and ivory checkers with a star. Buttons laid over the points for the keyboard. */
+.bg-stage { position: relative; }
+.bg-keys { position: absolute; inset: 0; pointer-events: none; }
+.bg-keys button { position: absolute; padding: 0; border: 0; background: transparent; pointer-events: none; border-radius: 4px; }
+.bg-keys button:focus-visible { outline: 3px solid var(--o-gold-hi, #F8DE97); outline-offset: -2px; box-shadow: 0 0 0 5px rgba(0,0,0,.35); }
+.ornate .bg-board .frame { fill: url(#bg-wood); }
+.ornate .bg-board .frame-line { fill: none; stroke: #D9A84A; stroke-width: .8; }
+.ornate .bg-board .felt { fill: url(#bg-felt); }
+.ornate .bg-board .felt-edge { fill: none; stroke: #D9A84A; stroke-width: .9; }
+.ornate .bg-board .bar { fill: url(#bg-wood); stroke: #3A1A08; stroke-width: .5; }
+.ornate .bg-board .tray { fill: #2B1008; stroke: #D9A84A; stroke-width: .6; }
+.ornate .bg-board .pt { stroke: #D9A84A; stroke-width: .45; stroke-linejoin: round; }
+.ornate .bg-board .pt.p1 { fill: #F2E3C2; } .ornate .bg-board .pt.p2 { fill: #A3203B; }
+.ornate .bg-board .lbl { font: 700 5.6px var(--serif); fill: #F6D98A; }
+.ornate .bg-board .orn path { fill: #E3B550; opacity: .85; }
+.ornate .bg-board .orn .curl { fill: none; stroke: #E3B550; stroke-width: .9; opacity: .7; }
+.ornate .bg-board .orn.star { fill: #E3B550; }
+.ornate .bg-board .ck circle:first-child { stroke: rgba(40,20,0,.55); stroke-width: .6; filter: drop-shadow(0 1px .8px rgba(0,0,0,.45)); }
+.ornate .bg-board .ck.s0 circle:first-child { fill: url(#ck-gold); } .ornate .bg-board .ck.s0 .ring { fill: none; stroke: #8C5A14; stroke-width: .6; }
+.ornate .bg-board .ck.s1 circle:first-child { fill: url(#ck-ivory); } .ornate .bg-board .ck.s1 .ring { fill: none; stroke: #A89878; stroke-width: .6; }
+.ornate .bg-board .ck .star { fill: #8C5A14; opacity: .8; }
+.ornate .bg-board .ck.s1 .star { fill: #A89878; }
+.ornate .bg-board .ck.sel circle:first-child { stroke: #FFFFFF; stroke-width: 1.8; }
+.ornate .bg-board .ck.moved circle:first-child { stroke: #F8DE97; stroke-width: 1.4; }
+.ornate .bg-board .offck.s0 { fill: #E3B550; stroke: #8C5A14; stroke-width: .4; } .ornate .bg-board .offck.s1 { fill: #F1E8D6; stroke: #A89878; stroke-width: .4; }
+.ornate .bg-board .can { fill: rgba(248,222,151,.12); stroke: rgba(248,222,151,.55); }
+.ornate .bg-board .dest { fill: rgba(248,222,151,.32); stroke: #F8DE97; stroke-width: 1; }
+.ornate .bg-bar { flex-direction: row; padding: 12px 16px !important; }
+.ornate .bg-bar::before { display: none; }
+.ornate .bg-wrap .sl-controls .btn { min-width: 130px; }
+.bg-log { max-height: 220px; overflow-y: auto; }
+@media (max-width: 600px) {
+  .ornate .bg-board .lbl { font-size: 7.2px; }
+  .ornate .bg-bar { padding: 10px !important; }
+  .ornate .bg-wrap .sl-controls .btn { min-width: 0; font-size: 16px; }
+}

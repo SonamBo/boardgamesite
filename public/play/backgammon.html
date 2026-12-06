@@ -250,8 +250,8 @@
   </a>
 
   <div class="game-layout" data-max-root data-fit-height style="--board-ratio: 1.3; --fit-ratio: 1.36">
-    <section class="board-col" aria-labelledby="board-title">
-      <div class="board-head">
+    <section class="board-col ornate" aria-labelledby="board-title">
+      <div class="board-head stack">
         <h1 id="board-title">Backgammon</h1>
         <div class="head-right">
           <button type="button" class="icon-btn" data-sound-toggle aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
@@ -259,14 +259,17 @@
         <p id="status" class="status" role="status" aria-live="polite">Your turn: roll</p>
       </div>
       <div class="board-fit bg-wrap">
-        <svg id="bg-board" class="bg-board" viewBox="0 0 300 220" role="application" aria-label="Backgammon board. Tap one of your checkers, then the point to move it to. Double-tap moves by the bigger die."></svg>
-        <div class="sl-controls">
+        <div class="bg-stage">
+          <svg id="bg-board" class="bg-board" viewBox="0 0 300 220" aria-hidden="true"></svg>
+          <div id="bg-keys" class="bg-keys" role="group" aria-label="Backgammon board. Arrow keys move between points, Enter picks a checker and then where it goes."></div>
+        </div>
+        <div class="sl-controls ornate-board bg-bar">
           <div id="bg-dice" class="dice-row"></div>
-          <button id="roll" type="button" class="btn btn-gold raised">Roll</button>
-          <button id="undo" type="button" class="btn btn-outline">Undo</button>
+          <button id="roll" type="button" class="btn btn-gold raised"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg><span id="roll-text">Roll</span></button>
+          <button id="undo" type="button" class="btn btn-outline"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span></button>
         </div>
       </div>
-      <p class="board-hint">Tap a checker, then where it goes. Double-tap to move it by the bigger die. Your checkers move toward the bottom right. Your record: <span id="record">0 wins · 0 losses</span></p>
+      <p class="board-hint">Tap a checker, then where it goes; double-tap moves it by the bigger die. Press Done when your moves are made. Keys: arrows and Enter on the board, R to roll, U to undo, D for Done. Your checkers move toward the bottom right. Your record: <span id="record">0 wins · 0 losses</span><span id="bg-points"></span></p>
     </section>
 
     <aside class="panel">
@@ -274,6 +277,7 @@
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">You</b><small id="score-you">0</small></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computer</b><small id="score-cpu">0</small></div>
       </div>
+      <div class="panel-box card"><p class="seg-label" style="margin:0">Moves</p><ol id="bg-log" class="ld-log bg-log" aria-label="Moves so far"></ol></div>
 
       <div style="display: flex; flex-direction: column; gap: 16px">
         <p class="seg-label">Opponent</p>
@@ -300,7 +304,7 @@
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>
-        <p>Move all 15 of your gold checkers into your home board (bottom right), then bear them off. Each die is a separate move. First to bear off every checker wins.</p>
+        <p>Move all 15 of your gold checkers into your home board (bottom right), then bear them off. Each die is a separate move. First to bear off every checker wins. To start, each side rolls one die and the higher plays both. A gammon counts 2 points and a backgammon 3.</p>
       </div>
 
       <div class="panel-box card-dark">
