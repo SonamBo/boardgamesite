@@ -759,3 +759,77 @@ test.describe('Backgammon', () => {
     await expect(page.locator('#bg-log li').first()).toContainText('Computer 6-5');
   });
 });
+
+test.describe('Ludo', () => {
+  const LU = { 'bgs-ludo-opp': 'cpu', 'bgs-ludo-n': 4, 'bgs-anim': 'off' };
+  const BASE = [[-1, -1, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, -1]];
+  const fixed = (page, r) => page.addInitScript((x) => { Math.random = () => x; }, r);   // every roll the same
+  const inBase = (page) => page.locator('#lu-tokens .tok[aria-label*="in base"]').count();
+
+  for (const delay of [100, 700, 1300]) test(`New game ${delay} ms into a computer's turn starts one clean game (LU1, LU5, LU6)`, async ({ page }) => {
+    const errors = await open(page, 'ludo', { ...LU, 'bgs-ludo-game': { opp: 'cpu', n: 4, tokens: [[5, -1, -1, -1], [3, -1, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, -1]], turn: 1, sixes: 0 } });
+    await answer(page, 'Resume game');
+    await tick(page, delay);
+    await page.click('#new-game');
+    await answer(page, 'New game');
+    await tick(page, 5000);
+    expect(await inBase(page)).toBe(16);
+    await expect(page.locator('#status')).toHaveText('Your turn: roll. A 6 brings a counter out');
+    expect(errors).toEqual([]);
+  });
+
+  test('a reload offers to resume, and New game asks and counts a loss (LU2, LU3)', async ({ page }) => {
+    await open(page, 'ludo', { ...LU, 'bgs-ludo-game': { opp: 'cpu', n: 4, tokens: [[12, 56, -1, -1], [3, -1, -1, -1], BASE[2], BASE[3]], turn: 0, sixes: 0 } });
+    await expect(page.locator('.resume-card')).toContainText('You 1/4 home');
+    await answer(page, 'Resume game');
+    expect(await inBase(page)).toBe(13);
+    await page.click('#new-game');
+    await expect(page.locator('.resume-card')).toContainText('count as a loss');
+    await answer(page, 'New game');
+    await expect(page.locator('#record')).toHaveText('0 wins · 1 loss');
+  });
+
+  test('friends mode names the colour that starts; a 6 with everyone in base moves without asking (LU4, LU11)', async ({ page }) => {
+    await fixed(page, 0.99);   // 6s
+    await open(page, 'ludo', { ...LU, 'bgs-ludo-opp': 'friend' });
+    await expect(page.locator('#status')).toContainText('Blue’s turn');
+    await page.click('#roll');
+    await tick(page, 1500);
+    expect(await page.locator('#lu-tokens .tok[aria-label^="Blue"][aria-label*="in base"]').count()).toBe(3);
+  });
+
+  test('keyboard: focus moves to your counters after a roll, and labels say where they are (LU14, LU15)', async ({ page }) => {
+    await fixed(page, 0.5);   // 4s
+    await open(page, 'ludo', { ...LU, 'bgs-ludo-game': { opp: 'cpu', n: 4, tokens: [[10, 20, -1, -1], BASE[1], BASE[2], BASE[3]], turn: 0, sixes: 0 } });
+    await answer(page, 'Resume game');
+    await page.focus('#roll');
+    await page.keyboard.press('Shift+R');
+    await tick(page, 1000);
+    await page.focus('#roll');
+    expect(await page.locator('#lu-tokens .tok.can').count()).toBe(2);
+    await page.locator('#lu-tokens .tok.can').first().focus();
+    await expect(page.locator('#lu-tokens .tok.can').first()).toHaveAttribute('aria-label', /squares from home, can move/);
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    await tick(page, 1500);
+    // one of your counters (on 10 or 20) moved 4 squares
+    const blue = await page.locator('#lu-tokens .tok[aria-label^="Blue"]').evaluateAll((t) => t.map((e) => e.getAttribute('aria-label')).join(' | '));
+    expect(blue).toMatch(/(42|32) squares from home/);
+  });
+
+  test('the computers\' moves are announced, and the end shows the standings (LU12, LU16)', async ({ page }) => {
+    await fixed(page, 0);   // 1s
+    await open(page, 'ludo', { ...LU, 'bgs-ludo-n': 2, 'bgs-ludo-game': { opp: 'cpu', n: 2, tokens: [[56, 56, 56, 55], [56, 56, 40, 3]], turn: 1, sixes: 0 } });
+    await answer(page, 'Resume game');
+    await page.evaluate(() => {
+      window.__st = [];
+      new MutationObserver(() => window.__st.push(document.getElementById('status').textContent)).observe(document.getElementById('status'), { childList: true, characterData: true, subtree: true });
+    });
+    await tick(page, 3000);
+    const log = await page.evaluate(() => window.__st);
+    expect(log.some((s) => /^Yellow rolled 1: moved a counter 1 squares?/.test(s))).toBeTruthy();
+    await page.click('#roll');
+    await tick(page, 2000);
+    await expect(page.locator('#result-sub')).toContainText('1. You (4 home) · 2. Yellow (2 home)');
+  });
+});
