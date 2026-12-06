@@ -14,7 +14,7 @@
 
   <div class="game-layout" data-max-root style="--board-ratio: 0.9">
     <section class="board-col ornate" aria-labelledby="board-title">
-      <div class="board-head">
+      <div class="board-head stack">
         <h1 id="board-title">Liar’s Dice</h1>
         <div class="head-right">
           <button type="button" class="icon-btn" data-sound-toggle aria-label="Sound" aria-pressed="true"></button>
@@ -24,22 +24,23 @@
       <div class="board-fit dice-felt ld-wrap">
         <div id="ld-seats" class="ld-seats" aria-label="Other players"></div>
         <div class="ld-mid">
-          <p class="note">Current bid</p>
-          <p id="ld-bid" class="ld-bid"></p>
-          <p class="note"><span id="ld-total">0</span> dice on the table. 1s are wild.</p>
+          <p class="plaque laurels">Current bid</p>
+          <p id="ld-bid" class="ld-bid" aria-live="polite"></p>
+          <p id="ld-result" class="ld-result" hidden></p>
+          <p class="ld-table"><span><span id="ld-total">0</span> dice on the table. 1s are wild.</span></p>
         </div>
-        <div id="ld-mine" class="dice-row ld-mine" aria-label="Your dice"></div>
+        <div id="ld-mine" class="dice-row ld-mine" role="group" aria-label="Your dice"></div>
         <div id="ld-controls" class="ld-controls">
-          <div class="ld-qty"><button id="q-down" type="button" class="icon-btn" aria-label="Fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><b id="qty">1</b><button id="q-up" type="button" class="icon-btn" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-          <span class="ld-x">×</span>
-          <div class="ld-faces" role="group" aria-label="Number"><button type="button" data-face="2" aria-label="2s"><span class="pip">2</span></button><button type="button" data-face="3" aria-label="3s"><span class="pip">3</span></button><button type="button" data-face="4" aria-label="4s"><span class="pip">4</span></button><button type="button" data-face="5" aria-label="5s"><span class="pip">5</span></button><button type="button" data-face="6" aria-label="6s"><span class="pip">6</span></button></div>
+          <div class="ld-qty"><button id="q-down" type="button" class="ld-step" aria-label="Fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><b id="qty" aria-live="polite">1</b><button id="q-up" type="button" class="ld-step" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <span class="ld-x" aria-hidden="true">×</span>
+          <div class="ld-faces" role="group" aria-label="Number"><button type="button" data-face="2" aria-label="2s">2</button><button type="button" data-face="3" aria-label="3s">3</button><button type="button" data-face="4" aria-label="4s">4</button><button type="button" data-face="5" aria-label="5s">5</button><button type="button" data-face="6" aria-label="6s">6</button></div>
         </div>
         <div class="dice-btns">
-          <button id="do-bid" type="button" class="btn btn-gold raised">Bid</button>
-          <button id="do-liar" type="button" class="btn btn-outline">Liar!</button>
+          <button id="do-bid" type="button" class="btn btn-gold raised"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.5 3.5 7 7M10 7l7 7M12 5l-4 4 5 5 4-4M8.5 13.5 3 19l2 2 5.5-5.5M3 21h9"/></svg><span id="bid-text">Bid</span></button>
+          <button id="do-liar" type="button" class="btn btn-outline"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h10v5a5 5 0 0 1-10 0z"/><path d="M6 7.5h1M9 7.5h1M6 11a2 2 0 0 0 4 0"/><path d="M13 9h8v5a5 5 0 0 1-8 1"/><path d="M15 12h1M18 12h1M15.5 16a2 2 0 0 1 3 0"/></svg><span>Liar!</span></button>
         </div>
       </div>
-      <p class="board-hint">Set a quantity and a number, then Bid. Or call Liar! on the last bid. Your record: <span id="record">0 wins · 0 losses</span></p>
+      <p class="board-hint">Set a quantity and a number, then Bid, or call Liar! on the last bid. Keys: ↑ ↓ for the quantity, 2–6 for the number, Enter to bid, L for Liar! Your record: <span id="record">0 wins · 0 losses</span></p>
     </section>
 
     <aside class="panel">
@@ -69,7 +70,7 @@
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>
-        <p>Bid how many dice of one number you think are on the whole table, counting 1s as wild. Each bid must be higher than the last. If you think a bid is wrong, call Liar! Whoever’s wrong loses a die.</p>
+        <p>Bid how many dice of one number you think are on the whole table, counting 1s as wild. Each bid must be higher than the last. If you think a bid is wrong, call Liar! Whoever’s wrong loses a die. Each player’s latest bid shows under their name.</p>
       </div>
 
       <div class="panel-box card-dark">

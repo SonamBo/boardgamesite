@@ -527,3 +527,68 @@ test.describe('Five Dice', () => {
     expect(log.some((s) => /^Computer scores \d+ for /.test(s))).toBeTruthy();
   });
 });
+
+test.describe('Liar\'s Dice', () => {
+  const LD = { 'bgs-liars-seats': 3, 'bgs-liars-level': 'medium' };
+  // a saved game: your turn, Mei bid 3 × 4s
+  const SAVED = { seats: 3, counts: [4, 5, 3, 5], hands: [[1, 2, 4, 4], [2, 3, 3, 5, 6], [4, 4, 6], [1, 2, 3, 5, 6]], turn: 0, bid: { q: 3, f: 4, by: 3 }, log: ['Mei: 3 × 4s'], revealed: false, pending: null, lastBid: [null, null, null, { q: 3, f: 4 }], result: '' };
+  const mine = (page) => page.locator('#ld-mine .die:not([hidden])').evaluateAll((d) => d.map((b) => b.getAttribute('aria-label')));
+
+  test('a reload offers to resume with the same dice and bid (LD1)', async ({ page }) => {
+    await open(page, 'liars-dice', { ...LD, 'bgs-liars-game': SAVED });
+    await expect(page.locator('.resume-card')).toBeVisible();
+    await answer(page, 'Resume game');
+    expect((await mine(page)).length).toBe(4);
+    await expect(page.locator('#ld-bid')).toContainText('by Mei');
+    await expect(page.locator('#ld-total')).toHaveText('17');
+    await expect(page.locator('.ld-seat').nth(2)).toHaveAttribute('aria-label', /^Mei, 5 dice, last bid 3 × 4s/);   // LD10
+  });
+
+  test('New game asks and counts a loss, even while a computer thinks (LD2, LD3)', async ({ page }) => {
+    await open(page, 'liars-dice', { ...LD, 'bgs-liars-game': SAVED });
+    await answer(page, 'Resume game');
+    await page.click('[data-face="5"]');
+    await page.click('#do-bid');   // 3 × 5s; Rosa thinks
+    await tick(page, 200);
+    await page.click('#new-game');
+    await expect(page.locator('.resume-card')).toContainText('count as a loss');
+    await answer(page, 'New game');
+    await expect(page.locator('#record')).toHaveText('0 wins · 1 loss');
+    await expect(page.locator('#ld-total')).toHaveText('20');
+  });
+
+  test('"You call … a liar!", and the reveal stays until Next round with your matches marked (LD4, LD8)', async ({ page }) => {
+    await open(page, 'liars-dice', { ...LD, 'bgs-liars-game': SAVED });
+    await answer(page, 'Resume game');
+    await page.evaluate(() => {
+      window.__st = [];
+      new MutationObserver(() => window.__st.push([document.getElementById('status').textContent, document.getElementById('status').className])).observe(document.getElementById('status'), { childList: true, characterData: true, subtree: true, attributes: true });
+    });
+    await page.keyboard.press('l');
+    await tick(page, 1200);
+    const log = await page.evaluate(() => window.__st);
+    const call = log.find(([t]) => t.includes('a liar'));
+    expect(call[0]).toBe('You call Mei a liar!');
+    expect(call[1]).not.toMatch(/cpu/);
+    await expect(page.locator('#bid-text')).toHaveText('Next round');
+    await tick(page, 10000);
+    await expect(page.locator('#bid-text')).toHaveText('Next round');
+    await expect(page.locator('#ld-mine .die.hit')).toHaveCount(3);   // 1, 4, 4
+    await expect(page.locator('#ld-result')).toContainText('= ');
+    await page.keyboard.press('n');
+    await expect(page.locator('#bid-text')).toHaveText('Bid');
+  });
+
+  test('keys set the bid and Enter bids; focus is on Bid when your turn comes (LD9)', async ({ page }) => {
+    await open(page, 'liars-dice', { ...LD, 'bgs-liars-game': SAVED });
+    await answer(page, 'Resume game');
+    await page.keyboard.press('6');
+    await page.keyboard.press('ArrowUp');
+    await expect(page.locator('#qty')).toHaveText('4');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#ld-bid')).toContainText('by You');
+    await expect(page.locator('#ld-bid > b')).toHaveText('4');
+    for (let i = 0; i < 30 && !(await text(page, '#status')).startsWith('Your') && !(await text(page, '#status')).includes('Raise'); i++) await tick(page, 1000);
+    if (!(await page.locator('#bid-text').textContent()).startsWith('Next')) expect(await page.evaluate(() => document.activeElement.id)).toBe('do-bid');
+  });
+});
