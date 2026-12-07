@@ -22,7 +22,7 @@ const spadesStep = (fastBid) => {
 // how many cards you played yourself this round: 13 unless the computer played some for you
 const myPlays = (page) => page.evaluate(() => { const n = window.__myPlays || 0; window.__myPlays = 0; return n; });
 const tricksWon = (page) => page.evaluate(() =>
-  [...document.querySelectorAll('#area *')].filter((e) => !e.children.length && /bid \d+ · won \d+/.test(e.textContent))
+  [...document.querySelectorAll('#area *')].filter((e) => !e.children.length && /bid (\d+|nil) · won \d+/.test(e.textContent))
     .reduce((a, e) => a + Number(e.textContent.match(/won (\d+)/)[1]), 0));
 
 test('Spades: a round of legal play wins exactly 13 tricks', async ({ page }) => {

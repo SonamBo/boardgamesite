@@ -23,8 +23,13 @@
       </div>
       <div class="card-bar">
         <button id="new-game" type="button" class="btn btn-gold raised">New game</button>
-        <button id="pass-btn" type="button" class="btn btn-gold raised" hidden disabled>Pick 3 cards to pass</button>
-        <button id="next-round" type="button" class="btn btn-gold raised" hidden>Next round</button>
+        <div id="pass-box" class="pass-box" hidden><span id="pass-say" class="tb-title">Pick 3 cards to pass</span><button id="pass-btn" type="button" class="btn btn-gold raised" hidden disabled>Picked 0 of 3</button></div>
+        <div id="round-sum" class="round-sum" role="group" aria-label="This round’s scores" hidden>
+          <span class="tb-title">Round scores</span>
+          <table id="round-lines"></table>
+          <small id="round-note" class="tb-note"></small>
+          <button id="next-round" type="button" class="btn btn-gold raised" hidden>Next round</button>
+        </div>
       </div>
       <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Hearts table"></div></div>
       <p class="board-hint">Tap a card to play it. Cards you can’t play right now are dimmed. Your record: <span id="record">0 wins · 0 losses · 0 draws</span></p>
@@ -53,7 +58,7 @@
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>
-        <p>Avoid winning tricks with hearts (1 point each) or the Queen of spades (13 points). Lowest score wins when someone reaches 100. Take every point card in one round to shoot the moon.</p>
+        <p>Avoid winning tricks with hearts (1 point each) or the Queen of spades (13 points). The 2 of clubs starts the first trick. Lowest score wins when someone reaches 100. Take every point card in one round to shoot the moon.</p>
       </div>
 
       <div class="panel-box card-dark">
@@ -67,14 +72,18 @@
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">How to play Hearts</h2>
   <p>Hearts is a classic trick-taking card game for four players, where the aim is to <em>avoid</em> points. You play against three computer players.</p>
+  <div class="card-basics card">
+    <h3>Card basics</h3>
+    <p>A deck has 52 cards in four suits: spades ♠, hearts ♥, diamonds ♦ and clubs ♣. In each suit the Ace is highest, then King, Queen, Jack, 10 and down to 2. Each player gets 13 cards. A <strong>trick</strong> is one card from each player, played in turn; the first card played is the suit <strong>led</strong>, and the highest card of that suit wins all four cards. There are no trumps in Hearts.</p>
+  </div>
   <ol>
-    <li><strong>Pass three cards.</strong> Before each round, pick three cards to pass: to the left, then right, then across, then no pass, repeating.</li>
-    <li><strong>The 2 of clubs leads</strong> the first trick.</li>
+    <li><strong>Pass three cards.</strong> Before each round, tap three cards, then tap Pass on the table. Round 1 passes to the left (West), round 2 to the right (East), round 3 across (North), round 4 no pass, and then it repeats. The cards you receive are marked until you play.</li>
+    <li><strong>The first trick starts with the 2 of clubs.</strong> Whoever holds it (the lowest club) must lead it; everyone else follows with a club if they can. On this first trick only, nobody may play a heart or the Queen of spades unless they have nothing else. After that, the winner of each trick leads any card they like (except a heart until hearts are broken).</li>
     <li><strong>Follow suit</strong> if you can. If you can’t, play any card. The highest card of the suit led wins the trick, and the winner leads next.</li>
-    <li><strong>Points.</strong> Each heart you win is 1 point; the Queen of spades is 13. No points can be played on the first trick unless you have nothing else.</li>
+    <li><strong>Points.</strong> Each heart you win is 1 point; the Queen of spades is 13. The scores on the table after each round show everyone’s points.</li>
     <li><strong>Hearts must be broken.</strong> You can’t lead a heart until one has been played, unless you have only hearts.</li>
     <li><strong>Shoot the moon.</strong> Take all 13 hearts and the Queen of spades in one round, and everyone else gets 26 points instead.</li>
-    <li><strong>The game ends</strong> when someone reaches 100. The lowest score wins.</li>
+    <li><strong>The game ends</strong> when someone reaches 100. The lowest score wins. If you share the lowest score with another player, it counts as a draw.</li>
   </ol>
 
   <h2>Quick tips for winning</h2>
@@ -94,8 +103,10 @@
   <section class="faq">
     <h3>Is Hearts free?</h3>
     <p>Yes. Play as many games as you like against the computer, free in your browser. No download and no account needed.</p>
-    <h3>Who leads first?</h3>
-    <p>Whoever holds the 2 of clubs leads it to the first trick.</p>
+    <h3>Who leads first? Do I start with my smallest card?</h3>
+    <p>Only the first trick has a fixed start: whoever holds the 2 of clubs must lead it. From then on, the player who won the last trick leads, and can lead any card (a low card is often safest, but it’s your choice), except that hearts can’t be led until a heart has been played.</p>
+    <h3>What if I tie for the lowest score?</h3>
+    <p>It’s a draw, and your record counts it as one.</p>
     <h3>When can I lead a heart?</h3>
     <p>Once a heart has been played in an earlier trick, or when you have nothing but hearts.</p>
     <h3>What is shooting the moon?</h3>

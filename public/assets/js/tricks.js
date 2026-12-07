@@ -120,6 +120,15 @@ export class TrickTable {
     const first = [...this.area.querySelectorAll('.pc[tabindex="0"]')].sort((x, y) => parseFloat(x.style.left) - parseFloat(y.style.left))[0];
     if (first && this.keyboard) first.focus({ preventScroll: true });
   }
+  // Put a box (Pass, Bid, Next round, the round's scores) in the middle of the table, where the trick goes.
+  // It's only shown between tricks, so it never covers cards in play.
+  hold(el, at = 0.42) {
+    if (el.parentNode !== this.area) { el.classList.add('table-act'); this.area.appendChild(el); }
+    el.style.left = Math.round(this.L.W / 2) + 'px';
+    // centred on the trick, but kept inside the table when the box is tall (a phone)
+    const h = el.hidden ? 0 : el.offsetHeight, H = this.L.H;
+    el.style.top = Math.round(Math.max(h / 2 + 6, Math.min(H - h / 2 - 6, H * at))) + 'px';
+  }
   idFrom(e) { return this.T.idFrom(e); }
   els() { return this.T.els; }
 }
