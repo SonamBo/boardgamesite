@@ -3353,3 +3353,57 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
 .ornate .die.lu-die .face { box-shadow: inset 0 0 0 2.5px var(--lu, #D9B062), inset 0 -4px 0 rgba(120,80,20,.2), 0 5px 10px rgba(0,0,0,.4); }
 .ornate .lu-wrap .sl-controls .btn { min-width: 160px; }
 @media (max-width: 600px) { .ornate .lu-wrap.ornate-board { padding: 16px 10px 16px; } .ornate .lu-wrap.ornate-board::before { background-size: 16px; } }
+
+/* End-of-game scene (celebrate.js): a night stage behind the result card. The card itself turns clear, so the
+   fox stands on the lit floor with the title above it, as in a prize show. A loss gets a quieter blue stage. */
+.celebrate { position: fixed; inset: 0; z-index: 1000; pointer-events: none; overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 100%, #3a1f3f 0%, #1a0f22 45%, #08050d 100%); animation: result-fade .45s ease-out .45s both; }
+.celebrate.in-host { position: absolute; z-index: 0; border-radius: inherit; }
+.celebrate.going { opacity: 0; transition: opacity .3s; }
+.celebrate canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.celebrate i { position: absolute; display: block; }
+.celebrate .bunting { top: 0; left: 0; right: 0; height: 30px; opacity: .85; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Cpath d='M0 2Q60 10 120 2' stroke='%23d9c38a' fill='none'/%3E%3Cpath d='M2 3h24l-12 22z' fill='%23E3A81F'/%3E%3Cpath d='M32 5h24l-12 22z' fill='%23C2185B'/%3E%3Cpath d='M62 5h24l-12 22z' fill='%235EE0D6'/%3E%3Cpath d='M92 3h24l-12 22z' fill='%237E57C2'/%3E%3C/svg%3E") 0 0 / 120px 30px repeat-x; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .5)); }
+.celebrate .spot { top: -10%; width: 38vw; height: 120%; transform-origin: 50% 0; filter: blur(6px);
+  background: linear-gradient(to bottom, rgba(255, 240, 200, .28), rgba(255, 240, 200, 0) 85%);
+  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); animation: cele-sweep 5s ease-in-out infinite alternate; }
+.celebrate .s1 { left: -6vw; transform: rotate(-24deg); }
+.celebrate .s2 { left: 31vw; transform: rotate(0); animation-delay: -2.5s; background: linear-gradient(to bottom, rgba(255, 180, 230, .2), transparent 85%); }
+.celebrate .s3 { right: -6vw; transform: rotate(24deg); animation-delay: -1.2s; }
+@keyframes cele-sweep { from { rotate: -6deg; } to { rotate: 6deg; } }
+.celebrate.lose { background: radial-gradient(120% 80% at 50% 100%, #2a3348 0%, #141a28 50%, #07090f 100%); }
+.celebrate.lose .spot { background: linear-gradient(to bottom, rgba(190, 210, 255, .14), transparent 85%); animation-duration: 9s; }
+.celebrate.lose .s1, .celebrate.lose .s3, .celebrate.lose .bunting { display: none; }
+.celebrate.draw .s2 { display: none; }
+.celebrate.in-host .spot { width: 45%; }
+.celebrate.in-host .s2 { left: 27.5%; }
+
+/* the card on the stage */
+.result.as-pop:is(.cele-win, .cele-lose, .cele-draw), .sol-result.cele-win .result { background: transparent; border: 0; box-shadow: none; color: #fff; }
+.sol-result.cele-win { background: none; }
+.sol-result.cele-win .result { position: relative; z-index: 1; }
+.result.as-pop:is(.cele-win, .cele-lose, .cele-draw) .text-2, .result.as-pop:is(.cele-win, .cele-lose, .cele-draw) #result-sub,
+.sol-result.cele-win #result-sub { color: rgba(255, 255, 255, .85) !important; font-weight: 600; letter-spacing: .02em; }
+.result.as-pop.cele-win #result-text, .sol-result.cele-win #result-text { order: -1; font-size: clamp(38px, 9vw, 54px);
+  background: linear-gradient(100deg, #B8860B 0%, #F8DE97 30%, #FFF6D6 45%, #E3A81F 60%, #F8DE97 80%, #B8860B 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .6));
+  animation: cele-title .6s cubic-bezier(.2, 1.4, .4, 1) .9s both, cele-shine 3s linear 1.5s infinite; }
+.result.as-pop.cele-win #result-sub, .sol-result.cele-win #result-sub { order: -1; }
+.result.as-pop:is(.cele-lose, .cele-draw) #result-text { color: #E9E4F2; }
+.result.as-pop:is(.cele-win, .cele-lose, .cele-draw) img, .sol-result.cele-win img { padding-bottom: 10px;
+  background: radial-gradient(ellipse 46% 9% at 50% 93%, rgba(255, 214, 140, .75), rgba(255, 170, 60, .2) 70%, transparent 100%); }
+.result.as-pop.cele-lose img { background-image: radial-gradient(ellipse 46% 9% at 50% 93%, rgba(170, 190, 230, .45), transparent); }
+.result.as-pop.cele-win img, .sol-result.cele-win img { width: 200px; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .55)); animation: cele-fox .8s cubic-bezier(.2, 1.5, .4, 1) .6s both; }
+.result.as-pop.cele-lose img { width: 170px; opacity: .95; animation: cele-sigh 1.2s ease-out .6s both; }
+.result.as-pop:is(.cele-win, .cele-lose, .cele-draw) .btn-gold, .sol-result.cele-win .btn-gold { background: linear-gradient(#FFA24C, #E8711A); color: #fff;
+  box-shadow: 0 4px 0 #A84A08, 0 0 22px rgba(255, 150, 60, .45); border-radius: 999px; min-width: 190px; }
+.result.as-pop:is(.cele-win, .cele-lose, .cele-draw) .result-peek { color: #fff; border: 1.5px solid rgba(255, 255, 255, .7); border-radius: 999px;
+  padding: 8px 22px; text-decoration: none; min-width: 190px; }
+.result.as-pop:is(.cele-win, .cele-lose, .cele-draw) .result-x { background: rgba(255, 255, 255, .14); color: #fff; }
+.result.as-pop.cele-win { width: min(420px, calc(100% - 32px)); }
+@keyframes cele-fox { from { opacity: 0; transform: translateY(40px) scale(.7); } }
+@keyframes cele-sigh { from { opacity: 0; transform: translateY(16px); } }
+@keyframes cele-title { from { opacity: 0; transform: scale(.5); } }
+@keyframes cele-shine { to { background-position: -250% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .celebrate, .celebrate .spot, .result.as-pop:is(.cele-win, .cele-lose) img, .result.as-pop.cele-win #result-text, .sol-result.cele-win :is(img, #result-text) { animation: none; } }
+html[data-anim="off"] :is(.celebrate, .celebrate .spot, .cele-win img, .cele-lose img, .cele-win #result-text) { animation: none; }
