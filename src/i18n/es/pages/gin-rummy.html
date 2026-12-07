@@ -1,0 +1,125 @@
+<!-- title: Gin Rummy online gratis contra el ordenador | BoardGameSite -->
+<!-- description: Juega gratis al Gin Rummy contra el ordenador. Roba y descarta para formar tríos y escaleras, cierra con 10 o menos de resto o haz gin. Gana quien llega a 100. -->
+<!-- path: /es/jugar/gin-rummy -->
+<!-- out: es/jugar/gin-rummy.html -->
+<!-- alt: /play/gin-rummy -->
+<!-- nav: play -->
+<!-- script: /assets/js/gin-rummy.js -->
+<!-- kind: game -->
+<!-- game: gin-rummy -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos los juegos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Gin Rummy</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Sonido" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Tu turno: roba del mazo o coge el descarte</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nueva partida</button>
+        <div id="gin-acts" class="gin-acts" hidden>
+          <button id="knock-btn" type="button" class="btn btn-gold raised" hidden disabled>Cerrar</button>
+          <button id="discard-btn" type="button" class="btn btn-outline" hidden disabled>Descartar</button>
+        </div>
+        <div id="hand-end" class="table-act hand-end" role="group" aria-label="Resultado de esta mano" hidden>
+          <span id="hand-title" class="tb-title"></span>
+          <small id="hand-note" class="tb-note"></small>
+          <button id="next-hand" type="button" class="btn btn-gold raised" hidden>Siguiente mano</button>
+        </div>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa de Gin Rummy"></div></div>
+      <p class="board-hint">Roba tocando el mazo o el descarte. Luego toca una carta y vuelve a tocarla (o toca la pila de descartes) para tirarla. Cerrar aparece cuando puedes cerrar. Tus combinaciones se ordenan a la izquierda. Tu historial: <span id="record">0 victorias · 0 derrotas</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card">
+        <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Tú</b><small id="score-you">0</small></div>
+        <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Ordenador</b><small id="score-cpu">0</small></div>
+        <p class="muted" style="font-size: 14px">Gana quien llega primero a 100 puntos.</p>
+      </div>
+      <div class="panel-box card trick-panel">
+        <div class="score-scroll"><table><thead><tr><th>Mano</th><th>Tú</th><th>Orden.</th><th>Resultado</th></tr></thead><tbody id="hand-body"></tbody><tfoot><tr id="hand-foot"></tr></tfoot></table></div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label" data-cpu-only>Nivel del ordenador</p>
+        <div class="seg" role="group" aria-label="Nivel del ordenador" data-cpu-only>
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Medio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jugar otra vez</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Cómo se juega</h2>
+        <p>Forma tríos (tres o cuatro iguales) y escaleras (tres o más seguidas del mismo palo). Las cartas que no forman combinación son el resto. Cierra cuando tu resto sea 10 o menos, o haz gin sin ninguno.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crea una cuenta gratis para guardar tu historial en cualquier dispositivo.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Regístrate gratis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Cómo jugar al Gin Rummy</h2>
+  <p>El Gin Rummy es el clásico juego de cartas para dos. Juegas contra el ordenador e intentas ordenar tus diez cartas en combinaciones antes que él.</p>
+  <ol>
+    <li><strong>El reparto.</strong> Cada jugador recibe 10 cartas. Una carta empieza la pila de descartes.</li>
+    <li><strong>Quién empieza.</strong> Tú empiezas la primera mano. Después, empieza quien perdió la mano anterior. Tras una mano en tablas, vuelve a empezar el mismo jugador.</li>
+    <li><strong>Roba.</strong> En tu turno, coge la carta de arriba del mazo o la de arriba de la pila de descartes.</li>
+    <li><strong>Descarta.</strong> Luego tira una carta boca arriba a la pila de descartes: tócala y vuelve a tocarla (o toca la pila de descartes). No puedes devolver la carta que acabas de coger de ella.</li>
+    <li><strong>Combinaciones.</strong> Un <strong>trío</strong> son tres o cuatro cartas del mismo valor. Una <strong>escalera</strong> son tres o más cartas seguidas del mismo palo (el As es bajo). Por ejemplo, 7♠ 7♥ 7♦ es un trío, 4♥ 5♥ 6♥ 7♥ es una escalera, y en una mano con esas siete cartas más K♣ 9♦ 2♠, el resto es 10 + 9 + 2 = 21. El juego ordena tus combinaciones por ti.</li>
+    <li><strong>El resto</strong> son todas las cartas que no forman combinación. Los ases valen 1, las cartas numéricas su valor y las figuras 10.</li>
+    <li><strong>Cierra</strong> cuando tu resto sea 10 o menos: descarta y termina la mano. Tu rival enseña su mano y puede colocar su resto en tus combinaciones.</li>
+    <li><strong>Gin</strong> es cerrar sin ningún resto. No se permite colocar cartas.</li>
+  </ol>
+
+  <h2>Puntuación</h2>
+  <p>Si cierras y tienes menos resto, sumas la diferencia. Si tu rival tiene lo mismo o menos, es un <strong>contracierre</strong>: suma la diferencia más 25. Hacer <strong>gin</strong> da 25 más el resto de tu rival. Si en el mazo quedan solo dos cartas, la mano queda en tablas. Gana quien llega primero a 100 puntos.</p>
+  <p>Esta es la puntuación sencilla que usa la mayoría de jugadores ocasionales: no hay bonificaciones extra por mano ganada ni por ganar la partida, así que el primero en llegar a 100 gana sin más.</p>
+
+  <h2>Consejos para ganar</h2>
+  <ul>
+    <li><strong>Tira pronto las cartas altas.</strong> Los reyes y las reinas cuestan 10 si te pillan con ellos.</li>
+    <li><strong>Fíjate en los descartes.</strong> Si el ordenador coge un 7, no le des más sietes ni cartas vecinas.</li>
+    <li><strong>Cierra pronto</strong> si puedes. Esperar al gin le da tiempo a tu rival.</li>
+    <li><strong>Guarda cartas flexibles.</strong> Un 6 de corazones con un 6 de tréboles y un 7 de corazones puede acabar en trío o en escalera.</li>
+  </ul>
+
+
+  <h2>Preguntas frecuentes sobre el Gin Rummy</h2>
+  <section class="faq">
+    <h3>¿El Gin Rummy es gratis?</h3>
+    <p>Sí. Juega todas las partidas que quieras contra el ordenador, gratis en tu navegador.</p>
+    <h3>¿Con cuánto puedo cerrar?</h3>
+    <p>Puedes cerrar cuando tu resto, después de descartar, sea de 10 puntos o menos.</p>
+    <h3>¿Qué es un contracierre?</h3>
+    <p>Cuando el jugador que no cerró tiene el mismo resto o menos después de colocar cartas. Suma la diferencia más una bonificación de 25 puntos.</p>
+    <h3>¿Quién empieza cada mano?</h3>
+    <p>Tú empiezas la primera mano. Luego empieza quien perdió cada mano; tras una mano en tablas, vuelve a empezar el mismo jugador.</p>
+    <h3>¿Tengo que ordenar mis combinaciones?</h3>
+    <p>No. El juego ordena tu mano automáticamente en las combinaciones que dejan menos resto.</p>
+    <h3>¿Qué tal juega el ordenador?</h3>
+    <p>En Fácil elige sin mucho cuidado. En Medio y Difícil coge los descartes útiles y tira las cartas que dejan menos resto. En Difícil a veces espera al gin.</p>
+  </section>
+</section>
+
+{{related:gin-rummy}}

@@ -1,0 +1,125 @@
+<!-- title: Gin Rommé kostenlos online gegen den Computer | BoardGameSite -->
+<!-- description: Spiel Gin Rommé kostenlos gegen den Computer. Zieh und wirf ab, bilde Sätze und Folgen, klopf mit 10 oder weniger Restpunkten oder mach Gin. Wer 100 hat, gewinnt. -->
+<!-- path: /de/spielen/gin-rommee -->
+<!-- out: de/spielen/gin-rommee.html -->
+<!-- alt: /play/gin-rummy -->
+<!-- nav: play -->
+<!-- script: /assets/js/gin-rummy.js -->
+<!-- kind: game -->
+<!-- game: gin-rummy -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Alle Spiele
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Gin Rommé</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Ton" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Du bist dran: Zieh vom Stapel oder nimm die Ablage</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Neues Spiel</button>
+        <div id="gin-acts" class="gin-acts" hidden>
+          <button id="knock-btn" type="button" class="btn btn-gold raised" hidden disabled>Klopfen</button>
+          <button id="discard-btn" type="button" class="btn btn-outline" hidden disabled>Abwerfen</button>
+        </div>
+        <div id="hand-end" class="table-act hand-end" role="group" aria-label="Ergebnis dieses Spiels" hidden>
+          <span id="hand-title" class="tb-title"></span>
+          <small id="hand-note" class="tb-note"></small>
+          <button id="next-hand" type="button" class="btn btn-gold raised" hidden>Nächstes Spiel</button>
+        </div>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Gin-Rommé-Tisch"></div></div>
+      <p class="board-hint">Zieh, indem du den Stapel oder die Ablage antippst. Tipp dann eine Karte an und noch einmal (oder tipp die Ablage an), um sie abzuwerfen. Klopfen erscheint, sobald du klopfen kannst. Deine Kombinationen werden links sortiert. Deine Bilanz: <span id="record">0 Siege · 0 Niederlagen</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card">
+        <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Du</b><small id="score-you">0</small></div>
+        <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computer</b><small id="score-cpu">0</small></div>
+        <p class="muted" style="font-size: 14px">Wer zuerst 100 Punkte hat, gewinnt.</p>
+      </div>
+      <div class="panel-box card trick-panel">
+        <div class="score-scroll"><table><thead><tr><th>Spiel</th><th>Du</th><th>PC</th><th>Ergebnis</th></tr></thead><tbody id="hand-body"></tbody><tfoot><tr id="hand-foot"></tr></tfoot></table></div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label" data-cpu-only>Computer-Stufe</p>
+        <div class="seg" role="group" aria-label="Computer-Stufe" data-cpu-only>
+          <button type="button" data-level="easy">Leicht</button>
+          <button type="button" data-level="medium">Mittel</button>
+          <button type="button" data-level="hard">Schwer</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Nochmal spielen</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>So wird gespielt</h2>
+        <p>Bilde Sätze (drei oder vier gleiche Werte) und Folgen (drei oder mehr in einer Reihe, gleiche Farbe). Karten außerhalb einer Kombination sind Restpunkte. Klopf, wenn deine Restpunkte 10 oder weniger sind, oder mach Gin ganz ohne.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Erstelle ein kostenloses Konto, um deine Bilanz auf jedem Gerät zu speichern.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Kostenlos registrieren</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">So wird Gin Rommé gespielt</h2>
+  <p>Gin Rommé (Gin Rummy) ist das klassische Kartenspiel für zwei. Du spielst gegen den Computer und versuchst, deine zehn Karten vor ihm in Kombinationen zu ordnen.</p>
+  <ol>
+    <li><strong>Das Geben.</strong> Jeder bekommt 10 Karten. Eine Karte beginnt den Ablagestapel.</li>
+    <li><strong>Wer beginnt.</strong> Du beginnst das erste Spiel. Danach beginnt, wer das vorige Spiel verloren hat. Nach einem Unentschieden beginnt derselbe Spieler noch einmal.</li>
+    <li><strong>Ziehen.</strong> Wenn du dran bist, nimm die oberste Karte vom Stapel oder die oberste Karte der Ablage.</li>
+    <li><strong>Abwerfen.</strong> Leg dann eine Karte offen auf die Ablage: Tipp sie an und dann noch einmal (oder tipp die Ablage an). Eine Karte, die du gerade von der Ablage genommen hast, darfst du nicht gleich wieder abwerfen.</li>
+    <li><strong>Kombinationen.</strong> Ein <strong>Satz</strong> sind drei oder vier Karten mit demselben Wert. Eine <strong>Folge</strong> sind drei oder mehr Karten in einer Reihe in derselben Farbe (das Ass ist niedrig). Zum Beispiel ist 7♠ 7♥ 7♦ ein Satz, 4♥ 5♥ 6♥ 7♥ eine Folge, und in einer Hand aus diesen sieben Karten plus K♣ 9♦ 2♠ sind die Restpunkte 10 + 9 + 2 = 21. Das Spiel sortiert deine Kombinationen für dich.</li>
+    <li><strong>Restpunkte</strong> sind alle Karten außerhalb einer Kombination. Asse zählen 1, Zahlenkarten ihren Wert und Bilder 10.</li>
+    <li><strong>Klopf</strong>, wenn deine Restpunkte 10 oder weniger sind: Wirf ab und beende das Spiel. Dein Gegner zeigt seine Hand und darf Restkarten an deine Kombinationen anlegen.</li>
+    <li><strong>Gin</strong> heißt Klopfen ganz ohne Restpunkte. Dann darf nicht angelegt werden.</li>
+  </ol>
+
+  <h2>Wertung</h2>
+  <p>Klopfst du und hast weniger Restpunkte, bekommst du die Differenz. Hat dein Gegner gleich viele oder weniger, ist das ein <strong>Unterbieten</strong>: Er bekommt die Differenz plus 25. <strong>Gin</strong> bringt 25 plus die Restpunkte des Gegners. Sind nur noch zwei Karten im Stapel, endet das Spiel unentschieden. Wer zuerst 100 Punkte hat, gewinnt.</p>
+  <p>Das ist die einfache Wertung, die die meisten Gelegenheitsspieler nutzen: Es gibt keine Extrapunkte für gewonnene Spiele oder für den Gesamtsieg, wer zuerst 100 hat, gewinnt einfach.</p>
+
+  <h2>Tipps zum Gewinnen</h2>
+  <ul>
+    <li><strong>Wirf hohe Karten früh ab.</strong> Könige und Damen kosten 10, wenn du damit erwischt wirst.</li>
+    <li><strong>Behalte die Ablage im Blick.</strong> Nimmt der Computer eine 7, gib ihm keine weiteren 7er oder benachbarte Karten.</li>
+    <li><strong>Klopf früh</strong>, wenn du kannst. Wer auf Gin wartet, gibt dem Gegner Zeit.</li>
+    <li><strong>Behalte flexible Karten.</strong> Eine Herz 6 mit einer Kreuz 6 und einer Herz 7 kann ein Satz oder eine Folge werden.</li>
+  </ul>
+
+
+  <h2>Häufige Fragen zu Gin Rommé</h2>
+  <section class="faq">
+    <h3>Ist Gin Rommé kostenlos?</h3>
+    <p>Ja. Spiel so viele Partien, wie du willst, gegen den Computer, kostenlos im Browser.</p>
+    <h3>Womit darf ich klopfen?</h3>
+    <p>Du darfst klopfen, wenn deine Restpunkte nach dem Abwerfen 10 Punkte oder weniger betragen.</p>
+    <h3>Was ist Unterbieten?</h3>
+    <p>Wenn der Spieler, der nicht geklopft hat, nach dem Anlegen gleich viele oder weniger Restpunkte hat. Er bekommt die Differenz plus 25 Bonuspunkte.</p>
+    <h3>Wer beginnt die einzelnen Spiele?</h3>
+    <p>Du beginnst das erste Spiel. Danach beginnt jeweils der Verlierer des vorigen Spiels; nach einem Unentschieden beginnt derselbe Spieler noch einmal.</p>
+    <h3>Muss ich meine Kombinationen selbst ordnen?</h3>
+    <p>Nein. Das Spiel ordnet deine Hand automatisch in die Kombinationen mit den wenigsten Restpunkten.</p>
+    <h3>Wie gut ist der Computer?</h3>
+    <p>Auf Leicht entscheidet er locker. Auf Mittel und Schwer nimmt er nützliche Karten von der Ablage und wirft die Karten ab, die am wenigsten Restpunkte lassen. Auf Schwer wartet er manchmal auf Gin.</p>
+  </section>
+</section>
+
+{{related:gin-rummy}}

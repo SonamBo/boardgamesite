@@ -1,0 +1,128 @@
+<!-- title: Picas (Spades) online gratis contra el ordenador | BoardGameSite -->
+<!-- description: Juega gratis a Picas (Spades) con un compañero del ordenador contra dos rivales. Apuesta tus bazas, las picas son triunfo y cuidado con las bolsas. -->
+<!-- path: /es/jugar/picas -->
+<!-- out: es/jugar/picas.html -->
+<!-- alt: /play/spades -->
+<!-- nav: play -->
+<!-- script: /assets/js/spades.js -->
+<!-- kind: game -->
+<!-- game: spades -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos los juegos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Picas</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Sonido" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Tu apuesta</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nueva partida</button>
+        <div id="bid-box" class="bid-box" role="group" aria-label="Tu apuesta" hidden>
+          <span class="tb-title">¿Cuántas bazas vas a ganar?</span>
+          <div class="bid-row">
+            <button id="bid-down" type="button" class="icon-btn" aria-label="Apostar menos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <b id="bid-n">3</b>
+            <button id="bid-up" type="button" class="icon-btn" aria-label="Apostar más"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+          <small id="bid-say" class="tb-note"></small>
+          <button id="bid-btn" type="button" class="btn btn-gold raised">Apostar</button>
+        </div>
+        <div id="round-sum" class="round-sum" role="group" aria-label="Puntos de esta ronda" hidden>
+          <span class="tb-title">Puntos de la ronda</span>
+          <table id="round-lines"></table>
+          <button id="next-round" type="button" class="btn btn-gold raised" hidden>Siguiente ronda</button>
+        </div>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa de Picas"></div></div>
+      <p class="board-hint">Toca una carta para jugarla. Las que no puedes jugar aparecen apagadas. Tu historial: <span id="record">0 victorias · 0 derrotas</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-box card trick-panel">
+        <p class="muted" style="font-size: 14px; margin: 0 0 8px">Esta ronda, bazas ganadas de las apostadas: tú + Norte <b id="b0">–</b>, Oeste + Este <b id="b1">–</b></p>
+        <div class="score-scroll"><table><thead><tr><th>Ronda</th><th>Tú + N</th><th>O + E</th></tr></thead><tbody id="score-body"></tbody><tfoot><tr id="score-foot"></tr><tr id="score-bags" class="bags-row"></tr></tfoot></table></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Nivel del ordenador</p>
+        <div class="seg" role="group" aria-label="Nivel del ordenador">
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Medio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jugar otra vez</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Cómo se juega</h2>
+        <p>Norte y tú sois pareja. Cada jugador apuesta cuántas bazas ganará, o nil para ninguna. Las picas ganan siempre a los demás palos. Cumple la apuesta de tu equipo para sumar 10 puntos por baza; las bazas de más son bolsas. Gana quien llegue antes a 250.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crea una cuenta gratis para guardar tu historial en cualquier dispositivo.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Regístrate gratis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Cómo jugar a Picas</h2>
+  <p>Picas (Spades) es un juego de bazas por parejas. Tú y el jugador del ordenador que tienes enfrente (Norte) formáis equipo contra Oeste y Este.</p>
+  <div class="card-basics card">
+    <h3>Lo básico de las cartas</h3>
+    <p>La baraja tiene 52 cartas en cuatro palos: picas ♠, corazones ♥, diamantes ♦ y tréboles ♣. En cada palo el As es la más alta, luego el Rey, la Reina, la Jota, el 10 y así hasta el 2. Cada jugador recibe 13 cartas. Una <strong>baza</strong> es una carta de cada jugador, por turnos; la primera carta marca el palo <strong>de salida</strong> y la mejor carta se lleva las cuatro.</p>
+  </div>
+  <ol>
+    <li><strong>Apuesta.</strong> Tras el reparto, cada jugador apuesta cuántas bazas espera ganar. Tu apuesta y la de tu compañero suman el objetivo de tu equipo. Tu apuesta aparece en la mesa, y la de cada uno junto a su nombre.</li>
+    <li><strong>O apuesta nil.</strong> Apuesta nil (pulsa − por debajo de 1) si crees que no vas a ganar ninguna baza. Si no ganas ninguna, tu equipo suma +100; si ganas aunque sea una, pierde 100. La apuesta de tu compañero cuenta por separado.</li>
+    <li><strong>Sigue el palo</strong> si puedes. Si no puedes, echa cualquier carta, incluida una pica.</li>
+    <li><strong>Las picas son triunfo.</strong> La pica más alta gana cualquier baza en la que esté; si no hay picas, gana la carta más alta del palo de salida.</li>
+    <li><strong>Hay que romper las picas.</strong> No puedes salir con una pica hasta que se haya jugado alguna, salvo que solo tengas picas.</li>
+    <li><strong>Puntuación.</strong> Si tu equipo cumple su apuesta, suma 10 puntos por baza apostada, más 1 punto por cada baza de más (una <strong>bolsa</strong>). Si no la cumple, pierde 10 puntos por baza apostada. Por ejemplo, apuestas 5 y ganas 7: 50 + 2 = 52 puntos y 2 bolsas. Apuestas 5 y ganas 4: −50.</li>
+    <li><strong>Cuidado con las bolsas.</strong> Las bolsas se acumulan de una ronda a otra. Cada vez que tu equipo llega a 10 bolsas, pierde 100 puntos y se descuentan 10 bolsas. Las bazas que gana un jugador que apostó nil también cuentan como bolsas.</li>
+    <li><strong>Gana el primer equipo que llega a 250.</strong></li>
+  </ol>
+
+  <h2>Consejos para ganar</h2>
+  <ul>
+    <li><strong>Apuesta con precisión, no a la baja.</strong> No cumplir la apuesta cuesta 10 puntos por baza, mientras que cada baza de más vale solo 1 punto y te acerca a la penalización de 100 por bolsas. La mejor puntuación sale de ganar justo lo que apuestas.</li>
+    <li><strong>Cuenta tus bazas seguras.</strong> Los ases, los reyes protegidos y las picas largas y altas son las apuestas más seguras.</li>
+    <li><strong>Protege un nil.</strong> Si tu compañero apuesta nil, gana tú las bazas que él podría verse obligado a llevarse: juega alto cuando sea probable que gane.</li>
+    <li><strong>No superes a tu compañero.</strong> Si Norte ya va ganando una baza, juega bajo.</li>
+    <li><strong>Los palos cortos valen mucho.</strong> Si no te quedan cartas de un palo, puedes fallar con una pica.</li>
+    <li><strong>No persigas bazas de más.</strong> Una vez cumplida la apuesta, las bazas extra solo suman bolsas.</li>
+  </ul>
+
+
+  <h2>Preguntas frecuentes sobre Picas</h2>
+  <section class="faq">
+    <h3>¿Picas es gratis?</h3>
+    <p>Sí. Juega todas las partidas que quieras, gratis en tu navegador. Sin descargas y sin cuenta.</p>
+    <h3>¿Quién es mi compañero?</h3>
+    <p>El jugador del ordenador sentado frente a ti, Norte. Norte y tú puntuáis juntos contra Oeste y Este.</p>
+    <h3>¿Qué son las bolsas?</h3>
+    <p>Las bazas que tu equipo gana por encima de su apuesta. Cada una vale 1 punto, pero cuando tu equipo junta 10 bolsas pierde 100 puntos (y vuelve a contar desde 0). El marcador muestra las bolsas de cada equipo.</p>
+    <h3>¿Es más seguro apostar bajo?</h3>
+    <p>No mucho. Apostar bajo trae bazas de más, y cada 10 cuestan 100 puntos. No cumplir una apuesta cuesta 10 puntos por baza apostada. Apuesta lo que esperas ganar.</p>
+    <h3>¿Puedo apostar nil?</h3>
+    <p>Sí. Nil significa que no ganarás ninguna baza: +100 para tu equipo si lo consigues, −100 si te llevas alguna. La apuesta de tu compañero se puntúa por separado. No hay nil a ciegas.</p>
+    <h3>¿Cuándo puedo salir con una pica?</h3>
+    <p>Cuando ya se haya jugado una pica en una baza anterior, o cuando solo te queden picas.</p>
+  </section>
+</section>
+
+{{related:spades}}

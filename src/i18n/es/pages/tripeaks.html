@@ -1,0 +1,105 @@
+<!-- title: Solitario TriPeaks online gratis | BoardGameSite -->
+<!-- description: Juega gratis al solitario TriPeaks. Despeja tres picos de cartas jugando una más alta o más baja que la del descarte. Todas las partidas se pueden ganar. -->
+<!-- path: /es/jugar/tripeaks -->
+<!-- out: es/jugar/tripeaks.html -->
+<!-- alt: /play/tripeaks -->
+<!-- i18n: peaks -->
+<!-- nav: play -->
+<!-- script: /assets/js/tripeaks.js -->
+<!-- kind: game -->
+<!-- game: tripeaks -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos los juegos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">TriPeaks</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Sonido" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Juega una carta una más alta o más baja que la del descarte</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nueva partida</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Deshacer</button>
+        <p class="sol-stats"><span>Cadena <b id="chain">0</b></span><span>Mazo <b id="stock-left">23</b></span><span>Tiempo <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa de TriPeaks"></div></div>
+      <p class="board-hint">Toca una carta boca arriba que sea una más alta o más baja que la del descarte. Toca el mazo cuando te atasques. Deshacer no puede devolver una carta sacada del mazo. Tu historial: <span id="record">0 de 0 partidas ganadas</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Nivel</p>
+        <div class="seg" role="group" aria-label="Nivel (empieza una partida nueva)">
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Medio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jugar otra vez</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Cómo se juega</h2>
+        <p>Pasa cartas boca arriba de los picos al descarte si son un valor más alto o más bajo que la carta de arriba. Los reyes y los ases se conectan. Despeja los tres picos para ganar.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crea una cuenta gratis para guardar tu historial en cualquier dispositivo.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Regístrate gratis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Cómo jugar al TriPeaks</h2>
+  <p>TriPeaks es un solitario rápido y divertido con tres picos de cartas que se solapan. Despéjalos todos formando cadenas largas en el descarte.</p>
+  <ol>
+    <li><strong>El reparto.</strong> 28 cartas forman tres picos. La fila de abajo está boca arriba; las demás se dan la vuelta cuando se retiran las cartas que las cubren.</li>
+    <li><strong>Juega una más o una menos.</strong> Pasa una carta boca arriba al descarte si es un valor más alto o más bajo que la carta de arriba del descarte. Un 7 puede ir sobre un 6 o un 8.</li>
+    <li><strong>Los reyes y los ases se conectan,</strong> así que un As puede ir sobre un Rey y un Rey sobre un As.</li>
+    <li><strong>Roba cuando te atasques.</strong> Toca el mazo para poner una carta nueva en el descarte.</li>
+    <li><strong>Despeja los tres picos</strong> para ganar. Cuando se acaba el mazo y ninguna carta encaja, la partida termina.</li>
+  </ol>
+  <h3>Todas las partidas se pueden ganar</h3>
+  <p>Antes de repartir una partida, un solucionador comprueba que hay una forma de despejar los tres picos. El nivel decide lo generoso que es el reparto: en <strong>Fácil</strong> casi todas las jugadas sensatas llevan a ganar, en <strong>Medio</strong> tendrás que planear tus cadenas, y en <strong>Difícil</strong> solo hay unos pocos caminos ganadores, así que cada decisión cuenta. <strong>Pista</strong> funciona en todos los niveles y muestra el siguiente paso de un camino ganador (o avisa cuando la partida ya no se puede ganar, para que deshagas). El resultado te dice cuántas pistas has usado.</p>
+
+  <h2>Consejos para despejar los picos</h2>
+  <ul>
+    <li><strong>Forma cadenas largas.</strong> Subir y bajar te deja jugar muchas cartas antes de volver a robar.</li>
+    <li><strong>Prioriza las cartas que destapan otras.</strong> Si encajan dos cartas, juega la que da la vuelta a una carta nueva.</li>
+    <li><strong>Piensa la cadena por adelantado.</strong> 6, 7, 8, 7, 6: hacer zigzag puede despejar más que ir en una sola dirección.</li>
+    <li><strong>Trabaja los tres picos.</strong> Las cimas son lo más difícil de alcanzar, así que abre cada pico pronto.</li>
+  </ul>
+
+
+  <h2>Preguntas frecuentes sobre TriPeaks</h2>
+  <section class="faq">
+    <h3>¿TriPeaks es gratis?</h3>
+    <p>Sí. Juega todas las partidas que quieras en el navegador, en cualquier dispositivo. Sin descargas y sin cuenta.</p>
+    <h3>¿Se conectan los reyes y los ases?</h3>
+    <p>Sí. Puedes poner un As sobre un Rey y un Rey sobre un As, así que las cadenas pueden dar la vuelta.</p>
+    <h3>¿Puedo pasar por el mazo más de una vez?</h3>
+    <p>No. Cada carta del mazo se gira una sola vez. Cuando se acaba y ninguna carta encaja, la partida termina.</p>
+    <h3>¿Qué es una cadena?</h3>
+    <p>El número de cartas que juegas seguidas desde los picos sin robar del mazo. Se guarda tu cadena más larga.</p>
+    <h3>¿Se pueden ganar todas las partidas?</h3>
+    <p>Sí. Un solucionador comprueba cada reparto antes de que lo veas, en los tres niveles. Si te atascas, deshaz y prueba otra cadena.</p>
+    <h3>¿Se puede deshacer?</h3>
+    <p>Sí. Deshacer devuelve las cartas que has jugado desde la última vez que robaste del mazo, incluso después de recargar la página o de quedarte sin jugadas. No puede devolver una carta sacada del mazo, así que no sirve para espiar lo que viene.</p>
+  </section>
+</section>
+
+{{related:tripeaks}}

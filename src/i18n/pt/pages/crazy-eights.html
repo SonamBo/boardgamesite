@@ -1,0 +1,131 @@
+<!-- title: Oito maluco online grátis, solo ou com amigos | BoardGameSite -->
+<!-- description: Jogue Oito maluco (Crazy Eights) grátis, o clássico que inspirou o Uno. Combine naipe ou número, os oitos trocam o naipe. Contra o computador ou um amigo. -->
+<!-- path: /pt/jogar/oito-maluco -->
+<!-- out: pt/jogar/oito-maluco.html -->
+<!-- alt: /play/crazy-eights -->
+<!-- nav: play -->
+<!-- script: /assets/js/crazy-eights.js -->
+<!-- kind: game -->
+<!-- game: crazy-eights -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos os jogos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Oito maluco</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Som" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Sua vez: combine o naipe ou o número</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Novo jogo</button>
+        <p id="ce-suit" class="ce-suit" hidden></p>
+        <div id="suit-pick" class="ce-pick" role="group" aria-label="Escolha o próximo naipe" hidden><span>Escolha um naipe</span><button type="button" id="suit-cancel" class="ce-pick-x" aria-label="Devolver o oito">✕</button><button type="button" data-suit="0" class="btn btn-outline" aria-label="Espadas"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-0"/></svg></button><button type="button" data-suit="1" class="btn btn-outline" aria-label="Copas"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-1"/></svg></button><button type="button" data-suit="2" class="btn btn-outline" aria-label="Ouros"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-2"/></svg></button><button type="button" data-suit="3" class="btn btn-outline" aria-label="Paus"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-3"/></svg></button></div>
+        <div id="ce-drawn" class="ce-drawn" hidden><button id="drawn-play" type="button" class="btn btn-gold">Jogar</button><button id="drawn-keep" type="button" class="btn btn-outline">Guardar</button></div>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa de Oito maluco"></div></div>
+      <p class="board-hint">Toque numa carta para jogá-la. Toque no monte para comprar uma carta. Seu histórico: <span id="record">0 vitórias · 0 derrotas</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label" data-cpu-only>Jogadores</p>
+        <div class="seg" role="group" aria-label="Número de jogadores (começa um novo jogo)" data-cpu-only>
+          <button type="button" data-cn="2">Você + 1</button>
+          <button type="button" data-cn="3">Você + 2</button>
+          <button type="button" data-cn="4">Você + 3</button>
+        </div>
+        <p class="seg-label" data-cpu-only>Quem começa</p>
+        <div class="seg" role="group" aria-label="Quem começa (a partir do próximo jogo)" data-cpu-only>
+          <button type="button" data-start="you">Você</button>
+          <button type="button" data-start="cpu">Computador</button>
+          <button type="button" data-start="random">Aleatório</button>
+        </div>
+        <p class="seg-label" data-cpu-only>Nível do computador</p>
+        <div class="seg" role="group" aria-label="Nível do computador" data-cpu-only>
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Médio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jogar de novo</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Como jogar</h2>
+        <p>Jogue uma carta do mesmo naipe ou número da carta de cima. Os oitos são coringas: jogue um quando quiser e escolha o próximo naipe. Ou compre uma carta: jogue-a se servir, ou guarde-a. Vence quem esvaziar a mão primeiro.</p>
+        <p class="text-2" style="font-size: 14px">No Fácil, as cartas que você pode jogar acendem. No Médio e no Difícil, você mesmo as encontra. Travou? Toque em Ver dica (o resultado conta as dicas usadas).</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crie uma conta grátis para salvar seu histórico em qualquer aparelho.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Cadastre-se grátis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Como jogar Oito maluco</h2>
+  <p>Oito maluco (Crazy Eights) é um jogo de cartas rápido e divertido, jogado com um baralho comum, e o clássico que inspirou o Uno e muitos outros jogos de descarte. Seja o primeiro a se livrar de todas as cartas.</p>
+  <h2>Jogue Oito maluco online com um amigo</h2>
+  <p>Toque em <strong>Criar link do jogo</strong> e envie o link a um amigo. Quando ele abrir, vocês jogam a mesma partida em dois aparelhos: cada um vê só a própria mão, e o monte e o descarte são compartilhados. Sem conta e sem download. Prefere jogar sozinho? Enfrente um, dois ou três jogadores do computador em três níveis.</p>
+  <ol>
+    <li><strong>A distribuição.</strong> Com dois jogadores, cada um recebe 7 cartas; com três ou quatro, 5 cada. Uma carta é virada para começar o descarte.</li>
+    <li><strong>Combine com a carta de cima</strong> pelo naipe (copas sobre copas) ou pelo número (um 9 sobre um 9).</li>
+    <li><strong>Os oitos são coringas.</strong> Jogue um 8 sobre qualquer carta e escolha o naipe que o próximo jogador deve seguir.</li>
+    <li><strong>Ou compre uma carta.</strong> Em vez de jogar, pegue uma carta do monte (é obrigatório se nada na sua mão servir). Se a carta comprada servir, jogue-a ou guarde-a. Se não servir, sua vez passa.</li>
+    <li><strong>Vence quem jogar a última carta primeiro.</strong></li>
+  </ol>
+  <h3>Níveis, dicas e quem começa</h3>
+  <ul>
+    <li><strong>Fácil:</strong> o computador joga qualquer carta que sirva, e as cartas que você pode jogar acendem.</li>
+    <li><strong>Médio:</strong> o computador guarda os oitos e joga em direção ao seu naipe mais longo. Sem cartas acesas: você encontra suas jogadas.</li>
+    <li><strong>Difícil:</strong> o computador lembra o que já foi jogado e em quais naipes cada jogador teve de comprar, e pensa à frente antes de cada jogada. Ele só sabe o que você poderia saber na mesa.</li>
+    <li><strong>Ver dica</strong> funciona em todos os níveis e acende a carta que um bom jogador escolheria. O resultado mostra quantas dicas você usou.</li>
+    <li><strong>Quem começa:</strong> você, o computador ou um jogador aleatório (o padrão). Começar é uma pequena vantagem.</li>
+  </ul>
+
+  <h2>Oito maluco e Uno</h2>
+  <p>Se você já jogou Uno, já sabe como funciona o Oito maluco: combine a cor (aqui, o naipe) ou o número, jogue um coringa para mudar e corra para esvaziar a mão. O Uno foi criado em 1971 como uma versão do Oito maluco com baralho próprio. O Oito maluco só precisa de um baralho comum, e os oitos fazem o papel dos coringas do Uno.</p>
+
+  <h2>Dicas para vencer</h2>
+  <ul>
+    <li><strong>Guarde seus oitos.</strong> Eles tiram você de apuros, então não os gaste cedo.</li>
+    <li><strong>Conduza o naipe.</strong> Quando jogar um 8, escolha o naipe que você tem mais.</li>
+    <li><strong>Mude o número para mudar o naipe.</strong> Jogar um 6 de paus sobre um 6 de copas troca o naipe sem gastar um 8.</li>
+    <li><strong>Fique de olho em quem está quase saindo.</strong> Quando alguém tiver uma carta só, tente passar para um naipe que ele provavelmente não pode seguir.</li>
+  </ul>
+
+
+  <h2>Perguntas frequentes sobre Oito maluco</h2>
+  <section class="faq">
+    <h3>Oito maluco é grátis?</h3>
+    <p>Sim. Jogue quantas partidas quiser contra um, dois ou três jogadores do computador, ou online com um amigo, de graça no navegador.</p>
+    <h3>Como jogo Oito maluco online com amigos?</h3>
+    <p>Toque em Criar link do jogo e envie o link. Seu amigo abre no celular ou no computador e a partida começa. Os jogos online são para dois jogadores.</p>
+    <h3>Posso jogar um 8 a qualquer momento?</h3>
+    <p>Sim. Um 8 pode ir sobre qualquer carta, e então você escolhe o naipe para o próximo jogador.</p>
+    <h3>E se eu não puder jogar?</h3>
+    <p>Compre uma carta do monte. Se servir, toque em Jogar ou Guardar. Se não servir, sua vez passa sozinha.</p>
+    <h3>Posso comprar mesmo podendo jogar?</h3>
+    <p>Sim. Você pode comprar uma carta em vez de jogar, por exemplo para guardar um oito para depois. Depois de comprar, só a carta comprada pode ser jogada.</p>
+    <h3>E se o monte acabar?</h3>
+    <p>O descarte, exceto a carta de cima, é embaralhado para formar um novo monte.</p>
+    <h3>É a mesma coisa que Uno?</h3>
+    <p>Não exatamente. O Oito maluco é o jogo de cartas tradicional em que o Uno se baseou, jogado com um baralho comum em vez das cartas especiais do Uno. Se você gosta de Uno, vai se sentir em casa logo de cara. (UNO é uma marca da Mattel; o BoardGameSite não tem ligação com a Mattel.)</p>
+  </section>
+</section>
+
+{{related:crazy-eights}}

@@ -1,0 +1,128 @@
+<!-- title: Spades gratuit en ligne contre l’ordinateur | BoardGameSite -->
+<!-- description: Jouez gratuitement au Spades avec un partenaire contre deux adversaires de l’ordinateur. Annoncez vos plis, le pique est atout, surveillez les sacs. -->
+<!-- path: /fr/jouer/spades -->
+<!-- out: fr/jouer/spades.html -->
+<!-- alt: /play/spades -->
+<!-- nav: play -->
+<!-- script: /assets/js/spades.js -->
+<!-- kind: game -->
+<!-- game: spades -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Tous les jeux
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Spades</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Son" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Votre annonce</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nouvelle partie</button>
+        <div id="bid-box" class="bid-box" role="group" aria-label="Votre annonce" hidden>
+          <span class="tb-title">Combien de plis allez-vous faire ?</span>
+          <div class="bid-row">
+            <button id="bid-down" type="button" class="icon-btn" aria-label="Annoncer moins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <b id="bid-n">3</b>
+            <button id="bid-up" type="button" class="icon-btn" aria-label="Annoncer plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+          <small id="bid-say" class="tb-note"></small>
+          <button id="bid-btn" type="button" class="btn btn-gold raised">Annoncer</button>
+        </div>
+        <div id="round-sum" class="round-sum" role="group" aria-label="Points de cette manche" hidden>
+          <span class="tb-title">Points de la manche</span>
+          <table id="round-lines"></table>
+          <button id="next-round" type="button" class="btn btn-gold raised" hidden>Manche suivante</button>
+        </div>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Table de Spades"></div></div>
+      <p class="board-hint">Touchez une carte pour la jouer. Les cartes que vous ne pouvez pas jouer sont grisées. Votre bilan : <span id="record">0 victoire · 0 défaite</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-box card trick-panel">
+        <p class="muted" style="font-size: 14px; margin: 0 0 8px">Cette manche, plis faits sur plis annoncés : vous + Nord <b id="b0">–</b>, Ouest + Est <b id="b1">–</b></p>
+        <div class="score-scroll"><table><thead><tr><th>Manche</th><th>Vous + N</th><th>O + E</th></tr></thead><tbody id="score-body"></tbody><tfoot><tr id="score-foot"></tr><tr id="score-bags" class="bags-row"></tr></tfoot></table></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Niveau de l’ordinateur</p>
+        <div class="seg" role="group" aria-label="Niveau de l’ordinateur">
+          <button type="button" data-level="easy">Facile</button>
+          <button type="button" data-level="medium">Moyen</button>
+          <button type="button" data-level="hard">Difficile</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Rejouer</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Comment jouer</h2>
+        <p>Vous jouez en équipe avec Nord. Chaque joueur annonce combien de plis il fera, ou nil pour aucun. Le pique bat toujours les autres couleurs. Réussissez l’annonce de votre équipe pour marquer 10 points par pli ; les plis en trop sont des sacs. Le premier à 250 gagne.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Créez un compte gratuit pour retrouver votre historique sur tous vos appareils.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Inscription gratuite</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Comment jouer au Spades</h2>
+  <p>Le Spades est un jeu de plis en équipe. Vous et le joueur de l’ordinateur assis en face de vous (Nord) affrontez Ouest et Est.</p>
+  <div class="card-basics card">
+    <h3>Les bases des cartes</h3>
+    <p>Un jeu compte 52 cartes en quatre couleurs : pique ♠, cœur ♥, carreau ♦ et trèfle ♣. Dans chaque couleur, l’As est la plus forte, puis le Roi, la Dame, le Valet, le 10 et ainsi de suite jusqu’au 2. Chaque joueur reçoit 13 cartes. Un <strong>pli</strong> se compose d’une carte de chaque joueur, à tour de rôle ; la première carte jouée donne la couleur <strong>demandée</strong>, et la meilleure carte remporte les quatre.</p>
+  </div>
+  <ol>
+    <li><strong>Annonce.</strong> Après la donne, chaque joueur annonce combien de plis il pense faire. Votre annonce et celle de votre partenaire forment l’objectif de l’équipe. Votre annonce s’affiche sur la table, et celle de chacun à côté de son nom.</li>
+    <li><strong>Ou annoncez nil.</strong> Annoncez nil (appuyez sur − en dessous de 1) si vous pensez ne faire aucun pli. Sans aucun pli, votre équipe marque +100 ; avec un seul pli, elle perd 100. L’annonce de votre partenaire compte à part.</li>
+    <li><strong>Fournissez la couleur</strong> si vous le pouvez. Sinon, jouez n’importe quelle carte, y compris un pique.</li>
+    <li><strong>Le pique est atout.</strong> Le plus fort pique remporte le pli ; s’il n’y en a pas, c’est la plus forte carte de la couleur demandée qui gagne.</li>
+    <li><strong>Le pique doit être ouvert.</strong> Vous ne pouvez pas entamer à pique tant qu’aucun pique n’a été joué, sauf si vous n’avez que des piques.</li>
+    <li><strong>Points.</strong> Si votre équipe réussit son annonce, elle marque 10 points par pli annoncé, plus 1 point par pli en trop (un <strong>sac</strong>). Sinon, elle perd 10 points par pli annoncé. Par exemple, annonce de 5 et 7 plis faits : 50 + 2 = 52 points et 2 sacs. Annonce de 5 et 4 plis faits : −50.</li>
+    <li><strong>Surveillez vos sacs.</strong> Les sacs s’accumulent d’une manche à l’autre. Chaque fois que votre équipe atteint 10 sacs, elle perd 100 points et 10 sacs sont retirés du compte. Les plis faits par un joueur qui a annoncé nil comptent aussi comme sacs.</li>
+    <li><strong>La première équipe à 250 gagne.</strong></li>
+  </ol>
+
+  <h2>Conseils pour gagner</h2>
+  <ul>
+    <li><strong>Annoncez juste, pas bas.</strong> Rater votre annonce coûte 10 points par pli, alors que chaque pli en trop ne rapporte qu’1 point et vous rapproche de la pénalité de 100 points des sacs. Le meilleur score vient de faire exactement votre annonce.</li>
+    <li><strong>Comptez vos plis sûrs.</strong> Les As, les Rois gardés et les longs piques hauts sont les annonces les plus sûres.</li>
+    <li><strong>Protégez un nil.</strong> Si votre partenaire annonce nil, prenez les plis qu’il risque de devoir faire : jouez haut quand il risque de gagner.</li>
+    <li><strong>Ne surpassez pas votre partenaire.</strong> Si Nord remporte déjà le pli, jouez petit.</li>
+    <li><strong>Les couleurs courtes sont précieuses.</strong> Sans carte dans une couleur, vous pouvez couper avec un pique.</li>
+    <li><strong>Ne courez pas après les plis en trop.</strong> Une fois votre annonce réussie, les plis supplémentaires n’ajoutent que des sacs.</li>
+  </ul>
+
+
+  <h2>Questions fréquentes sur le Spades</h2>
+  <section class="faq">
+    <h3>Le Spades est-il gratuit ?</h3>
+    <p>Oui. Jouez autant de parties que vous voulez, gratuitement dans votre navigateur. Sans téléchargement ni compte.</p>
+    <h3>Qui est mon partenaire ?</h3>
+    <p>Le joueur de l’ordinateur assis en face de vous, Nord. Nord et vous marquez ensemble contre Ouest et Est.</p>
+    <h3>Que sont les sacs ?</h3>
+    <p>Les plis que votre équipe fait au-delà de son annonce. Chacun vaut 1 point, mais dès que votre équipe a accumulé 10 sacs, elle perd 100 points (puis recompte à partir de 0). Le tableau des scores affiche les sacs de chaque équipe.</p>
+    <h3>Une annonce basse est-elle plus sûre ?</h3>
+    <p>Pas vraiment. Annoncer bas donne des plis en trop, et chaque série de 10 coûte 100 points. Rater une annonce coûte 10 points par pli annoncé. Annoncez ce que vous pensez faire.</p>
+    <h3>Puis-je annoncer nil ?</h3>
+    <p>Oui. Nil signifie que vous ne ferez aucun pli : +100 pour votre équipe si vous y arrivez, −100 si vous en faites un. L’annonce de votre partenaire est comptée à part. Il n’y a pas de nil aveugle.</p>
+    <h3>Quand puis-je entamer à pique ?</h3>
+    <p>Dès qu’un pique a été joué lors d’un pli précédent, ou quand vous n’avez plus que des piques.</p>
+  </section>
+</section>
+
+{{related:spades}}

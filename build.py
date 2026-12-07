@@ -118,7 +118,7 @@ def module_preloads(entries):
     for r in roots:
         walk(r)
     return "".join(f'<link rel="modulepreload" href="/assets/js/{n}">\n' for n in order)
-meta_re = re.compile(r"^<!--\s*([a-z]+):\s*(.*?)\s*-->\s*$")
+meta_re = re.compile(r"^<!--\s*([a-z0-9]+):\s*(.*?)\s*-->\s*$")
 
 # ---------- Languages ----------
 # English pages live in src/pages. Translations live in src/i18n/<lang>/pages, each naming its English

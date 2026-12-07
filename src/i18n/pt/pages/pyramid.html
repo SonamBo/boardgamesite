@@ -1,0 +1,103 @@
+<!-- title: Paciência Pirâmide online grátis | BoardGameSite -->
+<!-- description: Jogue Paciência Pirâmide grátis. Tire pares de cartas que somam 13 e limpe a pirâmide; os Reis saem sozinhos. Todos os jogos podem ser vencidos. -->
+<!-- path: /pt/jogar/paciencia-piramide -->
+<!-- out: pt/jogar/paciencia-piramide.html -->
+<!-- alt: /play/pyramid -->
+<!-- i18n: peaks -->
+<!-- nav: play -->
+<!-- script: /assets/js/pyramid.js -->
+<!-- kind: game -->
+<!-- game: pyramid -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos os jogos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Paciência Pirâmide</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Som" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Tire pares que somam 13</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Novo jogo</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Desfazer</button>
+        <p class="sol-stats"><span>Rodada <b id="passes">1 / 3</b></span><span>Monte <b id="stock-left">24</b></span><span>Tempo <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa de Paciência Pirâmide"></div></div>
+      <p class="board-hint">Toque em duas cartas livres que somam 13. Toque num Rei sozinho. As duas cartas de cima do descarte também podem ser usadas. Desfazer não devolve uma carta tirada do monte. Seu histórico: <span id="record">0 de 0 pirâmides limpas</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Nível</p>
+        <div class="seg" role="group" aria-label="Nível (começa um novo jogo)">
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Médio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jogar de novo</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Como jogar</h2>
+        <p>Tire pares de cartas livres que somam 13. Valetes valem 11, Damas 12 e Reis 13, então saem sozinhos. Limpe a pirâmide para vencer.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crie uma conta grátis para salvar seu histórico em qualquer aparelho.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Cadastre-se grátis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Como jogar Paciência Pirâmide</h2>
+  <p>Pirâmide é uma paciência clássica de somar 13. Limpe as 28 cartas da pirâmide para vencer.</p>
+  <ol>
+    <li><strong>A distribuição.</strong> 28 cartas formam uma pirâmide de sete fileiras. As outras 24 formam o monte.</li>
+    <li><strong>Valor das cartas.</strong> Ases valem 1, cartas numéricas o seu número, Valetes 11, Damas 12 e Reis 13.</li>
+    <li><strong>Tire pares que somam 13,</strong> como 6 e 7, 4 e 9, ou Ás e Dama. Reis valem 13 sozinhos, então saem sozinhos.</li>
+    <li><strong>Só valem as cartas livres.</strong> Uma carta está livre quando nenhuma das duas cartas de baixo ainda está lá.</li>
+    <li><strong>Use o monte.</strong> Toque no monte para virar uma carta. As duas cartas de cima do descarte estão livres: qualquer uma pode formar par com uma carta da pirâmide, ou as duas entre si. Um Rei no descarte sai com um toque.</li>
+    <li><strong>As rodadas pelo monte</strong> dependem do nível: quantas quiser no Fácil, três no Médio e só uma no Difícil.</li>
+    <li><strong>Limpe a pirâmide</strong> para vencer.</li>
+  </ol>
+
+  <h2>Dicas para limpar a pirâmide</h2>
+  <ul>
+    <li><strong>Decore os pares:</strong> A+Q, 2+J, 3+10, 4+9, 5+8, 6+7, e K sozinho.</li>
+    <li><strong>Trabalhe de baixo para cima.</strong> A carta do topo é coberta por todas, então abra caminho até ela cedo.</li>
+    <li><strong>Pense antes de formar par dentro da pirâmide.</strong> Se duas cartas da pirâmide puderem formar par com uma carta do monte, guarde uma para depois.</li>
+    <li><strong>Conte o que sobra.</strong> Cada valor tem quatro cartas, assim você sabe quando um par já não existe.</li>
+  </ul>
+
+
+  <h2>Perguntas frequentes sobre Paciência Pirâmide</h2>
+  <section class="faq">
+    <h3>Paciência Pirâmide é grátis?</h3>
+    <p>Sim. Jogue quantas partidas quiser no navegador, em qualquer aparelho. Sem download e sem conta.</p>
+    <h3>Quanto valem as cartas?</h3>
+    <p>Ases 1, cartas numéricas o seu valor, Valetes 11, Damas 12 e Reis 13.</p>
+    <h3>Quantas vezes posso passar pelo monte?</h3>
+    <p>Depende do nível. Fácil: quantas vezes quiser. Médio: três vezes. Difícil: uma vez. Quando o monte acaba, toque nele para virar o descarte de volta.</p>
+    <h3>Quais cartas posso usar?</h3>
+    <p>As cartas livres da pirâmide, sem nenhuma carta da fileira de baixo por cima, e as duas cartas de cima do descarte.</p>
+    <h3>Todo jogo pode ser vencido?</h3>
+    <p>Sim, aqui sim. Antes de distribuir um jogo, um solucionador confere que a pirâmide pode ser limpa com as rodadas que o seu nível permite, então todo jogo pode ser vencido no Fácil, Médio e Difícil. Dica mostra o próximo passo de um caminho vencedor, ou avisa quando o jogo não pode mais ser vencido para você desfazer.</p>
+  </section>
+</section>
+
+{{related:pyramid}}

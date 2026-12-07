@@ -1,0 +1,105 @@
+<!-- title: TriPeaks Solitaire gratuit en ligne | BoardGameSite -->
+<!-- description: Jouez gratuitement au TriPeaks Solitaire. Videz trois pics de cartes en jouant une carte juste au-dessus ou au-dessous de la défausse. Chaque donne est gagnable. -->
+<!-- path: /fr/jouer/tripeaks -->
+<!-- out: fr/jouer/tripeaks.html -->
+<!-- alt: /play/tripeaks -->
+<!-- i18n: peaks -->
+<!-- nav: play -->
+<!-- script: /assets/js/tripeaks.js -->
+<!-- kind: game -->
+<!-- game: tripeaks -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Tous les jeux
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">TriPeaks</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Son" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Jouez une carte juste au-dessus ou au-dessous de la défausse</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nouvelle partie</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Annuler</button>
+        <p class="sol-stats"><span>Série <b id="chain">0</b></span><span>Talon <b id="stock-left">23</b></span><span>Temps <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Table de TriPeaks"></div></div>
+      <p class="board-hint">Touchez une carte visible juste au-dessus ou au-dessous de la carte de la défausse. Touchez le talon quand vous êtes bloqué. Annuler ne peut pas reprendre une carte tirée du talon. Votre bilan : <span id="record">0 partie gagnée sur 0</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Niveau</p>
+        <div class="seg" role="group" aria-label="Niveau (lance une nouvelle partie)">
+          <button type="button" data-level="easy">Facile</button>
+          <button type="button" data-level="medium">Moyen</button>
+          <button type="button" data-level="hard">Difficile</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Rejouer</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Comment jouer</h2>
+        <p>Posez sur la défausse les cartes visibles des pics qui ont une valeur juste au-dessus ou au-dessous de sa carte du dessus. Les Rois et les As se suivent. Videz les trois pics pour gagner.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Créez un compte gratuit pour retrouver votre historique sur tous vos appareils.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Inscription gratuite</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Comment jouer au TriPeaks</h2>
+  <p>Le TriPeaks est une réussite rapide et amusante avec trois pics de cartes qui se chevauchent. Videz-les tous en enchaînant de longues séries sur la défausse.</p>
+  <ol>
+    <li><strong>La donne.</strong> 28 cartes forment trois pics. La rangée du bas est face visible ; les autres se retournent quand les cartes qui les couvrent sont retirées.</li>
+    <li><strong>Une au-dessus ou une au-dessous.</strong> Posez une carte visible sur la défausse si sa valeur est juste au-dessus ou au-dessous de la carte du dessus. Un 7 va sur un 6 ou un 8.</li>
+    <li><strong>Les Rois et les As se suivent,</strong> donc un As peut aller sur un Roi et un Roi sur un As.</li>
+    <li><strong>Tirez quand vous êtes bloqué.</strong> Touchez le talon pour retourner une nouvelle carte sur la défausse.</li>
+    <li><strong>Videz les trois pics</strong> pour gagner. Quand le talon est vide et qu’aucune carte ne convient, la partie est finie.</li>
+  </ol>
+  <h3>Chaque donne est gagnable</h3>
+  <p>Avant chaque donne, un solveur vérifie qu’il existe un moyen de vider les trois pics. Le niveau règle l’indulgence de la donne : en <strong>Facile</strong>, presque tous les coups sensés mènent à la victoire, en <strong>Moyen</strong> il faut prévoir ses séries, et en <strong>Difficile</strong> il n’y a que quelques chemins gagnants, chaque choix compte. <strong>Indice</strong> fonctionne à tous les niveaux et montre l’étape suivante d’un chemin gagnant (ou prévient quand la partie n’est plus gagnable, pour que vous annuliez). Le résultat indique combien d’indices vous avez utilisés.</p>
+
+  <h2>Conseils pour vider les pics</h2>
+  <ul>
+    <li><strong>Faites de longues séries.</strong> Monter et descendre permet de jouer beaucoup de cartes avant de tirer à nouveau.</li>
+    <li><strong>Privilégiez les cartes qui en découvrent d’autres.</strong> Si deux cartes conviennent, jouez celle qui retourne une nouvelle carte.</li>
+    <li><strong>Anticipez la série.</strong> 6, 7, 8, 7, 6 : zigzaguer peut vider plus de cartes qu’aller dans un seul sens.</li>
+    <li><strong>Travaillez les trois pics.</strong> Les sommets sont les plus durs à atteindre, ouvrez donc chaque pic tôt.</li>
+  </ul>
+
+
+  <h2>Questions fréquentes sur le TriPeaks</h2>
+  <section class="faq">
+    <h3>Le TriPeaks est-il gratuit ?</h3>
+    <p>Oui. Jouez autant de parties que vous voulez dans votre navigateur, sur tous vos appareils. Sans téléchargement ni compte.</p>
+    <h3>Les Rois et les As se suivent-ils ?</h3>
+    <p>Oui. Vous pouvez poser un As sur un Roi et un Roi sur un As, les séries peuvent donc faire le tour.</p>
+    <h3>Peut-on passer le talon plusieurs fois ?</h3>
+    <p>Non. Chaque carte du talon n’est retournée qu’une fois. Quand il est vide et qu’aucune carte ne convient, la partie se termine.</p>
+    <h3>Qu’est-ce qu’une série ?</h3>
+    <p>Le nombre de cartes jouées d’affilée depuis les pics sans tirer dans le talon. Votre plus longue série est enregistrée.</p>
+    <h3>Toutes les parties sont-elles gagnables ?</h3>
+    <p>Oui. Chaque donne est vérifiée par un solveur avant que vous la voyiez, aux trois niveaux. Si vous êtes bloqué, annulez et essayez une autre série.</p>
+    <h3>Peut-on annuler ?</h3>
+    <p>Oui. Annuler reprend les cartes jouées depuis votre dernier tirage dans le talon, même après avoir rechargé la page ou être resté sans coup. Il ne peut pas reprendre une carte tirée du talon, on ne peut donc pas s’en servir pour voir ce qui arrive.</p>
+  </section>
+</section>
+
+{{related:tripeaks}}

@@ -1,0 +1,105 @@
+<!-- title: Paciência TriPeaks online grátis | BoardGameSite -->
+<!-- description: Jogue Paciência TriPeaks grátis. Limpe três picos de cartas jogando uma acima ou abaixo da carta do descarte. Todos os jogos podem ser vencidos. -->
+<!-- path: /pt/jogar/tripeaks -->
+<!-- out: pt/jogar/tripeaks.html -->
+<!-- alt: /play/tripeaks -->
+<!-- i18n: peaks -->
+<!-- nav: play -->
+<!-- script: /assets/js/tripeaks.js -->
+<!-- kind: game -->
+<!-- game: tripeaks -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos os jogos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">TriPeaks</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Som" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Jogue uma carta um acima ou um abaixo da carta do descarte</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Novo jogo</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Desfazer</button>
+        <p class="sol-stats"><span>Sequência <b id="chain">0</b></span><span>Monte <b id="stock-left">23</b></span><span>Tempo <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa de TriPeaks"></div></div>
+      <p class="board-hint">Toque numa carta virada para cima que seja um acima ou um abaixo da carta do descarte. Toque no monte quando travar. Desfazer não devolve uma carta tirada do monte. Seu histórico: <span id="record">0 de 0 jogos vencidos</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Nível</p>
+        <div class="seg" role="group" aria-label="Nível (começa um novo jogo)">
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Médio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jogar de novo</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Como jogar</h2>
+        <p>Passe cartas viradas para cima dos picos para o descarte se forem um valor acima ou abaixo da carta de cima. Reis e Ases se ligam. Limpe os três picos para vencer.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crie uma conta grátis para salvar seu histórico em qualquer aparelho.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Cadastre-se grátis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Como jogar TriPeaks</h2>
+  <p>TriPeaks é uma paciência rápida e divertida com três picos de cartas sobrepostas. Limpe todos formando sequências longas no descarte.</p>
+  <ol>
+    <li><strong>A distribuição.</strong> 28 cartas formam três picos. A fileira de baixo fica virada para cima; as outras se viram quando as cartas que as cobrem saem.</li>
+    <li><strong>Jogue um acima ou um abaixo.</strong> Passe uma carta virada para cima para o descarte se ela for um valor acima ou abaixo da carta de cima do descarte. Um 7 pode ir sobre um 6 ou um 8.</li>
+    <li><strong>Reis e Ases se ligam,</strong> então um Ás pode ir sobre um Rei e um Rei sobre um Ás.</li>
+    <li><strong>Compre quando travar.</strong> Toque no monte para virar uma carta nova no descarte.</li>
+    <li><strong>Limpe os três picos</strong> para vencer. Quando o monte acaba e nenhuma carta serve, o jogo termina.</li>
+  </ol>
+  <h3>Todos os jogos podem ser vencidos</h3>
+  <p>Antes de distribuir um jogo, um solucionador confere que existe um jeito de limpar os três picos. O nível define o quanto a distribuição perdoa: no <strong>Fácil</strong> quase toda jogada sensata leva à vitória, no <strong>Médio</strong> você precisa planejar suas sequências, e no <strong>Difícil</strong> há poucos caminhos vencedores, então cada escolha conta. <strong>Dica</strong> funciona em todos os níveis e mostra o próximo passo de um caminho vencedor (ou avisa quando o jogo não pode mais ser vencido, para você desfazer). O resultado mostra quantas dicas você usou.</p>
+
+  <h2>Dicas para limpar os picos</h2>
+  <ul>
+    <li><strong>Forme sequências longas.</strong> Subir e descer deixa você jogar muitas cartas antes de comprar de novo.</li>
+    <li><strong>Prefira cartas que liberam outras.</strong> Se duas cartas servem, jogue a que vira uma carta nova.</li>
+    <li><strong>Pense a sequência adiante.</strong> 6, 7, 8, 7, 6: ziguezaguear pode limpar mais do que ir num só sentido.</li>
+    <li><strong>Trabalhe nos três picos.</strong> Os topos são os mais difíceis de alcançar, então abra cada pico cedo.</li>
+  </ul>
+
+
+  <h2>Perguntas frequentes sobre TriPeaks</h2>
+  <section class="faq">
+    <h3>TriPeaks é grátis?</h3>
+    <p>Sim. Jogue quantas partidas quiser no navegador, em qualquer aparelho. Sem download e sem conta.</p>
+    <h3>Reis e Ases se ligam?</h3>
+    <p>Sim. Você pode jogar um Ás sobre um Rei e um Rei sobre um Ás, então as sequências podem dar a volta.</p>
+    <h3>Posso passar pelo monte mais de uma vez?</h3>
+    <p>Não. Cada carta do monte é virada uma só vez. Quando ele acaba e nenhuma carta serve, o jogo termina.</p>
+    <h3>O que é uma sequência?</h3>
+    <p>O número de cartas que você joga seguidas dos picos sem comprar do monte. Sua sequência mais longa fica salva.</p>
+    <h3>Todos os jogos podem ser vencidos?</h3>
+    <p>Sim. Cada distribuição é conferida por um solucionador antes de você vê-la, nos três níveis. Se travar, desfaça e tente outra sequência.</p>
+    <h3>Dá para desfazer?</h3>
+    <p>Sim. Desfazer devolve as cartas que você jogou desde a última compra do monte, mesmo depois de recarregar a página ou ficar sem jogadas. Não devolve uma carta tirada do monte, então não serve para espiar o que vem.</p>
+  </section>
+</section>
+
+{{related:tripeaks}}

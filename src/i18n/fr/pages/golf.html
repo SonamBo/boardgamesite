@@ -1,0 +1,103 @@
+<!-- title: Réussite Golf gratuite en ligne | BoardGameSite -->
+<!-- description: Jouez gratuitement à la réussite Golf. Posez des cartes juste au-dessus ou au-dessous de la défausse pour vider sept colonnes. Comme au golf, moins c’est mieux. -->
+<!-- path: /fr/jouer/solitaire-golf -->
+<!-- out: fr/jouer/solitaire-golf.html -->
+<!-- alt: /play/golf -->
+<!-- i18n: peaks -->
+<!-- nav: play -->
+<!-- script: /assets/js/golf.js -->
+<!-- kind: game -->
+<!-- game: golf -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Tous les jeux
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Réussite Golf</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Son" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Jouez une carte juste au-dessus ou au-dessous de la défausse</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nouvelle partie</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Annuler</button>
+        <p class="sol-stats"><span>Restantes <b id="left">35</b></span><span>Talon <b id="stock-left">16</b></span><span>Temps <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Table de la réussite Golf"></div></div>
+      <p class="board-hint">Touchez la carte du bas d’une colonne si elle est juste au-dessus ou au-dessous de la carte de la défausse. Touchez le talon quand vous êtes bloqué. Annuler ne peut pas reprendre une carte tirée du talon. Votre bilan : <span id="record">0 manche jouée</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Règles</p>
+        <div class="seg" role="group" aria-label="Règles (lance une nouvelle partie)">
+          <button type="button" data-level="easy">Facile</button>
+          <button type="button" data-level="classic">Classiques</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Rejouer</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Comment jouer</h2>
+        <p>Posez la carte du bas de n’importe quelle colonne sur la défausse si sa valeur est juste au-dessus ou au-dessous de la carte du dessus. Rien ne va sur un Roi. Videz toutes les colonnes, ou laissez le moins de cartes possible.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Créez un compte gratuit pour retrouver votre historique sur tous vos appareils.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Inscription gratuite</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Comment jouer à la réussite Golf</h2>
+  <p>Le Golf est une réussite rapide qui se compte comme le sport : moins il vous reste de cartes à la fin, meilleure est votre manche.</p>
+  <ol>
+    <li><strong>La donne.</strong> 35 cartes sont distribuées face visible en sept colonnes de cinq. Une carte commence la défausse et le reste forme le talon.</li>
+    <li><strong>Une au-dessus ou une au-dessous.</strong> Posez la carte du bas de n’importe quelle colonne sur la défausse si sa valeur est juste au-dessus ou au-dessous de la carte du dessus.</li>
+    <li><strong>Rien ne va sur un Roi.</strong> Quand un Roi est sur la défausse, vous devez tirer dans le talon.</li>
+    <li><strong>Les As et les Rois ne se suivent pas.</strong> Seul un 2 peut aller sur un As.</li>
+    <li><strong>Règles faciles</strong> (au choix) : les Rois et les As se suivent, donc un As ou une Dame peut aller sur un Roi, et un Roi ou un 2 sur un As. Facile garde ses propres meilleurs scores et moyennes.</li>
+    <li><strong>Tirez quand vous êtes bloqué.</strong> Touchez le talon pour retourner une nouvelle carte sur la défausse.</li>
+    <li><strong>Votre score</strong> est le nombre de cartes restant dans les colonnes quand le talon est vide et qu’aucune carte ne convient. Videz toutes les colonnes pour un 0 parfait.</li>
+  </ol>
+
+  <h2>Conseils pour un score plus bas</h2>
+  <ul>
+    <li><strong>Cherchez la plus longue série.</strong> Avant de jouer, regardez quel choix vous permet de jouer le plus de cartes d’affilée.</li>
+    <li><strong>Gardez les cartes de liaison.</strong> Si une colonne contient un 5 et un 7, gardez-en un disponible pour relier des séries plus tard.</li>
+    <li><strong>Méfiez-vous des Rois.</strong> Un Roi sur la défausse bloque tout, jouez donc d’abord les autres cartes quand vous le pouvez.</li>
+  </ul>
+
+
+  <h2>Questions fréquentes sur la réussite Golf</h2>
+  <section class="faq">
+    <h3>La réussite Golf est-elle gratuite ?</h3>
+    <p>Oui. Jouez autant de manches que vous voulez dans votre navigateur, sur tous vos appareils. Sans téléchargement ni compte.</p>
+    <h3>Pourquoi ne puis-je rien poser sur un Roi ?</h3>
+    <p>Au Golf, rien ne va sur un Roi, donc un Roi sur la défausse vous oblige à tirer. C’est ce qui rend le jeu piquant.</p>
+    <h3>Comment le score est-il calculé ?</h3>
+    <p>Votre score est le nombre de cartes restant dans les colonnes à la fin. Plus il est bas, mieux c’est, et 0 signifie que vous avez tout vidé.</p>
+    <h3>Les As et les Rois se suivent-ils ?</h3>
+    <p>Pas en Classiques : seul un 2 peut aller sur un As, et rien sur un Roi. Choisissez Facile pour que Rois et As se suivent.</p>
+    <h3>Toutes les parties peuvent-elles être vidées ?</h3>
+    <p>Non, et c’est tout l’intérêt : les donnes du Golf sont aléatoires et se jouent pour le meilleur score. Seule une donne sur quatre environ peut être entièrement vidée. Indice montre une carte que vous pouvez jouer.</p>
+    <h3>Peut-on annuler ?</h3>
+    <p>Oui. Annuler reprend les cartes jouées depuis votre dernier tirage dans le talon, même après avoir rechargé la page ou être resté sans coup. Il ne peut pas reprendre une carte tirée du talon, on ne peut donc pas s’en servir pour voir ce qui arrive.</p>
+  </section>
+</section>
+
+{{related:golf}}
