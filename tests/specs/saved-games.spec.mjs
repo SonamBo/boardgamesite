@@ -21,7 +21,8 @@ const GAMES = {
     await tick(page, 300);
   } },
   'crazy-eights': { key: 'bgs-eights-game', score: 'bgs-eights-score', async act(page) {
-    const playable = page.locator('#area .pc[tabindex="0"]');
+    for (let i = 0; i < 40 && !(await page.locator('#area .pc[tabindex="0"]').count()); i++) await tick(page, 400);
+    const playable = page.locator('#area .pc[tabindex="0"]:not(.dim)');
     if (await playable.count()) await playable.first().click(); else await page.locator('#area .stock').click({ force: true });
     if (await page.locator('#suit-pick').isVisible()) await page.click('#suit-pick [data-suit="1"]');
     await tick(page, 300);
@@ -30,7 +31,7 @@ const GAMES = {
 
 for (const [slug, g] of Object.entries(GAMES)) {
   test(`${slug}: a game in progress survives a reload`, async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('bgs-consent', JSON.stringify('no')));
+    await page.addInitScript(() => { localStorage.setItem('bgs-consent', JSON.stringify('no')); localStorage.setItem('bgs-eights-level', '"easy"'); localStorage.setItem('bgs-eights-start', '"you"'); });
     const errors = await open(page, slug);
     await g.act(page);
     const before = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), g.key);
@@ -45,7 +46,7 @@ for (const [slug, g] of Object.entries(GAMES)) {
   });
 
   test(`${slug}: New game mid-game asks first and counts a loss`, async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('bgs-consent', JSON.stringify('no')));
+    await page.addInitScript(() => { localStorage.setItem('bgs-consent', JSON.stringify('no')); localStorage.setItem('bgs-eights-level', '"easy"'); localStorage.setItem('bgs-eights-start', '"you"'); });
     await open(page, slug);
     await g.act(page);
     const losses = async () => (await page.evaluate((k) => JSON.parse(localStorage.getItem(k) || '{}'), g.score)).l || 0;

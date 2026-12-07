@@ -4,15 +4,15 @@ import { open, drive } from './helpers.mjs';
 
 for (const players of [2, 4]) {
   test(`Crazy Eights: a ${players}-player game plays to the end`, async ({ page }) => {
-    await page.addInitScript((n) => localStorage.setItem('bgs-eights-n', String(n)), players);
+    await page.addInitScript((n) => { localStorage.setItem('bgs-eights-n', String(n)); localStorage.setItem('bgs-eights-level', '"easy"'); }, players);
     const errors = await open(page, 'crazy-eights');
     await drive(page, () => {
       const $ = (id) => document.getElementById(id);
       if (!$('result').hidden) return 'done';
       if (!$('suit-pick').hidden) { document.querySelector('[data-suit]').click(); return 'suit'; }
-      if (!$('pass-btn').hidden) { $('pass-btn').click(); return 'pass'; }
+      if (!$('ce-drawn').hidden) { $(Math.random() < 0.5 ? 'drawn-play' : 'drawn-keep').click(); return 'drawn'; }
       const st = $('status').textContent;
-      const legal = [...document.querySelectorAll('#area .pc[role=button]')];
+      const legal = [...document.querySelectorAll('#area .pc[role=button]:not(.dim)')];
       if (legal.length && !/No match/.test(st)) { legal[Math.floor(Math.random() * legal.length)].click(); return 'play'; }
       if (/No match/.test(st)) { document.querySelector('#area .stock').click(); return 'draw'; }
       return 'wait';

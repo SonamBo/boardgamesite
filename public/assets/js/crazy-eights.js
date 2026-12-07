@@ -1,6 +1,7 @@
 // Crazy Eights: match the top card by suit or number. Eights are wild. First to empty their hand wins.
 import { store } from './site.js';
-import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress } from './game-ui.js';
+import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress, hintButton } from './game-ui.js';
+import { mediumPick, sensiblePick, hardPick, bestSuit } from './eights-ai.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { shake } from './solo.js';
@@ -16,21 +17,30 @@ const score = record('eights', { draws: false });
 // a new level starts a new game (after asking, if one is under way), so a game is played at one level
 const getLevel = levelSwitch('eights', () => { if (!onlineOn) newGame(); });
 const N_KEY = 'bgs-eights-n';
+const START_KEY = 'bgs-eights-start';   // who starts a game: 'you', 'cpu' or 'random'
+let starter = ['you', 'cpu', 'random'].includes(store.get(START_KEY, 'random')) ? store.get(START_KEY, 'random') : 'random';
 const NAMES = ['You', 'Rosa', 'Otto', 'Mei'];
 const area = $('area');
 const T = new Table(area);
 const drawSlot = slotEl(area, 'click stock', '', 'Draw a card');
 let n = [2, 3, 4].includes(store.get(N_KEY, 2)) ? store.get(N_KEY, 2) : 2;
 let hands, pile, discard, current, turn, over, busy, drewThisTurn, choosing, L = {};
+let drawn = null;    // the card you just drew, when it can be played: Play it or Keep it
 let acted = false;   // the player has played or drawn: leaving now counts as a loss
 let cpuLog = [];     // what the computer players did since your last turn, shown with your turn
-let noSuit = [];     // per player: suits they couldn't follow (they had to draw), which Hard plays against
+// per player: suits they couldn't follow (they had to draw), with how many cards they've drawn since;
+// Hard deals its guesses at their hand around these
+let noSuit = [];
 // online, your cards only light up once your friend has joined and it's your move
 const canAct = () => turn === ME() && (!onlineOn || (ol && ol.myTurn()));
 const sayEl = document.createElement('p');
 sayEl.className = 'sr-only'; sayEl.setAttribute('aria-live', 'polite');
 area.after(sayEl);
 const say = (t) => { sayEl.textContent = t; };
+// Easy shows which of your cards can be played (and lights the pile when none can); Medium and Hard leave
+// that to you. The Hint button works on every level, and the result says how many hints you used.
+const guided = () => onlineOn || getLevel() === 'easy';
+const yourTurn = () => (!guided() ? 'Your turn' : playable(ME()).length ? 'Your turn: match the suit or number' : 'No match: tap the pile to draw');
 // Only one chain of computer turns may run: a new game bumps `loop`, and a pause left over from before stops.
 let loop = 0;
 const pause = async (ms) => { const id = loop; await wait(ms); return id === loop; };
@@ -89,7 +99,17 @@ function render() {
   placeSlot(drawSlot, px, my, cw, ch);
   pile.slice(-3).forEach((c, k) => { const el = T.els.get(c); el.style.width = cw + 'px'; el.style.height = ch + 'px'; el.style.removeProperty('--cw'); T.place(c, px + k * 2, my - k * 2, { up: false, z: 2 + k }); });
   discard.slice(-2).forEach((c, k) => { const el = T.els.get(c); el.style.width = cw + 'px'; el.style.height = ch + 'px'; el.style.removeProperty('--cw'); T.place(c, dx, my, { up: true, z: 5 + k }); });
-  $('ce-suit').innerHTML = rank(top()) === 8 || current !== suit(top()) ? 'Suit to play: ' + suitIcon(current, 'ce-ic' + (current === 1 || current === 2 ? ' red' : '')) + ' ' + SUIT_NAMES[current] : '';
+  // after an eight, a badge beside the discards shows the suit to play
+  const badge = $('ce-suit');
+  badge.hidden = !(rank(top()) === 8 || current !== suit(top()));
+  badge.innerHTML = suitIcon(current, 'ce-ic' + (current === 1 || current === 2 ? ' red' : '')) + '<span>' + SUIT_NAMES[current] + '</span>';
+  badge.setAttribute('aria-label', 'Suit to play: ' + SUIT_NAMES[current]);
+  badge.style.left = (dx + cw + 10) + 'px'; badge.style.top = (my + Math.round(ch / 2) - 22) + 'px';
+  // the suit picker sits over the discards; Play it / Keep it beside the draw pile
+  const pick = $('suit-pick');
+  pick.style.left = Math.round(W / 2) + 'px'; pick.style.top = (my + Math.round(ch / 2)) + 'px';
+  const dr = $('ce-drawn');
+  dr.style.right = (W - px + 10) + 'px'; dr.style.top = (my + Math.round(ch / 2)) + 'px';
   // your hand
   const mine = hands[ME()];
   const step = mine.length > 1 ? Math.min(Math.round(cw * 0.62), Math.floor((W - cw) / (mine.length - 1))) : 0;
@@ -98,14 +118,15 @@ function render() {
   const myTurn = canAct() && !busy && !over && !choosing;
   mine.forEach((c, k) => {
     const el = T.els.get(c); el.style.width = cw + 'px'; el.style.height = ch + 'px'; el.style.removeProperty('--cw');
-    T.place(c, x0 + k * step, yHand, { up: true, z: 20 + k, tab: myTurn && fits(c), dim: myTurn && !fits(c) });
+    const ok = fits(c) && (drawn == null || c === drawn);
+    T.place(c, x0 + k * step, yHand - (c === drawn ? Math.round(ch * 0.18) : 0), { up: true, z: 20 + k, tab: myTurn, dim: myTurn && guided() && !ok, sel: c === drawn });
   });
   labels[0].textContent = 'You · ' + mine.length + (mine.length === 1 ? ' card' : ' cards');
-  labels[0].style.left = Math.round(W / 2 - 70) + 'px'; labels[0].style.top = (yHand - 24) + 'px'; labels[0].style.width = '140px';
+  labels[0].style.left = Math.round(W / 2 - 70) + 'px'; labels[0].style.top = (yHand - 24 - (drawn != null && mine.includes(drawn) ? Math.round(ch * 0.18) : 0)) + 'px'; labels[0].style.width = '140px';
   labels[0].classList.toggle('now', turn === ME() && !over);
-  drawSlot.classList.toggle('drop', myTurn && !drewThisTurn && !playable(ME()).length);
-  $('pass-btn').hidden = !(myTurn && drewThisTurn && !playable(ME()).length);
-  $('suit-pick').hidden = !choosing;
+  drawSlot.classList.toggle('drop', myTurn && guided() && !drewThisTurn && !playable(ME()).length);
+  dr.hidden = !(myTurn && drawn != null);
+  pick.hidden = choosing == null;
   save();
 }
 const labels = [0, 1, 2, 3].map(() => { const d = document.createElement('p'); d.className = 'table-note seat'; area.appendChild(d); return d; });
@@ -121,7 +142,7 @@ function refill() {
 }
 function drawCard(s) {
   // drawing shows they had nothing of this suit (or rank)
-  if (noSuit[s] && !playable(s).length) noSuit[s].add(current);
+  if (noSuit[s]) { for (const [k, v] of noSuit[s]) noSuit[s].set(k, v + 1); if (!playable(s).length) noSuit[s].set(current, 0); }
   if (!refill()) return null;
   const c = pile.pop();
   hands[s] = sortHand(hands[s].concat([c]));
@@ -146,19 +167,21 @@ function playCard(s, c, newSuit) {
 }
 function nextTurn() {
   turn = (turn + 1) % hands.length;
-  drewThisTurn = false;
+  drewThisTurn = false; drawn = null;
   render();
-  if (onlineOn) { if (turn !== ME()) setStatus('Waiting for your friend', 'cpu'); else setStatus(playable(ME()).length ? 'Your turn: match the suit or number' : 'No match: tap the pile to draw', ''); return; }
+  if (onlineOn) { if (turn !== ME()) setStatus('Waiting for your friend', 'cpu'); else setStatus(yourTurn(), ''); return; }
   if (turn !== 0) cpuTurn();
   else {
     // what the others did since your last turn, then what to do
     const log = cpuLog.length ? cpuLog.join(', ') + '. ' : '';
     cpuLog = [];
-    setStatus(log + (playable(0).length ? 'Your turn: match the suit or number' : 'No match: tap the pile to draw'), '');
+    setStatus(log + yourTurn(), '');
   }
 }
 
-// The computer keeps its eights for emergencies and plays toward the suit it holds most of.
+// Easy plays any card that fits. Medium keeps its eights for emergencies and plays toward the suit it holds
+// most of. Hard looks ahead: it tries each move against many guesses at the other hands (see eights-ai.js).
+const voidsOf = (s) => new Set([...(noSuit[s] || new Map())].filter(([, v]) => v <= 1).map(([k]) => k));
 async function cpuTurn() {
   busy = true; render();
   if (!(await pause(900))) return;
@@ -171,23 +194,15 @@ async function cpuTurn() {
     opts = c != null && fits(c) ? [c] : [];
     if (!opts.length) { busy = false; cpuLog.push(NAMES[s] + ' drew and passed'); say(NAMES[s] + ' drew and passed'); setStatus(NAMES[s] + ' drew and passed', 'cpu'); return nextTurn(); }
   }
-  const counts = [0, 1, 2, 3].map((x) => hands[s].filter((c) => suit(c) === x && rank(c) !== 8).length);
-  const plain = opts.filter((c) => rank(c) !== 8);
-  let pick;
-  if (lvl === 'easy') pick = opts[Math.floor(Math.random() * opts.length)];
-  else if (plain.length) pick = plain.sort((a, b) => counts[suit(b)] - counts[suit(a)] || rank(b) - rank(a))[0];
-  else pick = opts[0];
-  // Hard plays against the next player: when they're down to their last cards, it turns the play to a suit
-  // they couldn't follow before (they had to draw), with a plain card of that suit or an eight
-  let best = counts.indexOf(Math.max(...counts));
-  const nx = (s + 1) % hands.length;
-  if (lvl === 'hard' && hands[nx].length <= 2 && noSuit[nx] && noSuit[nx].size) {
-    const block = opts.filter((c) => rank(c) !== 8 && noSuit[nx].has(suit(c)));
-    if (block.length) pick = block[0];
-    else if (opts.some((c) => rank(c) === 8)) { pick = opts.find((c) => rank(c) === 8); best = [...noSuit[nx]][0]; }
+  let pick, su;
+  if (lvl === 'easy') { pick = opts[Math.floor(Math.random() * opts.length)]; su = bestSuit(hands[s].filter((c) => c !== pick)); }
+  else if (lvl === 'medium') [pick, su] = mediumPick(hands[s], opts);
+  else {
+    const sizes = hands.map((_, k) => hands[(s + k) % hands.length].length);
+    [pick, su] = hardPick({ hand: hands[s], opts, discard, sizes, voids: voidsOf((s + 1) % hands.length) });
   }
   busy = false;
-  playCard(s, pick, best);
+  playCard(s, pick, su);
 }
 
 function finish(s) {
@@ -216,21 +231,25 @@ function newGame() {
   discard = [pile.splice(i, 1)[0]];
   current = suit(discard[0]);
   loop++;
-  turn = 0; over = false; busy = false; drewThisTurn = false; choosing = null; acted = false; cpuLog = [];
-  noSuit = Array.from({ length: players }, () => new Set());
+  // who starts: you, the computer (the player on your left) or a random seat; online, Player 1
+  turn = onlineOn ? 0 : starter === 'you' ? 0 : starter === 'cpu' ? 1 : Math.floor(Math.random() * players);
+  over = false; busy = false; drewThisTurn = false; drawn = null; choosing = null; acted = false; cpuLog = [];
+  noSuit = Array.from({ length: players }, () => new Map());
+  hint.reset();
   $('result').hidden = true;
   T.hideAll();
   track('game_start', { game: 'crazy-eights', players, online: onlineOn });
   render();
-  if (onlineOn) setStatus(canAct() ? (playable(ME()).length ? 'Your turn: match the suit or number' : 'No match: tap the pile to draw') : turn === ME() ? 'Waiting for your friend to join' : 'Waiting for your friend', canAct() ? '' : 'cpu');
-  else setStatus(playable(0).length ? 'Your turn: match the suit or number' : 'No match: tap the pile to draw', '');
+  if (onlineOn) setStatus(canAct() ? yourTurn() : turn === ME() ? 'Waiting for your friend to join' : 'Waiting for your friend', canAct() ? '' : 'cpu');
+  else if (turn === 0) setStatus(yourTurn() + (starter === 'random' ? ' (you start)' : ''), '');
+  else { setStatus(NAMES[turn] + ' starts', 'cpu'); cpuTurn(); }
 }
 
 // ---------- Saved game (not online): kept after every turn, so a reload carries on where it was ----------
 function save() {
   if (onlineOn) return;
   if (over || !hands) return store.set(SAVE, null);
-  store.set(SAVE, { v: 1, hands, pile, discard, current, turn, drewThisTurn, acted, noSuit: noSuit.map((x) => [...x]) });
+  store.set(SAVE, { v: 1, hands, pile, discard, current, turn, drewThisTurn, drawn, acted, noSuit: noSuit.map((x) => [...x]) });
 }
 function resume() {
   if (onlineOn) return false;
@@ -239,7 +258,9 @@ function resume() {
   if (!ok) return false;
   ({ hands, pile, discard, current, turn, drewThisTurn } = g);
   acted = !!g.acted; over = false; busy = false; choosing = null; cpuLog = [];
-  noSuit = (g.noSuit || []).map((a) => new Set(a)); while (noSuit.length < hands.length) noSuit.push(new Set());
+  drawn = Number.isInteger(g.drawn) && hands[0].includes(g.drawn) ? g.drawn : null;
+  // older saves kept a plain list of suits
+  noSuit = (g.noSuit || []).map((a) => new Map(a.map((x) => (Array.isArray(x) ? x : [x, 0])))); while (noSuit.length < hands.length) noSuit.push(new Map());
   loop++;
   n = hands.length;
   document.querySelectorAll('[data-cn]').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.cn) === n)));
@@ -252,39 +273,79 @@ function resume() {
 }
 
 area.addEventListener('click', (e) => {
+  if (e.target.closest('#suit-pick, #ce-drawn')) return;
   const me = ME();
-  if (over || busy || turn !== me || choosing) return;
+  if (over || busy || turn !== me) return;
+  if (choosing != null) { choosing = null; setStatus(drawn != null ? 'Play it or keep it' : yourTurn(), ''); return render(); }   // tapping away puts the eight back
   if (onlineOn && (!ol || !ol.myTurn())) { if (ol && !ol.myTurn()) setStatus(turn === me ? 'Waiting for your friend to join' : 'Waiting for your friend', 'neutral'); return; }
   if (e.target.closest('.stock') || (T.idFrom(e) != null && pile.includes(T.idFrom(e)))) {
     if (drewThisTurn) return;
-    if (playable(me).length) { setStatus('You have a card you can play', 'neutral'); shake(drawSlot, play); return; }
+    // you may draw even when you could play (a card you keep can be useful later)
     const c = drawCard(me);
     drewThisTurn = true; acted = true;
     if (c == null) { setStatus('No cards left to draw', 'neutral'); send('x', 1 - me); nextTurn(); return; }
     send('d', me);
-    setStatus(fits(c) ? 'You drew a card you can play' : 'No luck. Tap Pass', 'neutral');
-    return render();
+    if (fits(c)) { drawn = c; setStatus('You drew the ' + cardName(c) + '. Play it or keep it', 'neutral'); say('You drew the ' + cardName(c) + '. Play it or keep it'); return render(); }
+    // it can't be played: the turn passes by itself
+    setStatus('You drew the ' + cardName(c) + '. It doesn’t fit, so your turn passes', 'neutral');
+    say('You drew the ' + cardName(c) + ' and passed');
+    busy = true; render();
+    pause(1100).then((ok) => { if (!ok) return; busy = false; send('x', 1 - me); nextTurn(); });
+    return;
   }
   const c = T.idFrom(e);
   if (c == null || !hands[me].includes(c)) return;
+  if (drawn != null && c !== drawn) { shake(T.els.get(c), play); setStatus('After drawing, only the card you drew can be played', 'neutral'); return; }
+  playMine(c);
+});
+function playMine(c) {
+  const me = ME();
   if (!fits(c)) { shake(T.els.get(c), play); setStatus('Match suit or number, or play an 8', 'neutral'); return; }
-  if (rank(c) === 8) { choosing = c; setStatus('Pick the new suit', ''); return render(); }
-  acted = true;
+  if (rank(c) === 8) { choosing = c; setStatus('Choose the next suit', ''); return render(); }
+  acted = true; drawn = null;
   playCard(me, c);
   send('p' + c, 1 - me, over);
-});
+}
 area.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pc')) { e.preventDefault(); e.target.click(); } });
+// the suit picker, the suit badge and the Play it / Keep it box live on the table
+area.append($('suit-pick'), $('ce-suit'), $('ce-drawn'));
 document.querySelectorAll('[data-suit]').forEach((b) => b.addEventListener('click', () => {
   if (choosing == null) return;
-  const c = choosing; choosing = null; acted = true;
+  const c = choosing; choosing = null; acted = true; drawn = null;
   const me = ME();
   playCard(me, c, Number(b.dataset.suit));
   send('p' + c + ':' + b.dataset.suit, 1 - me, over);
 }));
-$('pass-btn').addEventListener('click', () => {
+$('suit-cancel').addEventListener('click', () => { choosing = null; setStatus(drawn != null ? 'Play it or keep it' : yourTurn(), ''); render(); });
+$('drawn-play').addEventListener('click', () => { if (drawn != null && !busy && turn === ME()) playMine(drawn); });
+$('drawn-keep').addEventListener('click', () => {
   const me = ME();
-  if (turn === me && drewThisTurn && !busy) { setStatus('You passed', 'neutral'); send('x', 1 - me); nextTurn(); }
+  if (drawn == null || busy || turn !== me || choosing != null) return;
+  drawn = null; acted = true; setStatus('You kept it', 'neutral'); send('x', 1 - me); nextTurn();
 });
+// Hint: the card a sensible player would play, the pile when nothing fits, or the suit to name
+const hint = hintButton({
+  after: $('new-game'),
+  shown: () => !onlineOn,
+  find: () => {
+    if (over || busy || turn !== ME() || !hands) return null;
+    if (choosing != null) { const su = bestSuit(hands[ME()].filter((x) => x !== choosing)); return 'Hint: choose ' + SUIT_NAMES[su] + ', the suit you hold most of'; }
+    if (drawn != null) return [$('drawn-play')];
+    const opts = playable(ME());
+    if (!opts.length) return [drawSlot];
+    return [T.els.get(sensiblePick(hands[ME()], opts)[0])];
+  }
+});
+document.querySelectorAll('[data-start]').forEach((b) => {
+  b.setAttribute('aria-pressed', String(b.dataset.start === starter));
+  b.addEventListener('click', () => {
+    starter = b.dataset.start; store.set(START_KEY, starter);
+    document.querySelectorAll('[data-start]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.start === starter)));
+    setStatus('From the next game, ' + (starter === 'you' ? 'you start' : starter === 'cpu' ? 'the computer starts' : 'a random player starts'), 'neutral');
+  });
+});
+// a level change redraws the table at once (Easy lights the cards you can play)
+document.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => setTimeout(() => { if (hands) render(); })));
 document.querySelectorAll('[data-cn]').forEach((b) => {
   b.setAttribute('aria-pressed', String(Number(b.dataset.cn) === n));
   b.addEventListener('click', async () => {
@@ -302,7 +363,7 @@ $('again').classList.add('online-hide');
 // replay a move from the room (the other player's, or every move when rejoining)
 function applyToken(tok) {
   const s = turn;
-  if (tok === 'd') { drawCard(s); drewThisTurn = true; render(); if (s === ME()) setStatus(playable(s).length ? 'You drew a card you can play' : 'No luck. Tap Pass', 'neutral'); return; }
+  if (tok === 'd') { drawCard(s); drewThisTurn = true; render(); return; }
   if (tok === 'x') { nextTurn(); return; }
   const m = /^p(\d+)(?::(\d))?$/.exec(tok);
   if (m) playCard(s, Number(m[1]), m[2] != null ? Number(m[2]) : undefined);
@@ -315,7 +376,7 @@ ol = online('crazy-eights', {
   onlineChanged: (on) => {
     onlineOn = on; document.body.classList.toggle('online', on);
     // the seat is known only once the room answers: redraw from this player's side
-    if (hands && on && hands.length === 2 && !over) { render(); setStatus(canAct() ? (playable(ME()).length ? 'Your turn: match the suit or number' : 'No match: tap the pile to draw') : turn === ME() ? 'Waiting for your friend to join' : 'Waiting for your friend', canAct() ? '' : 'cpu'); }
+    if (hands && on && hands.length === 2 && !over) { render(); setStatus(canAct() ? yourTurn() : turn === ME() ? 'Waiting for your friend to join' : 'Waiting for your friend', canAct() ? '' : 'cpu'); }
   }
 });
 $('again').addEventListener('click', () => { if (!onlineOn) newGame(); });
