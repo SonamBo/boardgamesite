@@ -1,6 +1,6 @@
 // Offline helper. Always tries the network first, so visitors get the latest version;
 // falls back to the last copy it saw when there is no connection.
-const CACHE = 'bgs-v7';
+const CACHE = 'bgs-v8';
 const CORE = [
   '/',
   '/play/solitaire',
@@ -28,9 +28,9 @@ const CORE = [
   '/assets/js/solitaire.js',
   '/assets/img/logo-128.webp',
   '/assets/img/fox-wave-sm.webp',
-  '/assets/img/fox-trophy-sm.webp',
-  '/assets/img/fox-shrug-sm.webp',
-  '/assets/img/fox-three-sm.webp',
+  '/assets/img/fox-trophy.webp',
+  '/assets/img/fox-shrug.webp',
+  '/assets/img/fox-three.webp',
   '/assets/img/fox-away.webp'   // the offline page
 ];
 
