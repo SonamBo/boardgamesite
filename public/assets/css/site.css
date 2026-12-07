@@ -770,23 +770,30 @@ body.maxed [data-max-root] {
   position: fixed; inset: 0; z-index: 60; margin: 0; overflow: auto; max-width: none;
   background: radial-gradient(ellipse at 50% 40%, #3A1420 0%, #22090F 55%, #140508 100%);
   padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-  display: flex; align-items: center; justify-content: center;
+  /* "safe": when a long column makes the table taller than the screen, it grows downwards and scrolls,
+     instead of spilling off the top (where the status and Hint would be lost) */
+  display: flex; align-items: safe center; justify-content: safe center;
 }
-body.maxed .game-layout { flex-wrap: nowrap; gap: 0; justify-content: center; align-items: center; width: 100%; min-height: 100%; }
+body.maxed .game-layout { flex-wrap: nowrap; gap: 0; justify-content: safe center; align-items: safe center; width: 100%; min-height: 100%; }
 body.maxed .game-layout .board-col { flex: 0 1 auto; width: min(100%, calc((100dvh - 70px) * var(--board-ratio, 1))); }
 body.maxed .board, body.maxed .grid8, body.maxed .board-wrap, body.maxed .board-fit { max-width: none; }
 body.maxed .board-head { padding-right: 104px; min-height: 44px; }
 body.maxed .board-head h1, body.maxed .board-head .head-right { display: none; }
-body.maxed .board-head > .status { justify-self: center; text-align: center; }
+body.maxed .board-head > .status { justify-self: center; text-align: center; font-size: 18px; font-weight: 700; padding: 6px 16px; border-radius: 999px; background: rgba(0, 0, 0, .35); color: #F8DE97; }
+body.maxed .board-head > .status:empty { display: none; }
+/* the table may scroll in full screen: keep the status (and its hints) pinned in view at the top */
+body.maxed .board-col > .board-head, body.maxed .sol-wrap > .board-head { position: sticky; top: 0; z-index: 50; }
 body.maxed .board-head.stack { grid-template-areas: "status status"; }
 body.maxed .board-hint { display: none; }
+body.maxed .sol-options { display: none; }
+@media (max-width: 600px) { body.maxed .board-head > .status { font-size: 15px; padding: 4px 12px; } }
 /* New game is in the menu */
 body.maxed [data-max-root] #new-game { display: none; }
 body.maxed .board-col > .board-fit { margin-left: auto; margin-right: auto; }
 body.maxed .game-layout .panel { display: none; }
 body.maxed .sol-wrap { display: flex; flex-direction: column; gap: 12px; }
 body.maxed .sol-wrap > * { width: min(100%, calc((100dvh - 110px) * 1.55)); margin: 0 auto; }
-body.maxed .sol-table { min-height: calc(100dvh - 110px); }
+body.maxed .sol-table { min-height: calc(100dvh - 150px); }
 /* the corner controls */
 .max-fab, .max-menu { display: none; }
 body.maxed .max-fab { display: flex; gap: 8px; position: fixed; z-index: 72; top: max(10px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); }
@@ -1754,7 +1761,7 @@ body.maxed .dice-wrap { max-width: none; }
 .cs-cap .pz { width: 22px; height: 22px; }
 .cs-cap:empty { min-height: 0; margin-top: -10px; }   /* no captures yet: the two player rows sit together */
 /* Show hint (game-ui.js): the suggested move's squares pulse with a bright ring */
-.hinted { outline: 3px solid #3FB6A8; outline-offset: -3px; animation: hint-pulse 1s ease-in-out 3; z-index: 2; }
+.hinted { outline: 4px solid #3FB6A8; outline-offset: -2px; box-shadow: 0 0 0 4px rgba(63, 182, 168, .35), 0 0 22px rgba(63, 182, 168, .8); animation: hint-pulse 1s ease-in-out 3; z-index: 2; }
 svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6A8 !important; stroke-width: .2; animation: hint-pulse 1s ease-in-out 3; }
 .db-board .hinted { stroke-width: 2.2 !important; stroke-dasharray: none; opacity: 1; }
 .nm-board .hinted .hitc, .nm-board g.hinted .hitc { fill: rgba(63,182,168,.45); }
@@ -3178,7 +3185,7 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
 .ornate .sb-stats p { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 86px; padding: 4px 10px; border-radius: 10px; background: linear-gradient(180deg, var(--o-cream), var(--o-cream-2)); box-shadow: inset 0 0 0 1.5px var(--o-gold); color: var(--o-ink); }
 .ornate .sb-stats span { font-size: 12px; color: #6A4A3A; }
 .ornate .sb-stats b { font: 700 22px/1.1 var(--serif); font-variant-numeric: tabular-nums; }
-.ornate .sb-undo.btn { min-height: 0; padding: 4px 14px; font-size: 15px; gap: 6px; }
+.ornate .sb-undo.btn { min-height: 40px; padding: 4px 14px; font-size: 15px; gap: 6px; }
 .sb-record b { font-family: var(--serif, var(--display)); }
 @media (max-width: 600px) {
   .ornate .sb-box { grid-template-columns: repeat(10, 1fr); gap: 8px; padding: 10px; }

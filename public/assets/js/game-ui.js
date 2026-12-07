@@ -113,6 +113,8 @@ export function hintButton({ shown, find, label = 'Show hint', after }) {
     if (typeof got === 'string') { setStatus(got, 'neutral'); return; }
     lit = got.filter(Boolean);
     lit.forEach((el) => el.classList.add('hinted'));
+    // a lit card below the fold (a long column, a scrolled full-screen table) is brought into view
+    if (lit[0] && lit[0].scrollIntoView) lit[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     setStatus(say, 'neutral');
     timer = setTimeout(unlight, 3000);
   });
@@ -660,7 +662,9 @@ function setupMaximise() {
       const r = col.getBoundingClientRect();
       const kids = [...col.children].filter((c) => c !== head && c.offsetParent !== null);
       const w = Math.min(r.width, Math.max(1, ...kids.map((c) => c.getBoundingClientRect().width)));
-      const z = Math.min(availW() / w, availH() / r.height, 2.4);
+      // the status line keeps its own size (it isn't scaled), so only the rest of the column is
+      const hh = head ? head.getBoundingClientRect().height : 0;
+      const z = Math.min(availW() / w, (availH() - hh - 4) / Math.max(1, r.height - hh), 2.4);
       return { w, h: r.height, z, fill: (r.height * z) / availH() };
     };
     let best = measure();
@@ -682,12 +686,15 @@ function setupMaximise() {
       if (run !== fitRun) return;
       best = measure();
     }
-    // Already fills its space, or is far too tall to shrink without becoming tiny (a long scorecard): leave it to scroll.
-    if ((best.z > 0.985 && best.z < 1.06) || best.z < 0.86) { col.style.flex = ''; window.dispatchEvent(new Event('resize')); return; }
+    // Already fills its space, or is far too tall to shrink without becoming tiny: leave it to scroll. A board a
+    // little too tall (Minesweeper, Tile Match on a wide screen) is scaled down to fit.
+    if ((best.z > 0.985 && best.z < 1.06) || best.z < 0.6) { col.style.flex = ''; window.dispatchEvent(new Event('resize')); return; }
     col.style.flex = '0 0 auto';
     col.style.width = best.w + 'px';
     col.style.zoom = best.z;
     if (head) { head.style.zoom = 1 / best.z; head.style.width = (best.w * best.z) + 'px'; } // the status keeps its normal size
+    // games that fit long columns into the space left re-measure it at the new scale
+    window.dispatchEvent(new Event('resize'));
   };
   let fitTimer = 0;
   const refit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(fit, 60); };

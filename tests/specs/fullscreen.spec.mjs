@@ -81,3 +81,25 @@ test('every game fills the screen without side panel or overflow', async ({ page
   }
   expect(bad).toEqual([]);
 });
+
+// In full screen the side panel is hidden: the end-of-game card must still pop up, with its scene
+for (const slug of ['spider', 'freecell', 'tripeaks', 'hearts', 'pig', 'chess', 'crazy-eights']) {
+  test(`${slug}: in full screen the result pops up with its scene, and the status stays in view`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('bgs-consent', '"no"'));
+    await page.goto('/play/' + slug);
+    await expect(page.locator('#area[data-dealt="0"]')).toHaveCount(0, { timeout: 30000 });
+    await page.click('#max-btn');
+    await expect(page.locator('body.maxed')).toHaveCount(1);
+    const st = await page.locator('#status').boundingBox();
+    expect(st.y).toBeGreaterThanOrEqual(0);
+    await page.evaluate(() => import('/assets/js/game-ui.js').then((m) => m.showResult('win', 'You won!', 'Well played.')));
+    await expect(page.locator('#result.as-pop')).toBeVisible();
+    await expect(page.locator('.celebrate.win')).toHaveCount(1);
+    const r = await page.locator('#result').boundingBox();
+    expect(r.y).toBeGreaterThanOrEqual(0);
+    await page.locator('.result-peek').click();
+    await expect(page.locator('.celebrate')).toHaveCount(0);
+    await expect(page.locator('.panel #result, #result')).toHaveCount(1);
+    expect(await page.evaluate(() => !!document.getElementById('result').closest('.panel, .sol-result, [data-max-root]'))).toBe(true);
+  });
+}

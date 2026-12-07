@@ -147,11 +147,14 @@ function autoPlay() {
 }
 
 // ---------- Layout ----------
+// Full screen scales the table up to fit the screen: the cards then keep the size the scale was worked out
+// for, and only long columns are squeezed into the room left at that scale
+const scaledUp = () => (area.currentCSSZoom || 1) > 1.01;
 function measure() {
   const W = area.clientWidth;
   L.gap = Math.max(4, Math.round(W * 0.014));
   L.room = roomBelow(area);
-  L.cw = fitWidth(Math.floor(Math.min(116, (W - 7 * L.gap) / 8)), 30, L.room, (c) => Math.round(c * 1.4) * 4.2 + L.gap * 3);
+  L.cw = scaledUp() && L.cw ? L.cw : fitWidth(Math.floor(Math.min(116, (W - 7 * L.gap) / 8)), 30, L.room, (c) => Math.round(c * 1.4) * 4.2 + L.gap * 3);
   L.ch = Math.round(L.cw * 1.4);
   L.left = Math.floor((W - (8 * L.cw + 7 * L.gap)) / 2);
   L.colY = L.ch + L.gap * 3;

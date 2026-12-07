@@ -99,12 +99,15 @@ function bestDest(from, k) {
 }
 
 // ---------- Layout ----------
+// Full screen scales the table up to fit the screen: the cards then keep the size the scale was worked out
+// for, and only long columns are squeezed into the room left at that scale
+const scaledUp = () => (area.currentCSSZoom || 1) > 1.01;
 function measure() {
   const W = area.clientWidth;
   L.gap = Math.max(3, Math.round(W * 0.01));
   L.room = roomBelow(area);
   // as wide as the columns allow, but small enough that a new deal (deck row and columns) fits the window
-  L.cw = fitWidth(Math.floor(Math.min(112, (W - 9 * L.gap) / 10)), 26, L.room, (c) => Math.round(c * 1.4) * 4.4 + L.gap * 3);
+  L.cw = scaledUp() && L.cw ? L.cw : fitWidth(Math.floor(Math.min(112, (W - 9 * L.gap) / 10)), 26, L.room, (c) => Math.round(c * 1.4) * 4.4 + L.gap * 3);
   L.ch = Math.round(L.cw * 1.4);
   L.left = Math.floor((W - (10 * L.cw + 9 * L.gap)) / 2);
   L.top = L.ch + L.gap * 3;
