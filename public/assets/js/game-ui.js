@@ -19,12 +19,20 @@ export function setStatus(text, kind) {
 
 export function showResult(kind, text, sub) {
   // a game against the computer where hints were used says so (the record counts it as usual)
-  if (hintsUsed) sub = (sub ? sub + ' ' : '') + (hintsUsed === 1 ? '1 hint used.' : hintsUsed + ' hints used.');
   $('result').hidden = false;
   $('result-img').src = MASCOT[kind];
   $('result-text').textContent = text;
   $('result-sub').textContent = sub || '';
-  $('result-sub').hidden = !sub;
+  addHintCount($('result-sub'));
+  $('result-sub').hidden = !$('result-sub').textContent;
+}
+// "2 hints used." after the result's line, in its own span (so a translated page can translate it on its own)
+export function addHintCount(el) {
+  if (!hintsUsed || !el) return;
+  const s = document.createElement('span');
+  s.className = 'hints-used';
+  s.textContent = (el.textContent ? ' ' : '') + (hintsUsed === 1 ? '1 hint used.' : hintsUsed + ' hints used.');
+  el.appendChild(s);
 }
 export function hideResult() { $('result').hidden = true; }
 

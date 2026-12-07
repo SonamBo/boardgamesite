@@ -1,7 +1,7 @@
 // Shared engine for the "build on the waste pile" solitaires: TriPeaks, Golf and Pyramid.
 // Each game describes its layout; this file handles the table, the deck, undo, saving and the end.
 import { store } from './site.js';
-import { setStatus, MASCOT, confirmNewGame, gameInProgress, hintButton, hintCount, levelSwitch } from './game-ui.js';
+import { setStatus, MASCOT, confirmNewGame, gameInProgress, hintButton, levelSwitch, addHintCount } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
@@ -98,8 +98,8 @@ export function cardGame(cfg) {
     setStatus(won || !g.history.length ? text : text + '. Undo to try another way', won ? '' : 'neutral');
     $('result-img').src = MASCOT[mood || (won ? 'win' : cfg.nearWin && cfg.nearWin(g.S) ? 'draw' : 'lose')];
     $('result-text').textContent = text;
-    const hints = hintCount();
-    $('result-sub').textContent = sub + (won ? ' Time ' + fmt(t) + '.' + (record ? ' A new best time!' : '') : '') + (hints ? ' ' + (hints === 1 ? '1 hint used.' : hints + ' hints used.') : '');
+    $('result-sub').textContent = sub + (won ? ' Time ' + fmt(t) + '.' + (record ? ' A new best time!' : '') : '');
+    addHintCount($('result-sub'));
     $('result').hidden = false;
     play(won ? 'win' : 'lose', 0.1);
     track('game_end', { game: cfg.slug, result: won ? 'win' : 'lose' });

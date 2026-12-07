@@ -2,7 +2,7 @@
 import * as E from './c4-engine.js';
 import { store, dateKey, yesterdayKey } from './site.js';
 import { onProgressLoaded } from './store.js';
-import { levelSwitch, opponentSwitch, record, sideSwitch, movesFirst, hintButton, hintCount, askResume, modeName, gameInProgress } from './game-ui.js';
+import { levelSwitch, opponentSwitch, record, sideSwitch, movesFirst, hintButton, askResume, modeName, gameInProgress, addHintCount } from './game-ui.js';
 import { play } from './sound.js';
 import { track } from './firebase.js';
 import { online, roomInLink } from './online.js';
@@ -87,12 +87,12 @@ function setStatus(text, kind) {
 }
 
 function showResult(kind, text, sub) {
-  if (hintCount()) sub = (sub ? sub + ' ' : '') + (hintCount() === 1 ? '1 hint used.' : hintCount() + ' hints used.');
   $('result').hidden = false;
   $('result-img').src = MASCOT[kind];
   $('result-text').textContent = text;
   $('result-sub').textContent = sub || '';
-  $('result-sub').hidden = !sub;
+  addHintCount($('result-sub'));
+  $('result-sub').hidden = !$('result-sub').textContent;
 }
 
 function drop(c, p) {

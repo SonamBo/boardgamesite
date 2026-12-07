@@ -1,0 +1,113 @@
+<!-- title: Paciência Spider grátis online: 1, 2 ou 4 naipes | BoardGameSite -->
+<!-- description: Jogue Paciência Spider grátis no navegador, com 1, 2 ou 4 naipes e três níveis. Todo jogo pode ser vencido, com dicas e desfazer ilimitado. -->
+<!-- path: /pt/jogar/paciencia-spider -->
+<!-- out: pt/jogar/paciencia-spider.html -->
+<!-- alt: /play/spider -->
+<!-- nav: play -->
+<!-- script: /assets/js/spider.js -->
+<!-- kind: game -->
+<!-- game: spider -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos os jogos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Paciência Spider</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Som" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Monte do Rei ao Ás em um só naipe</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Novo jogo</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Desfazer</button>
+        <p class="sol-stats"><span>Sequências <b id="runs">0 / 8</b></span><span>Jogadas <b id="moves">0</b></span><span>Tempo <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa da Paciência Spider"></div></div>
+      <p class="board-hint">Toque numa carta para levar a sequência dela ao melhor lugar, ou toque nela e depois no destino. Toque no monte para distribuir uma nova fileira. Seu histórico: <span id="record">0 de 0 jogos vencidos</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Naipes</p>
+        <div class="seg" role="group" aria-label="Naipes (começa um novo jogo)">
+          <button type="button" data-suits="easy">1 naipe</button>
+          <button type="button" data-suits="medium">2 naipes</button>
+          <button type="button" data-suits="hard">4 naipes</button>
+        </div>
+        <p class="seg-label">Nível</p>
+        <div class="seg" role="group" aria-label="Nível (começa um novo jogo)">
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Médio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jogar de novo</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Como jogar</h2>
+        <p>Monte em ordem decrescente nas colunas, com qualquer naipe, mas só as sequências de um mesmo naipe se movem juntas. Uma sequência completa do Rei ao Ás de um naipe sai da mesa. Tire as oito para vencer.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crie uma conta grátis para salvar seu histórico em qualquer aparelho.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Cadastre-se grátis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Como jogar Paciência Spider</h2>
+  <p>A Spider é uma paciência com dois baralhos e uma das mais populares do mundo. O objetivo é montar oito sequências completas, do Rei ao Ás, cada uma de um só naipe.</p>
+  <ol>
+    <li><strong>A distribuição.</strong> 54 cartas são distribuídas em dez colunas, e só a última de cada coluna fica virada para cima. As outras 50 ficam no monte.</li>
+    <li><strong>Monte em ordem decrescente.</strong> Ponha uma carta sobre outra um valor acima, de qualquer naipe: um 7 sobre um 8.</li>
+    <li><strong>Mova sequências de um naipe.</strong> Uma sequência em ordem e toda do mesmo naipe se move de uma vez. Sequências com naipes misturados, não.</li>
+    <li><strong>Vire cartas</strong> tirando as que estão por cima delas.</li>
+    <li><strong>Preencha colunas vazias</strong> com qualquer carta ou sequência.</li>
+    <li><strong>Distribua uma nova fileira</strong> do monte quando travar. Ela põe uma carta em cada coluna, então antes todas precisam ter pelo menos uma carta.</li>
+    <li><strong>Complete uma sequência</strong> do Rei ao Ás de um naipe e ela sai da mesa. Tire as oito para vencer.</li>
+  </ol>
+  <p>Escolha <strong>1 naipe</strong> para aprender (só espadas), <strong>2 naipes</strong> para um desafio de verdade ou <strong>4 naipes</strong> se você for experiente.</p>
+
+  <h2>Naipes e níveis</h2>
+  <p>Escolha com quantos naipes jogar (1, 2 ou 4) e um nível para a distribuição. Cada jogo é antes jogado por um resolvedor (que pode ver as cartas viradas para baixo) e só fica se puder ser vencido. O nível diz quanto o resolvedor teve de se esforçar: os jogos <strong>Fáceis</strong> têm um caminho bem direto e os <strong>Difíceis</strong> pedem muita reorganização. Um jogo Fácil com 4 naipes ainda é mais duro que um Difícil com 1 naipe, mas todo jogo que você recebe pode ser vencido.</p>
+  <p>A <strong>Dica</strong> funciona em todos os níveis: pede ao resolvedor a próxima jogada e destaca as cartas e o destino, ou o monte quando é hora de distribuir. Se o jogo não puder mais ser vencido da sua posição, ela avisa para você desfazer. Quando nada se move e não há mais o que distribuir, um aviso na mesa mostra isso. O resultado conta as dicas usadas.</p>
+
+  <h2>Dicas para vencer</h2>
+  <ul>
+    <li><strong>Monte no mesmo naipe sempre que puder.</strong> Uma sequência de um naipe se move inteira; uma misturada fica presa.</li>
+    <li><strong>Esvazie uma coluna.</strong> É o que mais ajuda a reorganizar sequências.</li>
+    <li><strong>Vire primeiro as cartas escondidas.</strong> Cada carta nova dá mais opções.</li>
+    <li><strong>Faça todas as jogadas antes de distribuir.</strong> Uma nova fileira cobre tudo, então aproveite antes.</li>
+  </ul>
+
+
+  <h2>Perguntas frequentes sobre a Paciência Spider</h2>
+  <section class="faq">
+    <h3>A Paciência Spider é grátis?</h3>
+    <p>Sim. Jogue quantas partidas quiser com 1, 2 ou 4 naipes, grátis no navegador. Sem download e sem precisar de conta.</p>
+    <h3>Com quantos naipes devo jogar?</h3>
+    <p>Comece com 1 naipe para aprender. A maioria dos jogadores frequentes fica nos 2 naipes, e 4 naipes é muito difícil.</p>
+    <h3>Por que não consigo distribuir mais cartas?</h3>
+    <p>Uma nova fileira põe uma carta em cada coluna, então as dez precisam ter pelo menos uma carta. Preencha as vazias e depois distribua.</p>
+    <h3>Posso mover uma sequência de naipes misturados?</h3>
+    <p>Não. Só sequências em ordem de um mesmo naipe se movem juntas. Mesmo assim, você pode pôr qualquer carta sobre outra um valor acima.</p>
+    <h3>Todo jogo pode ser vencido?</h3>
+    <p>Aqui, sim. Com um embaralhamento aleatório, alguns jogos de 2 e 4 naipes não têm solução, mas todo jogo que você recebe já foi vencido antes por um resolvedor, com qualquer número de naipes e em qualquer nível.</p>
+  </section>
+</section>
+
+{{related:spider}}

@@ -1,0 +1,113 @@
+<!-- title: Solitario Spider online gratis: 1, 2 o 4 palos | BoardGameSite -->
+<!-- description: Juega gratis al solitario Spider en tu navegador con 1, 2 o 4 palos y tres niveles. Todas las partidas se pueden ganar, con pistas y deshacer ilimitado. -->
+<!-- path: /es/jugar/solitario-spider -->
+<!-- out: es/jugar/solitario-spider.html -->
+<!-- alt: /play/spider -->
+<!-- nav: play -->
+<!-- script: /assets/js/spider.js -->
+<!-- kind: game -->
+<!-- game: spider -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos los juegos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Solitario Spider</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Sonido" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Ordena del Rey al As en un solo palo</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nueva partida</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Deshacer</button>
+        <p class="sol-stats"><span>Escaleras <b id="runs">0 / 8</b></span><span>Movimientos <b id="moves">0</b></span><span>Tiempo <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa del solitario Spider"></div></div>
+      <p class="board-hint">Toca una carta para llevar su escalera al mejor sitio, o tócala y luego toca adónde debe ir. Toca el mazo para repartir una fila nueva. Tu historial: <span id="record">0 de 0 partidas ganadas</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Palos</p>
+        <div class="seg" role="group" aria-label="Palos (empieza una partida nueva)">
+          <button type="button" data-suits="easy">1 palo</button>
+          <button type="button" data-suits="medium">2 palos</button>
+          <button type="button" data-suits="hard">4 palos</button>
+        </div>
+        <p class="seg-label">Nivel</p>
+        <div class="seg" role="group" aria-label="Nivel (empieza una partida nueva)">
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Medio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jugar otra vez</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Cómo se juega</h2>
+        <p>Baja en las columnas con cualquier palo, pero solo se mueven juntas las escaleras de un mismo palo. Completa una escalera del Rey al As de un palo y desaparece. Retira las ocho para ganar.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crea una cuenta gratis para guardar tu historial en cualquier dispositivo.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Regístrate gratis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Cómo jugar al solitario Spider</h2>
+  <p>El Spider es un solitario de dos barajas y uno de los más populares del mundo. El objetivo es formar ocho escaleras completas, del Rey al As, cada una de un solo palo.</p>
+  <ol>
+    <li><strong>El reparto.</strong> Se reparten 54 cartas en diez columnas y solo la última de cada una está boca arriba. Las otras 50 esperan en el mazo.</li>
+    <li><strong>Baja de uno en uno.</strong> Pon una carta sobre otra un número más alta, de cualquier palo: un 7 sobre un 8.</li>
+    <li><strong>Mueve escaleras de un palo.</strong> Una escalera de cartas en orden y todas del mismo palo se mueve de una vez. Las de palos mezclados, no.</li>
+    <li><strong>Destapa cartas</strong> quitando las que tienen encima.</li>
+    <li><strong>Llena las columnas vacías</strong> con cualquier carta o escalera.</li>
+    <li><strong>Reparte una fila nueva</strong> del mazo cuando te atasques. Pone una carta en cada columna, así que antes todas deben tener al menos una carta.</li>
+    <li><strong>Completa una escalera</strong> del Rey al As de un palo y se retira. Retira las ocho para ganar.</li>
+  </ol>
+  <p>Elige <strong>1 palo</strong> para aprender (todo picas), <strong>2 palos</strong> para un reto de verdad o <strong>4 palos</strong> si eres experto.</p>
+
+  <h2>Palos y niveles</h2>
+  <p>Elige con cuántos palos jugar (1, 2 o 4) y un nivel para el reparto. Un programa resolutor juega antes cada reparto (puede mirar las cartas boca abajo) y solo se queda con los que se pueden ganar. El nivel indica cuánto tuvo que esforzarse: los repartos <strong>Fáciles</strong> tienen un camino bastante directo y los <strong>Difíciles</strong> piden reorganizar mucho. Un reparto Fácil de 4 palos sigue siendo más duro que uno Difícil de 1 palo, pero todos los que recibes se pueden ganar.</p>
+  <p>La <strong>Pista</strong> funciona en todos los niveles: pide al resolutor la siguiente jugada e ilumina las cartas y su destino, o el mazo cuando toca repartir. Si desde tu posición ya no se puede ganar, te lo dice para que deshagas. Cuando nada se puede mover y no queda nada por repartir, un aviso en la mesa lo indica. El resultado cuenta las pistas que usaste.</p>
+
+  <h2>Consejos para ganar</h2>
+  <ul>
+    <li><strong>Construye en el mismo palo siempre que puedas.</strong> Una escalera de un palo se mueve entera; una mezclada se queda atascada.</li>
+    <li><strong>Vacía una columna.</strong> Es lo más útil que puedes tener para reorganizar escaleras.</li>
+    <li><strong>Destapa primero las cartas boca abajo.</strong> Cada carta nueva te da más opciones.</li>
+    <li><strong>Haz todas tus jugadas antes de repartir.</strong> Una fila nueva lo tapa todo, así que aprovecha antes.</li>
+  </ul>
+
+
+  <h2>Preguntas frecuentes sobre el Spider</h2>
+  <section class="faq">
+    <h3>¿Es gratis el solitario Spider?</h3>
+    <p>Sí. Juega todas las partidas que quieras con 1, 2 o 4 palos, gratis en tu navegador. Sin descargas y sin necesidad de cuenta.</p>
+    <h3>¿Con cuántos palos juego?</h3>
+    <p>Empieza con 1 palo para aprender. La mayoría de los jugadores habituales se quedan en 2 palos, y 4 palos es muy difícil.</p>
+    <h3>¿Por qué no puedo repartir más cartas?</h3>
+    <p>Una fila nueva pone una carta en cada columna, así que las diez necesitan al menos una carta. Llena las vacías y luego reparte.</p>
+    <h3>¿Puedo mover una escalera de palos mezclados?</h3>
+    <p>No. Solo se mueven juntas las escaleras en orden de un mismo palo. Aun así, puedes poner cualquier carta sobre otra un número más alta.</p>
+    <h3>¿Se pueden ganar todas las partidas?</h3>
+    <p>Aquí, sí. Con un barajado al azar algunos repartos de 2 y 4 palos no tienen solución, pero cada reparto que recibes lo ha ganado antes un resolutor, con cualquier número de palos y en cualquier nivel.</p>
+  </section>
+</section>
+
+{{related:spider}}
