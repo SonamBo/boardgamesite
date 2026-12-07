@@ -23,12 +23,12 @@
       </div>
       <div class="card-bar">
         <button id="new-game" type="button" class="btn btn-gold raised">New game</button>
-        <p id="ce-suit" class="ce-suit"></p>
-        <div id="suit-pick" class="ce-pick" hidden><span>New suit:</span><button type="button" data-suit="0" class="btn btn-outline" aria-label="Spades"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-0"/></svg></button><button type="button" data-suit="1" class="btn btn-outline" aria-label="Hearts"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-1"/></svg></button><button type="button" data-suit="2" class="btn btn-outline" aria-label="Diamonds"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-2"/></svg></button><button type="button" data-suit="3" class="btn btn-outline" aria-label="Clubs"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-3"/></svg></button></div>
-        <button id="pass-btn" type="button" class="btn btn-outline" hidden>Pass</button>
+        <p id="ce-suit" class="ce-suit" hidden></p>
+        <div id="suit-pick" class="ce-pick" role="group" aria-label="Choose the next suit" hidden><span>Choose a suit</span><button type="button" id="suit-cancel" class="ce-pick-x" aria-label="Put the eight back">✕</button><button type="button" data-suit="0" class="btn btn-outline" aria-label="Spades"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-0"/></svg></button><button type="button" data-suit="1" class="btn btn-outline" aria-label="Hearts"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-1"/></svg></button><button type="button" data-suit="2" class="btn btn-outline" aria-label="Diamonds"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-2"/></svg></button><button type="button" data-suit="3" class="btn btn-outline" aria-label="Clubs"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-3"/></svg></button></div>
+        <div id="ce-drawn" class="ce-drawn" hidden><button id="drawn-play" type="button" class="btn btn-gold">Play it</button><button id="drawn-keep" type="button" class="btn btn-outline">Keep it</button></div>
       </div>
       <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Crazy Eights table"></div></div>
-      <p class="board-hint">Tap a card to play it. Tap the pile to draw when you can’t play. Your record: <span id="record">0 wins · 0 losses</span></p>
+      <p class="board-hint">Tap a card to play it. Tap the pile to draw a card. Your record: <span id="record">0 wins · 0 losses</span></p>
     </section>
 
     <aside class="panel">
@@ -38,6 +38,12 @@
           <button type="button" data-cn="2">You + 1</button>
           <button type="button" data-cn="3">You + 2</button>
           <button type="button" data-cn="4">You + 3</button>
+        </div>
+        <p class="seg-label" data-cpu-only>Who starts</p>
+        <div class="seg" role="group" aria-label="Who starts (from the next game)" data-cpu-only>
+          <button type="button" data-start="you">You</button>
+          <button type="button" data-start="cpu">Computer</button>
+          <button type="button" data-start="random">Random</button>
         </div>
         <p class="seg-label" data-cpu-only>Computer level</p>
         <div class="seg" role="group" aria-label="Computer level" data-cpu-only>
@@ -57,7 +63,8 @@
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>
-        <p>Play a card that matches the top card’s suit or number. Eights are wild: play one any time and choose the next suit. Can’t play? Draw a card. First to empty their hand wins.</p>
+        <p>Play a card that matches the top card’s suit or number. Eights are wild: play one any time and choose the next suit. Or draw one card: play it if it fits, or keep it. First to empty their hand wins.</p>
+        <p class="text-2" style="font-size: 14px">Easy lights up the cards you can play. On Medium and Hard you spot them yourself. Stuck? Tap Show hint (the result counts hints used).</p>
       </div>
 
       <div class="panel-box card-dark">
@@ -77,9 +84,17 @@
     <li><strong>The deal.</strong> With two players, each gets 7 cards; with three or four, 5 each. One card is turned face up to start the discard pile.</li>
     <li><strong>Match the top card</strong> by suit (a heart on a heart) or by number (a 9 on a 9).</li>
     <li><strong>Eights are wild.</strong> Play an 8 on anything, then choose the suit the next player must follow.</li>
-    <li><strong>Can’t play? Draw.</strong> Take one card from the pile. If you can play it, you may; otherwise, pass.</li>
+    <li><strong>Or draw one card.</strong> Instead of playing, take one card from the pile (you must if nothing in your hand fits). If the card you drew fits, play it or keep it. If it doesn’t, your turn passes.</li>
     <li><strong>First to play their last card wins.</strong></li>
   </ol>
+  <h3>Levels, hints and who starts</h3>
+  <ul>
+    <li><strong>Easy:</strong> the computer plays any card that fits, and the cards you can play light up.</li>
+    <li><strong>Medium:</strong> the computer saves its eights and plays toward its longest suit. No lit cards: you spot your own plays.</li>
+    <li><strong>Hard:</strong> the computer remembers what has been played and which suits each player had to draw on, and looks ahead before every move. It only knows what you could know at the table.</li>
+    <li><strong>Show hint</strong> works on every level and lights the card a good player would choose. The result tells you how many hints you used.</li>
+    <li><strong>Who starts:</strong> you, the computer, or a random player (the default). Starting is a small advantage.</li>
+  </ul>
 
   <h2>Crazy Eights and Uno</h2>
   <p>If you’ve played Uno, you already know how Crazy Eights works: match the colour (here, the suit) or the number, play a wild card to change it, and race to empty your hand. Uno was created in 1971 as a version of Crazy Eights with its own special deck. Crazy Eights needs only a standard pack of cards, and the eights do the job of Uno’s wild cards.</p>
@@ -106,7 +121,9 @@
     <h3>Can I play an 8 at any time?</h3>
     <p>Yes. An 8 can go on any card, and then you choose the suit for the next player.</p>
     <h3>What happens if I can’t play?</h3>
-    <p>Draw one card from the pile. If it fits, you can play it; if not, tap Pass and the next player goes.</p>
+    <p>Draw one card from the pile. If it fits, tap Play it or Keep it. If it doesn’t fit, your turn passes on its own.</p>
+    <h3>Can I draw even if I could play?</h3>
+    <p>Yes. You may draw one card instead of playing, for example to keep an eight for later. After drawing, only the card you drew can be played.</p>
     <h3>What if the draw pile runs out?</h3>
     <p>The discard pile, except its top card, is shuffled to make a new draw pile.</p>
     <h3>Is this the same as Uno?</h3>
