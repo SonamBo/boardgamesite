@@ -32,6 +32,14 @@
     </section>
 
     <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Level</p>
+        <div class="seg" role="group" aria-label="Level (starts a new deal)">
+          <button type="button" data-level="easy">Easy</button>
+          <button type="button" data-level="medium">Medium</button>
+          <button type="button" data-level="hard">Hard</button>
+        </div>
+      </div>
 
       <div id="result" class="result" hidden aria-live="polite">
         <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
@@ -69,6 +77,15 @@
   <h2>Numbered deals</h2>
   <p>Deals are numbered 1 to 32000, the same as the classic FreeCell game that came with Windows. Tap the deal number to replay a deal or try a famous one, like deal #11982, the only one of the original 32,000 that can’t be solved.</p>
 
+  <h2>Levels, hints and new deals</h2>
+  <p>Every one of the 32,000 numbered deals has been graded by a solver, by how many free cells it really needs:</p>
+  <ul>
+    <li><strong>Easy</strong> deals can be solved using only 2 of the 4 free cells, so you have room for mistakes.</li>
+    <li><strong>Medium</strong> deals need 3 free cells.</li>
+    <li><strong>Hard</strong> deals need all 4, with little room to spare.</li>
+  </ul>
+  <p>New game gives you a deal you haven’t played at your level (the site remembers which ones you’ve had). <strong>Hint</strong> works on every level: it asks the solver for the next move from where you are, and lights the card and where it goes. If the deal can no longer be won from your position, it tells you, so you can Undo. When no move is left at all, a bar on the table says so. The result counts the hints you used.</p>
+
   <h2>Quick tips for solving</h2>
   <ul>
     <li><strong>Free the Aces and 2s early.</strong> Look at where they’re buried before your first move.</li>
@@ -92,6 +109,8 @@
     <p>Yes. The numbered deals use the same dealing method, so deal #1 here is the same as deal #1 in the classic game.</p>
     <h3>How many cards can I move at once?</h3>
     <p>As many as you could move one by one using your free cells and empty columns. With one free cell and no empty columns, that’s two cards.</p>
+    <h3>How are the levels decided?</h3>
+    <p>A solver tried every numbered deal with 2, 3 and 4 free cells. A deal it could solve with 2 is Easy, with 3 is Medium, and only with all 4 is Hard. You can still pick any deal by number.</p>
     <h3>Is there an undo?</h3>
     <p>Yes. Undo takes back as many moves as you like.</p>
   </section>

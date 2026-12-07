@@ -31,10 +31,6 @@
     <button id="new-game" type="button" class="btn btn-gold raised">Новая игра</button>
     <button id="undo" type="button" class="btn btn-outline" disabled>Отменить</button>
     <button id="finish" type="button" class="btn btn-green off" disabled aria-hidden="true">Доиграть</button>
-    <div class="seg" role="group" aria-label="Сколько карт открывать из колоды (начнётся новая игра)" style="flex: 0 0 auto">
-      <button type="button" data-draw="1">По 1 карте</button>
-      <button type="button" data-draw="3">По 3 карты</button>
-    </div>
     <p class="sol-stats"><span>Ходы <b id="moves">0</b></span><span>Время <b id="time">0:00</b></span></p>
   </div>
 
@@ -51,6 +47,17 @@
   </div>
   </div>
   <p class="board-hint">Нажмите на карту, чтобы отправить её на лучшее место, или перетащите её. Нажмите на колоду, чтобы открыть карты. Ваша статистика: <span id="record">Выиграно 0 из 0</span></p>
+  <div class="sol-options">
+    <div class="seg" role="group" aria-label="Сколько карт открывать из колоды (начнётся новая игра)">
+      <button type="button" data-draw="1">По 1 карте</button>
+      <button type="button" data-draw="3">По 3 карты</button>
+    </div>
+    <div class="seg" role="group" aria-label="Уровень">
+      <button type="button" data-level="easy">Лёгкий</button>
+      <button type="button" data-level="medium">Средний</button>
+      <button type="button" data-level="hard">Сложный</button>
+    </div>
+  </div>
 
 </div>
 

@@ -31,10 +31,6 @@
     <button id="new-game" type="button" class="btn btn-gold raised">Neues Spiel</button>
     <button id="undo" type="button" class="btn btn-outline" disabled>Rückgängig</button>
     <button id="finish" type="button" class="btn btn-green off" disabled aria-hidden="true">Fertig spielen</button>
-    <div class="seg" role="group" aria-label="Gezogene Karten (startet ein neues Spiel)" style="flex: 0 0 auto">
-      <button type="button" data-draw="1">1 ziehen</button>
-      <button type="button" data-draw="3">3 ziehen</button>
-    </div>
     <p class="sol-stats"><span>Züge <b id="moves">0</b></span><span>Zeit <b id="time">0:00</b></span></p>
   </div>
 
@@ -51,6 +47,17 @@
   </div>
   </div>
   <p class="board-hint">Tippe auf eine Karte, um sie an den besten Platz zu legen, oder zieh sie. Tippe auf den Stapel, um Karten aufzudecken. Deine Bilanz: <span id="record">0 von 0 Spielen gewonnen</span></p>
+  <div class="sol-options">
+    <div class="seg" role="group" aria-label="Gezogene Karten (startet ein neues Spiel)">
+      <button type="button" data-draw="1">1 ziehen</button>
+      <button type="button" data-draw="3">3 ziehen</button>
+    </div>
+    <div class="seg" role="group" aria-label="Stufe">
+      <button type="button" data-level="easy">Leicht</button>
+      <button type="button" data-level="medium">Mittel</button>
+      <button type="button" data-level="hard">Schwer</button>
+    </div>
+  </div>
 
 </div>
 

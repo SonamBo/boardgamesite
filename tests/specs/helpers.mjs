@@ -7,6 +7,8 @@ export async function open(page, slug, { fakeClock = true } = {}) {
   page.on('pageerror', (e) => errors.push(e.message));
   if (fakeClock) await page.clock.install();
   await page.goto('/play/' + slug);
+  // games that look for a winnable deal first mark the table data-dealt="0" until it's there
+  await expect(page.locator('#area[data-dealt="0"]')).toHaveCount(0, { timeout: 30000 });
   await expect(page.locator('#area .pc').first()).toBeAttached();
   return errors;
 }

@@ -1,7 +1,9 @@
 // FreeCell: every card face up. Move cards between eight columns using four free cells,
 // and build each suit up from Ace to King on the foundations. Deals are numbered like the classic game.
 import { store } from './site.js';
-import { setStatus, confirmNewGame, gameInProgress } from './game-ui.js';
+import { setStatus, confirmNewGame, gameInProgress, levelSwitch, hintButton, stuckBar } from './game-ui.js';
+import { askSolver } from './solver-client.js';
+import { GRADES } from './freecell-grades.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
@@ -19,6 +21,27 @@ const timer = clock($('time'));
 const rec = soloRecord('bgs-fc-stats', { onPaint: paintRecord });
 
 let S, history, moves, sel, started, done, dealNo, L = {};
+// Levels come from grading all 32,000 numbered deals with a solver: Easy deals can be solved using only
+// 2 of the 4 free cells, Medium ones need 3, Hard ones need all 4. (G = '?' or 'X': not graded / no solution.)
+const LEVEL_OF = { E: 'easy', M: 'medium', H: 'hard' };
+const LEVEL_NAME = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+const gradeOf = (n) => LEVEL_OF[GRADES[n - 1]] || null;
+const getLevel = levelSwitch('fc', () => newGame());
+// Deals you've had are remembered (one bit per deal), so a random deal is a new one until a level runs out
+const SEEN = 'bgs-fc-seen';
+const seenBits = (() => { try { const b = atob(store.get(SEEN, '')); return Uint8Array.from(b, (ch) => ch.charCodeAt(0)); } catch (e) { return new Uint8Array(0); } })();
+const seen = new Uint8Array(4000); seen.set(seenBits.slice(0, 4000));
+const isSeen = (n) => (seen[(n - 1) >> 3] >> ((n - 1) & 7)) & 1;
+const markSeen = (n) => { seen[(n - 1) >> 3] |= 1 << ((n - 1) & 7); store.set(SEEN, btoa(String.fromCharCode(...seen))); };
+function pickDeal(level) {
+  const want = level === 'easy' ? 'E' : level === 'hard' ? 'H' : 'M';
+  const all = [];
+  for (let i = 0; i < GRADES.length; i++) if (GRADES[i] === want) all.push(i + 1);
+  let fresh = all.filter((n) => !isSeen(n));
+  if (!fresh.length) { all.forEach((n) => { seen[(n - 1) >> 3] &= ~(1 << ((n - 1) & 7)); }); fresh = all; }   // every one played: start again
+  return fresh[Math.floor(Math.random() * fresh.length)] || 1 + Math.floor(Math.random() * 32000);
+}
+const bar = stuckBar(area);
 // A challenge is a classic deal number with a time to beat.
 const CH = challengeFor('freecell');
 
@@ -176,7 +199,8 @@ function render() {
   area.style.height = Math.max(tallest, L.colY + L.ch * 3) + 'px';
   $('moves').textContent = String(moves);
   $('undo').disabled = !history.length || done;
-  $('deal').textContent = '#' + dealNo;
+  // the level is spelled out on wider screens (on a phone it's read out but not shown, to keep the bar short)
+  $('deal').innerHTML = '#' + dealNo + (gradeOf(dealNo) ? '<span class="deal-word"> · ' + LEVEL_NAME[gradeOf(dealNo)] + '</span>' : '');
 }
 
 // ---------- Input ----------
@@ -244,7 +268,9 @@ const STATUS = () => 'Deal #' + dealNo + ': build each suit Ace to King';
 function after() {
   render();
   if (S.found.every((n) => n === 13)) return win();
-  setStatus(anyMove() ? STATUS() : 'No moves left. Undo some moves or start a new game', anyMove() ? 'neutral' : 'cpu');
+  const any = anyMove();
+  setStatus(any ? STATUS() : 'No moves left', any ? 'neutral' : 'cpu');
+  if (any) bar.hide(); else bar.show('No more moves. Undo some moves, or start a new game.');
   save();
 }
 function win() {
@@ -267,13 +293,13 @@ function paintRecord(stats, best) {
 }
 
 function newGame(n) {
-  // a friend's challenge deal first, then the deal asked for, else a random one
-  // a random deal is never #11982, the one classic deal that can't be solved (you can still pick it)
-  let pick = 1 + Math.floor(Math.random() * 32000);
-  if (pick === 11982) pick = 11983;
+  // a friend's challenge deal first, then the deal asked for, else a new one at your level
+  // (a random deal is never #11982, the one classic deal that can't be solved; you can still pick it)
+  const pick = pickDeal(getLevel());
   const d = takeSeed(n || pick).seed;
   dealNo = d >= 1 && d <= 32000 ? d : 1 + Math.floor(Math.random() * 32000);
   S = dealCards(dealNo); history = []; moves = 0; sel = null; started = false; done = false;
+  markSeen(dealNo); hint.reset(); bar.hide();
   timer.reset();
   $('result').hidden = true;
   T.hideAll();
@@ -293,7 +319,7 @@ function validState(s) {
 function resume() {
   const g = store.get(SAVE, null);
   if (!g || !validState(g.S) || !(g.dealNo >= 1 && g.dealNo <= 32000)) return false;
-  dealNo = g.dealNo; S = g.S; moves = g.moves | 0; history = Array.isArray(g.history) ? g.history.filter(validState) : []; sel = null; started = true; done = false;
+  dealNo = g.dealNo; S = g.S; moves = g.moves | 0; markSeen(dealNo); history = Array.isArray(g.history) ? g.history.filter(validState) : []; sel = null; started = true; done = false;
   // the clock shows the saved time and waits for the next move
   timer.start(Number(g.elapsed) || 0); timer.stop();
   render();
@@ -306,7 +332,33 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // Undo takes the move back, so it takes it off the move count too
-$('undo').addEventListener('click', () => { if (!history.length || done) return; S = history.pop(); moves = Math.max(0, moves - 1); sel = null; play('card'); T.hideAll(); render(); setStatus(STATUS(), 'neutral'); save(); });
+$('undo').addEventListener('click', () => { if (!history.length || done) return; S = history.pop(); moves = Math.max(0, moves - 1); sel = null; bar.hide(); play('card'); T.hideAll(); render(); setStatus(STATUS(), 'neutral'); save(); });
+// Hint: the solver's next move from here (in a worker), lit from card to destination; or that the deal
+// can no longer be won from this position, so it's time to Undo
+function elOf(place) {
+  const [t, i, k] = place;
+  if (t === 'cell') return S.cells[i] != null ? T.els.get(S.cells[i]) : cellSlots[i];
+  if (t === 'found') return S.found[i] ? T.els.get(i * 13 + S.found[i] - 1) : foundSlots[i];
+  const col = S.cols[i];
+  if (k != null) return T.els.get(col[k]);
+  return col.length ? T.els.get(col[col.length - 1]) : colSlots[i];
+}
+const hint = hintButton({
+  label: 'Hint',
+  shown: () => true,
+  find: () => {
+    if (done) return 'The game is over';
+    const at = JSON.stringify(S);
+    return askSolver('freecell', S, { cap: 60000 }).then((r) => {
+      if (JSON.stringify(S) !== at) return 'Try Hint again';   // the position changed while it was thinking
+      if (r.win && r.move) return { els: [elOf(r.move.from), elOf(r.move.to)], say: 'Hint: move the highlighted card' + (r.move.n > 1 ? 's (' + r.move.n + ')' : '') + ' to the highlighted place' };
+      if (r.win === false) { bar.show('This deal can’t be won from here any more. Undo some moves, or start a new game.'); return 'No way to win from here'; }
+      // too far ahead to see: any sensible move
+      for (let i = 0; i < 8; i++) { const col = S.cols[i]; if (col.length) { const o = bestDest({ type: 'col', i, k: col.length - 1 }); if (o.length && o[0].type !== 'cell') return { els: [T.els.get(col[col.length - 1])], say: 'Hint: this card can move. The solver couldn’t see all the way to a win from here' }; } }
+      return 'No clear move. Undo may help';
+    });
+  }
+});
 $('new-game').addEventListener('click', async () => { if (!(await confirmNewGame())) return; play('shuffle'); newGame(); });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
 // Pick a numbered deal: a small form under the button (no browser pop-up).

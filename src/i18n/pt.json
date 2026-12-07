@@ -294,7 +294,11 @@
     "Send this exact deal to a friend and see who’s faster.": "Envie esta mesma mão para um amigo e vejam quem é mais rápido.",
     "Send this exact board to a friend and see who’s faster.": "Envie este mesmo campo para um amigo e vejam quem é mais rápido.",
     "Send this exact puzzle to a friend and see who’s faster.": "Envie este mesmo quebra-cabeça para um amigo e vejam quem é mais rápido.",
-    "Try again?": "Tentar de novo?"
+    "Try again?": "Tentar de novo?",
+    "Hint": "Dica",
+    "Looking for a good move…": "Procurando uma boa jogada…",
+    "Try Hint again": "Peça a dica de novo",
+    "The game is over": "O jogo acabou"
    },
    "patterns": [
     [
@@ -428,6 +432,10 @@
     [
      "Step (\\d+) of (\\d+)",
      "Passo {1} de {2}"
+    ],
+    [
+     "(\\d+) hints? used\\.",
+     "{1} dica(s) usada(s)."
     ]
    ]
   },
@@ -1122,7 +1130,14 @@
    "exact": {
     "Build each suit from Ace to King": "Monte cada naipe do Ás ao Rei",
     "Draw from the deck": "Comprar do monte",
-    "Welcome back. Your game is where you left it": "Que bom te ver de novo. Seu jogo está onde você parou"
+    "Welcome back. Your game is where you left it": "Que bom te ver de novo. Seu jogo está onde você parou",
+    "Shuffling a deal that can be won…": "Embaralhando um jogo que dá para ganhar…",
+    "Hint: move the highlighted card to the highlighted place": "Dica: mova a carta destacada para o lugar destacado",
+    "Hint: turn the deck: the card you need is in it": "Dica: vire o monte: a carta de que você precisa está nele",
+    "The solver couldn’t see a way through from here. Try turning the deck": "Não dá para ver um caminho daqui. Tente virar o monte",
+    "No way to win from here": "Não dá mais para ganhar daqui",
+    "This deal can’t be won from here any more. Undo some moves, or start a new game.": "Este jogo não dá mais para ganhar daqui. Desfaça algumas jogadas ou comece um novo jogo.",
+    "No more moves, even after turning the deck. Undo some moves, or start a new game.": "Não há mais jogadas, nem virando o monte. Desfaça algumas jogadas ou comece um novo jogo."
    },
    "patterns": [
     [

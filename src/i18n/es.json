@@ -294,7 +294,11 @@
     "Send this exact deal to a friend and see who’s faster.": "Envía este mismo reparto a un amigo y mirad quién es más rápido.",
     "Send this exact board to a friend and see who’s faster.": "Envía este mismo tablero a un amigo y mirad quién es más rápido.",
     "Send this exact puzzle to a friend and see who’s faster.": "Envía este mismo puzle a un amigo y mirad quién es más rápido.",
-    "Try again?": "¿Lo intentas otra vez?"
+    "Try again?": "¿Lo intentas otra vez?",
+    "Hint": "Pista",
+    "Looking for a good move…": "Buscando una buena jugada…",
+    "Try Hint again": "Vuelve a pedir una pista",
+    "The game is over": "La partida ha terminado"
    },
    "patterns": [
     [
@@ -424,6 +428,10 @@
     [
      "Step (\\d+) of (\\d+)",
      "Paso {1} de {2}"
+    ],
+    [
+     "(\\d+) hints? used\\.",
+     "{1} pista(s) usada(s)."
     ]
    ]
   },
@@ -1102,7 +1110,14 @@
    "exact": {
     "Build each suit from Ace to King": "Ordena cada palo del As al Rey",
     "Draw from the deck": "Robar del mazo",
-    "Welcome back. Your game is where you left it": "Bienvenido de nuevo. Tu partida está donde la dejaste"
+    "Welcome back. Your game is where you left it": "Bienvenido de nuevo. Tu partida está donde la dejaste",
+    "Shuffling a deal that can be won…": "Barajando una partida que se puede ganar…",
+    "Hint: move the highlighted card to the highlighted place": "Pista: mueve la carta marcada al lugar marcado",
+    "Hint: turn the deck: the card you need is in it": "Pista: roba del mazo: la carta que necesitas está ahí",
+    "The solver couldn’t see a way through from here. Try turning the deck": "No se ve un camino claro desde aquí. Prueba a robar del mazo",
+    "No way to win from here": "Ya no se puede ganar desde aquí",
+    "This deal can’t be won from here any more. Undo some moves, or start a new game.": "Esta partida ya no se puede ganar desde aquí. Deshaz algunas jugadas o empieza una nueva.",
+    "No more moves, even after turning the deck. Undo some moves, or start a new game.": "No quedan jugadas, ni siquiera robando del mazo. Deshaz algunas jugadas o empieza una nueva."
    },
    "patterns": [
     [
