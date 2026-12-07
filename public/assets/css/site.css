@@ -762,27 +762,59 @@ button:disabled, input:disabled { opacity: .6; cursor: default; }
   .cat-head img { width: 52px; height: 52px; }
 }
 
-/* ---------- Full screen (maximise button) ---------- */
+/* ---------- Full screen (maximise button) ----------
+   The board fills the screen on the dark table colours: no page header, side panel or hints. A small menu in
+   the top-right corner holds New game, Undo, Hint, Rules, sound and the side panel (scores and settings). */
 body.maxed { overflow: hidden; }
 body.maxed [data-max-root] {
-  position: fixed; inset: 0; z-index: 60; margin: 0; overflow: auto; background: var(--bg);
-  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  position: fixed; inset: 0; z-index: 60; margin: 0; overflow: auto; max-width: none;
+  background: radial-gradient(ellipse at 50% 40%, #3A1420 0%, #22090F 55%, #140508 100%);
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  display: flex; align-items: center; justify-content: center;
 }
-body.maxed .game-layout { flex-wrap: nowrap; gap: 24px; justify-content: center; align-items: flex-start; }
-body.maxed .game-layout .board-col { flex: 0 1 auto; width: min(100%, calc((100dvh - 110px) * var(--board-ratio, 1))); }
+body.maxed .game-layout { flex-wrap: nowrap; gap: 0; justify-content: center; align-items: center; width: 100%; min-height: 100%; }
+body.maxed .game-layout .board-col { flex: 0 1 auto; width: min(100%, calc((100dvh - 70px) * var(--board-ratio, 1))); }
 body.maxed .board, body.maxed .grid8, body.maxed .board-wrap, body.maxed .board-fit { max-width: none; }
-body.maxed .board-head h1 { font-size: 28px; }
+body.maxed .board-head { padding-right: 104px; min-height: 44px; }
+body.maxed .board-head h1, body.maxed .board-head .head-right { display: none; }
+body.maxed .board-head > .status { justify-self: center; text-align: center; }
+body.maxed .board-head.stack { grid-template-areas: "status status"; }
 body.maxed .board-hint { display: none; }
-body.maxed .game-layout .panel { flex: 0 0 300px; }
-body.maxed .panel .card-dark { display: none; }
+/* New game is in the menu */
+body.maxed [data-max-root] #new-game { display: none; }
+body.maxed .board-col > .board-fit { margin-left: auto; margin-right: auto; }
+body.maxed .game-layout .panel { display: none; }
 body.maxed .sol-wrap { display: flex; flex-direction: column; gap: 12px; }
-body.maxed .sol-wrap > * { width: min(100%, calc((100dvh - 150px) * 1.55)); margin: 0 auto; }
-body.maxed .sol-table { min-height: calc(100dvh - 150px); }
-@media (max-width: 900px), (max-aspect-ratio: 1/1) {
-  body.maxed .game-layout { flex-wrap: wrap; }
-  body.maxed .game-layout .board-col { width: min(100%, calc((100dvh - 200px) * var(--board-ratio, 1))); margin: 0 auto; }
-  body.maxed .game-layout .panel { flex: 1 1 100%; max-width: none; }
+body.maxed .sol-wrap > * { width: min(100%, calc((100dvh - 110px) * 1.55)); margin: 0 auto; }
+body.maxed .sol-table { min-height: calc(100dvh - 110px); }
+/* the corner controls */
+.max-fab, .max-menu { display: none; }
+body.maxed .max-fab { display: flex; gap: 8px; position: fixed; z-index: 72; top: max(10px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); }
+body.maxed .max-fab .icon-btn { width: 44px; height: 44px; background: rgba(20,5,8,.72); border: 1.5px solid #CFAA62; color: #F8DE97; box-shadow: 0 4px 12px rgba(0,0,0,.4); }
+body.maxed .max-fab .icon-btn[aria-expanded="true"] { background: #CFAA62; color: #2A0410; }
+/* the menu: shortcuts at the top, then the game's side panel below them */
+body.maxed.max-menu-open .max-menu, body.maxed.max-menu-open .game-layout .panel {
+  display: flex; position: fixed; z-index: 71; right: max(12px, env(safe-area-inset-right)); width: min(340px, calc(100vw - 24px));
+  background: var(--surface); border: 1.5px solid #CFAA62; box-shadow: 0 18px 40px rgba(0,0,0,.55);
 }
+body.maxed.max-menu-open .max-menu { top: calc(max(10px, env(safe-area-inset-top)) + 54px); flex-direction: column; gap: 8px; padding: 12px; border-radius: 16px 16px 0 0; border-bottom: 0; }
+body.maxed.max-menu-open .game-layout .panel { top: calc(max(10px, env(safe-area-inset-top)) + 54px + var(--max-menu-h, 112px)); bottom: max(10px, env(safe-area-inset-bottom)); flex-direction: column; overflow-y: auto; padding: 4px 12px 14px; border-radius: 0 0 16px 16px; border-top: 0; max-width: none; flex: none; }
+body.maxed.max-menu-open .panel .card-dark { display: none; }
+.max-menu-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.max-menu-acts .btn { min-height: 44px; width: 100%; }
+.max-menu-acts .btn[data-for="new-game"] { grid-column: 1 / -1; }
+/* the rules, in a pop-up */
+.rules-dlg { max-width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 40px); padding: 0; border: 1.5px solid #CFAA62; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+.rules-dlg::backdrop { background: rgba(10,3,5,.6); }
+.rules-dlg-in { position: relative; }
+.rules-dlg .rules-body { max-height: calc(100dvh - 40px); overflow-y: auto; padding: 22px 24px 24px; }
+.rules-dlg .rules-body h2 { margin: 0 44px 10px 0; }
+.rules-dlg .rules-body li { margin-bottom: 6px; }
+.rules-dlg .rules-close { position: absolute; top: 10px; right: 10px; }
+/* the Rules button at the top of each game */
+.rules-btn { width: auto; padding: 0 12px; gap: 6px; font-weight: 700; font-size: 14px; }
+.rules-btn svg { flex: none; }
+@media (max-width: 420px) { .rules-btn { padding: 0; width: 40px; } .rules-btn span { display: none; } }
 .icon-btn { flex-shrink: 0; }
 
 /* phones and tablets: the Play tab in the bar at the bottom already leads back to the games */

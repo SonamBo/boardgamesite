@@ -471,13 +471,71 @@ export function animationSwitch() {
   if (after) { after.after(seg); after.after(label); } else { const ng = panel.querySelector('#new-game'); panel.insertBefore(label, ng); panel.insertBefore(seg, ng); }
 }
 
-// ---------- Maximise: the board fills the screen ----------
+// ---------- Rules: a button at the top that goes to How to play (in full screen, a pop-up) ----------
+const RULES_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7h8M8 11h6"/></svg>';
+function guideHeading() { return document.getElementById('guide-h'); }
+// The rules: the How to play section, up to the next heading
+function rulesNodes() {
+  const h = guideHeading();
+  if (!h) return [];
+  const out = [h];
+  // up to the tips or the FAQ (some pages have a section of their own between, such as playing online)
+  for (let n = h.nextElementSibling; n && !(n.tagName === 'H2' && /tips|faq|guide/i.test(n.textContent)); n = n.nextElementSibling) out.push(n);
+  return out;
+}
+function openRulesDialog() {
+  let dlg = document.getElementById('rules-dlg');
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.id = 'rules-dlg';
+    dlg.className = 'rules-dlg';
+    dlg.setAttribute('aria-labelledby', 'rules-dlg-h');
+    dlg.innerHTML = '<div class="rules-dlg-in"><button type="button" class="icon-btn rules-close" aria-label="Close the rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="rules-body"></div></div>';
+    dlg.querySelector('.rules-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    // inside the full-screen layer, so it shows above the board
+    (document.querySelector('[data-max-root]') || document.body).appendChild(dlg);
+  }
+  const body = dlg.querySelector('.rules-body');
+  body.textContent = '';
+  rulesNodes().forEach((n, i) => { const c = n.cloneNode(true); c.removeAttribute('id'); if (i === 0) c.id = 'rules-dlg-h'; body.appendChild(c); });
+  dlg.showModal();
+  body.scrollTop = 0;
+}
+export function showRules() {
+  if (document.body.classList.contains('maxed')) return openRulesDialog();
+  const h = guideHeading();
+  if (!h) return;
+  h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  h.setAttribute('tabindex', '-1');
+  h.focus({ preventScroll: true });
+}
+function setupRules() {
+  const right = document.querySelector('[data-max-root] .head-right');
+  if (!right || !guideHeading() || document.getElementById('rules-btn')) return;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.id = 'rules-btn';
+  b.className = 'icon-btn rules-btn';
+  b.innerHTML = RULES_ICON + '<span>Rules</span>';
+  b.setAttribute('aria-label', 'Rules: how to play');
+  b.title = 'How to play';
+  b.addEventListener('click', showRules);
+  right.insertBefore(b, right.firstChild);
+}
+setupRules();
+
+// ---------- Full screen: the board fills the screen ----------
+// The page's own header, side panel and hints go away, and the rest of the screen is the dark table colour.
+// A small menu in the corner holds New game, Undo, Hint, Rules, sound and the game's settings (the side panel).
 const MAX_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 const MIN_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+const MENU_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 
 function setupMaximise() {
   const right = document.querySelector('[data-max-root] .head-right');
   if (!right || document.getElementById('max-btn')) return;
+  const root = document.querySelector('[data-max-root]');
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.id = 'max-btn';
@@ -488,10 +546,69 @@ function setupMaximise() {
     btn.setAttribute('aria-label', isOn() ? 'Exit full screen' : 'Full screen');
     btn.title = isOn() ? 'Exit full screen (Esc)' : 'Full screen';
   };
+  // the corner controls, shown only in full screen: the menu and a way out
+  const fab = document.createElement('div');
+  fab.className = 'max-fab';
+  fab.innerHTML = '<button type="button" class="icon-btn" id="max-menu-btn" aria-expanded="false" aria-controls="max-menu" aria-label="Menu" title="Menu">' + MENU_ICON + '</button>' +
+    '<button type="button" class="icon-btn" id="max-exit" aria-label="Exit full screen" title="Exit full screen (Esc)">' + MIN_ICON + '</button>';
+  document.body.appendChild(fab);
+  // the menu: shortcuts to the game's own buttons, then its side panel (scores and settings)
+  const panel = root.querySelector('.panel');
+  const menu = document.createElement('div');
+  menu.className = 'max-menu';
+  menu.id = 'max-menu';
+  menu.setAttribute('role', 'group');
+  menu.setAttribute('aria-label', 'Game menu');
+  const proxies = [['new-game', 'New game', true], ['undo', 'Undo'], ['hint', 'Hint']];
+  menu.innerHTML = '<div class="max-menu-acts"></div>';
+  const acts = menu.querySelector('.max-menu-acts');
+  const proxyBtns = proxies.map(([id, label, gold]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn ' + (gold ? 'btn-gold' : 'btn-outline');
+    b.textContent = label;
+    b.dataset.for = id;
+    b.addEventListener('click', () => { closeMenu(); document.getElementById(id)?.click(); });
+    acts.appendChild(b);
+    return b;
+  });
+  const rulesB = document.createElement('button');
+  rulesB.type = 'button'; rulesB.className = 'btn btn-outline'; rulesB.textContent = 'Rules';
+  rulesB.addEventListener('click', () => { closeMenu(); openRulesDialog(); });
+  if (guideHeading()) acts.appendChild(rulesB);
+  const soundSrc = document.querySelector('[data-sound-toggle]');
+  if (soundSrc) {
+    const sb = document.createElement('button');
+    sb.type = 'button'; sb.className = 'btn btn-outline'; sb.id = 'max-sound';
+    const paintSound = () => { sb.textContent = 'Sound: ' + (soundSrc.getAttribute('aria-pressed') === 'false' ? 'off' : 'on'); };
+    sb.addEventListener('click', () => { soundSrc.click(); paintSound(); });
+    acts.appendChild(sb);
+    menu._paintSound = paintSound;
+  }
+  document.body.appendChild(menu);
+  const menuBtn = fab.querySelector('#max-menu-btn');
+  const openMenu = () => {
+    // only the shortcuts that this game has, and can use right now
+    proxyBtns.forEach((b) => { const src = document.getElementById(b.dataset.for); b.hidden = !src || src.hidden || !!src.closest('[hidden]'); b.disabled = !!(src && src.disabled); });
+    menu._paintSound?.();
+    document.body.classList.add('max-menu-open');
+    document.body.style.setProperty('--max-menu-h', menu.offsetHeight + 'px');   // the side panel sits under the shortcuts
+    menuBtn.setAttribute('aria-expanded', 'true');
+    (acts.querySelector('button:not([hidden]):not(:disabled)') || menuBtn).focus();
+  };
+  const closeMenu = () => { document.body.classList.remove('max-menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+  menuBtn.addEventListener('click', () => (document.body.classList.contains('max-menu-open') ? closeMenu() : openMenu()));
+  fab.querySelector('#max-exit').addEventListener('click', () => btn.click());
+  // a tap outside the menu closes it
+  document.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('max-menu-open')) return;
+    if (e.target.closest('.max-menu, .panel, .max-fab, dialog, .resume-card')) return;
+    closeMenu();
+  });
   // Boards that stretch with their width already fill the screen through CSS. Everything else (card tables,
   // dice felts, word games) has a natural size, so it is scaled up as a whole until it fills the height or
-  // the width left beside the panel. Scaling uses CSS zoom, which keeps clicks and layout exact.
-  const col = document.querySelector('[data-max-root] .board-col');
+  // the width. Scaling uses CSS zoom, which keeps clicks and layout exact.
+  const col = root.querySelector('.board-col');
   const head = col && col.querySelector('.board-head');
   const clearFit = () => {
     if (!col) return;
@@ -505,24 +622,23 @@ function setupMaximise() {
     const run = ++fitRun;
     clearFit();
     if (!isOn()) return;
-    const root = col.closest('[data-max-root]');
     const cs = getComputedStyle(root);
     const pad = (k) => parseFloat(cs[k]) || 0;
-    const panel = root.querySelector('.panel');
+    const availW = () => root.clientWidth - pad('paddingLeft') - pad('paddingRight');
+    const availH = () => root.clientHeight - pad('paddingTop') - pad('paddingBottom');
+    // the width that counts is the board's own (a board can be narrower than its column)
     const measure = () => {
       const r = col.getBoundingClientRect();
-      const pr = panel && panel.getBoundingClientRect();
-      const beside = pr && pr.width && pr.top < r.bottom - 40 && pr.left >= r.right - 4;
-      const availW = root.clientWidth - pad('paddingLeft') - pad('paddingRight') - (beside ? pr.width + 24 : 0);
-      const availH = root.clientHeight - pad('paddingTop') - pad('paddingBottom');
-      const z = Math.min(availW / r.width, availH / r.height, 2.4);
-      return { w: r.width, h: r.height, z, fill: (r.height * z) / availH, beside };
+      const kids = [...col.children].filter((c) => c !== head && c.offsetParent !== null);
+      const w = Math.min(r.width, Math.max(1, ...kids.map((c) => c.getBoundingClientRect().width)));
+      const z = Math.min(availW() / w, availH() / r.height, 2.4);
+      return { w, h: r.height, z, fill: (r.height * z) / availH() };
     };
     let best = measure();
     if (!best.w || !best.h) return;
     // A table that only got wider (cards and dice keep their size) fills more when scaled up from a narrower start.
-    if (best.beside && best.fill < 0.8) {
-      for (const w of [660, 560]) {
+    if (best.fill < 0.8) {
+      for (const w of [760, 660, 560]) {
         if (w >= best.w - 20) continue;
         col.style.flex = '0 0 auto'; col.style.width = w + 'px';
         window.dispatchEvent(new Event('resize'));
@@ -538,33 +654,44 @@ function setupMaximise() {
       best = measure();
     }
     // Already fills its space, or is far too tall to shrink without becoming tiny (a long scorecard): leave it to scroll.
-    if ((best.z > 0.985 && best.z < 1.06) || best.z < 0.86) { clearFit(); window.dispatchEvent(new Event('resize')); return; }
+    if ((best.z > 0.985 && best.z < 1.06) || best.z < 0.86) { col.style.flex = ''; window.dispatchEvent(new Event('resize')); return; }
     col.style.flex = '0 0 auto';
     col.style.width = best.w + 'px';
     col.style.zoom = best.z;
-    if (head) { head.style.zoom = 1 / best.z; head.style.width = (best.w * best.z) + 'px'; } // the title bar keeps its normal size
+    if (head) { head.style.zoom = 1 / best.z; head.style.width = (best.w * best.z) + 'px'; } // the status keeps its normal size
   };
   let fitTimer = 0;
   const refit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(fit, 60); };
+  // full screen is played on the dark table colours, whichever theme the page uses; the theme comes back after
+  let wasLight = false;
   const set = (on) => {
     clearFit();
+    closeMenu();
+    if (on) { wasLight = document.documentElement.dataset.theme === 'light'; delete document.documentElement.dataset.theme; }
+    else if (wasLight) document.documentElement.dataset.theme = 'light';
     document.body.classList.toggle('maxed', on);
     paint();
     window.dispatchEvent(new Event('resize')); // games that size themselves to their space re-measure
     refit();
+    if (on) fab.querySelector('#max-menu-btn').focus({ preventScroll: true });
+    else btn.focus({ preventScroll: true });
   };
   window.addEventListener('resize', (e) => { if (isOn() && e.isTrusted) { clearFit(); refit(); } });
   btn.addEventListener('click', async () => {
     const on = !isOn();
     set(on);
     try {
-      const root = document.documentElement;
-      if (on && root.requestFullscreen && !document.fullscreenElement) await root.requestFullscreen({ navigationUI: 'hide' });
+      const doc = document.documentElement;
+      if (on && doc.requestFullscreen && !document.fullscreenElement) await doc.requestFullscreen({ navigationUI: 'hide' });
       else if (!on && document.fullscreenElement) await document.exitFullscreen();
     } catch (e) { /* full screen not allowed here (e.g. iPhone): the page still fills the window */ }
   });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && isOn()) set(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOn() && !document.fullscreenElement) set(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !isOn() || document.querySelector('dialog[open]')) return;
+    if (document.body.classList.contains('max-menu-open')) { closeMenu(); menuBtn.focus(); return; }
+    if (!document.fullscreenElement) set(false);
+  });
   paint();
   right.insertBefore(btn, right.querySelector('[data-sound-toggle]'));
 }
