@@ -151,6 +151,14 @@
     },
     {
      "@type": "Question",
+     "name": "Who starts each hand?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You start the first hand. Then the loser of each hand starts the next; after a drawn hand, the same player starts again."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Do I have to arrange my melds?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -253,13 +261,18 @@
       </div>
       <div class="card-bar">
         <button id="new-game" type="button" class="btn btn-gold raised">New game</button>
-        <button id="discard-btn" type="button" class="btn btn-outline" hidden disabled>Discard</button>
-        <button id="knock-btn" type="button" class="btn btn-gold raised" hidden disabled>Knock</button>
-        <button id="next-hand" type="button" class="btn btn-gold raised" hidden>Next hand</button>
-        <p id="hand-note" class="hand-note" hidden></p>
+        <div id="gin-acts" class="gin-acts" hidden>
+          <button id="knock-btn" type="button" class="btn btn-gold raised" hidden disabled>Knock</button>
+          <button id="discard-btn" type="button" class="btn btn-outline" hidden disabled>Discard</button>
+        </div>
+        <div id="hand-end" class="table-act hand-end" role="group" aria-label="This hand’s result" hidden>
+          <span id="hand-title" class="tb-title"></span>
+          <small id="hand-note" class="tb-note"></small>
+          <button id="next-hand" type="button" class="btn btn-gold raised" hidden>Next hand</button>
+        </div>
       </div>
       <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Gin Rummy table"></div></div>
-      <p class="board-hint">Draw by tapping the deck or the discard. Then tap a card and choose Discard or Knock. Your melds are arranged on the left. Your record: <span id="record">0 wins · 0 losses</span></p>
+      <p class="board-hint">Draw by tapping the deck or the discard. Then tap a card, and tap it again (or tap the discard pile) to throw it. Knock appears when you can knock. Your melds are arranged on the left. Your record: <span id="record">0 wins · 0 losses</span></p>
     </section>
 
     <aside class="panel">
@@ -267,6 +280,9 @@
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">You</b><small id="score-you">0</small></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computer</b><small id="score-cpu">0</small></div>
         <p class="muted" style="font-size: 14px">First to 100 points wins.</p>
+      </div>
+      <div class="panel-box card trick-panel">
+        <div class="score-scroll"><table><thead><tr><th>Hand</th><th>You</th><th>CPU</th><th>Result</th></tr></thead><tbody id="hand-body"></tbody><tfoot><tr id="hand-foot"></tr></tfoot></table></div>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 16px">
@@ -304,9 +320,10 @@
   <p>Gin Rummy is the classic two-player card game. You play against the computer, aiming to arrange your ten cards into melds before it does.</p>
   <ol>
     <li><strong>The deal.</strong> Each player gets 10 cards. One card starts the discard pile.</li>
+    <li><strong>Who starts.</strong> You start the first hand. After that, whoever lost the last hand starts the next. After a drawn hand, the same player starts again.</li>
     <li><strong>Draw.</strong> On your turn, take the top card of the deck or the top card of the discard pile.</li>
-    <li><strong>Discard.</strong> Then throw one card face up onto the discard pile. You can’t throw back a card you just picked up from it.</li>
-    <li><strong>Melds.</strong> A <strong>set</strong> is three or four cards of the same rank. A <strong>run</strong> is three or more cards in a row of the same suit (Ace is low). The game arranges your melds for you.</li>
+    <li><strong>Discard.</strong> Then throw one card face up onto the discard pile: tap it, then tap it again (or tap the discard pile). You can’t throw back a card you just picked up from it.</li>
+    <li><strong>Melds.</strong> A <strong>set</strong> is three or four cards of the same rank. A <strong>run</strong> is three or more cards in a row of the same suit (Ace is low). For example, 7♠ 7♥ 7♦ is a set, 4♥ 5♥ 6♥ 7♥ is a run, and in a hand of those seven cards plus K♣ 9♦ 2♠, the deadwood is 10 + 9 + 2 = 21. The game arranges your melds for you.</li>
     <li><strong>Deadwood</strong> is every card not in a meld. Aces count 1, number cards their value, and face cards 10.</li>
     <li><strong>Knock</strong> when your deadwood is 10 or less: discard and end the hand. Your opponent shows their hand and can lay off deadwood on your melds.</li>
     <li><strong>Gin</strong> is knocking with no deadwood at all. No laying off is allowed.</li>
@@ -314,6 +331,7 @@
 
   <h2>Scoring</h2>
   <p>If you knock and have less deadwood, you score the difference. If your opponent has the same or less, that’s an <strong>undercut</strong>: they score the difference plus 25. Going <strong>gin</strong> scores 25 plus your opponent’s deadwood. If the deck runs down to two cards, the hand is a draw. First to 100 points wins.</p>
+  <p>This is the simple scoring most casual players use: there are no extra bonuses for each hand won or for winning the game, so the first to 100 simply wins.</p>
 
   <h2>Quick tips for winning</h2>
   <ul>
@@ -336,6 +354,8 @@
     <p>You can knock when your deadwood, after discarding, is 10 points or less.</p>
     <h3>What is an undercut?</h3>
     <p>When the player who didn’t knock has the same or less deadwood after laying off. They score the difference plus a 25-point bonus.</p>
+    <h3>Who starts each hand?</h3>
+    <p>You start the first hand. Then the loser of each hand starts the next; after a drawn hand, the same player starts again.</p>
     <h3>Do I have to arrange my melds?</h3>
     <p>No. The game automatically arranges your hand into the melds that leave the least deadwood.</p>
     <h3>How good is the computer?</h3>

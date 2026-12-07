@@ -3464,3 +3464,12 @@ html[data-anim="off"] :is(.celebrate, .celebrate .spot, .cele-win img, .cele-los
   .round-sum th, .round-sum td { padding: 2px 4px; }
   .round-sum .rs-team th { padding-top: 5px; }
 }
+
+/* Gin Rummy: Knock and Discard beside the discard pile, the hand's result and Next hand on the table */
+.card-area .gin-acts { position: absolute; z-index: 120; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
+.card-area .gin-acts[hidden] { display: none; }
+.card-area .gin-acts .btn { min-height: 40px; padding: 0 14px; }
+.card-area .gin-acts .btn[hidden] { display: none; }
+.card-area .gin-acts .btn-outline { background: rgba(0, 0, 0, .3); color: #fff; border-color: rgba(255, 255, 255, .6); }
+.card-area .hand-end { max-width: min(320px, calc(100% - 24px)); }
+.trick-panel td.hl-what { font-size: 12px; color: var(--text-2); text-align: left; }
