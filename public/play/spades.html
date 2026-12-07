@@ -48,6 +48,7 @@
 <link rel="modulepreload" href="/assets/js/solo.js">
 <link rel="modulepreload" href="/assets/js/cards.js">
 <link rel="modulepreload" href="/assets/js/tricks.js">
+<link rel="modulepreload" href="/assets/js/spades-score.js">
 <link rel="modulepreload" href="/assets/js/dice-ui.js">
 
 <script type="module" src="/assets/js/spades.js"></script>
@@ -146,7 +147,15 @@
      "name": "What are bags?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Tricks your team wins beyond its bid. Each is worth 1 point, but every 10 bags costs 100 points."
+      "text": "Tricks your team wins beyond its bid. Each is worth 1 point, but when your team has collected 10 bags it loses 100 points (then counts on from 0 again). The scoreboard shows each team’s bags."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a low bid safer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not really. Bidding low means extra tricks, and every 10 of those cost 100 points. Missing a bid costs 10 points per trick bid. Bid what you expect to win."
      }
     },
     {
@@ -154,7 +163,7 @@
      "name": "Can I bid nil?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Not yet. Every bid here is between 1 and 13 tricks."
+      "text": "Yes. Nil means you’ll win no tricks: +100 for your team if you manage it, −100 if you take any. Your partner’s bid is scored on its own. There’s no blind nil."
      }
     },
     {
@@ -253,25 +262,30 @@
       </div>
       <div class="card-bar">
         <button id="new-game" type="button" class="btn btn-gold raised">New game</button>
-        <div id="bid-box" class="bid-box" hidden>
-          <span>Your bid</span>
-          <button id="bid-down" type="button" class="icon-btn" aria-label="Bid fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-          <b id="bid-n">3</b>
-          <button id="bid-up" type="button" class="icon-btn" aria-label="Bid more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div id="bid-box" class="bid-box" role="group" aria-label="Your bid" hidden>
+          <span class="tb-title">How many tricks will you take?</span>
+          <div class="bid-row">
+            <button id="bid-down" type="button" class="icon-btn" aria-label="Bid fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <b id="bid-n">3</b>
+            <button id="bid-up" type="button" class="icon-btn" aria-label="Bid more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+          <small id="bid-say" class="tb-note"></small>
           <button id="bid-btn" type="button" class="btn btn-gold raised">Bid</button>
         </div>
-        <button id="next-round" type="button" class="btn btn-gold raised" hidden>Next round</button>
+        <div id="round-sum" class="round-sum" role="group" aria-label="This round’s scores" hidden>
+          <span class="tb-title">Round scores</span>
+          <table id="round-lines"></table>
+          <button id="next-round" type="button" class="btn btn-gold raised" hidden>Next round</button>
+        </div>
       </div>
       <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Spades table"></div></div>
       <p class="board-hint">Tap a card to play it. Cards you can’t play are dimmed. Your record: <span id="record">0 wins · 0 losses</span></p>
     </section>
 
     <aside class="panel">
-      <div class="players card">
-        <div class="player turn-you"><span class="dot you" aria-hidden="true"></span><b>You + North</b><small id="t0">0</small></div>
-        <p class="muted" style="font-size: 14px">Tricks this round: <span id="b0">–</span></p>
-        <div class="player"><span class="dot cpu" aria-hidden="true"></span><b>West + East</b><small id="t1">0</small></div>
-        <p class="muted" style="font-size: 14px">Tricks this round: <span id="b1">–</span></p>
+      <div class="panel-box card trick-panel">
+        <p class="muted" style="font-size: 14px; margin: 0 0 8px">This round, tricks won of bid: you + North <b id="b0">–</b>, West + East <b id="b1">–</b></p>
+        <div class="score-scroll"><table><thead><tr><th>Round</th><th>You + N</th><th>W + E</th></tr></thead><tbody id="score-body"></tbody><tfoot><tr id="score-foot"></tr><tr id="score-bags" class="bags-row"></tr></tfoot></table></div>
       </div>
       <div style="display: flex; flex-direction: column; gap: 16px">
         <p class="seg-label">Computer level</p>
@@ -292,7 +306,7 @@
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>
-        <p>You and North are partners. Each player bids how many tricks they’ll win. Spades always beat other suits. Make your team’s bid to score 10 points a trick. First to 250 wins.</p>
+        <p>You and North are partners. Each player bids how many tricks they’ll win, or nil for none. Spades always beat other suits. Make your team’s bid to score 10 points a trick; extra tricks are bags. First to 250 wins.</p>
       </div>
 
       <div class="panel-box card-dark">
@@ -306,19 +320,26 @@
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">How to play Spades</h2>
   <p>Spades is a partnership trick-taking game. You and the computer player opposite you (North) team up against West and East.</p>
+  <div class="card-basics card">
+    <h3>Card basics</h3>
+    <p>A deck has 52 cards in four suits: spades ♠, hearts ♥, diamonds ♦ and clubs ♣. In each suit the Ace is highest, then King, Queen, Jack, 10 and down to 2. Each player gets 13 cards. A <strong>trick</strong> is one card from each player, played in turn; the first card played is the suit <strong>led</strong>, and the best card wins all four.</p>
+  </div>
   <ol>
-    <li><strong>Bid.</strong> After the deal, each player bids how many tricks they expect to win. Your bid and your partner’s add up to your team’s target.</li>
+    <li><strong>Bid.</strong> After the deal, each player bids how many tricks they expect to win. Your bid and your partner’s add up to your team’s target. Your bid shows on the table, and everyone’s bid shows by their name.</li>
+    <li><strong>Or bid nil.</strong> Bid nil (press − below 1) if you think you can win no tricks at all. Win none and your team scores +100; win even one and it loses 100. Your partner’s bid stands on its own.</li>
     <li><strong>Follow suit</strong> if you can. If you can’t, play any card, including a spade.</li>
     <li><strong>Spades are trumps.</strong> The highest spade wins any trick it’s in; otherwise the highest card of the suit led wins.</li>
     <li><strong>Spades must be broken.</strong> You can’t lead a spade until one has been played, unless you have only spades.</li>
-    <li><strong>Scoring.</strong> Make your team’s bid and score 10 points per trick bid, plus 1 for each extra trick (a <strong>bag</strong>). Miss it and lose 10 points per trick bid.</li>
-    <li><strong>Watch your bags.</strong> Every 10 bags costs your team 100 points.</li>
+    <li><strong>Scoring.</strong> Make your team’s bid and score 10 points per trick bid, plus 1 point for each extra trick (a <strong>bag</strong>). Miss it and lose 10 points per trick bid. For example, bid 5 and win 7: 50 + 2 = 52 points and 2 bags. Bid 5 and win 4: −50.</li>
+    <li><strong>Watch your bags.</strong> Bags add up from round to round. Each time your team reaches 10 bags, it loses 100 points and 10 bags come off the count. Tricks won by a player who bid nil also count as bags.</li>
     <li><strong>First team to 250 wins.</strong></li>
   </ol>
 
   <h2>Quick tips for winning</h2>
   <ul>
+    <li><strong>Bid accurately, not low.</strong> Missing your bid costs 10 points a trick, while each extra trick is only 1 point and edges you toward the 100-point bag penalty. The best score comes from making exactly what you bid.</li>
     <li><strong>Count your sure tricks.</strong> Aces, guarded Kings and long, high spades are the safest bids.</li>
+    <li><strong>Protect a nil.</strong> If your partner bids nil, win the tricks they might be forced to take: play high when they’re likely to win.</li>
     <li><strong>Don’t overtake your partner.</strong> If North is already winning a trick, play low.</li>
     <li><strong>Short suits are valuable.</strong> With no cards in a suit, you can trump it with a spade.</li>
     <li><strong>Don’t chase extra tricks.</strong> Once you’ve made your bid, extra tricks only add bags.</li>
@@ -336,9 +357,11 @@
     <h3>Who is my partner?</h3>
     <p>The computer player sitting opposite you, North. You and North score together against West and East.</p>
     <h3>What are bags?</h3>
-    <p>Tricks your team wins beyond its bid. Each is worth 1 point, but every 10 bags costs 100 points.</p>
+    <p>Tricks your team wins beyond its bid. Each is worth 1 point, but when your team has collected 10 bags it loses 100 points (then counts on from 0 again). The scoreboard shows each team’s bags.</p>
+    <h3>Is a low bid safer?</h3>
+    <p>Not really. Bidding low means extra tricks, and every 10 of those cost 100 points. Missing a bid costs 10 points per trick bid. Bid what you expect to win.</p>
     <h3>Can I bid nil?</h3>
-    <p>Not yet. Every bid here is between 1 and 13 tricks.</p>
+    <p>Yes. Nil means you’ll win no tricks: +100 for your team if you manage it, −100 if you take any. Your partner’s bid is scored on its own. There’s no blind nil.</p>
     <h3>When can I lead a spade?</h3>
     <p>Once a spade has been played on an earlier trick, or when you have nothing but spades.</p>
   </section>

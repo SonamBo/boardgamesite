@@ -1,6 +1,6 @@
 // Hearts: avoid taking hearts (1 point each) and the Queen of spades (13). Or take them all to shoot the moon.
 // You against three computer players; the game ends when someone reaches 100, and the lowest score wins.
-import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress } from './game-ui.js';
+import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress, hintButton } from './game-ui.js';
 import { store } from './site.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
@@ -19,6 +19,9 @@ const score = record('hearts');
 const getLevel = levelSwitch('hearts', () => newGame());
 const table = new TrickTable($('area'));
 const PASS_DIR = ['left', 'right', 'across', 'none'];
+// who gets your cards: play goes clockwise from you to West, so West is on your left
+const PASS_TO = { left: 'West, on your left', right: 'East, on your right', across: 'North, across' };
+const PASS_ARROW = { left: '←', right: '→', across: '↑' };
 
 let hands, totals, roundPts, round, phase, trick, leader, turn, broken, picked, seen, busy, over, firstTrick, history;
 let acted = false;   // the player has passed or played: leaving now counts as a loss
@@ -55,9 +58,14 @@ function draw() {
     turn: phase === 'play' ? turn : -1,
     winning: trick.length ? trickWinner(trick) : -1
   });
-  $('pass-btn').hidden = phase !== 'pass';
+  // Pass, and the round's scores with Next round, sit in the middle of the table
+  const dir = PASS_DIR[(round - 1) % 4];
+  $('pass-box').hidden = $('pass-btn').hidden = phase !== 'pass';
   $('pass-btn').disabled = picked.size !== 3;
-  $('pass-btn').textContent = picked.size === 3 ? 'Pass these 3 ' + PASS_DIR[(round - 1) % 4] : 'Pick 3 cards to pass ' + PASS_DIR[(round - 1) % 4];
+  $('pass-btn').textContent = picked.size === 3 ? 'Pass these 3 ' + (PASS_ARROW[dir] || '') : 'Picked ' + picked.size + ' of 3';
+  $('pass-say').textContent = 'Pick 3 cards to pass to ' + (PASS_TO[dir] || '');
+  $('round-sum').hidden = $('next-round').hidden = phase !== 'between';
+  table.hold($('pass-box'), 0.33); table.hold($('round-sum'));
   const body = $('score-body');
   body.innerHTML = history.map((r, i) => '<tr><td>' + (i + 1) + '</td>' + r.map((v) => '<td>' + v + '</td>').join('') + '</tr>').join('');
   $('score-foot').innerHTML = '<td>Total</td>' + totals.map((v) => '<td>' + v + '</td>').join('');
@@ -78,8 +86,8 @@ function resume() {
   picked = new Set(g.picked || []); seen = new Set(g.seen || []); received = new Set(g.received || []); acted = !!g.acted; over = false; busy = false;
   loop++;
   $('result').hidden = true;
-  $('next-round').hidden = phase !== 'between';
   setStatus('Your game is where you left it', 'neutral');
+  if (phase === 'between') paintRound(history[history.length - 1] || [0, 0, 0, 0], -1);
   if (phase === 'passed') { startPlay(); return true; }
   draw();
   if (phase === 'play') { if (trick.length === 4) endTrick(); else next(); }
@@ -140,9 +148,8 @@ async function next() {
 }
 
 // The computer: duck under the winning card when it can, dump points when it can't follow.
-function aiPlay(seat) {
+function aiPlay(seat, lvl = getLevel()) {
   const opts = legal(seat);
-  const lvl = getLevel();
   if (lvl === 'easy' && Math.random() < 0.35) return opts[Math.floor(Math.random() * opts.length)];
   const hi = (a) => a.slice().sort((x, y) => rankHi(y) - rankHi(x));
   const lo = (a) => hi(a).reverse();
@@ -204,12 +211,21 @@ function endRound() {
   totals = totals.map((t, s) => t + add[s]);
   history.push(add);
   roundPts = [0, 0, 0, 0];
+  paintRound(add, moon);
   draw();
   if (Math.max(...totals) >= GOAL) return finish();
   round++;
   phase = 'between';
-  $('next-round').hidden = false;
+  draw();
   if (moon < 0) setStatus('Round over. You took ' + add[0] + (add[0] === 1 ? ' point' : ' points'), add[0] ? 'neutral' : '');
+}
+
+// the round's points for each player, then the running totals (lowest is best)
+function paintRound(add, moon) {
+  const low = Math.min(...totals);
+  $('round-lines').innerHTML = '<thead><tr><th></th><th>This round</th><th>Total</th></tr></thead><tbody>' +
+    SEAT_NAMES.map((n, s) => '<tr class="hs-pts"><td>' + n + (totals[s] === low ? ' ★' : '') + '</td><td>' + (add[s] ? '+' + add[s] : '0') + '</td><td>' + totals[s] + '</td></tr>').join('') + '</tbody>';
+  $('round-note').textContent = moon >= 0 ? (moon === 0 ? 'You' : SEAT_NAMES[moon]) + ' shot the moon: everyone else takes 26.' : 'Lowest total leads (★). The game ends when someone reaches ' + GOAL + '.';
 }
 
 function finish() {
@@ -222,6 +238,7 @@ function finish() {
   save();
   const order = [0, 1, 2, 3].sort((a, b) => totals[a] - totals[b]);
   showResult(won ? 'win' : tied ? 'draw' : 'lose', won ? 'You won!' : tied ? 'A shared win' : SEAT_NAMES[order[0]] + ' won', 'Final scores: ' + order.map((s) => SEAT_NAMES[s] + ' ' + totals[s]).join(', ') + '.');
+  $('round-sum').hidden = $('next-round').hidden = true;
   setStatus(won ? 'You won with ' + totals[0] + '!' : tied ? 'You share the lowest score' : 'Game over', won || tied ? '' : 'cpu');
   play(won ? 'win' : tied ? 'found' : 'lose', 0.1);
   track('game_end', { game: 'hearts', result: won ? 'win' : tied ? 'draw' : 'lose' });
@@ -229,12 +246,14 @@ function finish() {
 
 function newGame() {
   totals = [0, 0, 0, 0]; round = 1; over = false; busy = false; history = []; acted = false;
-  $('result').hidden = true; $('next-round').hidden = true;
+  $('result').hidden = true;
+  hint.reset();
   track('game_start', { game: 'hearts' });
   newRound();
 }
 
 $('area').addEventListener('click', (e) => {
+  if (e.target.closest('.table-act')) return;
   const c = table.idFrom(e);
   if (c == null || !hands[0].includes(c)) return;
   if (phase === 'pass') {
@@ -253,7 +272,18 @@ $('area').addEventListener('click', (e) => {
 });
 $('area').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pc')) { e.preventDefault(); e.target.click(); } });
 $('pass-btn').addEventListener('click', () => { if (picked.size === 3 && phase === 'pass') doPass(); });
-$('next-round').addEventListener('click', () => { $('next-round').hidden = true; newRound(); });
+$('next-round').addEventListener('click', () => { if (phase === 'between') newRound(); });
+// Hint: the three cards the computer would pass, or the card the Hard computer would play for you
+const hint = hintButton({
+  after: $('new-game'),
+  shown: () => true,
+  find: () => {
+    if (!hands || over) return null;
+    if (phase === 'pass') return aiPass(hands[0]).map((c) => table.els().get(c));
+    if (phase !== 'play' || turn !== 0 || busy) return null;
+    return [table.els().get(aiPlay(0, 'hard'))];
+  }
+});
 // safe at any time: newRound() stops any turn still pending
 $('new-game').addEventListener('click', async () => { if (await confirmNewGame()) newGame(); });
 $('again').addEventListener('click', newGame);

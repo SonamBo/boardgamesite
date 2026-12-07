@@ -3427,3 +3427,40 @@ html[data-anim="off"] :is(.celebrate, .celebrate .spot, .cele-win img, .cele-los
 .card-area .ce-drawn .btn-outline { background: rgba(0, 0, 0, .3); color: #fff; border-color: rgba(255, 255, 255, .6); }
 .card-area .ce-pick .ce-ic { fill: var(--text); }
 .card-area .ce-pick .ce-ic.red { fill: #E06A57; }
+
+/* Hearts and Spades: Pass, Bid, the round's scores and Next round sit in the middle of the table */
+.card-area .table-act { position: absolute; z-index: 120; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 8px;
+  width: max-content; max-width: min(340px, calc(100% - 24px)); padding: 14px 16px; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 14px 40px rgba(0, 0, 0, .45); text-align: center; }
+.card-area .table-act[hidden] { display: none; }
+.card-area .table-act > .tb-title { position: static; width: auto; height: auto; clip-path: none; color: var(--text); font-weight: 700; font-size: 15px; }
+.card-area .table-act .tb-note { color: var(--text-2); font-size: 13px; }
+.card-area .table-act .btn { min-height: 44px; min-width: 150px; }
+.card-area .bid-row { display: flex; align-items: center; gap: 14px; }
+.card-area .bid-box b { min-width: 3ch; }
+.card-area .bid-box b.nil { font-size: 26px; color: var(--brand); }
+.card-area .pass-act { background: none; border: 0; box-shadow: none; padding: 0; }
+.round-sum table { border-collapse: collapse; font-size: 13px; width: 100%; }
+.round-sum th, .round-sum td { padding: 3px 6px; text-align: left; }
+.round-sum td:last-child, .round-sum th:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+.round-sum td:nth-child(2) { color: var(--text-2); }
+.round-sum .rs-team th { padding-top: 8px; border-bottom: 1px solid var(--border); font-size: 14px; }
+.round-sum .rs-total td { color: var(--muted) !important; font-weight: 600; font-size: 12px; text-align: left !important; }
+.round-sum .rs-total td:last-child { text-align: right !important; }
+.round-sum .hs-pts td:first-child { font-weight: 600; }
+.trick-panel tfoot .bags-row td { font-weight: 500; color: var(--text-2); }
+.card-basics { padding: 14px 18px; margin: 12px 0 18px; }
+.card-basics h3 { margin: 0 0 6px; }
+.card-basics p { margin: 0; }
+.card-area .table-act { max-height: calc(100% - 12px); overflow-y: auto; }
+.card-area .pass-box { padding: 12px 14px; }
+.round-sum thead th { font-size: 12px; color: var(--muted); font-weight: 600; text-align: right; }
+.round-sum thead th:first-child { text-align: left; }
+.round-sum .hs-pts td:nth-child(2) { text-align: right; }
+@media (max-width: 600px) {
+  .card-area .table-act { padding: 10px 12px; gap: 5px; }
+  .card-area .table-act > .tb-title { font-size: 14px; }
+  .card-area .table-act .btn { min-height: 40px; }
+  .round-sum th, .round-sum td { padding: 2px 4px; }
+  .round-sum .rs-team th { padding-top: 5px; }
+}
