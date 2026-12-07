@@ -289,11 +289,16 @@ if (resultBox && !resultBox.closest('.sol-result')) {
   close.textContent = '✕';
   resultBox.prepend(close);
   let endScene = null;
+  // While it pops up, the card lives at the end of the page: in full screen the side panel it sits in is hidden,
+  // and the card must show above the full-screen table. It goes back to its place when docked.
+  const home = { parent: resultBox.parentNode, next: resultBox.nextSibling };
   const dock = () => {
+    if (resultBox.parentNode === document.body) home.parent.insertBefore(resultBox, home.next && home.next.parentNode === home.parent ? home.next : null);
     resultBox.classList.remove('as-pop', 'cele-win', 'cele-lose', 'cele-draw'); scrim.hidden = true; document.body.classList.remove('result-open');
     if (endScene) { endScene(); endScene = null; }
   };
   const pop = () => {
+    if (resultBox.parentNode !== document.body) { home.parent = resultBox.parentNode; home.next = resultBox.nextSibling; document.body.appendChild(resultBox); }
     resultBox.classList.add('as-pop'); scrim.hidden = false; document.body.classList.add('result-open');
     // the end-of-game scene: a stage with fireworks for a win, a quieter one for a loss or a draw
     const kind = resultKind(resultBox);

@@ -74,11 +74,14 @@ const foundSlots = [0, 1, 2, 3].map((s) => slot('found', '<svg viewBox="0 0 24 2
 const tabSlots = [0, 1, 2, 3, 4, 5, 6].map(() => slot('tab'));
 
 // ---------- Layout ----------
+// Full screen scales the table up to fit the screen: the cards then keep the size the scale was worked out
+// for, and only long columns are squeezed into the room left at that scale
+const scaledUp = () => (area.currentCSSZoom || 1) > 1.01;
 function measure() {
   const W = area.clientWidth;
   L.gap = Math.max(4, Math.round(W * 0.014));
   const cap = document.body.classList.contains('maxed') ? 190 : 110; // full screen: cards grow with the table
-  L.cw = fitWidth(Math.floor(Math.min(cap, (W - 6 * L.gap) / 7)), 30, roomBelow(area), (c) => Math.round(c * 1.4) * 3.9 + L.gap * 2.5);
+  L.cw = scaledUp() && L.cw ? L.cw : fitWidth(Math.floor(Math.min(cap, (W - 6 * L.gap) / 7)), 30, roomBelow(area), (c) => Math.round(c * 1.4) * 3.9 + L.gap * 2.5);
   L.ch = Math.round(L.cw * 1.4);
   L.left0 = Math.max(0, Math.floor((W - (7 * L.cw + 6 * L.gap)) / 2));
   L.fd = stackDown(L.cw);   // face-down cards show a thin edge

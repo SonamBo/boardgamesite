@@ -122,7 +122,9 @@ export function roomBelow(el) {
   const top = el.getBoundingClientRect().top + (maxed ? 0 : window.scrollY);
   const bar = document.querySelector('.tabbar');
   const below = !maxed && bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().height : 0;
-  return Math.max(240, Math.floor(window.innerHeight - top - below - (maxed ? 12 : 16)));
+  // in full screen the table can be scaled up (CSS zoom): the room is counted in the table's own pixels
+  const z = el.currentCSSZoom || 1;
+  return Math.max(240, Math.floor((window.innerHeight - top - below - (maxed ? 12 : 16)) / z));
 }
 // The biggest card width up to `cw` (but not under `min`) for which height(width) fits in `room`
 export function fitWidth(cw, min, room, height) {
