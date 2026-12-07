@@ -256,23 +256,15 @@ function resultKind(box) {
 function loadScene(kind, host) {
   return import('/assets/js/celebrate.js').then((m) => m.celebrate(kind, host)).catch(() => () => {});
 }
-// Solitaire shows its win over the table itself; the scene plays inside it.
-const solResult = document.getElementById('sol-result');
-if (solResult) {
-  let stopSol = null;
-  new MutationObserver(() => {
-    if (!solResult.hidden && !stopSol) {
-      stopSol = () => {};
-      solResult.classList.add('cele-win');
-      loadScene('win', solResult).then((stop) => { if (solResult.hidden) stop(); else stopSol = stop; });
-    } else if (solResult.hidden && stopSol) { stopSol(); stopSol = null; solResult.classList.remove('cele-win'); }
-  }).observe(solResult, { attributes: true, attributeFilter: ['hidden'] });
-}
 // Every game shows its result in #result. On its own that sits in the side panel (below the board on a phone),
-// so a game could end without the player noticing. When it appears, it now floats over the game with the board
-// dimmed behind it, after a short pause so the last move is seen. "See the board" puts it back in the panel.
+// so a game could end without the player noticing. When it appears, it now floats over the game in a window,
+// with the board dimmed around it, after a short pause so the last move is seen. The end-of-game scene
+// (fireworks for a win) plays inside that window. "See the board" puts the card back in the panel.
+// Solitaire keeps its card in #sol-result over the table; it shows that, and the same window pops up.
 const resultBox = document.getElementById('result');
-if (resultBox && !resultBox.closest('.sol-result')) {
+if (resultBox) {
+  const solWrap = resultBox.closest('.sol-result');
+  const trigger = solWrap || resultBox;
   const scrim = document.createElement('div');
   scrim.className = 'result-scrim';
   scrim.hidden = true;
@@ -296,22 +288,25 @@ if (resultBox && !resultBox.closest('.sol-result')) {
     if (resultBox.parentNode === document.body) home.parent.insertBefore(resultBox, home.next && home.next.parentNode === home.parent ? home.next : null);
     resultBox.classList.remove('as-pop', 'cele-win', 'cele-lose', 'cele-draw'); scrim.hidden = true; document.body.classList.remove('result-open');
     if (endScene) { endScene(); endScene = null; }
+    // Solitaire's overlay would cover the table again: closing the window shows the board
+    if (solWrap) { solWrap.classList.remove('popped'); if (!solWrap.hidden) solWrap.hidden = true; }
   };
   const pop = () => {
     if (resultBox.parentNode !== document.body) { home.parent = resultBox.parentNode; home.next = resultBox.nextSibling; document.body.appendChild(resultBox); }
     resultBox.classList.add('as-pop'); scrim.hidden = false; document.body.classList.add('result-open');
+    if (solWrap) solWrap.classList.add('popped');
     // the end-of-game scene: a stage with fireworks for a win, a quieter one for a loss or a draw
     const kind = resultKind(resultBox);
     resultBox.classList.add('cele-' + kind);
-    loadScene(kind).then((stop) => { if (resultBox.classList.contains('as-pop')) endScene = stop; else stop(); });
+    loadScene(kind, resultBox).then((stop) => { if (resultBox.classList.contains('as-pop')) endScene = stop; else stop(); });
     setTimeout(() => (resultBox.querySelector('#again, .btn') || resultBox).focus({ preventScroll: true }), 700);
   };
-  let was = !resultBox.hidden;
+  let was = !trigger.hidden;
   new MutationObserver(() => {
-    const shown = !resultBox.hidden;
-    if (shown && !was) pop(); else if (!shown) dock();
+    const shown = !trigger.hidden;
+    if (shown && !was) pop(); else if (!shown && was) dock();
     was = shown;
-  }).observe(resultBox, { attributes: true, attributeFilter: ['hidden'] });
+  }).observe(trigger, { attributes: true, attributeFilter: ['hidden'] });
   [scrim, peek, close].forEach((el) => el.addEventListener('click', dock));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && resultBox.classList.contains('as-pop')) dock(); });
   // a button inside the card that starts a new game (Play again, Next level...) closes it as well
