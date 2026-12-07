@@ -31,6 +31,14 @@
     </section>
 
     <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Level</p>
+        <div class="seg" role="group" aria-label="Level (starts a new game)">
+          <button type="button" data-level="easy">Easy</button>
+          <button type="button" data-level="medium">Medium</button>
+          <button type="button" data-level="hard">Hard</button>
+        </div>
+      </div>
 
       <div id="result" class="result" hidden aria-live="polite">
         <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
@@ -62,7 +70,7 @@
     <li><strong>Remove pairs that make 13,</strong> like 6 and 7, 4 and 9, or Ace and Queen. Kings are 13 by themselves, so they’re removed alone.</li>
     <li><strong>Only uncovered cards count.</strong> A card is free when neither of the two cards below it is still there.</li>
     <li><strong>Use the deck.</strong> Tap the deck to turn over a card. The top two cards of the waste pile are both free: either can pair with a pyramid card, or the two can pair with each other. A King on the waste is removed with a tap.</li>
-    <li><strong>Three passes.</strong> You can go through the deck three times.</li>
+    <li><strong>Passes through the deck</strong> depend on the level: as many as you like on Easy, three on Medium, and just one on Hard.</li>
     <li><strong>Clear the pyramid</strong> to win.</li>
   </ol>
 
@@ -86,11 +94,11 @@
     <h3>What are the cards worth?</h3>
     <p>Aces 1, number cards their face value, Jacks 11, Queens 12 and Kings 13.</p>
     <h3>How many times can I go through the deck?</h3>
-    <p>Three times. When the deck runs out, tap it to turn the waste pile back over, up to two more times.</p>
+    <p>It depends on the level. Easy: as many times as you like. Medium: three times. Hard: once. When the deck runs out, tap it to turn the waste pile back over.</p>
     <h3>Which cards can I use?</h3>
     <p>Uncovered pyramid cards, with no card overlapping them from the row below, and the top two cards of the waste pile.</p>
     <h3>Is every game winnable?</h3>
-    <p>No. Pyramid depends a lot on the deal, and only some games can be cleared, which makes each win feel good.</p>
+    <p>Yes, here. Before a game is dealt, a solver checks that the pyramid can be cleared with the passes your level allows, so every deal is winnable on Easy, Medium and Hard. Hint shows the next step of a winning line, or tells you when a game can no longer be won so you can Undo.</p>
   </section>
 </section>
 
