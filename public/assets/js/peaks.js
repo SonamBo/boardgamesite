@@ -151,12 +151,14 @@ export function cardGame(cfg) {
     let d = null;
     if (cfg.winnable) {
       g.dealing = true;
+      if (!g.S) area.dataset.dealt = '0';   // the first deal is on its way (tests wait for it)
       setStatus('Shuffling a deal that can be won…', 'neutral');
       d = await winnableDeck(level);
       g.dealing = false;
       if (!d) return;   // a newer deal was asked for meanwhile
     }
     g.S = cfg.deal(d || deck(), level); g.S.level = level;
+    area.dataset.dealt = '1';
     g.history = []; g.sel = null; g.started = false; g.done = false; g.won = false; g.scored = null;
     hint.reset();
     timer.reset();
