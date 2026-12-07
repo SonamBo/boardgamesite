@@ -1,5 +1,6 @@
 // TriPeaks: clear three peaks of cards by playing ones that are one higher or one lower than the waste card.
 import { cardGame } from './peaks.js';
+import { triSolve } from './peaks-solver.js';
 
 // positions (in card widths) for the 28 cards, top row first, and who covers whom
 const POS = [];
@@ -10,6 +11,8 @@ const near = (a, b, rank) => { const d = Math.abs(rank(a) - rank(b)); return d =
 
 cardGame({
   slug: 'tripeaks', key: 'bgs-tri-stats', save: 'bgs-tri-game', cols: 10, maxCw: 88, fanWaste: true,
+  // every deal can be cleared; the level says how many ways there are to do it
+  winnable: true, levels: ['easy', 'medium', 'hard'], defaultLevel: 1,
   emptyDeck: 'The deck is empty. TriPeaks has no second pass',
   intro: 'Play a card one higher or lower than the waste card',
   recordText: (s, b, store) => (s.won || 0) + ' of ' + (s.played || 0) + (s.played === 1 ? ' game' : ' games') + ' won' + (store.get('bgs-tri-chain', 0) ? ' · longest chain ' + store.get('bgs-tri-chain', 0) : ''),
@@ -28,7 +31,14 @@ cardGame({
   },
   bottomY: (L) => Math.round(L.ch * 0.5) * 3 + L.ch + Math.round(L.ch * 0.35),
   stockX: 3,
-  hint: (S, g) => S.peaks.filter((id, i) => id != null && free(S, i) && near(id, S.waste[S.waste.length - 1], g.rank)),
+  // the solver's next step on a winning line; if none is left, say so and show any card that can be played
+  hint(S, g) {
+    const r = triSolve(S);
+    if (r.win && r.move) return r.move.draw ? { draw: true } : { ids: [S.peaks[r.move.peak]] };
+    const any = S.peaks.filter((id, i) => id != null && free(S, i) && near(id, S.waste[S.waste.length - 1], g.rank));
+    const note = r.win === false ? 'This deal can’t be cleared from here any more. Undo to try another way' : '';
+    return any.length ? { ids: any.slice(0, 1), note } : S.stock.length ? { draw: true, note } : { note: note || 'No moves left' };
+  },
   afterRender(g) { document.getElementById('chain').textContent = String(g.S.chain); },
   tap(id, g) {
     const S = g.S, i = S.peaks.indexOf(id);

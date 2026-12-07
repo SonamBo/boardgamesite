@@ -153,7 +153,15 @@
      "name": "Do Aces and Kings connect?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Only a 2 can go on an Ace, and nothing can go on a King."
+      "text": "Not in Classic: only a 2 can go on an Ace, and nothing can go on a King. Choose Easy to let Kings and Aces join up."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can every game be cleared?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, and that’s the point: Golf deals are random and played for your best score. Only about one deal in four can be cleared completely. Hint shows a card you can play."
      }
     },
     {
@@ -260,6 +268,13 @@
     </section>
 
     <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Rules</p>
+        <div class="seg" role="group" aria-label="Rules (starts a new game)">
+          <button type="button" data-level="easy">Easy</button>
+          <button type="button" data-level="classic">Classic</button>
+        </div>
+      </div>
 
       <div id="result" class="result" hidden aria-live="polite">
         <img id="result-img" src="/assets/img/fox-trophy-sm.webp" loading="lazy" alt="" width="280" height="280">
@@ -290,6 +305,7 @@
     <li><strong>Play one up or one down.</strong> Move the bottom card of any column to the waste pile if it’s one rank higher or lower than the top waste card.</li>
     <li><strong>Nothing goes on a King.</strong> When a King is on the waste pile, you have to draw from the deck.</li>
     <li><strong>Aces and Kings don’t connect.</strong> Only a 2 can go on an Ace.</li>
+    <li><strong>Easy rules</strong> (optional): Kings and Aces join up, so an Ace or a Queen can go on a King and a King or a 2 on an Ace. Easy keeps its own best and average scores.</li>
     <li><strong>Draw when stuck.</strong> Tap the deck to turn over a new waste card.</li>
     <li><strong>Your score</strong> is the number of cards left in the columns when the deck is empty and no card fits. Clear every column for a perfect 0.</li>
   </ol>
@@ -315,7 +331,9 @@
     <h3>How is the score worked out?</h3>
     <p>Your score is the number of cards left in the columns at the end. Lower is better, and 0 means you cleared everything.</p>
     <h3>Do Aces and Kings connect?</h3>
-    <p>No. Only a 2 can go on an Ace, and nothing can go on a King.</p>
+    <p>Not in Classic: only a 2 can go on an Ace, and nothing can go on a King. Choose Easy to let Kings and Aces join up.</p>
+    <h3>Can every game be cleared?</h3>
+    <p>No, and that’s the point: Golf deals are random and played for your best score. Only about one deal in four can be cleared completely. Hint shows a card you can play.</p>
     <h3>Is there an undo?</h3>
     <p>Yes. Undo takes back the cards you’ve played since you last drew from the deck, even after you reload the page or run out of moves. It can’t take back a card drawn from the deck, so it can’t be used to peek at what’s coming.</p>
   </section>
