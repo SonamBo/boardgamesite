@@ -1,7 +1,7 @@
 // Shared engine for the "build on the waste pile" solitaires: TriPeaks, Golf and Pyramid.
 // Each game describes its layout; this file handles the table, the deck, undo, saving and the end.
 import { store } from './site.js';
-import { setStatus, MASCOT, confirmNewGame, gameInProgress, hintButton, hintCount } from './game-ui.js';
+import { setStatus, MASCOT, confirmNewGame, gameInProgress, hintButton, hintCount, levelSwitch } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
@@ -16,10 +16,27 @@ export function cardGame(cfg) {
   const timer = clock($('time'));
   const rec = soloRecord(cfg.key, { onPaint: (s, b) => { $('record').textContent = cfg.recordText(s, b, store); } });
   const g = { S: null, history: [], sel: null, started: false, done: false, won: false, L: {} };
+  // Levels (Easy / Medium / Hard, or Golf's two): a level change starts a new game, after asking if one is under way
+  if (cfg.levels && !cfg.levels.includes(store.get('bgs-' + cfg.slug + '-level', null))) store.set('bgs-' + cfg.slug + '-level', cfg.levels[cfg.defaultLevel || 0]);
+  const getLevel = cfg.levels ? levelSwitch(cfg.slug, () => g.newGame()) : () => 'all';
+  g.level = () => { const l = getLevel(); return cfg.levels && cfg.levels.includes(l) ? l : cfg.levels ? cfg.levels[cfg.defaultLevel || 0] : 'all'; };
+  // Winnable deals come from a worker that tries shuffles until its solver finds a way to clear them
+  let worker = null, dealId = 0;
+  const winnableDeck = (level) => new Promise((resolve) => {
+    const id = ++dealId;
+    const fallback = () => import('./deal-worker-core.js').then((m) => resolve({ id, deck: m.findDeal(cfg.slug, level) }));
+    try {
+      if (!worker) worker = new Worker('/assets/js/deal-worker.js', { type: 'module' });
+      const on = (e) => { if (e.data.id === id) { worker.removeEventListener('message', on); resolve(e.data); } };
+      worker.addEventListener('message', on);
+      worker.addEventListener('error', fallback, { once: true });
+      worker.postMessage({ game: cfg.slug, level, id });
+    } catch (e) { fallback(); }
+  }).then((r) => (r.id === dealId ? r.deck : null));
 
   // The last 60 positions are saved with the game, so Undo still works after a reload. Undo never goes back
   // past a card drawn from the deck (drawing clears it), so it can't be used to look at what's coming.
-  g.save = () => { if (g.started && !g.done) store.set(cfg.save, { S: g.S, elapsed: timer.elapsed(), history: g.history.slice(-60), scored: g.scored }); };
+  g.save = () => { if (g.S && g.started && !g.done) store.set(cfg.save, { S: g.S, elapsed: timer.elapsed(), history: g.history.slice(-60), scored: g.scored }); };
   g.push = () => { g.history.push(JSON.parse(JSON.stringify(g.S))); };
   g.start = () => {
     if (!g.started) { g.started = true; timer.start(0); rec.played(); track('game_start', { game: cfg.slug }); }
@@ -40,6 +57,7 @@ export function cardGame(cfg) {
     T.size(Math.round(L.cw * (cfg.scale || 1)));
   }
   g.render = () => {
+    if (!g.S) return;
     T.hideAll();
     const L = g.L;
     const items = cfg.layout(g.S, L, g);
@@ -73,7 +91,7 @@ export function cardGame(cfg) {
     timer.stop();
     const t = timer.elapsed();
     let record = false;
-    if (won) record = rec.won(cfg.bestLevel || 'all', t); else rec.lost();
+    if (won) record = rec.won(cfg.bestLevel || (g.S && g.S.level) || 'all', t); else rec.lost();
     // a lost game can still be taken back with Undo, so it stays saved until a new game starts
     if (won) store.set(cfg.save, null); else store.set(cfg.save, { S: g.S, elapsed: t, history: g.history.slice(-60), scored: g.scored, over: true });
     g.render();
@@ -94,7 +112,7 @@ export function cardGame(cfg) {
   };
 
   area.addEventListener('click', (e) => {
-    if (g.done) return;
+    if (g.done || !g.S) return;
     if (e.target.closest('.stock') || (T.idFrom(e) != null && g.S.stock.includes(T.idFrom(e)))) {
       if (!cfg.canDraw(g.S)) { shake(stockSlot, play); setStatus(cfg.emptyDeck || 'The deck is empty', 'neutral'); return; }
       g.start(); g.sel = null;
@@ -114,14 +132,32 @@ export function cardGame(cfg) {
     shown: () => true,
     find: () => {
       if (g.done) return 'The game is over';
-      const ids = cfg.hint ? cfg.hint(g.S, g) : [];
-      if (ids.length) return ids.map((id) => T.els.get(id));
+      if (!g.S) return null;
+      const h = cfg.hint ? cfg.hint(g.S, g) : [];
+      // a solver's hint: { remove: [ids] } or { draw }, with a note when the deal can no longer be won
+      if (!Array.isArray(h)) {
+        if (h.note) setTimeout(() => setStatus(h.note, 'neutral'), 0);
+        if (h.draw) return [stockSlot];
+        if (h.ids && h.ids.length) return h.ids.map((id) => T.els.get(id));
+        return h.note || 'No moves left';
+      }
+      if (h.length) return h.map((id) => T.els.get(id));
       return cfg.canDraw(g.S) ? 'Nothing to play: draw from the deck' : 'No moves left';
     }
   });
 
-  g.newGame = () => {
-    g.S = cfg.deal(deck()); g.history = []; g.sel = null; g.started = false; g.done = false; g.won = false; g.scored = null;
+  g.newGame = async () => {
+    const level = g.level();
+    let d = null;
+    if (cfg.winnable) {
+      g.dealing = true;
+      setStatus('Shuffling a deal that can be won…', 'neutral');
+      d = await winnableDeck(level);
+      g.dealing = false;
+      if (!d) return;   // a newer deal was asked for meanwhile
+    }
+    g.S = cfg.deal(d || deck(), level); g.S.level = level;
+    g.history = []; g.sel = null; g.started = false; g.done = false; g.won = false; g.scored = null;
     hint.reset();
     timer.reset();
     $('result').hidden = true;
@@ -132,6 +168,7 @@ export function cardGame(cfg) {
   function resume() {
     const s = store.get(cfg.save, null);
     if (!s || !s.S || !Array.isArray(s.S.stock) || !Array.isArray(s.S.waste)) return false;
+    if (cfg.levels && s.S.level && s.S.level !== g.level()) document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.level === s.S.level)));
     g.S = s.S; g.history = Array.isArray(s.history) ? s.history.filter((h) => h && Array.isArray(h.stock)) : []; g.sel = null; g.started = true; g.done = false; g.won = false; g.scored = s.scored ?? null;
     // the clock shows the saved time and waits for the next move
     timer.start(Number(s.elapsed) || 0); timer.stop();

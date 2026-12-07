@@ -31,6 +31,14 @@
     </section>
 
     <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Level</p>
+        <div class="seg" role="group" aria-label="Level (starts a new game)">
+          <button type="button" data-level="easy">Easy</button>
+          <button type="button" data-level="medium">Medium</button>
+          <button type="button" data-level="hard">Hard</button>
+        </div>
+      </div>
 
       <div id="result" class="result" hidden aria-live="polite">
         <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
@@ -63,6 +71,8 @@
     <li><strong>Draw when stuck.</strong> Tap the deck to turn a new card onto the waste pile.</li>
     <li><strong>Clear all three peaks</strong> to win. When the deck runs out and no card fits, the game is over.</li>
   </ol>
+  <h3>Every deal can be won</h3>
+  <p>Before a game is dealt, a solver checks that there is a way to clear all three peaks. The level picks how forgiving the deal is: on <strong>Easy</strong> most sensible plays lead to a win, on <strong>Medium</strong> you’ll need to plan your chains, and on <strong>Hard</strong> there are only a few winning lines, so every choice matters. <strong>Hint</strong> works on every level and shows the next step of a winning line (or says when the game can no longer be won, so you can Undo). The result tells you how many hints you used.</p>
 
   <h2>Quick tips for clearing the peaks</h2>
   <ul>
@@ -87,6 +97,8 @@
     <p>No. Each card in the deck is turned over once. When it runs out and no card fits, the game ends.</p>
     <h3>What is a chain?</h3>
     <p>The number of cards you play in a row from the peaks without drawing from the deck. Your longest chain is saved.</p>
+    <h3>Can every game be won?</h3>
+    <p>Yes. Every deal is checked by a solver before you see it, on all three levels. If you get stuck, Undo and try another chain.</p>
     <h3>Is there an undo?</h3>
     <p>Yes. Undo takes back the cards you’ve played since you last drew from the deck, even after you reload the page or run out of moves. It can’t take back a card drawn from the deck, so it can’t be used to peek at what’s coming.</p>
   </section>
