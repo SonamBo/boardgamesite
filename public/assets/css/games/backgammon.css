@@ -1,0 +1,6 @@
+/* backgammon: styles only this game uses (loaded on its page after site.css) */
+.bg-stage { position: relative; }
+.bg-keys { position: absolute; inset: 0; pointer-events: none; }
+.bg-keys button { position: absolute; padding: 0; border: 0; background: transparent; pointer-events: none; border-radius: 4px; }
+.bg-keys button:focus-visible { outline: 3px solid var(--o-gold-hi, #F8DE97); outline-offset: -2px; box-shadow: 0 0 0 5px rgba(0,0,0,.35); }
+.bg-log { max-height: 220px; overflow-y: auto; }

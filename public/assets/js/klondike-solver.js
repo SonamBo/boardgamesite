@@ -127,7 +127,8 @@ class Heap {
 
 // Solve from a game state. Returns { win: true | false | null (gave up), nodes, path } where each step of the
 // path says what to move in the game's own terms (see toGameMove).
-export function solve(state, { cap = 100000 } = {}) {
+export function solve(state, { cap = 100000, ms = 0 } = {}) {
+  const deadline = ms ? Date.now() + ms : 0;
   const P0 = fromGame(state);
   autoPlay(P0);
   const seen = new Map();
@@ -143,7 +144,8 @@ export function solve(state, { cap = 100000 } = {}) {
       for (let k = key; seen.get(k); k = seen.get(k)[0]) path.unshift(seen.get(k)[1]);
       return { win: true, nodes, path };
     }
-    if (++nodes > cap) return { win: null, nodes, path: [] };
+    // gives up after `cap` positions, or when `ms` milliseconds have passed (hints think for a set time)
+    if (++nodes > cap || (deadline && (nodes & 511) === 0 && Date.now() > deadline)) return { win: null, nodes, path: [] };
     for (const m of movesFrom(P)) {
       const Q = apply(P, m);
       autoPlay(Q);

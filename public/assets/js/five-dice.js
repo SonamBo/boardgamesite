@@ -144,6 +144,17 @@ function buildCard() {
   });
 }
 
+// "Open boxes only" (phones): remembered, on by default
+const OPEN_KEY = 'bgs-fd-open-only';
+const openBtn = $('fd-open-only');
+function paintOpenOnly() {
+  const on = store.get(OPEN_KEY, true) !== false;
+  document.querySelector('.dice-wrap').classList.toggle('open-only', on);
+  if (openBtn) { openBtn.setAttribute('aria-pressed', String(on)); openBtn.textContent = on ? 'Show all boxes' : 'Open boxes only'; }
+}
+if (openBtn) openBtn.addEventListener('click', () => { store.set(OPEN_KEY, !(store.get(OPEN_KEY, true) !== false)); paintOpenOnly(); });
+paintOpenOnly();
+
 function paintCard() {
   const showing = dice.every(Boolean) && rollsLeft < 3 && !over && !busy;
   cardBody.querySelectorAll('.box').forEach((b) => {
@@ -158,6 +169,8 @@ function paintCard() {
     b.classList.toggle('fresh', v != null && lastScored && lastScored.p === p && lastScored.id === id);
     b.textContent = v != null ? String(v) : mine ? (zeroAsk === id ? '0?' : String(s)) : '';
     b.disabled = !(v == null && mine);
+    // on a phone, "Open boxes only" folds away the rows already filled for the player whose turn it is
+    if (p === turn) b.closest('tr').classList.toggle('fd-filled', v != null);
     b.setAttribute('aria-label', boxName(id) + ' for ' + names()[p] + ': ' + (v != null ? v + ' scored' : mine ? (zeroAsk === id ? 'tap again to score 0' : 'score ' + s + ' here') : 'empty'));
   });
   for (let p = 0; p < players(); p++) {

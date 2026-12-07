@@ -1,0 +1,5 @@
+/* mines: styles only this game uses (loaded on its page after site.css) */
+.mines-count { display: flex; align-items: baseline; gap: 8px; color: var(--muted); font-size: 14px; }
+.mines-count b { font-family: var(--display); font-weight: 600; font-size: 28px; color: var(--text); font-variant-numeric: tabular-nums; min-width: 2ch; }
+.mines-fit { max-width: 640px; }
+body.maxed .mines-fit { max-width: none; }

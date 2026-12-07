@@ -1,0 +1,10 @@
+/* five-dice: styles only this game uses (loaded on its page after site.css) */
+.fd-mode { align-self: flex-start; }
+.ornate .dice-actions { flex-wrap: wrap; justify-content: center; }
+.ornate .dice-actions #roll { min-width: 180px; }
+.ornate .fd-rolls { margin: 0; padding: 3px 14px; border: 1px solid var(--o-gold); border-radius: 99px; color: var(--o-text); font: italic 700 14px/1.3 var(--serif); background: rgba(0,0,0,.2); }
+.ornate .fd-undo.btn { min-height: 0; min-width: 0; padding: 6px 14px; font-size: 15px; gap: 6px; background: linear-gradient(180deg, #7A2238, #4E0F22); color: var(--o-cream); border: 1.5px solid var(--o-gold); }
+.ornate .fd-undo.btn:disabled { opacity: .45; }
+.ornate .fd-name { display: flex; align-items: center; gap: 10px; }
+.ornate .fd-star { font-style: normal; font-size: 22px; color: #E3A81F; text-shadow: 0 1px 0 #8C5A14; }
+@media (max-width: 760px) { .ornate .fd-pat, .ornate .fd-pat-h { display: none; } }

@@ -1,0 +1,5 @@
+/* chess: styles only this game uses (loaded on its page after site.css) */
+.cs-wrap { max-width: 600px; display: flex; flex-direction: column; gap: 10px; }
+.cs-promo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cs-promo span { color: var(--muted); font-size: 14px; }
+.cs-cap:empty { min-height: 0; margin-top: -10px; }

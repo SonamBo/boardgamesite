@@ -352,7 +352,7 @@ const hint = hintButton({
   find: () => {
     if (done) return 'The game is over';
     const at = JSON.stringify(S);
-    return askSolver('freecell', S, { cap: 60000 }).then((r) => {
+    return askSolver('freecell', S, { cap: 600000, ms: 2000 }).then((r) => {
       if (JSON.stringify(S) !== at) return 'Try Hint again';   // the position changed while it was thinking
       if (r.win && r.move) return { els: [elOf(r.move.from), elOf(r.move.to)], say: 'Hint: move the highlighted card' + (r.move.n > 1 ? 's (' + r.move.n + ')' : '') + ' to the highlighted place' };
       if (r.win === false) { bar.show('This deal can’t be won from here any more. Undo some moves, or start a new game.'); return 'No way to win from here'; }

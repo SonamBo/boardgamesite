@@ -1,0 +1,2 @@
+/* shut-the-box: styles only this game uses (loaded on its page after site.css) */
+.sb-record b { font-family: var(--serif, var(--display)); }

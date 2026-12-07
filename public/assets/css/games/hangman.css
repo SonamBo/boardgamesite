@@ -1,0 +1,13 @@
+/* hangman: styles only this game uses (loaded on its page after site.css) */
+.hg-wrap { max-width: 560px; display: flex; flex-direction: column; gap: 18px; }
+.hg-top { display: flex; align-items: center; gap: 18px; padding: 16px; border-radius: 18px; background: radial-gradient(ellipse at 30% 20%, var(--felt-light), var(--felt-dark) 85%); box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.4); }
+.hg-frame { fill: none; stroke: #A57B4F; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.hg-part { fill: none; stroke: var(--ck-light); stroke-width: 6; stroke-linecap: round; opacity: 0; transition: opacity .25s; }
+.hg-part.on { opacity: 1; }
+.hg-info { display: flex; flex-direction: column; gap: 14px; }
+.hg-info p { display: flex; flex-direction: column; }
+.hg-info span { color: var(--band-text-2); font-size: 14px; }
+.hg-info b { font-family: var(--display); font-weight: 600; font-size: clamp(24px, 5vw, 34px); line-height: 1.1; color: var(--you-hi); }
+.hg-word { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 52px; }
+.hg-setup-row { display: flex; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .hg-part { transition: none; } }

@@ -1,0 +1,10 @@
+/* light-switch: styles only this game uses (loaded on its page after site.css) */
+.ls-wrap { max-width: 500px; display: flex; flex-direction: column; gap: 10px; }
+.ls-grid {
+  display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(6px, 2vw, 12px); padding: clamp(10px, 3vw, 18px);
+  aspect-ratio: 1; border-radius: 18px; background: #160F11; box-shadow: 0 0 0 6px var(--wood), inset 0 4px 12px rgba(0,0,0,.6), 0 18px 40px rgba(0,0,0,.45);
+}
+.ls-light:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+.ls-light:disabled { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .ls-light { transition: none; } }
+.lo-chart td { font-size: 18px; letter-spacing: 2px; white-space: nowrap; }

@@ -106,7 +106,8 @@ class Heap {
 
 // Solve from a position. cells: how many free cells to allow (fewer than 4 makes it harder; used to grade).
 // Returns { win: true | false | null (gave up after `cap` positions), nodes, path: the moves to the win }.
-export function solve(start, { cap = 200000, cells = 4 } = {}) {
+export function solve(start, { cap = 200000, cells = 4, ms = 0 } = {}) {
+  const deadline = ms ? Date.now() + ms : 0;
   const P0 = copy(start);
   if (P0.cells.length > cells) {
     // fewer cells: the extra ones must be empty to start with
@@ -127,7 +128,8 @@ export function solve(start, { cap = 200000, cells = 4 } = {}) {
       for (let k = key; seen.get(k); k = seen.get(k)[0]) path.unshift(seen.get(k)[1]);
       return { win: true, nodes, path };
     }
-    if (++nodes > cap) return { win: null, nodes, path: [] };
+    // gives up after `cap` positions, or when `ms` milliseconds have passed (hints think for a set time)
+    if (++nodes > cap || (deadline && (nodes & 511) === 0 && Date.now() > deadline)) return { win: null, nodes, path: [] };
     for (const mv of movesFrom(P)) {
       const Q = apply(P, mv);
       autoPlay(Q);

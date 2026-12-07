@@ -633,7 +633,7 @@ function setupMaximise() {
   // a tap outside the menu closes it
   document.addEventListener('click', (e) => {
     if (!document.body.classList.contains('max-menu-open')) return;
-    if (e.target.closest('.max-menu, .panel, .max-fab, dialog, .resume-card')) return;
+    if (e.target.closest('.max-menu, .panel, .sol-options, .max-fab, dialog, .resume-card')) return;
     closeMenu();
   });
   // Boards that stretch with their width already fill the screen through CSS. Everything else (card tables,

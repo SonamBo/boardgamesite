@@ -34,8 +34,16 @@
 <meta name="apple-mobile-web-app-title" content="BoardGameSite">
 <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.min.css">
+<link rel="stylesheet" href="/assets/css/learn.min.css">
 <script type="module" src="/assets/js/site.js"></script>
+<link rel="modulepreload" href="/assets/js/firebase.js">
+<link rel="modulepreload" href="/assets/js/firebase-config.js">
+<link rel="modulepreload" href="/assets/js/store.js">
+<link rel="modulepreload" href="/assets/js/daily.js">
+<link rel="modulepreload" href="/assets/js/learn-progress.js">
+<link rel="modulepreload" href="/assets/js/accounts.js">
+<link rel="modulepreload" href="/assets/js/games-data.js">
 
 
 <script type="application/ld+json">
@@ -49,7 +57,7 @@
    "description": "Learn how to play Pyramid solitaire and the strategy for clearing it: the pairs that make 13, which cards to free first and using the deck wisely.",
    "image": "https://boardgamesite.com/assets/img/og/pyramid.jpg",
    "datePublished": "2026-10-28",
-   "dateModified": "2026-11-10",
+   "dateModified": "2026-12-07",
    "inLanguage": "en",
    "author": {
     "@id": "https://boardgamesite.com/#org"
@@ -105,7 +113,7 @@
      "name": "Can two cards from the deck be paired with each other?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Only the top card of the waste pile is in play, and it pairs with a free pyramid card. Turning the next card covers it."
+      "text": "Yes, on BoardGameSite. The top two cards of the waste pile are both in play, so they can pair with each other (a 6 on top of a 7, say) or either can pair with a free pyramid card. Some versions allow only the top card; ours uses the friendlier two-card rule."
      }
     },
     {
@@ -113,7 +121,7 @@
      "name": "What percentage of Pyramid games can be won?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Fewer than in Klondike. Many deals can’t be cleared whatever you do, so a win is something to enjoy."
+      "text": "With random deals, roughly a third with one pass and about two thirds with three, so many can’t be cleared whatever you do. On BoardGameSite every deal is checked by a solver first, so every game you’re dealt can be won."
      }
     },
     {
@@ -135,7 +143,7 @@
 <div class="layout">
 <header class="sidebar">
   <a class="brand" href="/">
-    <img src="/assets/img/logo.webp" alt="BoardGameSite" width="256" height="256">
+    <img src="/assets/img/logo-128.webp" alt="BoardGameSite" width="128" height="128">
     <span>BoardGameSite</span>
   </a>
   <a class="stats-chip on-phone" href="/dashboard" data-stats-chip aria-label="Your streak and XP">
@@ -301,7 +309,7 @@
 
 <footer class="footer">
   <div class="footer-brand">
-    <img src="/assets/img/logo.webp" alt="BoardGameSite" width="256" height="256">
+    <img src="/assets/img/logo-128.webp" alt="BoardGameSite" width="128" height="128">
     <div><b>BoardGameSite</b><span>© <span data-year>2026</span> Pixel Art Games</span></div>
   </div>
   <nav class="footer-links" aria-label="Footer">

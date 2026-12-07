@@ -1,0 +1,11 @@
+/* solitaire: styles only this game uses (loaded on its page after site.css) */
+.sol-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sol-bar .btn { min-height: 44px; padding: 0 16px; }
+.sol-bar #finish.off { visibility: hidden; }
+.sol-table {
+  position: relative; width: 100%; background: radial-gradient(ellipse at 50% 0%, var(--felt-light), var(--felt-hover) 70%);
+  border-radius: 16px; padding: 14px; box-shadow: inset 0 0 0 1px var(--felt-dark); touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+body.maxed .sol-wrap { display: flex; flex-direction: column; gap: 12px; }
+body.maxed .sol-wrap > * { width: min(100%, calc((100dvh - 110px) * 1.55)); margin: 0 auto; }
+body.maxed .sol-table { min-height: calc(100dvh - 150px); }

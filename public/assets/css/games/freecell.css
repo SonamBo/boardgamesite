@@ -1,0 +1,7 @@
+/* freecell: styles only this game uses (loaded on its page after site.css) */
+.deal-form { display: flex; flex-direction: column; gap: 6px; padding: 12px; width: 100%; }
+.deal-form[hidden] { display: none; }
+.deal-form label { font-size: 14px; color: var(--text-2); }
+.deal-form > div { display: flex; gap: 8px; flex-wrap: wrap; }
+.deal-form input { width: 110px; min-height: 44px; font: inherit; font-size: 17px; padding: 0 10px; border-radius: 10px; border: 2px solid var(--border-strong); background: var(--surface); color: var(--text); }
+.deal-form .btn { min-height: 44px; }

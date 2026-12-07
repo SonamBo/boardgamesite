@@ -1,0 +1,3 @@
+/* word-ladder: styles only this game uses (loaded on its page after site.css) */
+.ld-chain { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ld-gap { color: var(--band-text-2); font-size: 14px; padding: 4px 0; }
