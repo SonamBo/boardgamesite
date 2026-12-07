@@ -1,0 +1,116 @@
+<!-- title: FreeCell gratuit en ligne, par niveaux | BoardGameSite -->
+<!-- description: Jouez au FreeCell gratuitement : les 32 000 donnes classiques, classées en Facile, Moyen et Difficile, avec indices et annulation illimitée. -->
+<!-- path: /fr/jouer/freecell -->
+<!-- out: fr/jouer/freecell.html -->
+<!-- alt: /play/freecell -->
+<!-- nav: play -->
+<!-- script: /assets/js/freecell.js -->
+<!-- kind: game -->
+<!-- game: freecell -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Tous les jeux
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">FreeCell</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Son" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Rangez chaque couleur de l’As au Roi</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nouvelle partie</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Annuler</button>
+        <button id="pick-deal" type="button" class="btn btn-outline"><span class="deal-word">Donne </span><span id="deal">#1</span></button>
+        <p class="sol-stats"><span>Coups <b id="moves">0</b></span><span>Temps <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Table du FreeCell"></div></div>
+      <p class="board-hint">Touchez une carte pour la déplacer. Si elle peut aller à plusieurs endroits, touchez l’endroit voulu, ou touchez-la de nouveau pour l’envoyer au meilleur. Au clavier, utilisez Tab ou les flèches, puis Entrée. Votre bilan : <span id="record">0 donne résolue sur 0</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Niveau</p>
+        <div class="seg" role="group" aria-label="Niveau (lance une nouvelle donne)">
+          <button type="button" data-level="easy">Facile</button>
+          <button type="button" data-level="medium">Moyen</button>
+          <button type="button" data-level="hard">Difficile</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Rejouer</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Comment jouer</h2>
+        <p>Amenez les 52 cartes sur les quatre fondations, en montant chaque couleur de l’As au Roi. Dans les colonnes, descendez en alternant rouge et noir. Chacune des quatre cellules libres garde une carte.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Créez un compte gratuit pour retrouver votre historique sur tous vos appareils.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Inscription gratuite</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Comment jouer au FreeCell</h2>
+  <p>Le FreeCell est une réussite où toutes les cartes sont distribuées face visible : presque chaque donne se résout avec un peu de réflexion. Tout est affaire d’habileté, pas de chance.</p>
+  <ol>
+    <li><strong>La donne.</strong> Les 52 cartes sont distribuées face visible en huit colonnes. En haut se trouvent quatre <strong>cellules libres</strong> et quatre <strong>fondations</strong>.</li>
+    <li><strong>Descendez dans les colonnes</strong> en alternant les couleurs : un 6 rouge sur un 7 noir, puis un 5 noir sur le 6 rouge.</li>
+    <li><strong>Utilisez les cellules libres.</strong> N’importe quelle carte peut aller dans une cellule vide, une carte par cellule.</li>
+    <li><strong>Remplissez les colonnes vides</strong> avec n’importe quelle carte ou suite.</li>
+    <li><strong>Montez les fondations</strong> par couleur, de l’As au Roi. Amenez-y les 52 cartes pour gagner.</li>
+  </ol>
+  <p>On déplace une carte à la fois, mais le jeu vous laisse déplacer une suite ordonnée d’un coup quand vous avez assez de cellules libres et de colonnes vides pour le faire carte par carte. Les cartes qu’on peut monter sans risque partent seules sur les fondations.</p>
+
+  <h2>Donnes numérotées</h2>
+  <p>Les donnes sont numérotées de 1 à 32000, comme dans le FreeCell classique de Windows. Touchez le numéro de donne pour en rejouer une ou essayer une donne célèbre, comme la nᵒ 11982, la seule des 32 000 d’origine qui n’a pas de solution.</p>
+
+  <h2>Niveaux, indices et nouvelles donnes</h2>
+  <p>Un solveur a classé chacune des 32 000 donnes selon le nombre de cellules libres dont elle a vraiment besoin :</p>
+  <ul>
+    <li>Les donnes <strong>Faciles</strong> se résolvent avec seulement 2 des 4 cellules libres : vous avez droit à l’erreur.</li>
+    <li>Les donnes <strong>Moyennes</strong> demandent 3 cellules libres.</li>
+    <li>Les donnes <strong>Difficiles</strong> demandent les 4, avec peu de marge.</li>
+  </ul>
+  <p>Nouvelle partie vous donne une donne de votre niveau que vous n’avez pas encore jouée (le site s’en souvient). L’<strong>Indice</strong> fonctionne à tous les niveaux : il demande au solveur le coup suivant depuis votre position et éclaire la carte et sa destination. Si la donne n’est plus gagnable, il vous le dit pour que vous annuliez. Quand il ne reste plus aucun coup, un bandeau sur la table l’indique. Le résultat compte les indices utilisés.</p>
+
+  <h2>Conseils pour résoudre</h2>
+  <ul>
+    <li><strong>Libérez tôt les As et les 2.</strong> Repérez où ils sont enfouis avant le premier coup.</li>
+    <li><strong>Gardez les cellules libres vides.</strong> Chaque cellule occupée rend les suites plus dures à déplacer.</li>
+    <li><strong>Une colonne vide vaut de l’or.</strong> Elle double le nombre de cartes déplaçables d’un coup.</li>
+    <li><strong>Prévoyez plusieurs coups à l’avance.</strong> Toutes les cartes sont visibles : vous savez exactement ce que chaque coup libère.</li>
+  </ul>
+
+
+  <h2>Questions fréquentes sur le FreeCell</h2>
+  <section class="faq">
+    <h3>Le FreeCell est-il gratuit ?</h3>
+    <p>Oui. Jouez autant de donnes que vous voulez, gratuitement dans votre navigateur, sur tous vos appareils. Sans téléchargement ni compte.</p>
+    <h3>Toutes les donnes ont-elles une solution ?</h3>
+    <p>Presque. Sur les 32 000 donnes numérotées d’origine, seule la nᵒ 11982 est impossible. Presque toutes se gagnent en jouant avec soin.</p>
+    <h3>Est-ce les mêmes donnes que le FreeCell de Windows ?</h3>
+    <p>Oui. Les donnes numérotées utilisent la même méthode : la donne nᵒ 1 ici est la même que la nᵒ 1 du jeu classique.</p>
+    <h3>Combien de cartes puis-je déplacer d’un coup ?</h3>
+    <p>Autant que vous pourriez en déplacer une par une avec vos cellules libres et colonnes vides. Avec une cellule libre et aucune colonne vide, cela fait deux cartes.</p>
+    <h3>Comment les niveaux sont-ils fixés ?</h3>
+    <p>Un solveur a essayé chaque donne avec 2, 3 et 4 cellules libres. Résolue avec 2, elle est Facile ; avec 3, Moyenne ; seulement avec 4, Difficile. Vous pouvez toujours choisir une donne par son numéro.</p>
+    <h3>Peut-on annuler ?</h3>
+    <p>Oui. Vous pouvez annuler autant de coups que vous voulez.</p>
+  </section>
+</section>
+
+{{related:freecell}}

@@ -1,0 +1,116 @@
+<!-- title: FreeCell online gratis, por niveles | BoardGameSite -->
+<!-- description: Juega gratis al FreeCell en tu navegador: los 32 000 repartos numerados clásicos, clasificados en Fácil, Medio y Difícil, con pistas y deshacer ilimitado. -->
+<!-- path: /es/jugar/freecell -->
+<!-- out: es/jugar/freecell.html -->
+<!-- alt: /play/freecell -->
+<!-- nav: play -->
+<!-- script: /assets/js/freecell.js -->
+<!-- kind: game -->
+<!-- game: freecell -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos los juegos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">FreeCell</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Sonido" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Ordena cada palo del As al Rey</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nueva partida</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Deshacer</button>
+        <button id="pick-deal" type="button" class="btn btn-outline"><span class="deal-word">Reparto </span><span id="deal">#1</span></button>
+        <p class="sol-stats"><span>Movimientos <b id="moves">0</b></span><span>Tiempo <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa del FreeCell"></div></div>
+      <p class="board-hint">Toca una carta para moverla. Si puede ir a varios sitios, toca adónde debe ir, o tócala otra vez para enviarla al mejor. Con teclado, usa Tab o las flechas y luego Intro. Tu historial: <span id="record">0 de 0 repartos resueltos</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Nivel</p>
+        <div class="seg" role="group" aria-label="Nivel (empieza un reparto nuevo)">
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Medio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jugar otra vez</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Cómo se juega</h2>
+        <p>Lleva las 52 cartas a las cuatro bases, subiendo cada palo del As al Rey. En las columnas, baja alternando colores. Cada una de las cuatro celdas libres guarda una carta.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crea una cuenta gratis para guardar tu historial en cualquier dispositivo.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Regístrate gratis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Cómo jugar al FreeCell</h2>
+  <p>El FreeCell es un solitario en el que todas las cartas se reparten boca arriba, así que casi cualquier reparto se puede resolver planificando bien. Todo es habilidad, nada de suerte.</p>
+  <ol>
+    <li><strong>El reparto.</strong> Las 52 cartas se reparten boca arriba en ocho columnas. Arriba hay cuatro <strong>celdas libres</strong> y cuatro <strong>bases</strong>.</li>
+    <li><strong>Baja en las columnas</strong> alternando colores: un 6 rojo sobre un 7 negro y luego un 5 negro sobre el 6 rojo.</li>
+    <li><strong>Usa las celdas libres.</strong> Cualquier carta puede ir a una celda vacía, una carta por celda.</li>
+    <li><strong>Llena las columnas vacías</strong> con cualquier carta o escalera.</li>
+    <li><strong>Sube las bases</strong> por palos del As al Rey. Lleva allí las 52 cartas para ganar.</li>
+  </ol>
+  <p>Se mueve una carta cada vez, pero el juego te deja mover una escalera ordenada de golpe cuando tienes celdas libres y columnas vacías suficientes para hacerlo carta a carta. Las cartas que se pueden subir sin riesgo van solas a las bases.</p>
+
+  <h2>Repartos numerados</h2>
+  <p>Los repartos van del 1 al 32000, igual que en el FreeCell clásico de Windows. Toca el número de reparto para repetir uno o probar uno famoso, como el n.º 11982, el único de los 32 000 originales que no tiene solución.</p>
+
+  <h2>Niveles, pistas y repartos nuevos</h2>
+  <p>Un programa resolutor ha clasificado cada uno de los 32 000 repartos según cuántas celdas libres necesita de verdad:</p>
+  <ul>
+    <li>Los repartos <strong>Fáciles</strong> se resuelven usando solo 2 de las 4 celdas libres, así que hay margen para equivocarse.</li>
+    <li>Los <strong>Medios</strong> necesitan 3 celdas libres.</li>
+    <li>Los <strong>Difíciles</strong> necesitan las 4, con poco margen.</li>
+  </ul>
+  <p>Nueva partida te da un reparto de tu nivel que aún no has jugado (la web recuerda cuáles has tenido). La <strong>Pista</strong> funciona en todos los niveles: pide al resolutor la siguiente jugada desde tu posición e ilumina la carta y su destino. Si el reparto ya no se puede ganar desde ahí, te lo dice para que deshagas. Cuando no queda ninguna jugada, un aviso en la mesa lo indica. El resultado cuenta las pistas que usaste.</p>
+
+  <h2>Consejos para resolver</h2>
+  <ul>
+    <li><strong>Libera pronto los Ases y los Doses.</strong> Mira dónde están enterrados antes de la primera jugada.</li>
+    <li><strong>Mantén las celdas libres vacías.</strong> Cada celda que llenas hace más difícil mover escaleras.</li>
+    <li><strong>Una columna vacía vale oro.</strong> Duplica las cartas que puedes mover de una vez.</li>
+    <li><strong>Planifica varias jugadas por adelantado.</strong> Con todas las cartas a la vista, sabes exactamente qué libera cada jugada.</li>
+  </ul>
+
+
+  <h2>Preguntas frecuentes sobre el FreeCell</h2>
+  <section class="faq">
+    <h3>¿Es gratis el FreeCell?</h3>
+    <p>Sí. Juega todos los repartos que quieras, gratis en tu navegador y en cualquier dispositivo. Sin descargas y sin cuenta.</p>
+    <h3>¿Se pueden resolver todos los repartos?</h3>
+    <p>Casi. De los 32 000 repartos numerados originales, solo el n.º 11982 es imposible. Casi cualquier reparto se puede ganar jugando con cuidado.</p>
+    <h3>¿Son los mismos repartos que el FreeCell de Windows?</h3>
+    <p>Sí. Los repartos numerados usan el mismo método, así que el reparto n.º 1 aquí es el mismo que el n.º 1 del juego clásico.</p>
+    <h3>¿Cuántas cartas puedo mover a la vez?</h3>
+    <p>Tantas como podrías mover una a una usando tus celdas libres y columnas vacías. Con una celda libre y ninguna columna vacía, son dos cartas.</p>
+    <h3>¿Cómo se deciden los niveles?</h3>
+    <p>Un resolutor probó cada reparto con 2, 3 y 4 celdas libres. Si lo resolvió con 2 es Fácil, con 3 es Medio y solo con las 4 es Difícil. Puedes elegir igualmente cualquier reparto por su número.</p>
+    <h3>¿Se puede deshacer?</h3>
+    <p>Sí. Puedes deshacer todas las jugadas que quieras.</p>
+  </section>
+</section>
+
+{{related:freecell}}

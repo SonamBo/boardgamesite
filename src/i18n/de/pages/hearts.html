@@ -1,0 +1,116 @@
+<!-- title: Hearts kostenlos gegen den Computer spielen | BoardGameSite -->
+<!-- description: Spiele Hearts kostenlos gegen drei Computergegner. Gib drei Karten weiter, meide Herzen und die Pik-Dame oder schieß den Mond. Wer 100 erreicht, verliert. -->
+<!-- path: /de/spielen/hearts -->
+<!-- out: de/spielen/hearts.html -->
+<!-- alt: /play/hearts -->
+<!-- nav: play -->
+<!-- script: /assets/js/hearts.js -->
+<!-- kind: game -->
+<!-- game: hearts -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Alle Spiele
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Hearts</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Ton" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Wähle 3 Karten zum Weitergeben</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Neues Spiel</button>
+        <div id="pass-box" class="pass-box" hidden><span id="pass-say" class="tb-title">Wähle 3 Karten zum Weitergeben</span><button id="pass-btn" type="button" class="btn btn-gold raised" hidden disabled>0 von 3 gewählt</button></div>
+        <div id="round-sum" class="round-sum" role="group" aria-label="Punkte dieser Runde" hidden>
+          <span class="tb-title">Punkte der Runde</span>
+          <table id="round-lines"></table>
+          <small id="round-note" class="tb-note"></small>
+          <button id="next-round" type="button" class="btn btn-gold raised" hidden>Nächste Runde</button>
+        </div>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Hearts-Tisch"></div></div>
+      <p class="board-hint">Tippe eine Karte an, um sie zu spielen. Karten, die du gerade nicht spielen darfst, sind abgeblendet. Deine Bilanz: <span id="record">0 Siege · 0 Niederlagen · 0 Unentschieden</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-box card trick-panel">
+        <div class="score-scroll"><table><thead><tr><th>Runde</th><th>Du</th><th>W</th><th>N</th><th>O</th></tr></thead><tbody id="score-body"></tbody><tfoot><tr id="score-foot"></tr></tfoot></table></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Computer-Stufe</p>
+        <div class="seg" role="group" aria-label="Computer-Stufe">
+          <button type="button" data-level="easy">Leicht</button>
+          <button type="button" data-level="medium">Mittel</button>
+          <button type="button" data-level="hard">Schwer</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Nochmal spielen</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>So wird gespielt</h2>
+        <p>Vermeide Stiche mit Herzkarten (je 1 Punkt) oder der Pik-Dame (13 Punkte). Die Kreuz-2 eröffnet den ersten Stich. Erreicht jemand 100, gewinnt der niedrigste Punktestand. Hol dir alle Punktkarten einer Runde, um den Mond zu schießen.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Erstelle ein kostenloses Konto, um deine Bilanz auf jedem Gerät zu speichern.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Kostenlos registrieren</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">So spielst du Hearts</h2>
+  <p>Hearts ist ein klassisches Stichspiel für vier Personen, bei dem du Punkte <em>vermeiden</em> willst. Du spielst gegen drei Computergegner.</p>
+  <div class="card-basics card">
+    <h3>Kartengrundlagen</h3>
+    <p>Ein Blatt hat 52 Karten in vier Farben: Pik ♠, Herz ♥, Karo ♦ und Kreuz ♣. In jeder Farbe ist das Ass am höchsten, dann König, Dame, Bube, 10 und abwärts bis zur 2. Jeder bekommt 13 Karten. Ein <strong>Stich</strong> ist je eine Karte von jedem Spieler, reihum gespielt; die erste Karte bestimmt die <strong>ausgespielte</strong> Farbe, und die höchste Karte dieser Farbe gewinnt alle vier Karten. Bei Hearts gibt es keinen Trumpf.</p>
+  </div>
+  <ol>
+    <li><strong>Gib drei Karten weiter.</strong> Tippe vor jeder Runde drei Karten an, dann Weitergeben auf dem Tisch. Runde 1 geht nach links (West), Runde 2 nach rechts (Ost), Runde 3 nach gegenüber (Nord), in Runde 4 wird nicht weitergegeben, dann geht es von vorn los. Die Karten, die du bekommst, bleiben markiert, bis du spielst.</li>
+    <li><strong>Der erste Stich beginnt mit der Kreuz-2.</strong> Wer sie hat (das niedrigste Kreuz), muss sie ausspielen; die anderen bedienen mit Kreuz, wenn sie können. Nur beim ersten Stich darf niemand ein Herz oder die Pik-Dame spielen, außer er hat nichts anderes. Danach spielt der Gewinner jedes Stichs eine beliebige Karte aus (aber kein Herz, solange Herz nicht gebrochen ist).</li>
+    <li><strong>Bediene</strong> die ausgespielte Farbe, wenn du kannst. Sonst spiel eine beliebige Karte. Die höchste Karte der ausgespielten Farbe gewinnt den Stich, und der Gewinner spielt als Nächstes aus.</li>
+    <li><strong>Punkte.</strong> Jedes Herz, das du bekommst, zählt 1 Punkt, die Pik-Dame 13. Nach jeder Runde zeigt der Tisch die Punkte aller.</li>
+    <li><strong>Herz muss gebrochen sein.</strong> Du darfst kein Herz ausspielen, bevor eins gespielt wurde, außer du hast nur noch Herzen.</li>
+    <li><strong>Den Mond schießen.</strong> Holst du in einer Runde alle 13 Herzen und die Pik-Dame, bekommen stattdessen alle anderen je 26 Punkte.</li>
+    <li><strong>Das Spiel endet,</strong> wenn jemand 100 erreicht. Der niedrigste Punktestand gewinnt. Teilst du ihn mit jemandem, zählt es als Unentschieden.</li>
+  </ol>
+
+  <h2>Tipps zum Gewinnen</h2>
+  <ul>
+    <li><strong>Gib die Gefahr weiter.</strong> Pik-Dame, -König und -Ass sind riskant, wenn du nicht genug Pik zum Schutz hast.</li>
+    <li><strong>Mach eine Farbe blank.</strong> Gibst du alle Kreuz- oder Karokarten weiter, kannst du Punkte abwerfen, wenn diese Farbe ausgespielt wird.</li>
+    <li><strong>Drunter bleiben.</strong> Spiel beim Bedienen die höchste Karte, die den Stich trotzdem verliert.</li>
+    <li><strong>Achte auf den Mond.</strong> Holt jemand jedes Herz, nimm selbst eins, um ihn zu stoppen.</li>
+  </ul>
+
+
+  <h2>Häufige Fragen zu Hearts</h2>
+  <section class="faq">
+    <h3>Ist Hearts kostenlos?</h3>
+    <p>Ja. Spiel so viele Partien gegen den Computer, wie du willst, kostenlos im Browser. Ohne Download und ohne Konto.</p>
+    <h3>Wer spielt zuerst aus? Fange ich mit meiner niedrigsten Karte an?</h3>
+    <p>Nur der erste Stich hat einen festen Anfang: Wer die Kreuz-2 hat, muss sie ausspielen. Danach spielt der Gewinner des letzten Stichs aus, mit einer beliebigen Karte (eine niedrige ist oft am sichersten, aber das entscheidest du), nur Herz darf erst ausgespielt werden, wenn ein Herz gefallen ist.</p>
+    <h3>Was, wenn ich mir den niedrigsten Stand teile?</h3>
+    <p>Dann ist es ein Unentschieden, und deine Bilanz zählt es so.</p>
+    <h3>Wann darf ich Herz ausspielen?</h3>
+    <p>Sobald in einem früheren Stich ein Herz gespielt wurde, oder wenn du nur noch Herzen hast.</p>
+    <h3>Was heißt „den Mond schießen“?</h3>
+    <p>Alle 13 Herzen und die Pik-Dame in einer Runde zu holen. Statt 26 Punkten bekommst du 0, und alle anderen bekommen 26.</p>
+    <h3>Kann ich hier mit Freunden spielen?</h3>
+    <p>Noch nicht. Hearts braucht verdeckte Hände, deshalb spielst du vorerst gegen drei Computergegner.</p>
+  </section>
+</section>
+
+{{related:hearts}}

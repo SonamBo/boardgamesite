@@ -1,0 +1,116 @@
+<!-- title: Corazones online gratis contra el ordenador | BoardGameSite -->
+<!-- description: Juega gratis a Corazones (Hearts) contra el ordenador. Pasa tres cartas, evita los corazones y la Reina de picas, o dispara a la luna. -->
+<!-- path: /es/jugar/corazones -->
+<!-- out: es/jugar/corazones.html -->
+<!-- alt: /play/hearts -->
+<!-- nav: play -->
+<!-- script: /assets/js/hearts.js -->
+<!-- kind: game -->
+<!-- game: hearts -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos los juegos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Corazones</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Sonido" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Elige 3 cartas para pasar</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nueva partida</button>
+        <div id="pass-box" class="pass-box" hidden><span id="pass-say" class="tb-title">Elige 3 cartas para pasar</span><button id="pass-btn" type="button" class="btn btn-gold raised" hidden disabled>0 de 3 elegidas</button></div>
+        <div id="round-sum" class="round-sum" role="group" aria-label="Puntos de esta ronda" hidden>
+          <span class="tb-title">Puntos de la ronda</span>
+          <table id="round-lines"></table>
+          <small id="round-note" class="tb-note"></small>
+          <button id="next-round" type="button" class="btn btn-gold raised" hidden>Siguiente ronda</button>
+        </div>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa de Corazones"></div></div>
+      <p class="board-hint">Toca una carta para jugarla. Las que no puedes jugar ahora aparecen apagadas. Tu historial: <span id="record">0 victorias · 0 derrotas · 0 empates</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-box card trick-panel">
+        <div class="score-scroll"><table><thead><tr><th>Ronda</th><th>Tú</th><th>O</th><th>N</th><th>E</th></tr></thead><tbody id="score-body"></tbody><tfoot><tr id="score-foot"></tr></tfoot></table></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Nivel del ordenador</p>
+        <div class="seg" role="group" aria-label="Nivel del ordenador">
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Medio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jugar otra vez</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Cómo se juega</h2>
+        <p>Evita ganar bazas con corazones (1 punto cada uno) o con la Reina de picas (13 puntos). El 2 de tréboles abre la primera baza. Cuando alguien llega a 100, gana la puntuación más baja. Llévate todas las cartas con puntos en una ronda para disparar a la luna.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crea una cuenta gratis para guardar tu historial en cualquier dispositivo.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Regístrate gratis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Cómo jugar a Corazones</h2>
+  <p>Corazones (Hearts) es un juego de bazas clásico para cuatro jugadores en el que el objetivo es <em>evitar</em> los puntos. Juegas contra tres jugadores del ordenador.</p>
+  <div class="card-basics card">
+    <h3>Lo básico de las cartas</h3>
+    <p>La baraja tiene 52 cartas en cuatro palos: picas ♠, corazones ♥, diamantes ♦ y tréboles ♣. En cada palo el As es la más alta, luego el Rey, la Reina, la Jota, el 10 y así hasta el 2. Cada jugador recibe 13 cartas. Una <strong>baza</strong> es una carta de cada jugador, por turnos; la primera carta marca el palo <strong>de salida</strong> y la carta más alta de ese palo se lleva las cuatro. En Corazones no hay triunfos.</p>
+  </div>
+  <ol>
+    <li><strong>Pasa tres cartas.</strong> Antes de cada ronda, toca tres cartas y luego Pasar en la mesa. En la ronda 1 se pasan a la izquierda (Oeste), en la 2 a la derecha (Este), en la 3 al de enfrente (Norte), en la 4 no se pasa, y vuelta a empezar. Las cartas que recibes quedan marcadas hasta que juegas.</li>
+    <li><strong>La primera baza empieza con el 2 de tréboles.</strong> Quien lo tenga (el trébol más bajo) debe salir con él; los demás siguen con un trébol si pueden. Solo en esta primera baza nadie puede echar un corazón ni la Reina de picas, salvo que no tenga otra cosa. Después, quien gana cada baza sale con la carta que quiera (excepto un corazón hasta que se rompan los corazones).</li>
+    <li><strong>Sigue el palo</strong> si puedes. Si no puedes, echa cualquier carta. La carta más alta del palo de salida gana la baza, y quien la gana sale en la siguiente.</li>
+    <li><strong>Puntos.</strong> Cada corazón que te llevas vale 1 punto; la Reina de picas, 13. Al final de cada ronda, la mesa muestra los puntos de todos.</li>
+    <li><strong>Hay que romper los corazones.</strong> No puedes salir con un corazón hasta que se haya jugado alguno, salvo que solo tengas corazones.</li>
+    <li><strong>Dispara a la luna.</strong> Si te llevas los 13 corazones y la Reina de picas en una ronda, los demás se llevan 26 puntos cada uno.</li>
+    <li><strong>La partida termina</strong> cuando alguien llega a 100. Gana la puntuación más baja. Si compartes la más baja con otro jugador, cuenta como empate.</li>
+  </ol>
+
+  <h2>Consejos para ganar</h2>
+  <ul>
+    <li><strong>Pasa el peligro.</strong> La Reina, el Rey y el As de picas son arriesgados si no tienes bastantes picas para protegerlos.</li>
+    <li><strong>Quédate sin un palo.</strong> Pasar todos tus tréboles o diamantes te deja soltar puntos cuando se sale con ese palo.</li>
+    <li><strong>Escóndete.</strong> Al seguir el palo, echa la carta más alta que todavía pierde la baza.</li>
+    <li><strong>Vigila la luna.</strong> Si un jugador se lleva todos los corazones, llévate tú uno para pararle.</li>
+  </ul>
+
+
+  <h2>Preguntas frecuentes sobre Corazones</h2>
+  <section class="faq">
+    <h3>¿Es gratis Corazones?</h3>
+    <p>Sí. Juega todas las partidas que quieras contra el ordenador, gratis en tu navegador. Sin descargas y sin cuenta.</p>
+    <h3>¿Quién sale primero? ¿Empiezo con mi carta más baja?</h3>
+    <p>Solo la primera baza tiene una salida fija: quien tenga el 2 de tréboles debe salir con él. Después sale quien ganó la última baza, con la carta que quiera (una baja suele ser lo más seguro, pero tú decides), salvo que no se puede salir con corazones hasta que se haya jugado alguno.</p>
+    <h3>¿Y si empato con la puntuación más baja?</h3>
+    <p>Es un empate, y tu historial lo cuenta como tal.</p>
+    <h3>¿Cuándo puedo salir con un corazón?</h3>
+    <p>Cuando ya se ha jugado un corazón en una baza anterior, o cuando solo te quedan corazones.</p>
+    <h3>¿Qué es disparar a la luna?</h3>
+    <p>Llevarte los 13 corazones y la Reina de picas en una ronda. En vez de sumar 26, sumas 0 y los demás suman 26.</p>
+    <h3>¿Puedo jugar con amigos?</h3>
+    <p>Todavía no. Corazones necesita manos ocultas, así que de momento juegas contra tres rivales del ordenador.</p>
+  </section>
+</section>
+
+{{related:hearts}}

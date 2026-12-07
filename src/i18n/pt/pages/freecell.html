@@ -1,0 +1,116 @@
+<!-- title: FreeCell grátis online: jogos numerados por nível | BoardGameSite -->
+<!-- description: Jogue FreeCell grátis no navegador: os 32.000 jogos numerados clássicos, separados em Fácil, Médio e Difícil, com dicas e desfazer ilimitado. -->
+<!-- path: /pt/jogar/freecell -->
+<!-- out: pt/jogar/freecell.html -->
+<!-- alt: /play/freecell -->
+<!-- nav: play -->
+<!-- script: /assets/js/freecell.js -->
+<!-- kind: game -->
+<!-- game: freecell -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos os jogos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">FreeCell</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Som" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Monte cada naipe do Ás ao Rei</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Novo jogo</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Desfazer</button>
+        <button id="pick-deal" type="button" class="btn btn-outline"><span class="deal-word">Jogo </span><span id="deal">#1</span></button>
+        <p class="sol-stats"><span>Jogadas <b id="moves">0</b></span><span>Tempo <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa do FreeCell"></div></div>
+      <p class="board-hint">Toque numa carta para movê-la. Se ela puder ir a vários lugares, toque no destino, ou toque nela de novo para mandá-la ao melhor. No teclado, use Tab ou as setas e depois Enter. Seu histórico: <span id="record">0 de 0 jogos resolvidos</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Nível</p>
+        <div class="seg" role="group" aria-label="Nível (começa um novo jogo)">
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Médio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jogar de novo</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Como jogar</h2>
+        <p>Leve as 52 cartas às quatro fundações, subindo cada naipe do Ás ao Rei. Nas colunas, monte em ordem decrescente alternando as cores. Cada uma das quatro células livres guarda uma carta.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crie uma conta grátis para salvar seu histórico em qualquer aparelho.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Cadastre-se grátis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Como jogar FreeCell</h2>
+  <p>O FreeCell é uma paciência em que todas as cartas ficam viradas para cima, por isso quase todo jogo pode ser resolvido com bom planejamento. É só habilidade, sem sorte.</p>
+  <ol>
+    <li><strong>A distribuição.</strong> As 52 cartas são distribuídas viradas para cima em oito colunas. Em cima ficam quatro <strong>células livres</strong> e quatro <strong>fundações</strong>.</li>
+    <li><strong>Monte nas colunas em ordem decrescente</strong> alternando cores: um 6 vermelho sobre um 7 preto, depois um 5 preto sobre o 6 vermelho.</li>
+    <li><strong>Use as células livres.</strong> Qualquer carta pode ir para uma célula vazia, uma carta por célula.</li>
+    <li><strong>Preencha colunas vazias</strong> com qualquer carta ou sequência.</li>
+    <li><strong>Monte as fundações</strong> por naipe, do Ás ao Rei. Leve as 52 cartas para lá para vencer.</li>
+  </ol>
+  <p>Move-se uma carta por vez, mas o jogo deixa mover uma sequência ordenada de uma vez quando há células livres e colunas vazias suficientes para fazer isso carta por carta. As cartas que podem subir sem risco vão sozinhas para as fundações.</p>
+
+  <h2>Jogos numerados</h2>
+  <p>Os jogos vão do 1 ao 32000, iguais aos do FreeCell clássico do Windows. Toque no número do jogo para repetir um ou tentar um famoso, como o nº 11982, o único dos 32.000 originais que não tem solução.</p>
+
+  <h2>Níveis, dicas e jogos novos</h2>
+  <p>Um resolvedor classificou cada um dos 32.000 jogos numerados pelo número de células livres de que ele realmente precisa:</p>
+  <ul>
+    <li>Os jogos <strong>Fáceis</strong> se resolvem usando só 2 das 4 células livres, então há margem para errar.</li>
+    <li>Os <strong>Médios</strong> precisam de 3 células livres.</li>
+    <li>Os <strong>Difíceis</strong> precisam das 4, com pouca folga.</li>
+  </ul>
+  <p>Novo jogo dá um jogo do seu nível que você ainda não jogou (o site lembra quais você já teve). A <strong>Dica</strong> funciona em todos os níveis: pede ao resolvedor a próxima jogada a partir da sua posição e destaca a carta e o destino. Se o jogo não puder mais ser vencido, ela avisa para você desfazer. Quando não sobra nenhuma jogada, um aviso na mesa mostra isso. O resultado conta as dicas usadas.</p>
+
+  <h2>Dicas para resolver</h2>
+  <ul>
+    <li><strong>Libere cedo os Ases e os 2.</strong> Veja onde estão enterrados antes da primeira jogada.</li>
+    <li><strong>Mantenha as células livres vazias.</strong> Cada célula ocupada dificulta mover sequências.</li>
+    <li><strong>Uma coluna vazia vale ouro.</strong> Ela dobra quantas cartas você move de uma vez.</li>
+    <li><strong>Planeje várias jogadas adiante.</strong> Com todas as cartas à vista, você sabe exatamente o que cada jogada libera.</li>
+  </ul>
+
+
+  <h2>Perguntas frequentes sobre o FreeCell</h2>
+  <section class="faq">
+    <h3>O FreeCell é grátis?</h3>
+    <p>Sim. Jogue quantos jogos quiser, grátis no navegador em qualquer aparelho. Sem download e sem precisar de conta.</p>
+    <h3>Todo jogo de FreeCell tem solução?</h3>
+    <p>Quase. Dos 32.000 jogos numerados originais, só o nº 11982 é impossível. Quase todo jogo pode ser vencido com cuidado.</p>
+    <h3>São os mesmos jogos do FreeCell do Windows?</h3>
+    <p>Sim. Os jogos numerados usam o mesmo método de distribuição, então o jogo nº 1 aqui é o mesmo nº 1 do jogo clássico.</p>
+    <h3>Quantas cartas posso mover de uma vez?</h3>
+    <p>Tantas quantas você poderia mover uma a uma usando as células livres e as colunas vazias. Com uma célula livre e nenhuma coluna vazia, são duas cartas.</p>
+    <h3>Como os níveis são definidos?</h3>
+    <p>Um resolvedor tentou cada jogo com 2, 3 e 4 células livres. Resolvido com 2 é Fácil, com 3 é Médio e só com as 4 é Difícil. Você ainda pode escolher qualquer jogo pelo número.</p>
+    <h3>Dá para desfazer?</h3>
+    <p>Sim. Você pode desfazer quantas jogadas quiser.</p>
+  </section>
+</section>
+
+{{related:freecell}}
