@@ -33,10 +33,13 @@ test('Gin Rummy: a hand plays to a knock, gin or draw and is scored', async ({ p
     const hand = [...document.querySelectorAll('#area .pc.face')].filter((c) => vis(c) && c.getBoundingClientRect().top > stock.bottom + 5);
     const st = $('status').textContent;
     if (/Your turn: draw/.test(st)) { document.querySelector('#area .stock').click(); return 'draw'; }
-    if (!$('discard-btn').hidden && hand.length === 11) {
-      const pick = E.bestDiscard(hand.map((c) => +c.dataset.id));
-      hand.find((c) => +c.dataset.id === pick.card).click();
-      if (pick.score <= 10 && !$('knock-btn').disabled) $('knock-btn').click(); else $('discard-btn').click();
+    if (hand.length === 11) {
+      // pick the best discard (or, if that's the card just taken, the next one), then Knock if it shows, else Discard
+      const ids = hand.map((c) => +c.dataset.id);
+      const pick = E.bestDiscard(ids);
+      const order = [pick.card, ...ids.filter((x) => x !== pick.card)];
+      for (const id of order) { hand.find((c) => +c.dataset.id === id).click(); if (!$('discard-btn').hidden) break; }
+      if (!$('knock-btn').hidden && !$('knock-btn').disabled) $('knock-btn').click(); else $('discard-btn').click();
       return 'discard';
     }
     return 'wait';

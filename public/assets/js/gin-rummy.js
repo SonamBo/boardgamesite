@@ -1,6 +1,6 @@
 // Gin Rummy: draw, discard, and form melds (sets and runs). Knock when your deadwood is 10 or less,
 // or go gin with none. You against the computer; first to 100 points wins.
-import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress } from './game-ui.js';
+import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress, hintButton } from './game-ui.js';
 import { store } from './site.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
@@ -27,7 +27,8 @@ let starter = 0;
 let fresh = null;    // the card you just drew, marked until you discard
 let endInfo = null;  // after a showdown: { dead: [your deadwood, computer's], laid: cards the defender laid off }
 let cpuNote = '';    // what the computer just did, kept in view until you act
-let lastHand = '';   // the summary of the hand that ended the game     // who plays first this hand: the loser of the last hand (the same player again after a drawn hand)
+let lastHand = '';   // the summary of the hand that ended the game
+let hands_log = [];  // one line per hand for the scoreboard: [your points, computer's points, what happened]
 let acted = false;   // the player has drawn or discarded: leaving now counts as a loss
 // Only one chain of computer moves may run: a new game bumps `loop`, and a pause left over from before stops.
 let loop = 0;
@@ -91,14 +92,21 @@ function render() {
   labels[0].textContent = 'You · deadwood ' + ar.dead;
   labels[0].style.left = Math.round(W / 2 - 80) + 'px'; labels[0].style.top = (yH - 24) + 'px'; labels[0].style.width = '160px';
   labels[0].classList.toggle('now', turn === 0 && phase !== 'end');
-  // buttons
+  // Discard and Knock / Gin sit beside the discard pile once you've picked a card; Knock only when it's allowed
   const after = sel != null ? G.best(hands[0].filter((c) => c !== sel)).score : 99;
-  $('discard-btn').hidden = !(turn === 0 && phase === 'discard');
-  $('discard-btn').disabled = sel == null || busy;
-  $('knock-btn').hidden = !(turn === 0 && phase === 'discard');
+  const acts = $('gin-acts');
+  acts.hidden = !(turn === 0 && phase === 'discard' && sel != null && !busy);
+  acts.style.left = (dx + cw + 12) + 'px'; acts.style.top = (my + Math.round(ch / 2)) + 'px';
+  $('discard-btn').hidden = acts.hidden; $('discard-btn').disabled = sel == null || busy;
+  $('knock-btn').hidden = acts.hidden || after > 10;
   $('knock-btn').disabled = sel == null || after > 10 || busy;
   $('knock-btn').textContent = sel != null && after === 0 ? 'Gin!' : 'Knock';
-  $('knock-btn').title = sel == null ? 'Pick a card to discard first' : after > 10 ? 'You need 10 or less deadwood to knock' : '';
+  discSlot.classList.toggle('drop', !acts.hidden);
+  // the hand's result and Next hand, in the middle of the table
+  const end = $('hand-end');
+  end.hidden = phase !== 'end' || over;
+  end.style.left = Math.round(W / 2) + 'px'; end.style.top = (my + Math.round(ch / 2)) + 'px';
+  paintLog();
   $('score-you').textContent = String(totals[0]);
   $('score-cpu').textContent = String(totals[1]);
   $('row-you').classList.toggle('turn-you', turn === 0 && phase !== 'end');
@@ -106,11 +114,15 @@ function render() {
   $('next-hand').hidden = phase !== 'end' || over;
   save();
 }
+function paintLog() {
+  $('hand-body').innerHTML = hands_log.map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + (r[0] ? '+' + r[0] : '–') + '</td><td>' + (r[1] ? '+' + r[1] : '–') + '</td><td class="hl-what">' + r[2] + '</td></tr>').join('');
+  $('hand-foot').innerHTML = '<td>Total</td><td>' + totals[0] + '</td><td>' + totals[1] + '</td><td></td>';
+}
 
 // ---------- Saved game: kept after every change, so a reload or a closed tab carries on where it was ----------
 function save() {
   if (over || !hands) return store.set(SAVE, null);
-  store.set(SAVE, { v: 1, hands, stock, discard, turn, phase, took, totals, reveal, starter, acted, fresh, endInfo, lastHand, note: $('hand-note').hidden ? '' : $('hand-note').textContent });
+  store.set(SAVE, { v: 1, hands, stock, discard, turn, phase, took, totals, reveal, starter, acted, fresh, endInfo, lastHand, log: hands_log, note: $('hand-note').textContent });
 }
 function resume() {
   const g = store.get(SAVE, null);
@@ -118,10 +130,11 @@ function resume() {
     && Array.isArray(g.totals) && ['draw', 'discard', 'end'].includes(g.phase);
   if (!ok) return false;
   ({ hands, stock, discard, turn, phase, took, totals, reveal } = g);
+  hands_log = Array.isArray(g.log) ? g.log : [];
   starter = g.starter | 0; acted = !!g.acted; fresh = g.fresh ?? null; endInfo = g.endInfo || null; lastHand = g.lastHand || ''; cpuNote = ''; sel = null; over = false; busy = false;
   loop++;
   $('result').hidden = true;
-  $('hand-note').textContent = g.note || ''; $('hand-note').hidden = !g.note;
+  $('hand-note').textContent = g.note || '';
   render();
   setStatus('Your game is where you left it', 'neutral');
   if (turn === 1 && phase === 'draw') cpuTurn();
@@ -191,7 +204,8 @@ function endDraw() {
   phase = 'end'; reveal = true;
   render();
   setStatus('The deck ran low. This hand is a draw', 'neutral');
-  showRound('No score this hand', 'Only two cards were left in the deck.', 'draw');
+  hands_log.push([0, 0, 'Draw']);
+  showRound('No score this hand', 'Only two cards were left in the deck, so the same player starts again.', 'draw');
 }
 
 function showdown(k) {
@@ -207,6 +221,7 @@ function showdown(k) {
   else if (kb.score < dDead) { winner = k; pts = dDead - kb.score; text = (k === 0 ? 'You knocked and score ' : 'The computer knocked and scores ') + pts; }
   else { winner = d; pts = kb.score - dDead + 25; text = 'Undercut! ' + (d === 0 ? 'You score ' : 'The computer scores ') + pts; }
   totals[winner] += pts;
+  hands_log.push([winner === 0 ? pts : 0, winner === 1 ? pts : 0, (gin ? 'Gin' : kb.score < dDead ? 'Knock' : 'Undercut') + ' · ' + (winner === 0 ? 'you' : 'computer')]);
   starter = 1 - winner;   // the loser of the hand plays first in the next
   play(winner === 0 ? 'found' : 'lose');
   render();
@@ -216,7 +231,7 @@ function showdown(k) {
   if (totals[0] >= GOAL || totals[1] >= GOAL) return finish();
   showRound(text, 'Deadwood: you ' + (k === 0 ? kb.score : dDead) + ', computer ' + (k === 1 ? kb.score : dDead) + laidText + '.', winner === 0 ? 'win' : 'lose');
 }
-function showRound(text, sub) { $('hand-note').textContent = text + '. ' + sub; $('hand-note').hidden = false; render(); }
+function showRound(text, sub) { $('hand-title').textContent = text; $('hand-note').textContent = sub + (starter === 0 ? ' You start the next hand.' : ' The computer starts the next hand.'); render(); }
 
 function finish() {
   over = true;
@@ -231,31 +246,56 @@ function finish() {
 
 function newGame() {
   loop++;
-  totals = [0, 0]; over = false; starter = 0; acted = false; busy = false;
-  $('result').hidden = true; $('hand-note').hidden = true;
+  totals = [0, 0]; over = false; starter = 0; acted = false; busy = false; hands_log = [];
+  $('result').hidden = true;
+  hint.reset();
   track('game_start', { game: 'gin-rummy' });
   deal();
 }
 
 area.addEventListener('click', (e) => {
+  if (e.target.closest('#gin-acts, #hand-end')) return;
   if (turn !== 0 || busy || over || phase === 'end') return;
   const c = T.idFrom(e);
   if (phase === 'draw') {
-    if (e.target.closest('.stock') || (c != null && stock.includes(c))) { draw('stock'); if (phase === 'discard') { setStatus('Discard a card, or knock with 10 or less', ''); render(); } return; }
+    if (e.target.closest('.stock') || (c != null && stock.includes(c))) { draw('stock'); if (phase === 'discard') { setStatus('Tap a card to discard (tap it again, or tap the discard pile, to throw it)', ''); render(); } return; }
     if (c != null && c === discard[discard.length - 1]) { draw('discard'); setStatus('You took the ' + short(c) + '. Now discard another card', ''); return render(); }
     return;
   }
+  // with a card picked, tapping the discard pile throws it
+  if (sel != null && (e.target === discSlot || (c != null && discard.includes(c)))) { doDiscard(sel, false); return; }
   if (c == null || !hands[0].includes(c)) return;
   if (c === took) { shake(T.els.get(c), play); setStatus('You can’t throw back the card you took', 'neutral'); return; }
-  sel = sel === c ? null : c;
+  // tapping the picked card again throws it
+  if (sel === c) { doDiscard(c, false); return; }
+  sel = c;
   play('select');
-  if (sel != null) { const after = G.best(hands[0].filter((x) => x !== sel)).score; setStatus('Discard the ' + short(sel) + '? Deadwood after: ' + after + (after === 0 ? '. You can go gin' : after <= 10 ? '. You can knock' : ' (knock needs 10 or less)'), ''); }
+  const after = G.best(hands[0].filter((x) => x !== sel)).score;
+  setStatus('Discard the ' + short(sel) + '? Deadwood after: ' + after + (after === 0 ? '. You can go gin' : after <= 10 ? '. You can knock' : ' (knock needs 10 or less)') + '. Tap it again to throw it', '');
   render();
 });
 area.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pc')) { e.preventDefault(); e.target.click(); } });
 $('discard-btn').addEventListener('click', () => { if (sel != null && turn === 0 && phase === 'discard') doDiscard(sel, false); });
 $('knock-btn').addEventListener('click', () => { if (sel != null && turn === 0 && phase === 'discard' && G.best(hands[0].filter((x) => x !== sel)).score <= 10) doDiscard(sel, true); });
-$('next-hand').addEventListener('click', () => { $('hand-note').hidden = true; deal(); });
+$('next-hand').addEventListener('click', () => { if (phase === 'end' && !over) deal(); });
+area.append($('gin-acts'), $('hand-end'));
+// Hint: whether to take the discard, or which card to throw (and whether you can knock)
+const hint = hintButton({
+  after: $('new-game'),
+  shown: () => true,
+  find: () => {
+    if (!hands || over || busy || turn !== 0 || phase === 'end') return null;
+    if (phase === 'draw') {
+      const top = discard[discard.length - 1];
+      const take = G.bestDiscard(hands[0].concat([top]), top).score < G.best(hands[0]).score;
+      return take ? [T.els.get(top)] : [stockSlot];
+    }
+    const pick = G.bestDiscard(hands[0], took);
+    const after = G.best(hands[0].filter((x) => x !== pick.card)).score;
+    if (after <= 10) setTimeout(() => setStatus('Hint: throw the ' + short(pick.card) + (after === 0 ? ' and go gin' : ' and you can knock with ' + after), 'neutral'), 0);
+    return [T.els.get(pick.card)];
+  }
+});
 // works at any time: newGame() stops a computer turn still under way
 $('new-game').addEventListener('click', async () => { if (await confirmNewGame()) newGame(); });
 window.addEventListener('pagehide', save);
