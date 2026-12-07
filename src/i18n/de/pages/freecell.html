@@ -1,0 +1,116 @@
+<!-- title: FreeCell kostenlos online, nach Stufen | BoardGameSite -->
+<!-- description: Spiele FreeCell kostenlos im Browser: die 32.000 klassischen nummerierten Spiele, eingeteilt in leicht, mittel und schwer, mit Tipps und unbegrenztem Rückgängig. -->
+<!-- path: /de/spielen/freecell -->
+<!-- out: de/spielen/freecell.html -->
+<!-- alt: /play/freecell -->
+<!-- nav: play -->
+<!-- script: /assets/js/freecell.js -->
+<!-- kind: game -->
+<!-- game: freecell -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Alle Spiele
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">FreeCell</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Ton" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Leg jede Farbe vom Ass bis zum König ab</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Neues Spiel</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Rückgängig</button>
+        <button id="pick-deal" type="button" class="btn btn-outline"><span class="deal-word">Spiel </span><span id="deal">#1</span></button>
+        <p class="sol-stats"><span>Züge <b id="moves">0</b></span><span>Zeit <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="FreeCell-Tisch"></div></div>
+      <p class="board-hint">Tippe eine Karte an, um sie zu bewegen. Kann sie an mehrere Stellen, tippe das Ziel an oder tippe sie noch einmal, um sie an die beste Stelle zu schicken. Mit der Tastatur: Tab oder Pfeiltasten, dann Enter. Deine Bilanz: <span id="record">0 von 0 Spielen gelöst</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Stufe</p>
+        <div class="seg" role="group" aria-label="Stufe (startet ein neues Spiel)">
+          <button type="button" data-level="easy">Leicht</button>
+          <button type="button" data-level="medium">Mittel</button>
+          <button type="button" data-level="hard">Schwer</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Nochmal spielen</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>So wird gespielt</h2>
+        <p>Bring alle 52 Karten auf die vier Ablagestapel, jede Farbe aufsteigend vom Ass bis zum König. In den Spalten legst du absteigend mit abwechselnden Farben an. Jede der vier freien Zellen fasst eine Karte.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Erstelle ein kostenloses Konto, um deine Bilanz auf jedem Gerät zu speichern.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Kostenlos registrieren</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">So spielst du FreeCell</h2>
+  <p>FreeCell ist eine Patience, bei der alle Karten offen liegen. Darum lässt sich fast jedes Spiel mit guter Planung lösen. Es zählt nur Können, kein Glück.</p>
+  <ol>
+    <li><strong>Das Austeilen.</strong> Alle 52 Karten liegen offen in acht Spalten. Oben gibt es vier <strong>freie Zellen</strong> und vier <strong>Ablagestapel</strong>.</li>
+    <li><strong>Leg in den Spalten absteigend an,</strong> mit abwechselnden Farben: eine rote 6 auf eine schwarze 7, dann eine schwarze 5 auf die rote 6.</li>
+    <li><strong>Nutze die freien Zellen.</strong> Jede Karte darf in eine leere Zelle, eine Karte pro Zelle.</li>
+    <li><strong>Leere Spalten</strong> kannst du mit jeder Karte oder Reihe füllen.</li>
+    <li><strong>Bau die Ablagestapel</strong> nach Farben vom Ass bis zum König auf. Bring alle 52 Karten dorthin, um zu gewinnen.</li>
+  </ol>
+  <p>Bewegt wird eigentlich eine Karte nach der anderen, aber das Spiel verschiebt eine geordnete Reihe auf einmal, wenn du genug freie Zellen und leere Spalten hast, um es Karte für Karte zu tun. Karten, die gefahrlos abgelegt werden können, wandern von selbst auf die Ablagestapel.</p>
+
+  <h2>Nummerierte Spiele</h2>
+  <p>Die Spiele sind von 1 bis 32000 nummeriert, genau wie im klassischen FreeCell von Windows. Tippe auf die Spielnummer, um ein Spiel zu wiederholen oder ein berühmtes auszuprobieren, etwa Nr. 11982, das einzige der ursprünglichen 32.000, das unlösbar ist.</p>
+
+  <h2>Stufen, Tipps und neue Spiele</h2>
+  <p>Ein Löser hat jedes der 32.000 nummerierten Spiele danach eingestuft, wie viele freie Zellen es wirklich braucht:</p>
+  <ul>
+    <li><strong>Leichte</strong> Spiele lassen sich mit nur 2 der 4 freien Zellen lösen, du hast also Spielraum für Fehler.</li>
+    <li><strong>Mittlere</strong> Spiele brauchen 3 freie Zellen.</li>
+    <li><strong>Schwere</strong> Spiele brauchen alle 4, mit wenig Spielraum.</li>
+  </ul>
+  <p>Neues Spiel gibt dir ein Spiel deiner Stufe, das du noch nicht gespielt hast (die Seite merkt sich, welche du hattest). Der <strong>Tipp</strong> funktioniert auf jeder Stufe: Er fragt den Löser nach dem nächsten Zug von deiner Stellung aus und markiert die Karte und ihr Ziel. Ist das Spiel nicht mehr zu gewinnen, sagt er es dir, damit du Züge zurücknehmen kannst. Wenn gar kein Zug mehr geht, zeigt ein Hinweis auf dem Tisch das an. Das Ergebnis zählt deine Tipps.</p>
+
+  <h2>Tipps zum Lösen</h2>
+  <ul>
+    <li><strong>Befrei Asse und Zweien früh.</strong> Schau vor dem ersten Zug, wo sie vergraben liegen.</li>
+    <li><strong>Halte die freien Zellen leer.</strong> Jede belegte Zelle erschwert das Verschieben von Reihen.</li>
+    <li><strong>Eine leere Spalte ist Gold wert.</strong> Sie verdoppelt, wie viele Karten du auf einmal bewegen kannst.</li>
+    <li><strong>Plane mehrere Züge voraus.</strong> Alle Karten liegen offen, also siehst du genau, was jeder Zug freimacht.</li>
+  </ul>
+
+
+  <h2>Häufige Fragen zu FreeCell</h2>
+  <section class="faq">
+    <h3>Ist FreeCell kostenlos?</h3>
+    <p>Ja. Spiel so viele Spiele, wie du willst, kostenlos im Browser auf jedem Gerät. Ohne Download und ohne Konto.</p>
+    <h3>Ist jedes FreeCell-Spiel lösbar?</h3>
+    <p>Fast. Von den ursprünglichen 32.000 nummerierten Spielen ist nur Nr. 11982 unlösbar. Fast jedes Spiel lässt sich mit sorgfältigem Spiel gewinnen.</p>
+    <h3>Sind das dieselben Spiele wie bei Windows-FreeCell?</h3>
+    <p>Ja. Die nummerierten Spiele werden genauso ausgeteilt, Spiel Nr. 1 hier ist also dasselbe wie Nr. 1 im Klassiker.</p>
+    <h3>Wie viele Karten kann ich auf einmal bewegen?</h3>
+    <p>So viele, wie du einzeln mit deinen freien Zellen und leeren Spalten bewegen könntest. Mit einer freien Zelle und ohne leere Spalte sind das zwei Karten.</p>
+    <h3>Wie werden die Stufen festgelegt?</h3>
+    <p>Ein Löser hat jedes Spiel mit 2, 3 und 4 freien Zellen versucht. Mit 2 gelöst heißt leicht, mit 3 mittel, nur mit allen 4 schwer. Du kannst trotzdem jedes Spiel über seine Nummer wählen.</p>
+    <h3>Kann ich Züge zurücknehmen?</h3>
+    <p>Ja. Du kannst beliebig viele Züge zurücknehmen.</p>
+  </section>
+</section>
+
+{{related:freecell}}

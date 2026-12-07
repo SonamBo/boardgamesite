@@ -122,6 +122,24 @@
    "full": "Käsekästchen",
    "card": "Verbindet abwechselnd Punkte. Zieh die vierte Seite eines Kästchens, um es zu bekommen, und zieh gleich nochmal. Wer mehr Kästchen hat, gewinnt.",
    "blurb": "Punkte verbinden und Kästchen schließen."
+  },
+  "spider": {
+   "name": "Spider Solitär",
+   "full": "Spider Solitär",
+   "card": "Bilde Reihen vom König bis zum Ass in einer Farbe, um sie abzulegen. Mit 1, 2 oder 4 Farben und drei Stufen: Jede Partie ist lösbar.",
+   "blurb": "Reihen vom König bis zum Ass, mit 1, 2 oder 4 Farben."
+  },
+  "freecell": {
+   "name": "FreeCell",
+   "full": "FreeCell",
+   "card": "Alle Karten offen und vier freie Zellen. Die 32.000 klassischen Spiele, eingeteilt in leicht, mittel und schwer.",
+   "blurb": "Die Patience für Denker, mit nummerierten Spielen."
+  },
+  "hearts": {
+   "name": "Hearts",
+   "full": "Hearts",
+   "card": "Meide Herzen und die Pik-Dame gegen drei Computergegner, oder hol dir alles und schieß den Mond.",
+   "blurb": "Das klassische Stichspiel, bei dem man Punkte meidet."
   }
  },
  "runtime": {
@@ -298,7 +316,31 @@
     "Hint": "Tipp",
     "Looking for a good move…": "Suche einen guten Zug…",
     "Try Hint again": "Tipp noch einmal versuchen",
-    "The game is over": "Das Spiel ist vorbei"
+    "The game is over": "Das Spiel ist vorbei",
+    "See the board": "Spielfeld ansehen",
+    "Close and see the board": "Schließen und Spielfeld ansehen",
+    "Rules: how to play": "Regeln: so wird gespielt",
+    "How to play": "So wird gespielt",
+    "Rules": "Regeln",
+    "Menu": "Menü",
+    "Game menu": "Spielmenü",
+    "Show hint": "Tipp zeigen",
+    "Hints are for your turn": "Tipps gibt es, wenn du dran bist",
+    "Hint: try the highlighted move": "Tipp: Probier den markierten Zug",
+    "Hint: move the highlighted card to the highlighted place": "Tipp: Leg die markierte Karte auf den markierten Platz",
+    "Hint: move the highlighted cards to the highlighted place": "Tipp: Leg die markierten Karten auf den markierten Platz",
+    "Undo some moves, or start a new game.": "Nimm ein paar Züge zurück oder starte ein neues Spiel.",
+    "This deal can’t be won from here any more.": "Dieses Spiel ist von hier aus nicht mehr zu gewinnen.",
+    "This game can’t be won from here any more.": "Diese Partie ist von hier aus nicht mehr zu gewinnen.",
+    "No more moves.": "Keine Züge mehr.",
+    "No way to win from here": "Von hier aus nicht mehr zu gewinnen",
+    "Shuffling a deal that can be won…": "Mische eine lösbare Partie…",
+    "Tap where it goes, or tap it again": "Tipp das Ziel an oder tipp sie noch einmal an",
+    "Your game is where you left it": "Dein Spiel ist noch da, wo du aufgehört hast",
+    "Your record:": "Deine Bilanz:",
+    "Total": "Gesamt",
+    "Cancel": "Abbrechen",
+    "A new best time!": "Neue Bestzeit!"
    },
    "patterns": [
     [
@@ -436,6 +478,10 @@
     [
      "(\\d+) hints? used\\.",
      "{1} Tipp(s) genutzt."
+    ],
+    [
+     "Time (\\d+:\\d\\d)\\.",
+     "Zeit {1}."
     ]
    ]
   },
@@ -1309,6 +1355,290 @@
     [
      "(Easy|Medium|Hard) best (\\d+:\\d\\d)",
      "Bestzeit {1}: {2}"
+    ]
+   ]
+  },
+  "spider": {
+   "exact": {
+    "1 suit": "1 Farbe",
+    "2 suits": "2 Farben",
+    "4 suits": "4 Farben",
+    "Deal a new row": "Neue Reihe austeilen",
+    "Hint: deal a new row": "Tipp: Teil eine neue Reihe aus",
+    "No place to put that": "Dafür gibt es keinen Platz",
+    "Fill every column before dealing": "Füll jede Spalte, bevor du austeilst",
+    "Only a same-suit run can move together": "Nur eine einfarbige Reihe lässt sich zusammen verschieben",
+    "All eight runs cleared!": "Alle acht Reihen abgelegt!",
+    "The solver couldn’t see a way through from here.": "Der Löser sieht von hier keinen Weg.",
+    "Keep building same-suit runs": "Bau weiter einfarbige Reihen",
+    "No more moves and nothing left to deal.": "Keine Züge mehr und nichts mehr auszuteilen.",
+    "Ace": "Ass",
+    "Jack": "Bube",
+    "Queen": "Dame",
+    "King": "König",
+    "spades": "Pik",
+    "hearts": "Herz",
+    "diamonds": "Karo",
+    "clubs": "Kreuz"
+   },
+   "patterns": [
+    [
+     "(1 suit|2 suits|4 suits), (Easy|Medium|Hard): build King to Ace in one suit",
+     "{1}, {2}: Leg vom König bis zum Ass in einer Farbe"
+    ],
+    [
+     "(1 suit|2 suits|4 suits), (Easy|Medium|Hard), (\\d+) moves in (\\d+:\\d\\d)\\.",
+     "{1}, {2}, {3} Züge in {4}."
+    ],
+    [
+     "Deal (\\d+) more cards \\((\\d+) deals? left\\)",
+     "{1} weitere Karten austeilen (noch {2})"
+    ],
+    [
+     "(\\d+) of (\\d+) games? won",
+     "{1} von {2} Spielen gewonnen"
+    ],
+    [
+     "(1 suit|2 suits|4 suits) best (\\d+:\\d\\d)",
+     "{1}: Bestzeit {2}"
+    ],
+    [
+     "(Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs)",
+     "{2}-{1}"
+    ],
+    [
+     "(Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs), free cell",
+     "{2}-{1}, freie Zelle"
+    ],
+    [
+     "(Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs), (spades|hearts|diamonds|clubs) foundation",
+     "{2}-{1}, Ablage {3}"
+    ],
+    [
+     "(West|North|East) plays the (Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs)",
+     "{1} spielt: {3}-{2}"
+    ]
+   ]
+  },
+  "freecell": {
+   "exact": {
+    "Deal number, 1 to 32000": "Spielnummer, 1 bis 32000",
+    "Play deal": "Spiel starten",
+    "It can’t go there.": "Da kann sie nicht hin.",
+    "Tap another place, or tap it again": "Tipp eine andere Stelle an oder tipp sie noch einmal an",
+    "That card has nowhere to go": "Diese Karte kann nirgendwohin",
+    "Only an ordered run can move together": "Nur eine geordnete Reihe lässt sich zusammen verschieben",
+    "No moves left": "Keine Züge mehr",
+    "Solved!": "Gelöst!",
+    "Hint: this card can move.": "Tipp: Diese Karte kann sich bewegen.",
+    "The solver couldn’t see all the way to a win from here": "Der Löser sieht von hier nicht bis zum Sieg",
+    "No clear move.": "Kein klarer Zug.",
+    "Undo may help": "Rückgängig kann helfen",
+    "Ace": "Ass",
+    "Jack": "Bube",
+    "Queen": "Dame",
+    "King": "König",
+    "spades": "Pik",
+    "hearts": "Herz",
+    "diamonds": "Karo",
+    "clubs": "Kreuz"
+   },
+   "patterns": [
+    [
+     "Deal #(\\d+): build each suit Ace to King",
+     "Spiel Nr. {1}: Leg jede Farbe vom Ass bis zum König ab"
+    ],
+    [
+     "Deal #(\\d+) solved!",
+     "Spiel Nr. {1} gelöst!"
+    ],
+    [
+     "Deal #(\\d+)",
+     "Spiel Nr. {1}"
+    ],
+    [
+     "· (Easy|Medium|Hard)",
+     "· {1}"
+    ],
+    [
+     "(\\d+) of (\\d+) deals? solved",
+     "{1} von {2} Spielen gelöst"
+    ],
+    [
+     "best time (\\d+:\\d\\d)",
+     "Bestzeit {1}"
+    ],
+    [
+     "(\\d+) moves in (\\d+:\\d\\d)\\.",
+     "{1} Züge in {2}."
+    ],
+    [
+     "Not enough free cells to move (\\d+) cards",
+     "Nicht genug freie Zellen, um {1} Karten zu bewegen"
+    ],
+    [
+     "Hint: move the highlighted cards \\((\\d+)\\) to the highlighted place",
+     "Tipp: Leg die markierten Karten ({1}) auf den markierten Platz"
+    ],
+    [
+     "Free cell (\\d), empty",
+     "Freie Zelle {1}, leer"
+    ],
+    [
+     "Empty column (\\d+)",
+     "Leere Spalte {1}"
+    ],
+    [
+     "(Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs)",
+     "{2}-{1}"
+    ],
+    [
+     "(Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs), free cell",
+     "{2}-{1}, freie Zelle"
+    ],
+    [
+     "(Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs), (spades|hearts|diamonds|clubs) foundation",
+     "{2}-{1}, Ablage {3}"
+    ],
+    [
+     "(West|North|East) plays the (Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs)",
+     "{1} spielt: {3}-{2}"
+    ]
+   ]
+  },
+  "hearts": {
+   "exact": {
+    "West": "West",
+    "North": "Nord",
+    "East": "Ost",
+    "Pass these 3 ←": "Diese 3 weitergeben ←",
+    "Pass these 3 →": "Diese 3 weitergeben →",
+    "Pass these 3 ↑": "Diese 3 weitergeben ↑",
+    "Pick 3 cards to pass to West, on your left": "Wähle 3 Karten für West, links von dir",
+    "Pick 3 cards to pass to East, on your right": "Wähle 3 Karten für Ost, rechts von dir",
+    "Pick 3 cards to pass to North, across": "Wähle 3 Karten für Nord, gegenüber",
+    "Your turn: follow suit if you can": "Du bist dran: Bediene, wenn du kannst",
+    "Your lead": "Du spielst aus",
+    "Lead the 2 of clubs": "Spiel die Kreuz-2 aus",
+    "Tap three cards to pass, then tap Pass.": "Tipp drei Karten zum Weitergeben an, dann Weitergeben.",
+    "Tap a picked card again to put it back.": "Tipp eine gewählte Karte noch einmal an, um sie zurückzulegen.",
+    "Tap a card to play it.": "Tippe eine Karte an, um sie zu spielen.",
+    "Cards you can’t play right now are dimmed.": "Karten, die du gerade nicht spielen darfst, sind abgeblendet.",
+    "You must follow suit": "Du musst bedienen",
+    "Hearts aren’t broken yet": "Herz ist noch nicht gebrochen",
+    "The 2 of clubs leads the first trick": "Die Kreuz-2 eröffnet den ersten Stich",
+    "You’ve picked 3.": "Du hast schon 3 gewählt.",
+    "Tap one of them to put it back": "Tipp eine davon an, um sie zurückzulegen",
+    "Round over.": "Runde vorbei.",
+    "A shared win": "Geteilter Sieg",
+    "Game over": "Spiel vorbei",
+    "You share the lowest score": "Du teilst dir den niedrigsten Stand",
+    "This round": "Diese Runde",
+    "Lowest total leads (★).": "Der niedrigste Stand führt (★).",
+    "The game ends when someone reaches 100.": "Das Spiel endet, wenn jemand 100 erreicht.",
+    "You shot the moon!": "Du hast den Mond geschossen!",
+    "You took the trick.": "Du hast den Stich.",
+    "Ace": "Ass",
+    "Jack": "Bube",
+    "Queen": "Dame",
+    "King": "König",
+    "spades": "Pik",
+    "hearts": "Herz",
+    "diamonds": "Karo",
+    "clubs": "Kreuz"
+   },
+   "patterns": [
+    [
+     "Round (\\d+): pick 3 cards to pass left",
+     "Runde {1}: Wähle 3 Karten zum Weitergeben nach links"
+    ],
+    [
+     "Round (\\d+): pick 3 cards to pass right",
+     "Runde {1}: Wähle 3 Karten zum Weitergeben nach rechts"
+    ],
+    [
+     "Round (\\d+): pick 3 cards to pass across",
+     "Runde {1}: Wähle 3 Karten zum Weitergeben nach gegenüber"
+    ],
+    [
+     "Round (\\d+): no passing this round\\.",
+     "Runde {1}: In dieser Runde wird nicht weitergegeben."
+    ],
+    [
+     "Picked (\\d) of 3",
+     "{1} von 3 gewählt"
+    ],
+    [
+     "(West|North|East|You) · (\\d+)",
+     "{1} · {2}"
+    ],
+    [
+     "(West|North|East|You) · (\\d+) \\(\\+(\\d+)\\)",
+     "{1} · {2} (+{3})"
+    ],
+    [
+     "You received (.+)",
+     "Du hast {1} bekommen"
+    ],
+    [
+     "You took the trick \\((\\d+) points?\\)\\.",
+     "Du hast den Stich ({1} Punkt/e)."
+    ],
+    [
+     "(West|North|East) took the trick\\.",
+     "{1} hat den Stich."
+    ],
+    [
+     "(West|North|East) took the trick \\((\\d+) points?\\)\\.",
+     "{1} hat den Stich ({2} Punkt/e)."
+    ],
+    [
+     "You take (\\d+) points?",
+     "Du bekommst {1} Punkt/e"
+    ],
+    [
+     "(West|North|East) takes (\\d+) points?",
+     "{1} bekommt {2} Punkt/e"
+    ],
+    [
+     "You took (\\d+) points?",
+     "Du hast {1} Punkt/e bekommen"
+    ],
+    [
+     "(West|North|East) shot the moon!",
+     "{1} hat den Mond geschossen!"
+    ],
+    [
+     "(You|West|North|East) shot the moon: everyone else takes 26\\.",
+     "{1} hat den Mond geschossen: Alle anderen bekommen 26."
+    ],
+    [
+     "You won with (\\d+)!",
+     "Du hast mit {1} gewonnen!"
+    ],
+    [
+     "(West|North|East) won",
+     "{1} hat gewonnen"
+    ],
+    [
+     "(West|North|East|You) ★",
+     "{1} ★"
+    ],
+    [
+     "(Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs)",
+     "{2}-{1}"
+    ],
+    [
+     "(Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs), free cell",
+     "{2}-{1}, freie Zelle"
+    ],
+    [
+     "(Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs), (spades|hearts|diamonds|clubs) foundation",
+     "{2}-{1}, Ablage {3}"
+    ],
+    [
+     "(West|North|East) plays the (Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs)",
+     "{1} spielt: {3}-{2}"
     ]
    ]
   }

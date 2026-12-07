@@ -1,0 +1,116 @@
+<!-- title: Dame de pique (Hearts) gratuite en ligne | BoardGameSite -->
+<!-- description: Jouez gratuitement à la Dame de pique (Hearts) contre l’ordinateur. Passez trois cartes, évitez les cœurs et la Dame de pique, ou faites le grand chelem. -->
+<!-- path: /fr/jouer/dame-de-pique -->
+<!-- out: fr/jouer/dame-de-pique.html -->
+<!-- alt: /play/hearts -->
+<!-- nav: play -->
+<!-- script: /assets/js/hearts.js -->
+<!-- kind: game -->
+<!-- game: hearts -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Tous les jeux
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Dame de pique</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Son" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Choisissez 3 cartes à passer</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nouvelle partie</button>
+        <div id="pass-box" class="pass-box" hidden><span id="pass-say" class="tb-title">Choisissez 3 cartes à passer</span><button id="pass-btn" type="button" class="btn btn-gold raised" hidden disabled>0 sur 3 choisies</button></div>
+        <div id="round-sum" class="round-sum" role="group" aria-label="Points de cette manche" hidden>
+          <span class="tb-title">Points de la manche</span>
+          <table id="round-lines"></table>
+          <small id="round-note" class="tb-note"></small>
+          <button id="next-round" type="button" class="btn btn-gold raised" hidden>Manche suivante</button>
+        </div>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Table de la Dame de pique"></div></div>
+      <p class="board-hint">Touchez une carte pour la jouer. Les cartes injouables pour l’instant sont grisées. Votre bilan : <span id="record">0 victoire · 0 défaite · 0 nul</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-box card trick-panel">
+        <div class="score-scroll"><table><thead><tr><th>Manche</th><th>Vous</th><th>O</th><th>N</th><th>E</th></tr></thead><tbody id="score-body"></tbody><tfoot><tr id="score-foot"></tr></tfoot></table></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Niveau de l’ordinateur</p>
+        <div class="seg" role="group" aria-label="Niveau de l’ordinateur">
+          <button type="button" data-level="easy">Facile</button>
+          <button type="button" data-level="medium">Moyen</button>
+          <button type="button" data-level="hard">Difficile</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Rejouer</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Comment jouer</h2>
+        <p>Évitez de remporter des plis avec des cœurs (1 point chacun) ou la Dame de pique (13 points). Le 2 de trèfle ouvre le premier pli. Quand quelqu’un atteint 100, le score le plus bas gagne. Prenez toutes les cartes à points d’une manche pour faire le grand chelem.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Créez un compte gratuit pour retrouver votre historique sur tous vos appareils.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Inscription gratuite</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Comment jouer à la Dame de pique</h2>
+  <p>La Dame de pique (Hearts) est un jeu de plis classique à quatre joueurs où le but est d’<em>éviter</em> les points. Vous jouez contre trois joueurs de l’ordinateur.</p>
+  <div class="card-basics card">
+    <h3>Les bases des cartes</h3>
+    <p>Un jeu compte 52 cartes en quatre couleurs : pique ♠, cœur ♥, carreau ♦ et trèfle ♣. Dans chaque couleur, l’As est la plus forte, puis le Roi, la Dame, le Valet, le 10 et ainsi de suite jusqu’au 2. Chaque joueur reçoit 13 cartes. Un <strong>pli</strong>, c’est une carte de chaque joueur à tour de rôle ; la première carte fixe la couleur <strong>demandée</strong>, et la plus forte de cette couleur remporte les quatre cartes. Il n’y a pas d’atout.</p>
+  </div>
+  <ol>
+    <li><strong>Passez trois cartes.</strong> Avant chaque manche, touchez trois cartes puis Passer sur la table. Manche 1 : à gauche (Ouest), manche 2 : à droite (Est), manche 3 : en face (Nord), manche 4 : pas d’échange, puis on recommence. Les cartes reçues restent marquées jusqu’à ce que vous jouiez.</li>
+    <li><strong>Le premier pli commence par le 2 de trèfle.</strong> Celui qui l’a (le plus petit trèfle) doit l’entamer ; les autres fournissent un trèfle s’ils peuvent. Sur ce premier pli seulement, personne ne peut jouer un cœur ni la Dame de pique sauf s’il n’a rien d’autre. Ensuite, le gagnant de chaque pli entame avec la carte de son choix (sauf un cœur tant que les cœurs ne sont pas ouverts).</li>
+    <li><strong>Fournissez</strong> la couleur demandée si vous pouvez. Sinon, jouez n’importe quelle carte. La plus forte carte de la couleur demandée remporte le pli, et son gagnant entame le suivant.</li>
+    <li><strong>Points.</strong> Chaque cœur remporté vaut 1 point ; la Dame de pique, 13. Après chaque manche, la table affiche les points de chacun.</li>
+    <li><strong>Les cœurs doivent être ouverts.</strong> On ne peut pas entamer cœur tant qu’aucun cœur n’a été joué, sauf si on n’a que des cœurs.</li>
+    <li><strong>Le grand chelem.</strong> Si vous prenez les 13 cœurs et la Dame de pique dans une manche, chacun des autres prend 26 points à votre place.</li>
+    <li><strong>La partie s’arrête</strong> quand quelqu’un atteint 100. Le score le plus bas gagne. Si vous partagez le plus bas score avec un autre joueur, c’est un match nul.</li>
+  </ol>
+
+  <h2>Conseils pour gagner</h2>
+  <ul>
+    <li><strong>Passez le danger.</strong> La Dame, le Roi et l’As de pique sont risqués si vous n’avez pas assez de piques pour les protéger.</li>
+    <li><strong>Videz une couleur.</strong> En passant tous vos trèfles ou carreaux, vous pourrez vous défausser de points quand cette couleur sera demandée.</li>
+    <li><strong>Passez sous.</strong> En fournissant, jouez la plus forte carte qui perd quand même le pli.</li>
+    <li><strong>Surveillez le grand chelem.</strong> Si un joueur ramasse tous les cœurs, prenez-en un pour l’arrêter.</li>
+  </ul>
+
+
+  <h2>Questions fréquentes sur la Dame de pique</h2>
+  <section class="faq">
+    <h3>La Dame de pique est-elle gratuite ?</h3>
+    <p>Oui. Jouez autant de parties que vous voulez contre l’ordinateur, gratuitement dans votre navigateur. Sans téléchargement ni compte.</p>
+    <h3>Qui entame ? Dois-je commencer par ma plus petite carte ?</h3>
+    <p>Seul le premier pli a une entame imposée : celui qui a le 2 de trèfle doit le jouer. Ensuite, le gagnant du dernier pli entame avec la carte de son choix (une petite carte est souvent plus sûre, mais c’est vous qui décidez), sauf qu’on ne peut pas entamer cœur avant qu’un cœur ait été joué.</p>
+    <h3>Et si j’ai le plus bas score à égalité ?</h3>
+    <p>C’est un match nul, et votre bilan le compte comme tel.</p>
+    <h3>Quand puis-je entamer cœur ?</h3>
+    <p>Dès qu’un cœur a été joué dans un pli précédent, ou quand vous n’avez plus que des cœurs.</p>
+    <h3>Qu’est-ce que le grand chelem ?</h3>
+    <p>Prendre les 13 cœurs et la Dame de pique dans une manche. Au lieu de 26 points, vous marquez 0 et chacun des autres prend 26.</p>
+    <h3>Puis-je jouer avec des amis ?</h3>
+    <p>Pas encore. Le jeu demande des mains cachées : pour l’instant, vous jouez contre trois adversaires de l’ordinateur.</p>
+  </section>
+</section>
+
+{{related:hearts}}

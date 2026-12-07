@@ -172,7 +172,31 @@
     "Hint": "Подсказка",
     "Looking for a good move…": "Ищу хороший ход…",
     "Try Hint again": "Попросите подсказку ещё раз",
-    "The game is over": "Игра окончена"
+    "The game is over": "Игра окончена",
+    "See the board": "Посмотреть стол",
+    "Close and see the board": "Закрыть и посмотреть стол",
+    "Rules: how to play": "Правила: как играть",
+    "How to play": "Как играть",
+    "Rules": "Правила",
+    "Menu": "Меню",
+    "Game menu": "Меню игры",
+    "Show hint": "Показать подсказку",
+    "Hints are for your turn": "Подсказки — в ваш ход",
+    "Hint: try the highlighted move": "Подсказка: попробуйте отмеченный ход",
+    "Hint: move the highlighted card to the highlighted place": "Подсказка: переложите выделенную карту на выделенное место",
+    "Hint: move the highlighted cards to the highlighted place": "Подсказка: переложите выделенные карты на выделенное место",
+    "Undo some moves, or start a new game.": "Отмените несколько ходов или начните новую игру.",
+    "This deal can’t be won from here any more.": "Этот расклад отсюда уже не выиграть.",
+    "This game can’t be won from here any more.": "Эту партию отсюда уже не выиграть.",
+    "No more moves.": "Ходов больше нет.",
+    "No way to win from here": "Отсюда уже не выиграть",
+    "Shuffling a deal that can be won…": "Тасую расклад, который можно выиграть…",
+    "Tap where it goes, or tap it again": "Нажмите, куда положить, или нажмите на карту ещё раз",
+    "Your game is where you left it": "Ваша игра там, где вы её оставили",
+    "Your record:": "Ваш счёт:",
+    "Total": "Итого",
+    "Cancel": "Отмена",
+    "A new best time!": "Новый рекорд времени!"
    },
    "patterns": [
     [
@@ -278,6 +302,10 @@
     [
      "(\\d+) hints? used\\.",
      "Подсказок: {1}."
+    ],
+    [
+     "Time (\\d+:\\d\\d)\\.",
+     "Время {1}."
     ]
    ]
   },

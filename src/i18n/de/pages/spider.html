@@ -1,0 +1,113 @@
+<!-- title: Spider Solitär kostenlos: 1, 2 oder 4 Farben | BoardGameSite -->
+<!-- description: Spiele Spider Solitär kostenlos im Browser, mit 1, 2 oder 4 Farben und drei Stufen. Jede Partie ist lösbar, mit Tipps und unbegrenztem Rückgängig. -->
+<!-- path: /de/spielen/spider-solitaer -->
+<!-- out: de/spielen/spider-solitaer.html -->
+<!-- alt: /play/spider -->
+<!-- nav: play -->
+<!-- script: /assets/js/spider.js -->
+<!-- kind: game -->
+<!-- game: spider -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Alle Spiele
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Spider Solitär</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Ton" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Leg vom König bis zum Ass in einer Farbe</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Neues Spiel</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Rückgängig</button>
+        <p class="sol-stats"><span>Reihen <b id="runs">0 / 8</b></span><span>Züge <b id="moves">0</b></span><span>Zeit <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Spider-Solitär-Tisch"></div></div>
+      <p class="board-hint">Tippe eine Karte an, um ihre Reihe auf den besten Platz zu legen, oder tippe sie und dann das Ziel an. Tippe auf den Stapel, um eine neue Reihe auszuteilen. Deine Bilanz: <span id="record">0 von 0 Spielen gewonnen</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Farben</p>
+        <div class="seg" role="group" aria-label="Farben (startet ein neues Spiel)">
+          <button type="button" data-suits="easy">1 Farbe</button>
+          <button type="button" data-suits="medium">2 Farben</button>
+          <button type="button" data-suits="hard">4 Farben</button>
+        </div>
+        <p class="seg-label">Stufe</p>
+        <div class="seg" role="group" aria-label="Stufe (startet ein neues Spiel)">
+          <button type="button" data-level="easy">Leicht</button>
+          <button type="button" data-level="medium">Mittel</button>
+          <button type="button" data-level="hard">Schwer</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Nochmal spielen</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>So wird gespielt</h2>
+        <p>Leg in den Spalten absteigend in beliebiger Farbe an, aber nur Reihen einer Farbe lassen sich zusammen verschieben. Eine vollständige Reihe vom König bis zum Ass in einer Farbe wird abgelegt. Leg alle acht ab, um zu gewinnen.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Erstelle ein kostenloses Konto, um deine Bilanz auf jedem Gerät zu speichern.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Kostenlos registrieren</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">So spielst du Spider Solitär</h2>
+  <p>Spider ist eine Patience mit zwei Kartenspielen und eine der beliebtesten der Welt. Ziel ist es, acht vollständige Reihen vom König bis zum Ass zu bilden, jede in einer einzigen Farbe.</p>
+  <ol>
+    <li><strong>Das Austeilen.</strong> 54 Karten werden in zehn Spalten ausgeteilt, nur die unterste jeder Spalte liegt offen. Die übrigen 50 Karten warten im Stapel.</li>
+    <li><strong>Absteigend anlegen.</strong> Leg eine Karte auf eine, die einen Rang höher ist, in beliebiger Farbe: eine 7 auf eine 8.</li>
+    <li><strong>Reihen einer Farbe verschieben.</strong> Eine geordnete Reihe in derselben Farbe lässt sich am Stück verschieben, gemischte Reihen nicht.</li>
+    <li><strong>Karten aufdecken,</strong> indem du die Karten darauf wegschiebst.</li>
+    <li><strong>Leere Spalten</strong> kannst du mit jeder Karte oder Reihe füllen.</li>
+    <li><strong>Teile eine neue Reihe aus,</strong> wenn nichts mehr geht. Sie legt eine Karte auf jede Spalte, deshalb muss vorher jede Spalte mindestens eine Karte haben.</li>
+    <li><strong>Vervollständige eine Reihe</strong> vom König bis zum Ass in einer Farbe, dann wird sie abgelegt. Leg alle acht ab, um zu gewinnen.</li>
+  </ol>
+  <p>Wähle <strong>1 Farbe</strong> zum Lernen (nur Pik), <strong>2 Farben</strong> für eine echte Herausforderung oder <strong>4 Farben</strong> für Profis.</p>
+
+  <h2>Farben und Stufen</h2>
+  <p>Wähle, mit wie vielen Farben du spielst (1, 2 oder 4), und eine Stufe für die Partie. Jede Partie spielt zuerst ein Löser durch (er darf die verdeckten Karten sehen), und nur lösbare werden behalten. Die Stufe zeigt, wie viel Arbeit es den Löser gekostet hat: <strong>Leichte</strong> Partien haben einen recht direkten Weg, <strong>schwere</strong> verlangen viel Umsortieren. Eine leichte Partie mit 4 Farben ist trotzdem schwerer als eine schwere mit 1 Farbe, aber jede Partie, die du bekommst, ist lösbar.</p>
+  <p>Der <strong>Tipp</strong> funktioniert auf jeder Stufe: Er fragt den Löser nach dem nächsten Zug und markiert die Karten und ihr Ziel, oder den Stapel, wenn ausgeteilt werden soll. Ist die Partie von deiner Stellung aus nicht mehr zu gewinnen, sagt er es dir, damit du Züge zurücknehmen kannst. Wenn sich nichts mehr bewegen lässt und nichts mehr auszuteilen ist, zeigt ein Hinweis auf dem Tisch das an. Das Ergebnis zählt deine Tipps.</p>
+
+  <h2>Tipps zum Gewinnen</h2>
+  <ul>
+    <li><strong>Bleib wann immer möglich in der Farbe.</strong> Eine einfarbige Reihe lässt sich verschieben, eine gemischte hängt fest.</li>
+    <li><strong>Mach eine Spalte frei.</strong> Nichts hilft mehr beim Umsortieren von Reihen.</li>
+    <li><strong>Deck zuerst verdeckte Karten auf.</strong> Jede neue Karte gibt dir mehr Möglichkeiten.</li>
+    <li><strong>Mach alle Züge, bevor du austeilst.</strong> Eine neue Reihe verdeckt alles, also nutze vorher jede Möglichkeit.</li>
+  </ul>
+
+
+  <h2>Häufige Fragen zu Spider Solitär</h2>
+  <section class="faq">
+    <h3>Ist Spider Solitär kostenlos?</h3>
+    <p>Ja. Spiel so viele Partien, wie du willst, mit 1, 2 oder 4 Farben, kostenlos im Browser. Ohne Download und ohne Konto.</p>
+    <h3>Mit wie vielen Farben soll ich spielen?</h3>
+    <p>Fang mit 1 Farbe an, um das Spiel zu lernen. Die meisten Stammspieler bleiben bei 2 Farben, 4 Farben sind sehr schwer.</p>
+    <h3>Warum kann ich nicht austeilen?</h3>
+    <p>Eine neue Reihe legt eine Karte auf jede Spalte, deshalb brauchen alle zehn Spalten mindestens eine Karte. Füll leere Spalten, dann teil aus.</p>
+    <h3>Kann ich eine gemischte Reihe verschieben?</h3>
+    <p>Nein. Nur geordnete Reihen einer Farbe lassen sich zusammen verschieben. Einzelne Karten kannst du trotzdem auf jede um einen Rang höhere Karte legen.</p>
+    <h3>Ist jede Partie zu gewinnen?</h3>
+    <p>Hier ja. Bei zufälligem Mischen sind manche Partien mit 2 und 4 Farben unlösbar, aber jede Partie, die du bekommst, hat ein Löser schon gewonnen, mit jeder Farbenzahl und auf jeder Stufe.</p>
+  </section>
+</section>
+
+{{related:spider}}

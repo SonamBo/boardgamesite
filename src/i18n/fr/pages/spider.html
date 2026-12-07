@@ -1,0 +1,113 @@
+<!-- title: Spider Solitaire gratuit : 1, 2 ou 4 couleurs | BoardGameSite -->
+<!-- description: Jouez gratuitement au Spider Solitaire dans votre navigateur, avec 1, 2 ou 4 couleurs et trois niveaux. Chaque donne est gagnable, avec indices et annulation illimitée. -->
+<!-- path: /fr/jouer/spider-solitaire -->
+<!-- out: fr/jouer/spider-solitaire.html -->
+<!-- alt: /play/spider -->
+<!-- nav: play -->
+<!-- script: /assets/js/spider.js -->
+<!-- kind: game -->
+<!-- game: spider -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Tous les jeux
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Spider Solitaire</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Son" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Rangez du Roi à l’As dans une seule couleur</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nouvelle partie</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Annuler</button>
+        <p class="sol-stats"><span>Suites <b id="runs">0 / 8</b></span><span>Coups <b id="moves">0</b></span><span>Temps <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Table du Spider Solitaire"></div></div>
+      <p class="board-hint">Touchez une carte pour envoyer sa suite au meilleur endroit, ou touchez-la puis l’endroit voulu. Touchez la pioche pour distribuer une nouvelle rangée. Votre bilan : <span id="record">0 partie gagnée sur 0</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Couleurs</p>
+        <div class="seg" role="group" aria-label="Couleurs (lance une nouvelle partie)">
+          <button type="button" data-suits="easy">1 couleur</button>
+          <button type="button" data-suits="medium">2 couleurs</button>
+          <button type="button" data-suits="hard">4 couleurs</button>
+        </div>
+        <p class="seg-label">Niveau</p>
+        <div class="seg" role="group" aria-label="Niveau (lance une nouvelle partie)">
+          <button type="button" data-level="easy">Facile</button>
+          <button type="button" data-level="medium">Moyen</button>
+          <button type="button" data-level="hard">Difficile</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Rejouer</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Comment jouer</h2>
+        <p>Descendez dans les colonnes, toutes couleurs confondues, mais seules les suites d’une même couleur se déplacent ensemble. Une suite complète du Roi à l’As d’une couleur est retirée. Retirez les huit pour gagner.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Créez un compte gratuit pour retrouver votre historique sur tous vos appareils.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Inscription gratuite</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Comment jouer au Spider Solitaire</h2>
+  <p>Le Spider est une réussite à deux jeux de cartes, parmi les plus jouées au monde. Le but est de former huit suites complètes, du Roi à l’As, chacune dans une seule couleur.</p>
+  <ol>
+    <li><strong>La donne.</strong> 54 cartes sont distribuées en dix colonnes, seule la dernière de chaque colonne étant face visible. Les 50 autres attendent dans la pioche.</li>
+    <li><strong>Descendez.</strong> Posez une carte sur une carte de rang immédiatement supérieur, de n’importe quelle couleur : un 7 sur un 8.</li>
+    <li><strong>Déplacez des suites d’une couleur.</strong> Une suite de cartes dans l’ordre et toutes de la même couleur se déplace d’un bloc. Une suite mélangée, non.</li>
+    <li><strong>Retournez des cartes</strong> en déplaçant celles qui les couvrent.</li>
+    <li><strong>Remplissez les colonnes vides</strong> avec n’importe quelle carte ou suite.</li>
+    <li><strong>Distribuez une nouvelle rangée</strong> quand vous êtes bloqué. Elle pose une carte sur chaque colonne : toutes doivent donc contenir au moins une carte.</li>
+    <li><strong>Complétez une suite</strong> du Roi à l’As d’une couleur et elle est retirée. Retirez les huit pour gagner.</li>
+  </ol>
+  <p>Choisissez <strong>1 couleur</strong> pour apprendre (que des piques), <strong>2 couleurs</strong> pour un vrai défi, ou <strong>4 couleurs</strong> si vous êtes expert.</p>
+
+  <h2>Couleurs et niveaux</h2>
+  <p>Choisissez le nombre de couleurs (1, 2 ou 4) et un niveau pour la donne. Chaque donne est d’abord jouée par un solveur (qui peut voir les cartes cachées) et n’est gardée que si elle est gagnable. Le niveau dit l’effort qu’il a fallu au solveur : une donne <strong>Facile</strong> offre un chemin assez direct, une donne <strong>Difficile</strong> demande beaucoup de réorganisation. Une donne Facile à 4 couleurs reste plus dure qu’une Difficile à 1 couleur, mais toutes les donnes que vous recevez sont gagnables.</p>
+  <p>L’<strong>Indice</strong> fonctionne à tous les niveaux : il demande au solveur le coup suivant et éclaire les cartes et leur destination, ou la pioche quand il faut distribuer. Si la partie n’est plus gagnable depuis votre position, il vous le dit pour que vous annuliez. Quand plus rien ne bouge et qu’il n’y a plus rien à distribuer, un bandeau sur la table l’indique. Le résultat compte les indices utilisés.</p>
+
+  <h2>Conseils pour gagner</h2>
+  <ul>
+    <li><strong>Construisez en couleur dès que possible.</strong> Une suite d’une couleur se déplace d’un bloc ; une suite mélangée reste coincée.</li>
+    <li><strong>Videz une colonne.</strong> C’est l’atout le plus précieux pour réorganiser les suites.</li>
+    <li><strong>Découvrez d’abord les cartes cachées.</strong> Chaque nouvelle carte retournée vous donne plus de choix.</li>
+    <li><strong>Jouez tous vos coups avant de distribuer.</strong> Une nouvelle rangée recouvre tout : profitez-en avant.</li>
+  </ul>
+
+
+  <h2>Questions fréquentes sur le Spider</h2>
+  <section class="faq">
+    <h3>Le Spider Solitaire est-il gratuit ?</h3>
+    <p>Oui. Jouez autant de parties que vous voulez avec 1, 2 ou 4 couleurs, gratuitement dans votre navigateur. Sans téléchargement ni compte.</p>
+    <h3>Avec combien de couleurs jouer ?</h3>
+    <p>Commencez avec 1 couleur pour apprendre. La plupart des habitués jouent à 2 couleurs, et 4 couleurs est très difficile.</p>
+    <h3>Pourquoi je ne peux pas distribuer ?</h3>
+    <p>Une nouvelle rangée pose une carte sur chaque colonne : les dix colonnes doivent donc contenir au moins une carte. Remplissez les colonnes vides, puis distribuez.</p>
+    <h3>Puis-je déplacer une suite de couleurs mélangées ?</h3>
+    <p>Non. Seules les suites ordonnées d’une même couleur se déplacent ensemble. Vous pouvez quand même poser n’importe quelle carte sur une carte de rang supérieur.</p>
+    <h3>Toutes les parties sont-elles gagnables ?</h3>
+    <p>Ici, oui. Avec un mélange au hasard, certaines donnes à 2 et 4 couleurs sont impossibles, mais chaque donne que vous recevez a d’abord été gagnée par un solveur, quel que soit le nombre de couleurs et le niveau.</p>
+  </section>
+</section>
+
+{{related:spider}}
