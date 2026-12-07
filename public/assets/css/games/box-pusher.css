@@ -1,0 +1,5 @@
+/* box-pusher: styles only this game uses (loaded on its page after site.css) */
+.bx-player[data-face="left"] svg { transform: translateX(-6%); }
+.bx-player[data-face="right"] svg { transform: translateX(6%); }
+.bx-pad { grid-template-columns: repeat(6, 1fr); }
+@media (prefers-reduced-motion: reduce) { .bx-box, .bx-player { transition: none; } }

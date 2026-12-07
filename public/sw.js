@@ -1,13 +1,13 @@
 // Offline helper. Always tries the network first, so visitors get the latest version;
 // falls back to the last copy it saw when there is no connection.
-const CACHE = 'bgs-v6';
+const CACHE = 'bgs-v7';
 const CORE = [
   '/',
   '/play/solitaire',
   '/play/checkers',
   '/play/reversi',
   '/play/four-in-a-row',
-  '/assets/css/site.css',
+  '/assets/css/site.min.css',
   '/assets/fonts/nunito-latin.woff2',
   '/assets/fonts/fredoka-latin.woff2',
   '/assets/js/site.js',

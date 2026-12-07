@@ -1,0 +1,6 @@
+/* ship-captain-crew: styles only this game uses (loaded on its page after site.css) */
+.ornate .scc-rule { position: relative; margin: 6px 0 0; padding: 2px 16px; font-size: 15px; }
+.ornate .scc-rule::before, .ornate .scc-rule::after { content: ''; position: absolute; top: 50%; width: 70px; height: 1.5px; }
+.ornate .scc-rule::before { right: calc(100% + 8px); background: linear-gradient(90deg, transparent, var(--o-gold)); }
+.ornate .scc-rule::after { left: calc(100% + 8px); background: linear-gradient(90deg, var(--o-gold), transparent); }
+.ornate .scc-rolls { margin: 0; font: italic 700 15px/1.3 var(--serif); color: var(--o-text); }

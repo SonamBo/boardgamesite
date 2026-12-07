@@ -1,0 +1,9 @@
+/* letter-tiles: styles only this game uses (loaded on its page after site.css) */
+.lt-wrap { max-width: 600px; display: flex; flex-direction: column; gap: 12px; }
+.lt-rackrow { position: relative; }
+.lt-cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.lt-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.lt-actions .btn { min-height: 44px; padding: 0 14px; }
+.lt-actions #lt-play { min-width: 130px; }
+.lt-dock { display: contents; }
+@media (max-width: 900px) { .lt-dock { display: flex; } }

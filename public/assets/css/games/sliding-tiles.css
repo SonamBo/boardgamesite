@@ -1,0 +1,7 @@
+/* sliding-tiles: styles only this game uses (loaded on its page after site.css) */
+.st-wrap { max-width: 520px; }
+.st-board {
+  position: relative; width: 100%; aspect-ratio: 1; border-radius: 16px; padding: 8px; background: var(--felt-deep);
+  box-shadow: 0 0 0 8px var(--wood), inset 0 3px 8px rgba(0,0,0,.4), 0 18px 40px rgba(0,0,0,.4);
+}
+@media (prefers-reduced-motion: reduce) { .st-tile { transition: none; } }

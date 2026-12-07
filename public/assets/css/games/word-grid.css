@@ -1,0 +1,3 @@
+/* word-grid: styles only this game uses (loaded on its page after site.css) */
+.wgd-word { min-height: 40px; font: 700 clamp(24px, 7vw, 32px)/40px var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--you-hi); }
+.wgd-found li::after { content: attr(data-p); float: right; color: var(--accent-text); font-size: 13px; }

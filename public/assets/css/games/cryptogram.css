@@ -1,0 +1,2 @@
+/* cryptogram: styles only this game uses (loaded on its page after site.css) */
+.cg-author { text-align: right; color: #6E6158; margin-top: 14px; font-family: var(--display); font-size: 20px; }

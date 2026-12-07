@@ -1,0 +1,15 @@
+/* word-search: styles only this game uses (loaded on its page after site.css) */
+.ws-wrap { max-width: 560px; display: flex; flex-direction: column; gap: 12px; }
+.ws-theme { color: var(--muted); font-size: 15px; }
+.ws-theme b { color: var(--accent-text); font-family: var(--display); font-weight: 600; font-size: 26px; margin-left: 4px; }
+.ws-grid {
+  position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); aspect-ratio: 1; padding: 8px; border-radius: 14px;
+  background: var(--ck-light); box-shadow: 0 0 0 6px var(--brand), 0 18px 40px rgba(0,0,0,.4); touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer;
+}
+.ws-cell { display: flex; align-items: center; justify-content: center; font: 700 calc(clamp(15px, 4.4vw, 26px) * 10 / var(--n))/1 var(--body); color: #2A1D20; text-transform: uppercase; position: relative; z-index: 1; pointer-events: none; }
+.ws-lines { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); z-index: 0; overflow: visible; }
+.ws-lines line { stroke-width: .72; stroke-linecap: round; opacity: .55; }
+.ws-lines line.sel { stroke: var(--brand); opacity: .35; }
+.ws-words { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.ws-words li { padding: 4px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.ws-words li.got { color: var(--muted); text-decoration: line-through; background: transparent; }

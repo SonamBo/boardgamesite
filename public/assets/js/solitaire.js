@@ -180,7 +180,7 @@ const hint = hintButton({
   find: () => {
     if (won || finishing || !state) return 'The game is over';
     const at = JSON.stringify(state);
-    return askSolver('klondike', state, { cap: 40000 }).then((r) => {
+    return askSolver('klondike', state, { cap: 600000, ms: 2000 }).then((r) => {
       if (JSON.stringify(state) !== at) return 'Try Hint again';
       if (r.win && r.move) {
         const m = r.move;

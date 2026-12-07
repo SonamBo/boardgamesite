@@ -240,10 +240,33 @@ function paintRecord(stats, best) {
 let nextDeal = null, dealing = 0;
 const want = () => level + ':' + getDiff();
 function prefetch() { nextDeal = { key: want(), ids: askDeal('spider', getDiff(), SUITS_N[level]) }; }
+// The slowest deals to find (4 suits, and 2-suit Hard) come from a small bank of solver-won deals when none
+// is ready yet, so the first game is instant; later ones are found live while you play.
+const BANK_SEEN = 'bgs-spider-bank-seen';
+async function bankPick() {
+  const key = SUITS_N[level] + ':' + getDiff();
+  if (!(SUITS_N[level] === 4 || key === '2:hard')) return null;
+  try {
+    const { BANK } = await import('./spider-bank.js');
+    const list = BANK[key] || [];
+    const seenAll = store.get(BANK_SEEN, {});
+    let seen = seenAll[key] || [];
+    if (seen.length >= list.length) seen = [];
+    const free = list.map((_, i) => i).filter((i) => !seen.includes(i));
+    if (!free.length) return null;
+    const i = free[Math.floor(Math.random() * free.length)];
+    seenAll[key] = seen.concat(i); store.set(BANK_SEEN, seenAll);
+    return Array.from(atob(list[i]), (ch) => ch.charCodeAt(0));
+  } catch (e) { return null; }
+}
 async function newGame() {
   const ticket = ++dealing;
   if (!S) area.dataset.dealt = '0';   // the first deal is on its way (tests wait for it)
-  if (!nextDeal || nextDeal.key !== want()) prefetch();
+  if (!nextDeal || nextDeal.key !== want()) {
+    const banked = await bankPick();
+    if (ticket !== dealing) return;
+    if (banked) nextDeal = { key: want(), ids: Promise.resolve(banked) }; else prefetch();
+  }
   const p = nextDeal.ids; nextDeal = null;
   setStatus('Shuffling a deal that can be won…', 'neutral');
   const ids = await p;
@@ -287,7 +310,7 @@ const hint = hintButton({
   find: () => {
     if (done || !S) return 'The game is over';
     const at = JSON.stringify(S);
-    return askSolver('spider', S, { suits: SUITS_N[level], cap: 25000 }).then((r) => {
+    return askSolver('spider', S, { suits: SUITS_N[level], cap: 600000, ms: 2000 }).then((r) => {
       if (JSON.stringify(S) !== at) return 'Try Hint again';
       if (r.win && r.move) {
         const m = r.move;

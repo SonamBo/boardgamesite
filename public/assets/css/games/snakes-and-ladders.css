@@ -1,0 +1,2 @@
+/* snakes-and-ladders: styles only this game uses (loaded on its page after site.css) */
+.ornate .sl-board { box-shadow: 0 0 0 2px var(--o-gold), 0 6px 16px rgba(0,0,0,.4); border-radius: 8px; }

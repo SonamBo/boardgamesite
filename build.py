@@ -93,6 +93,18 @@ def _module_deps(name):
     found = [a or b for a, b in _IMPORT_RE.findall(text)]
     _deps_cache[name] = [f[2:] for f in found]
     return _deps_cache[name]
+def minify_css():
+    """Writes a .min.css next to each stylesheet (comments and extra spaces taken out), which the built pages
+    load. The readable files stay the ones to edit; the .min.css copies are made fresh by every build."""
+    for src in list((OUT / "assets" / "css").rglob("*.css")):
+        if src.name.endswith(".min.css"):
+            continue
+        t = src.read_text(encoding="utf-8")
+        t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+        t = re.sub(r"\s+", " ", t)
+        t = re.sub(r"\s*([{};])\s*", r"\1", t).strip()
+        src.with_name(src.name[:-4] + ".min.css").write_text(t + "\n", encoding="utf-8")
+
 def module_preloads(entries):
     seen, order = set(), []
     def walk(name):
@@ -680,6 +692,7 @@ for game, c in COURSES.items():
     data = {k: v for k, v in c.items() if not k.startswith("_")}
     (OUT / "assets" / "learn" / f"{game}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
+minify_css()
 titles, descriptions, sitemap, built_paths = {}, {}, [], set()
 for page, meta, body in pages:
     image = meta.get("image") or (f"/assets/img/og/{meta['game']}.jpg" if meta.get("game") else DEFAULT_IMAGE)
@@ -717,6 +730,18 @@ for page, meta, body in pages:
         html = html.replace("{{cur_%s}}" % item, 'aria-current="page"' if meta.get("nav") == item else "")
     script = meta.get("script")
     html = html.replace("{{scripts}}", f'<script type="module" src="{script}"></script>' if script else "")
+    # Styles only some pages need live in their own files, after site.css: a game's own (named after its script,
+    # assets/css/games/<script>.css) and the Learn pages' (learn.css)
+    extra = []
+    if script:
+        own = "/assets/css/games/" + script.rsplit("/", 1)[-1].replace(".js", ".css")
+        if (OUT / own.lstrip("/")).exists():
+            extra.append(own)
+    if meta.get("path", "").startswith("/learn") or meta.get("kind") == "lesson" or script in ("/assets/js/lesson.js", "/assets/js/learn-path.js", "/assets/js/path.js"):
+        extra.append("/assets/css/learn.css")
+    # pages load the minified copies (see minify_css)
+    site_css = '<link rel="stylesheet" href="/assets/css/site.css">'
+    html = html.replace(site_css, '<link rel="stylesheet" href="/assets/css/site.min.css">' + "".join(f'\n<link rel="stylesheet" href="{c[:-4]}.min.css">' for c in extra), 1)
     html = html.replace("{{preload}}", module_preloads(["/assets/js/site.js"] + ([script] if script else [])))
     robots = meta.get("robots", "max-image-preview:large")
     if meta.get("kind") == "category" and not in_cat(meta["cat"]):

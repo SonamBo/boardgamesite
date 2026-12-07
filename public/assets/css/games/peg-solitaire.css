@@ -1,0 +1,6 @@
+/* peg-solitaire: styles only this game uses (loaded on its page after site.css) */
+.peg-wrap { max-width: 520px; display: flex; flex-direction: column; gap: 10px; }
+.peg-board {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 6%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #7A2B44, var(--brand-lo) 70%); box-shadow: 0 0 0 10px var(--wood), inset 0 -10px 20px rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.45);
+}

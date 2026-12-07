@@ -85,7 +85,8 @@ class Heap {
 
 // Returns { win: true | false | null (gave up), nodes, path } where each step is { deal } or
 // { from: column, k: index in that column (counting face-down cards), to: column }.
-export function solve(state, { cap = 30000, suits = 1 } = {}) {
+export function solve(state, { cap = 30000, suits = 1, ms = 0 } = {}) {
+  const deadline = ms ? Date.now() + ms : 0;
   const P0 = fromGame(state, suits);
   settle(P0);
   const seen = new Map();
@@ -101,7 +102,8 @@ export function solve(state, { cap = 30000, suits = 1 } = {}) {
       for (let k = key; seen.get(k); k = seen.get(k)[0]) path.unshift(seen.get(k)[1]);
       return { win: true, nodes, path };
     }
-    if (++nodes > cap) return { win: null, nodes, path: [] };
+    // gives up after `cap` positions, or when `ms` milliseconds have passed (hints think for a set time)
+    if (++nodes > cap || (deadline && (nodes & 511) === 0 && Date.now() > deadline)) return { win: null, nodes, path: [] };
     for (const m of movesFrom(P)) {
       const Q = apply(P, m);
       const k = keyOf(Q);
