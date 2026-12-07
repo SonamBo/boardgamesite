@@ -1,0 +1,103 @@
+<!-- title: Pyramiden-Solitär kostenlos online spielen | BoardGameSite -->
+<!-- description: Spiel Pyramiden-Solitär kostenlos. Entferne Kartenpaare, die zusammen 13 ergeben, und räum die Pyramide ab; Könige gehen allein. Jedes Spiel ist lösbar. -->
+<!-- path: /de/spielen/pyramiden-solitaer -->
+<!-- out: de/spielen/pyramiden-solitaer.html -->
+<!-- alt: /play/pyramid -->
+<!-- i18n: peaks -->
+<!-- nav: play -->
+<!-- script: /assets/js/pyramid.js -->
+<!-- kind: game -->
+<!-- game: pyramid -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Alle Spiele
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Pyramiden-Solitär</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Ton" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Entferne Paare, die zusammen 13 ergeben</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Neues Spiel</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Rückgängig</button>
+        <p class="sol-stats"><span>Durchgang <b id="passes">1 / 3</b></span><span>Stapel <b id="stock-left">24</b></span><span>Zeit <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Tisch für Pyramiden-Solitär"></div></div>
+      <p class="board-hint">Tipp zwei freie Karten an, die zusammen 13 ergeben. Tipp einen König allein an. Die beiden obersten Karten der Ablage kannst du auch nutzen. Rückgängig kann keine vom Stapel gezogene Karte zurücknehmen. Deine Bilanz: <span id="record">0 von 0 Pyramiden abgeräumt</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Stufe</p>
+        <div class="seg" role="group" aria-label="Stufe (startet ein neues Spiel)">
+          <button type="button" data-level="easy">Leicht</button>
+          <button type="button" data-level="medium">Mittel</button>
+          <button type="button" data-level="hard">Schwer</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Nochmal spielen</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>So wird gespielt</h2>
+        <p>Entferne Paare freier Karten, die zusammen 13 ergeben. Buben zählen 11, Damen 12 und Könige 13, die gehen also allein. Räum die Pyramide ab, um zu gewinnen.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Erstelle ein kostenloses Konto, um deine Bilanz auf jedem Gerät zu speichern.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Kostenlos registrieren</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">So wird Pyramiden-Solitär gespielt</h2>
+  <p>Pyramide ist ein klassisches Solitär, bei dem es ums Addieren auf 13 geht. Räum alle 28 Karten der Pyramide ab, um zu gewinnen.</p>
+  <ol>
+    <li><strong>Das Geben.</strong> 28 Karten bilden eine Pyramide aus sieben Reihen. Die anderen 24 sind der Stapel.</li>
+    <li><strong>Kartenwerte.</strong> Asse zählen 1, Zahlenkarten ihre Zahl, Buben 11, Damen 12 und Könige 13.</li>
+    <li><strong>Entferne Paare, die 13 ergeben,</strong> etwa 6 und 7, 4 und 9 oder Ass und Dame. Könige sind allein schon 13 und werden deshalb einzeln entfernt.</li>
+    <li><strong>Nur freie Karten zählen.</strong> Eine Karte ist frei, wenn keine der beiden Karten darunter mehr liegt.</li>
+    <li><strong>Nutz den Stapel.</strong> Tipp den Stapel an, um eine Karte umzudrehen. Die beiden obersten Karten der Ablage sind frei: Jede kann mit einer Pyramidenkarte ein Paar bilden, oder beide miteinander. Ein König auf der Ablage wird mit einem Tipp entfernt.</li>
+    <li><strong>Wie oft du den Stapel durchgehen darfst</strong>, hängt von der Stufe ab: beliebig oft auf Leicht, dreimal auf Mittel und nur einmal auf Schwer.</li>
+    <li><strong>Räum die Pyramide ab</strong>, um zu gewinnen.</li>
+  </ol>
+
+  <h2>Tipps zum Abräumen der Pyramide</h2>
+  <ul>
+    <li><strong>Lern die Paare:</strong> A+Q, 2+J, 3+10, 4+9, 5+8, 6+7, und K allein.</li>
+    <li><strong>Arbeite von unten nach oben.</strong> Die Spitze wird von allem verdeckt, also mach ihr früh den Weg frei.</li>
+    <li><strong>Überleg, bevor du zwei Pyramidenkarten paarst.</strong> Könnten beide stattdessen zu einer Stapelkarte passen, heb eine für später auf.</li>
+    <li><strong>Zähl, was übrig ist.</strong> Jeder Wert hat vier Karten, so weißt du, wann eine Partnerkarte weg ist.</li>
+  </ul>
+
+
+  <h2>Häufige Fragen zu Pyramiden-Solitär</h2>
+  <section class="faq">
+    <h3>Ist Pyramiden-Solitär kostenlos?</h3>
+    <p>Ja. Spiel so viele Partien, wie du willst, im Browser auf jedem Gerät. Ohne Download und ohne Konto.</p>
+    <h3>Was sind die Karten wert?</h3>
+    <p>Asse 1, Zahlenkarten ihren Wert, Buben 11, Damen 12 und Könige 13.</p>
+    <h3>Wie oft kann ich den Stapel durchgehen?</h3>
+    <p>Das hängt von der Stufe ab. Leicht: so oft du willst. Mittel: dreimal. Schwer: einmal. Ist der Stapel leer, tipp ihn an, um die Ablage wieder umzudrehen.</p>
+    <h3>Welche Karten kann ich nutzen?</h3>
+    <p>Freie Pyramidenkarten, die von keiner Karte der Reihe darunter überdeckt werden, und die beiden obersten Karten der Ablage.</p>
+    <h3>Ist jede Partie zu gewinnen?</h3>
+    <p>Ja, hier schon. Bevor ein Spiel ausgeteilt wird, prüft ein Löser, dass sich die Pyramide mit den Durchgängen deiner Stufe abräumen lässt, also ist jedes Spiel auf Leicht, Mittel und Schwer lösbar. Tipp zeigt den nächsten Schritt eines Gewinnwegs oder sagt dir, wenn das Spiel nicht mehr zu gewinnen ist, damit du zurücknehmen kannst.</p>
+  </section>
+</section>
+
+{{related:pyramid}}

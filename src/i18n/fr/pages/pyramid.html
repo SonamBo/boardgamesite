@@ -1,0 +1,103 @@
+<!-- title: Réussite Pyramide gratuite en ligne | BoardGameSite -->
+<!-- description: Jouez gratuitement à la réussite Pyramide. Retirez des paires de cartes qui font 13 pour vider la pyramide ; les Rois partent seuls. Chaque donne est gagnable. -->
+<!-- path: /fr/jouer/solitaire-pyramide -->
+<!-- out: fr/jouer/solitaire-pyramide.html -->
+<!-- alt: /play/pyramid -->
+<!-- i18n: peaks -->
+<!-- nav: play -->
+<!-- script: /assets/js/pyramid.js -->
+<!-- kind: game -->
+<!-- game: pyramid -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Tous les jeux
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Réussite Pyramide</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Son" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Retirez les paires qui font 13</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nouvelle partie</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Annuler</button>
+        <p class="sol-stats"><span>Tour <b id="passes">1 / 3</b></span><span>Talon <b id="stock-left">24</b></span><span>Temps <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Table de la réussite Pyramide"></div></div>
+      <p class="board-hint">Touchez deux cartes dégagées qui font 13. Touchez un Roi seul. Les deux cartes du dessus de la défausse sont aussi utilisables. Annuler ne peut pas reprendre une carte tirée du talon. Votre bilan : <span id="record">0 pyramide vidée sur 0</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Niveau</p>
+        <div class="seg" role="group" aria-label="Niveau (lance une nouvelle partie)">
+          <button type="button" data-level="easy">Facile</button>
+          <button type="button" data-level="medium">Moyen</button>
+          <button type="button" data-level="hard">Difficile</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Rejouer</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Comment jouer</h2>
+        <p>Retirez des paires de cartes dégagées qui font 13. Les Valets valent 11, les Dames 12 et les Rois 13 : ils partent donc seuls. Videz la pyramide pour gagner.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Créez un compte gratuit pour retrouver votre historique sur tous vos appareils.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Inscription gratuite</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Comment jouer à la réussite Pyramide</h2>
+  <p>La Pyramide est une réussite classique où l’on fait des 13. Videz les 28 cartes de la pyramide pour gagner.</p>
+  <ol>
+    <li><strong>La donne.</strong> 28 cartes forment une pyramide de sept rangées. Les 24 autres forment le talon.</li>
+    <li><strong>Valeur des cartes.</strong> Les As valent 1, les cartes numérotées leur valeur, les Valets 11, les Dames 12 et les Rois 13.</li>
+    <li><strong>Retirez les paires qui font 13,</strong> comme 6 et 7, 4 et 9, ou As et Dame. Les Rois valent 13 à eux seuls, ils sont donc retirés seuls.</li>
+    <li><strong>Seules les cartes dégagées comptent.</strong> Une carte est libre quand aucune des deux cartes en dessous n’est encore là.</li>
+    <li><strong>Utilisez le talon.</strong> Touchez le talon pour retourner une carte. Les deux cartes du dessus de la défausse sont libres : l’une ou l’autre peut faire paire avec une carte de la pyramide, ou les deux ensemble. Un Roi sur la défausse se retire d’une touche.</li>
+    <li><strong>Le nombre de tours de talon</strong> dépend du niveau : autant que vous voulez en Facile, trois en Moyen et un seul en Difficile.</li>
+    <li><strong>Videz la pyramide</strong> pour gagner.</li>
+  </ol>
+
+  <h2>Conseils pour vider la pyramide</h2>
+  <ul>
+    <li><strong>Retenez les paires :</strong> A+Q, 2+J, 3+10, 4+9, 5+8, 6+7, et K seul.</li>
+    <li><strong>Travaillez du bas vers le haut.</strong> La carte du sommet est couverte par toutes les autres, dégagez-lui un chemin tôt.</li>
+    <li><strong>Réfléchissez avant d’apparier deux cartes de la pyramide.</strong> Si elles pourraient chacune faire paire avec une carte du talon, gardez-en une pour plus tard.</li>
+    <li><strong>Comptez ce qui reste.</strong> Chaque valeur a quatre cartes, vous savez donc quand une partenaire n’est plus disponible.</li>
+  </ul>
+
+
+  <h2>Questions fréquentes sur la réussite Pyramide</h2>
+  <section class="faq">
+    <h3>La réussite Pyramide est-elle gratuite ?</h3>
+    <p>Oui. Jouez autant de parties que vous voulez dans votre navigateur, sur tous vos appareils. Sans téléchargement ni compte.</p>
+    <h3>Combien valent les cartes ?</h3>
+    <p>As 1, cartes numérotées leur valeur, Valets 11, Dames 12 et Rois 13.</p>
+    <h3>Combien de fois puis-je passer le talon ?</h3>
+    <p>Cela dépend du niveau. Facile : autant de fois que vous voulez. Moyen : trois fois. Difficile : une fois. Quand le talon est vide, touchez-le pour retourner la défausse.</p>
+    <h3>Quelles cartes puis-je utiliser ?</h3>
+    <p>Les cartes dégagées de la pyramide, qu’aucune carte de la rangée du dessous ne chevauche, et les deux cartes du dessus de la défausse.</p>
+    <h3>Toutes les parties sont-elles gagnables ?</h3>
+    <p>Oui, ici. Avant chaque donne, un solveur vérifie que la pyramide peut être vidée avec les tours permis par votre niveau : chaque donne est gagnable en Facile, Moyen et Difficile. Indice montre l’étape suivante d’un chemin gagnant, ou prévient quand la partie n’est plus gagnable pour que vous annuliez.</p>
+  </section>
+</section>
+
+{{related:pyramid}}

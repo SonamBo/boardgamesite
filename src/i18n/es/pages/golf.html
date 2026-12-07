@@ -1,0 +1,103 @@
+<!-- title: Solitario Golf online gratis | BoardGameSite -->
+<!-- description: Juega gratis al solitario Golf. Juega cartas una más alta o más baja que la del descarte para despejar siete columnas. Como en el golf, menos es mejor. -->
+<!-- path: /es/jugar/solitario-golf -->
+<!-- out: es/jugar/solitario-golf.html -->
+<!-- alt: /play/golf -->
+<!-- i18n: peaks -->
+<!-- nav: play -->
+<!-- script: /assets/js/golf.js -->
+<!-- kind: game -->
+<!-- game: golf -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos los juegos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Solitario Golf</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Sonido" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Juega una carta una más alta o más baja que la del descarte</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nueva partida</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Deshacer</button>
+        <p class="sol-stats"><span>Quedan <b id="left">35</b></span><span>Mazo <b id="stock-left">16</b></span><span>Tiempo <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa del solitario Golf"></div></div>
+      <p class="board-hint">Toca la última carta de una columna si es una más alta o más baja que la del descarte. Toca el mazo cuando te atasques. Deshacer no puede devolver una carta sacada del mazo. Tu historial: <span id="record">0 rondas jugadas</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Reglas</p>
+        <div class="seg" role="group" aria-label="Reglas (empieza una partida nueva)">
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="classic">Clásicas</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jugar otra vez</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Cómo se juega</h2>
+        <p>Pasa la última carta de cualquier columna al descarte si es un valor más alto o más bajo que la carta de arriba. Sobre un Rey no va nada. Despeja todas las columnas, o deja las menos cartas que puedas.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crea una cuenta gratis para guardar tu historial en cualquier dispositivo.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Regístrate gratis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Cómo jugar al solitario Golf</h2>
+  <p>Golf es un solitario rápido que se puntúa como el deporte: cuantas menos cartas te queden al final, mejor es tu ronda.</p>
+  <ol>
+    <li><strong>El reparto.</strong> Se reparten 35 cartas boca arriba en siete columnas de cinco. Una carta empieza el descarte y el resto forma el mazo.</li>
+    <li><strong>Juega una más o una menos.</strong> Pasa la última carta de cualquier columna al descarte si es un valor más alto o más bajo que la carta de arriba del descarte.</li>
+    <li><strong>Sobre un Rey no va nada.</strong> Cuando hay un Rey en el descarte, tienes que robar del mazo.</li>
+    <li><strong>Los ases y los reyes no se conectan.</strong> Sobre un As solo puede ir un 2.</li>
+    <li><strong>Reglas fáciles</strong> (opcional): los reyes y los ases se unen, así que un As o una Reina pueden ir sobre un Rey, y un Rey o un 2 sobre un As. Fácil guarda sus propias puntuaciones mejor y media.</li>
+    <li><strong>Roba cuando te atasques.</strong> Toca el mazo para girar una carta nueva al descarte.</li>
+    <li><strong>Tu puntuación</strong> es el número de cartas que quedan en las columnas cuando el mazo está vacío y ninguna carta encaja. Despeja todas las columnas para un 0 perfecto.</li>
+  </ol>
+
+  <h2>Consejos para una puntuación más baja</h2>
+  <ul>
+    <li><strong>Busca la racha más larga.</strong> Antes de jugar, mira qué opción te deja jugar más cartas seguidas.</li>
+    <li><strong>Guarda las cartas puente.</strong> Si una columna tiene un 5 y un 7, deja uno libre para enlazar cadenas más tarde.</li>
+    <li><strong>Cuidado con los reyes.</strong> Un Rey en el descarte lo detiene todo, así que juega antes otras cartas cuando puedas.</li>
+  </ul>
+
+
+  <h2>Preguntas frecuentes sobre el solitario Golf</h2>
+  <section class="faq">
+    <h3>¿El solitario Golf es gratis?</h3>
+    <p>Sí. Juega todas las rondas que quieras en el navegador, en cualquier dispositivo. Sin descargas y sin cuenta.</p>
+    <h3>¿Por qué no puedo jugar sobre un Rey?</h3>
+    <p>En Golf no puede ir nada sobre un Rey, así que un Rey en el descarte te obliga a robar. Es lo que hace el juego complicado.</p>
+    <h3>¿Cómo se calcula la puntuación?</h3>
+    <p>Tu puntuación es el número de cartas que quedan en las columnas al final. Cuanto menos, mejor, y 0 significa que lo has despejado todo.</p>
+    <h3>¿Se conectan los ases y los reyes?</h3>
+    <p>No en las reglas Clásicas: sobre un As solo puede ir un 2, y sobre un Rey nada. Elige Fácil para que reyes y ases se unan.</p>
+    <h3>¿Se pueden despejar todas las partidas?</h3>
+    <p>No, y esa es la gracia: los repartos del Golf son aleatorios y se juegan por la mejor puntuación. Solo uno de cada cuatro repartos, más o menos, se puede despejar por completo. Pista muestra una carta que puedes jugar.</p>
+    <h3>¿Se puede deshacer?</h3>
+    <p>Sí. Deshacer devuelve las cartas que has jugado desde la última vez que robaste del mazo, incluso después de recargar la página o de quedarte sin jugadas. No puede devolver una carta sacada del mazo, así que no sirve para espiar lo que viene.</p>
+  </section>
+</section>
+
+{{related:golf}}

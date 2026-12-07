@@ -1,0 +1,103 @@
+<!-- title: Solitario Pirámide online gratis | BoardGameSite -->
+<!-- description: Juega gratis al solitario Pirámide. Retira parejas de cartas que sumen 13 y despeja la pirámide; los reyes salen solos. Todas las partidas se pueden ganar. -->
+<!-- path: /es/jugar/solitario-piramide -->
+<!-- out: es/jugar/solitario-piramide.html -->
+<!-- alt: /play/pyramid -->
+<!-- i18n: peaks -->
+<!-- nav: play -->
+<!-- script: /assets/js/pyramid.js -->
+<!-- kind: game -->
+<!-- game: pyramid -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos los juegos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Solitario Pirámide</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Sonido" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Retira parejas que sumen 13</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nueva partida</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Deshacer</button>
+        <p class="sol-stats"><span>Pasada <b id="passes">1 / 3</b></span><span>Mazo <b id="stock-left">24</b></span><span>Tiempo <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa del solitario Pirámide"></div></div>
+      <p class="board-hint">Toca dos cartas destapadas que sumen 13. Toca un Rey para retirarlo solo. También puedes usar las dos cartas de arriba del descarte. Deshacer no puede devolver una carta sacada del mazo. Tu historial: <span id="record">0 de 0 pirámides despejadas</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Nivel</p>
+        <div class="seg" role="group" aria-label="Nivel (empieza una partida nueva)">
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Medio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jugar otra vez</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Cómo se juega</h2>
+        <p>Retira parejas de cartas destapadas que sumen 13. Las jotas valen 11, las reinas 12 y los reyes 13, así que salen solos. Despeja la pirámide para ganar.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crea una cuenta gratis para guardar tu historial en cualquier dispositivo.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Regístrate gratis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Cómo jugar al solitario Pirámide</h2>
+  <p>Pirámide es un solitario clásico de sumar 13. Despeja las 28 cartas de la pirámide para ganar.</p>
+  <ol>
+    <li><strong>El reparto.</strong> 28 cartas forman una pirámide de siete filas. Las otras 24 forman el mazo.</li>
+    <li><strong>Valor de las cartas.</strong> Los ases valen 1, las cartas numéricas su número, las jotas 11, las reinas 12 y los reyes 13.</li>
+    <li><strong>Retira parejas que sumen 13,</strong> como 6 y 7, 4 y 9, o As y Reina. Los reyes valen 13 por sí solos, así que se retiran solos.</li>
+    <li><strong>Solo cuentan las cartas destapadas.</strong> Una carta está libre cuando ya no queda ninguna de las dos cartas de debajo.</li>
+    <li><strong>Usa el mazo.</strong> Toca el mazo para dar la vuelta a una carta. Las dos cartas de arriba del descarte están libres: cualquiera puede emparejarse con una carta de la pirámide, o las dos entre sí. Un Rey en el descarte se retira con un toque.</li>
+    <li><strong>Las pasadas por el mazo</strong> dependen del nivel: todas las que quieras en Fácil, tres en Medio y solo una en Difícil.</li>
+    <li><strong>Despeja la pirámide</strong> para ganar.</li>
+  </ol>
+
+  <h2>Consejos para despejar la pirámide</h2>
+  <ul>
+    <li><strong>Apréndete las parejas:</strong> A+Q, 2+J, 3+10, 4+9, 5+8, 6+7, y K solo.</li>
+    <li><strong>Trabaja de abajo arriba.</strong> La carta de la cima está cubierta por todas las demás, así que ábrele camino pronto.</li>
+    <li><strong>Piénsatelo antes de emparejar dentro de la pirámide.</strong> Si dos cartas de la pirámide podrían emparejarse con una del mazo, guarda una para luego.</li>
+    <li><strong>Cuenta lo que queda.</strong> Cada valor tiene cuatro cartas, así puedes saber cuándo ya no queda pareja.</li>
+  </ul>
+
+
+  <h2>Preguntas frecuentes sobre el solitario Pirámide</h2>
+  <section class="faq">
+    <h3>¿El solitario Pirámide es gratis?</h3>
+    <p>Sí. Juega todas las partidas que quieras en el navegador, en cualquier dispositivo. Sin descargas y sin cuenta.</p>
+    <h3>¿Cuánto valen las cartas?</h3>
+    <p>Los ases 1, las cartas numéricas su valor, las jotas 11, las reinas 12 y los reyes 13.</p>
+    <h3>¿Cuántas veces puedo pasar por el mazo?</h3>
+    <p>Depende del nivel. Fácil: todas las veces que quieras. Medio: tres veces. Difícil: una vez. Cuando se acaba el mazo, tócalo para volver a girar el descarte.</p>
+    <h3>¿Qué cartas puedo usar?</h3>
+    <p>Las cartas destapadas de la pirámide, sin ninguna carta de la fila de abajo encima, y las dos cartas de arriba del descarte.</p>
+    <h3>¿Se pueden ganar todas las partidas?</h3>
+    <p>Sí, aquí sí. Antes de repartir una partida, un solucionador comprueba que la pirámide se puede despejar con las pasadas que permite tu nivel, así que todos los repartos se pueden ganar en Fácil, Medio y Difícil. Pista muestra el siguiente paso de un camino ganador, o te avisa cuando la partida ya no se puede ganar para que deshagas.</p>
+  </section>
+</section>
+
+{{related:pyramid}}

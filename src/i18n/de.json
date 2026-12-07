@@ -140,6 +140,42 @@
    "full": "Hearts",
    "card": "Meide Herzen und die Pik-Dame gegen drei Computergegner, oder hol dir alles und schieß den Mond.",
    "blurb": "Das klassische Stichspiel, bei dem man Punkte meidet."
+  },
+  "spades": {
+   "name": "Spades",
+   "full": "Spades",
+   "card": "Spiel im Team mit einem Computer-Partner, sag deine Stiche an und steche mit Pik. Achte auf die Säcke. Wer zuerst 250 hat, gewinnt.",
+   "blurb": "Sag deine Stiche im Team an. Pik ist Trumpf."
+  },
+  "crazy-eights": {
+   "name": "Verrückte Acht",
+   "full": "Verrückte Acht (Crazy Eights)",
+   "card": "Der Klassiker hinter Uno. Gleiche Farbe oder Zahl, Achten wechseln die Farbe, und per Link spielst du online gegen Freunde.",
+   "blurb": "Gleiche Farbe oder Zahl. Achten sind Joker. Werd alle Karten los."
+  },
+  "gin-rummy": {
+   "name": "Gin Rommé",
+   "full": "Gin Rommé (Gin Rummy)",
+   "card": "Zieh und wirf ab, um Sätze und Folgen zu bilden. Klopf mit 10 oder weniger Restpunkten oder mach Gin. Wer zuerst 100 hat, gewinnt.",
+   "blurb": "Bilde Sätze und Folgen, dann klopf oder mach Gin."
+  },
+  "tripeaks": {
+   "name": "TriPeaks",
+   "full": "TriPeaks Solitär",
+   "card": "Räum drei Kartengipfel ab mit Karten, die eins höher oder niedriger sind als die Ablage. Bilde lange Ketten.",
+   "blurb": "Räum drei Gipfel ab, immer eins höher oder niedriger."
+  },
+  "pyramid": {
+   "name": "Pyramide",
+   "full": "Pyramiden-Solitär",
+   "card": "Räum die Pyramide ab, indem du Kartenpaare entfernst, die zusammen 13 ergeben. Könige gehen allein.",
+   "blurb": "Entferne Kartenpaare, die zusammen 13 ergeben."
+  },
+  "golf": {
+   "name": "Golf",
+   "full": "Golf-Solitär",
+   "card": "Spiel Karten, die eins höher oder niedriger sind als die Ablage, und räum sieben Spalten ab. Wie beim Golf zählt die niedrigste Punktzahl.",
+   "blurb": "Räum sieben Spalten ab, eins hoch oder runter. Wenig Punkte gewinnen."
   }
  },
  "runtime": {
@@ -340,7 +376,12 @@
     "Your record:": "Deine Bilanz:",
     "Total": "Gesamt",
     "Cancel": "Abbrechen",
-    "A new best time!": "Neue Bestzeit!"
+    "A new best time!": "Neue Bestzeit!",
+    "It will count as a loss.": "Es zählt als Niederlage.",
+    "It will count as played, not won.": "Es zählt als gespielt, nicht als gewonnen.",
+    "Game link": "Spiel-Link",
+    "Play me online": "Spiel online gegen mich",
+    "Your friend joined.": "Dein Freund ist da."
    },
    "patterns": [
     [
@@ -1639,6 +1680,608 @@
     [
      "(West|North|East) plays the (Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs)",
      "{1} spielt: {3}-{2}"
+    ]
+   ]
+  },
+  "spades": {
+   "exact": {
+    "West": "West",
+    "North": "Nord",
+    "East": "Ost",
+    "Choose how many tricks you’ll take with − and +, then tap Bid.": "Wähl mit − und +, wie viele Stiche du machst, und tipp dann auf Ansagen.",
+    "Go below 1 to bid nil (no tricks at all).": "Geh unter 1, um Null anzusagen (gar kein Stich).",
+    "Tap a card to play it.": "Tipp eine Karte an, um sie zu spielen.",
+    "Cards you can’t play are dimmed.": "Karten, die du nicht spielen kannst, sind abgedunkelt.",
+    "Nil": "Null",
+    "nil": "Null",
+    "How many tricks will you take?": "Wie viele Stiche wirst du machen?",
+    "Your turn: follow suit if you can": "Du bist dran: Bedien die Farbe, wenn du kannst",
+    "Your lead": "Du spielst aus",
+    "You must follow suit": "Du musst die Farbe bedienen",
+    "Spades aren’t broken yet": "Pik ist noch nicht gebrochen",
+    "Count aces, guarded kings, high spades and short side suits": "Zähl Asse, geschützte Könige, hohe Pik und kurze Nebenfarben",
+    "Your team won!": "Dein Team hat gewonnen!",
+    "West and East won": "West und Ost haben gewonnen",
+    "You won the trick.": "Du hast den Stich.",
+    "You won the trick and broke the nil bid.": "Du hast den Stich, und dein Null ist geplatzt.",
+    "Bags": "Säcke",
+    "You + North": "Du + Nord",
+    "West + East": "West + Ost",
+    "Nil tricks as bags": "Null-Stiche als Säcke",
+    "10 bags": "10 Säcke",
+    "penalty": "Strafe",
+    "no tricks": "kein Stich",
+    "You hit 10 bags: −100": "Ihr habt 10 Säcke: −100",
+    "Hint: bid nil: this hand has almost nothing that can win a trick": "Tipp: Sag Null an, diese Hand hat kaum etwas, das einen Stich macht",
+    "you nil": "dein Null",
+    "North nil": "Null von Nord",
+    "West nil": "Null von West",
+    "East nil": "Null von Ost",
+    "You nil": "Dein Null"
+   },
+   "patterns": [
+    [
+     "North bid (\\d+|nil)\\.?",
+     "Nord hat {1} angesagt."
+    ],
+    [
+     "Suggested: (\\d+|nil)",
+     "Vorschlag: {1}"
+    ],
+    [
+     "(West|North|East) bids (\\d+)",
+     "{1} sagt {2} an"
+    ],
+    [
+     "(West|North|East) bids nil",
+     "{1} sagt Null an"
+    ],
+    [
+     "(West|North|East|You) · bid (\\d+|nil)",
+     "{1} · Ansage {2}"
+    ],
+    [
+     "(West|North|East|You) · bid (\\d+|nil) · won (\\d+)",
+     "{1} · Ansage {2} · gemacht {3}"
+    ],
+    [
+     "(West|North|East) won the trick\\.",
+     "{1} hat den Stich."
+    ],
+    [
+     "(West|North|East) won the trick and broke the nil bid\\.",
+     "{1} hat den Stich, und sein Null ist geplatzt."
+    ],
+    [
+     "(West|North|East) plays the (Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs)",
+     "{1} spielt: {3} {2}"
+    ],
+    [
+     "Your team bid (\\d+)\\.?",
+     "Dein Team sagt {1} an."
+    ],
+    [
+     "Your team bid (\\d+) \\((.+)\\)\\.?",
+     "Dein Team sagt {1} an ({2})."
+    ],
+    [
+     "They bid (\\d+)",
+     "Die anderen sagen {1} an"
+    ],
+    [
+     "They bid (\\d+) \\((.+)\\)",
+     "Die anderen sagen {1} an ({2})"
+    ],
+    [
+     "(\\d+) of (\\d+)",
+     "{1} von {2}"
+    ],
+    [
+     "(\\d+) of (\\d+) \\+ nil",
+     "{1} von {2} + Null"
+    ],
+    [
+     "Bid (\\d+), won (\\d+)",
+     "Ansage {1}, gemacht {2}"
+    ],
+    [
+     "missed: −10 × (\\d+)",
+     "verfehlt: −10 × {1}"
+    ],
+    [
+     "(West|North|East|You) nil",
+     "Null von {1}"
+    ],
+    [
+     "took (\\d+) tricks?",
+     "{1} Stich/e gemacht"
+    ],
+    [
+     "Total ([−+]?\\d+)",
+     "Gesamt {1}"
+    ],
+    [
+     "bags (\\d+) of 10",
+     "Säcke {1} von 10"
+    ],
+    [
+     "Them: ([−+]?\\d+)\\.?",
+     "Die anderen: {1}."
+    ],
+    [
+     "You and North ([−+]?\\d+), West and East ([−+]?\\d+) after (\\d+) rounds?\\.",
+     "Du und Nord {1}, West und Ost {2} nach {3} Runde/n."
+    ],
+    [
+     "Hint: bid (\\d+)\\.",
+     "Tipp: Sag {1} an."
+    ],
+    [
+     "Your team your nil worked: ([−+]?\\d+)\\.?",
+     "Dein Team dein Null hat geklappt: {1}."
+    ],
+    [
+     "Your team your nil failed: ([−+]?\\d+)\\.?",
+     "Dein Team dein Null ist geplatzt: {1}."
+    ],
+    [
+     "Your team North’s nil worked: ([−+]?\\d+)\\.?",
+     "Dein Team das Null von Nord hat geklappt: {1}."
+    ],
+    [
+     "Your team North’s nil failed: ([−+]?\\d+)\\.?",
+     "Dein Team das Null von Nord ist geplatzt: {1}."
+    ],
+    [
+     "Your team your nil worked and North’s nil worked: ([−+]?\\d+)\\.?",
+     "Dein Team dein Null hat geklappt und das Null von Nord hat geklappt: {1}."
+    ],
+    [
+     "Your team your nil worked and North’s nil failed: ([−+]?\\d+)\\.?",
+     "Dein Team dein Null hat geklappt und das Null von Nord ist geplatzt: {1}."
+    ],
+    [
+     "Your team your nil failed and North’s nil worked: ([−+]?\\d+)\\.?",
+     "Dein Team dein Null ist geplatzt und das Null von Nord hat geklappt: {1}."
+    ],
+    [
+     "Your team your nil failed and North’s nil failed: ([−+]?\\d+)\\.?",
+     "Dein Team dein Null ist geplatzt und das Null von Nord ist geplatzt: {1}."
+    ],
+    [
+     "Your team made its bid: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage erfüllt: {1}."
+    ],
+    [
+     "Your team made its bid and your nil worked: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage erfüllt und dein Null hat geklappt: {1}."
+    ],
+    [
+     "Your team made its bid and your nil failed: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage erfüllt und dein Null ist geplatzt: {1}."
+    ],
+    [
+     "Your team made its bid and North’s nil worked: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage erfüllt und das Null von Nord hat geklappt: {1}."
+    ],
+    [
+     "Your team made its bid and North’s nil failed: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage erfüllt und das Null von Nord ist geplatzt: {1}."
+    ],
+    [
+     "Your team made its bid and your nil worked and North’s nil worked: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage erfüllt und dein Null hat geklappt und das Null von Nord hat geklappt: {1}."
+    ],
+    [
+     "Your team made its bid and your nil worked and North’s nil failed: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage erfüllt und dein Null hat geklappt und das Null von Nord ist geplatzt: {1}."
+    ],
+    [
+     "Your team made its bid and your nil failed and North’s nil worked: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage erfüllt und dein Null ist geplatzt und das Null von Nord hat geklappt: {1}."
+    ],
+    [
+     "Your team made its bid and your nil failed and North’s nil failed: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage erfüllt und dein Null ist geplatzt und das Null von Nord ist geplatzt: {1}."
+    ],
+    [
+     "Your team missed its bid: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage verfehlt: {1}."
+    ],
+    [
+     "Your team missed its bid and your nil worked: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage verfehlt und dein Null hat geklappt: {1}."
+    ],
+    [
+     "Your team missed its bid and your nil failed: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage verfehlt und dein Null ist geplatzt: {1}."
+    ],
+    [
+     "Your team missed its bid and North’s nil worked: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage verfehlt und das Null von Nord hat geklappt: {1}."
+    ],
+    [
+     "Your team missed its bid and North’s nil failed: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage verfehlt und das Null von Nord ist geplatzt: {1}."
+    ],
+    [
+     "Your team missed its bid and your nil worked and North’s nil worked: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage verfehlt und dein Null hat geklappt und das Null von Nord hat geklappt: {1}."
+    ],
+    [
+     "Your team missed its bid and your nil worked and North’s nil failed: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage verfehlt und dein Null hat geklappt und das Null von Nord ist geplatzt: {1}."
+    ],
+    [
+     "Your team missed its bid and your nil failed and North’s nil worked: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage verfehlt und dein Null ist geplatzt und das Null von Nord hat geklappt: {1}."
+    ],
+    [
+     "Your team missed its bid and your nil failed and North’s nil failed: ([−+]?\\d+)\\.?",
+     "Dein Team hat die Ansage verfehlt und dein Null ist geplatzt und das Null von Nord ist geplatzt: {1}."
+    ]
+   ]
+  },
+  "crazy-eights": {
+   "exact": {
+    "Draw a card": "Eine Karte ziehen",
+    "Your turn: match the suit or number": "Du bist dran: gleiche Farbe oder gleiche Zahl",
+    "No match: tap the pile to draw": "Nichts passt: Tipp den Stapel an, um zu ziehen",
+    "Discards shuffled into a new pile": "Ablage zu einem neuen Stapel gemischt",
+    "You played your last card first.": "Du hast als Erster deine letzte Karte gespielt.",
+    "Waiting for your friend to join": "Warte darauf, dass dein Freund beitritt",
+    "Play it or keep it": "Spiel sie aus oder behalte sie",
+    "No cards left to draw": "Keine Karten mehr zum Ziehen",
+    "It doesn’t fit, so your turn passes": "Sie passt nicht, also ist der Nächste dran",
+    "After drawing, only the card you drew can be played": "Nach dem Ziehen darfst du nur die gezogene Karte spielen",
+    "Match suit or number, or play an 8": "Gleiche Farbe oder Zahl, oder spiel eine 8",
+    "Choose the next suit": "Wähl die nächste Farbe",
+    "You kept it": "Du hast sie behalten",
+    "From the next game, you start": "Ab dem nächsten Spiel beginnst du",
+    "From the next game, the computer starts": "Ab dem nächsten Spiel beginnt der Computer",
+    "From the next game, a random player starts": "Ab dem nächsten Spiel beginnt ein zufälliger Spieler",
+    "You have one card left!": "Du hast nur noch eine Karte!"
+   },
+   "patterns": [
+    [
+     "(.+) \\(you start\\)",
+     "{1} (du beginnst)"
+    ],
+    [
+     "(.+) · 1 card",
+     "{1} · 1 Karte"
+    ],
+    [
+     "(.+) · (\\d+) cards",
+     "{1} · {2} Karten"
+    ],
+    [
+     "Suit to play: (\\w+)",
+     "Zu bedienende Farbe: {1}"
+    ],
+    [
+     "(.+) played (\\S+) and chose (\\w+)\\.?",
+     "{1} hat {2} gespielt und {3} gewählt."
+    ],
+    [
+     "(.+) played (\\S+)\\.?",
+     "{1} hat {2} gespielt."
+    ],
+    [
+     "(.+) played the (Ace|Jack|Queen|King|\\d+) of (\\w+)",
+     "{1} hat {3} {2} gespielt"
+    ],
+    [
+     "(.+) played the (Ace|Jack|Queen|King|\\d+) of (\\w+) and chose (\\w+)",
+     "{1} hat {3} {2} gespielt und {4} gewählt"
+    ],
+    [
+     "(.+) has one card left!",
+     "{1} hat nur noch eine Karte!"
+    ],
+    [
+     "You changed the suit to (\\w+)",
+     "Du hast die Farbe auf {1} gewechselt"
+    ],
+    [
+     "(.+) changes the suit to (\\w+)",
+     "{1} wechselt die Farbe auf {2}"
+    ],
+    [
+     "(.+) drew and passed\\.?",
+     "{1} hat gezogen und gepasst."
+    ],
+    [
+     "(.+) went out first",
+     "{1} ist als Erster fertig"
+    ],
+    [
+     "You had 1 card left\\.",
+     "Du hattest noch 1 Karte."
+    ],
+    [
+     "You had (\\d+) cards left\\.",
+     "Du hattest noch {1} Karten."
+    ],
+    [
+     "(Rosa|Otto|Mei|Your friend) starts",
+     "{1} beginnt"
+    ],
+    [
+     "You drew the (Ace|Jack|Queen|King|\\d+) of (\\w+)\\.",
+     "Du hast {2} {1} gezogen."
+    ],
+    [
+     "You drew the (Ace|Jack|Queen|King|\\d+) of (\\w+) and passed",
+     "Du hast {2} {1} gezogen und gepasst"
+    ],
+    [
+     "Hint: choose (\\w+), the suit you hold most of",
+     "Tipp: Wähl {1}, davon hast du am meisten"
+    ]
+   ]
+  },
+  "gin-rummy": {
+   "exact": {
+    "Draw from the deck": "Vom Stapel ziehen",
+    "Your turn: draw, or take the discard": "Du bist dran: Zieh oder nimm die Ablage",
+    "The deck ran low.": "Der Stapel ist fast leer.",
+    "This hand is a draw": "Dieses Spiel endet unentschieden",
+    "No score this hand": "Keine Punkte in diesem Spiel",
+    "Only two cards were left in the deck, so the same player starts again.": "Im Stapel waren nur noch zwei Karten, also beginnt derselbe Spieler noch einmal.",
+    "You start the next hand.": "Du beginnst das nächste Spiel.",
+    "The computer starts the next hand.": "Der Computer beginnt das nächste Spiel.",
+    "Tap a card to discard (tap it again, or tap the discard pile, to throw it)": "Tipp eine Karte zum Abwerfen an (tipp sie noch einmal oder die Ablage an, um sie abzuwerfen)",
+    "Now discard another card": "Wirf jetzt eine andere Karte ab",
+    "You can’t throw back the card you took": "Die gerade genommene Karte darfst du nicht abwerfen",
+    "Tap it again to throw it": "Tipp sie noch einmal an, um sie abzuwerfen",
+    "You can go gin.": "Du kannst Gin machen.",
+    "You can knock.": "Du kannst klopfen.",
+    "Gin!": "Gin!",
+    "Knock": "Klopfen",
+    "Gin": "Gin",
+    "Undercut": "Unterbieten",
+    "Undercut!": "Unterboten!",
+    "computer": "Computer",
+    "you": "du",
+    "the computer": "der Computer",
+    "The computer drew from the deck": "Der Computer hat vom Stapel gezogen",
+    "Last hand:": "Letztes Spiel:"
+   },
+   "patterns": [
+    [
+     "Computer · (\\d+) cards",
+     "Computer · {1} Karten"
+    ],
+    [
+     "Computer · deadwood (\\d+)",
+     "Computer · Restpunkte {1}"
+    ],
+    [
+     "Computer · deadwood (\\d+) after laying off (.+)",
+     "Computer · Restpunkte {1} nach Anlegen von {2}"
+    ],
+    [
+     "You · deadwood (\\d+)",
+     "Du · Restpunkte {1}"
+    ],
+    [
+     "Your turn: draw, or take the (\\S+)",
+     "Du bist dran: Zieh oder nimm die {1}"
+    ],
+    [
+     "The computer took your (\\S+)",
+     "Der Computer hat deine {1} genommen"
+    ],
+    [
+     "The computer took your (\\S+) and threw the (\\S+)\\.",
+     "Der Computer hat deine {1} genommen und die {2} abgeworfen."
+    ],
+    [
+     "The computer drew from the deck and threw the (\\S+)\\.",
+     "Der Computer hat gezogen und die {1} abgeworfen."
+    ],
+    [
+     "Discard the (\\S+)\\?",
+     "{1} abwerfen?"
+    ],
+    [
+     "Deadwood after: (\\d+) \\(knock needs 10 or less\\)\\.",
+     "Restpunkte danach: {1} (Klopfen ab 10 oder weniger)."
+    ],
+    [
+     "Deadwood after: (\\d+)\\.",
+     "Restpunkte danach: {1}."
+    ],
+    [
+     "You took the (\\S+)\\.",
+     "Du hast die {1} genommen."
+    ],
+    [
+     "Hint: throw the (\\S+) and go gin",
+     "Tipp: Wirf die {1} ab und mach Gin"
+    ],
+    [
+     "Hint: throw the (\\S+) and you can knock with (\\d+)",
+     "Tipp: Wirf die {1} ab, dann kannst du mit {2} klopfen"
+    ],
+    [
+     "Final score: you (\\d+), computer (\\d+)\\.",
+     "Endstand: du {1}, Computer {2}."
+    ],
+    [
+     "You score (\\d+)",
+     "Du bekommst {1}"
+    ],
+    [
+     "The computer scores (\\d+)",
+     "Der Computer bekommt {1}"
+    ],
+    [
+     "Gin for the computer: (\\d+)",
+     "Gin für den Computer: {1}"
+    ],
+    [
+     "You knocked and score (\\d+)",
+     "Du hast geklopft und bekommst {1}"
+    ],
+    [
+     "The computer knocked and scores (\\d+)",
+     "Der Computer hat geklopft und bekommt {1}"
+    ],
+    [
+     "You score (\\d+)\\.",
+     "Du bekommst {1}."
+    ],
+    [
+     "The computer scores (\\d+)\\.",
+     "Der Computer bekommt {1}."
+    ],
+    [
+     "Gin for the computer: (\\d+)\\.",
+     "Gin für den Computer: {1}."
+    ],
+    [
+     "You knocked and score (\\d+)\\.",
+     "Du hast geklopft und bekommst {1}."
+    ],
+    [
+     "The computer knocked and scores (\\d+)\\.",
+     "Der Computer hat geklopft und bekommt {1}."
+    ],
+    [
+     "Deadwood: you (\\d+), computer (\\d+)\\.",
+     "Restpunkte: du {1}, Computer {2}."
+    ],
+    [
+     "Deadwood: you (\\d+), computer (\\d+) \\((the computer|you) laid off (.+)\\)\\.",
+     "Restpunkte: du {1}, Computer {2} ({3} hat {4} angelegt)."
+    ]
+   ]
+  },
+  "peaks": {
+   "exact": {
+    "Draw from the deck": "Vom Stapel ziehen",
+    "Turn the deck over": "Stapel umdrehen",
+    "The deck is empty": "Der Stapel ist leer",
+    "The deck is empty.": "Der Stapel ist leer.",
+    "TriPeaks has no second pass": "Bei TriPeaks gibt es keinen zweiten Durchgang",
+    "Golf has no second pass": "Beim Golf gibt es keinen zweiten Durchgang",
+    "Undo to try another way": "Nimm Züge zurück und versuch es anders",
+    "No moves left": "Keine Züge mehr",
+    "Nothing to play: draw from the deck": "Nichts zu spielen: Zieh vom Stapel",
+    "Play a card one higher or lower than the waste card": "Spiel eine Karte, die eins höher oder niedriger ist als die Ablage",
+    "This deal can’t be cleared from here any more.": "Dieses Spiel lässt sich von hier aus nicht mehr abräumen.",
+    "This pyramid can’t be cleared from here any more.": "Diese Pyramide lässt sich von hier aus nicht mehr abräumen.",
+    "Play a card one above or below the waste": "Spiel eine Karte eins über oder unter der Ablage",
+    "All three peaks cleared!": "Alle drei Gipfel abgeräumt!",
+    "No passes left through the deck": "Keine Durchgänge durch den Stapel mehr",
+    "Remove pairs that add up to 13.": "Entferne Paare, die zusammen 13 ergeben.",
+    "Kings go alone": "Könige gehen allein",
+    "Pyramid cleared!": "Pyramide abgeräumt!",
+    "No two cards left can ever make 13.": "Keine zwei übrigen Karten können noch 13 ergeben.",
+    "No pairs left and no more passes through the deck.": "Keine Paare mehr und keine Durchgänge mehr.",
+    "Play a column’s bottom card one higher or lower than the waste card": "Spiel die unterste Karte einer Spalte, eins höher oder niedriger als die Ablage",
+    "Nothing can go on a King.": "Auf einen König passt nichts.",
+    "Draw a card": "Zieh eine Karte",
+    "Every column cleared!": "Alle Spalten abgeräumt!",
+    "A perfect round of Golf.": "Eine perfekte Golfrunde.",
+    "No more moves and the deck is empty.": "Keine Züge mehr und der Stapel ist leer.",
+    "Like golf, lower is better.": "Wie beim Golf: weniger ist besser.",
+    "0 rounds played on Easy": "0 Runden gespielt auf Leicht"
+   },
+   "patterns": [
+    [
+     "(\\d+) of (\\d+) games? won",
+     "{1} von {2} Spielen gewonnen"
+    ],
+    [
+     "longest chain (\\d+)",
+     "längste Kette {1}"
+    ],
+    [
+     "(\\d+) of (\\d+) pyramids? cleared",
+     "{1} von {2} Pyramiden abgeräumt"
+    ],
+    [
+     "(\\d+) rounds? played",
+     "{1} Runde/n gespielt"
+    ],
+    [
+     "best score (\\d+)",
+     "Bestwert {1}"
+    ],
+    [
+     "average ([\\d.]+) over (\\d+) rounds?",
+     "Schnitt {1} aus {2} Runde/n"
+    ],
+    [
+     "(\\d+) cleared",
+     "{1} abgeräumt"
+    ],
+    [
+     "Chain of (\\d+)!",
+     "Kette von {1}!"
+    ],
+    [
+     "Longest chain: (\\d+)\\.",
+     "Längste Kette: {1}."
+    ],
+    [
+     "1 card left",
+     "1 Karte übrig"
+    ],
+    [
+     "(\\d+) cards left",
+     "{1} Karten übrig"
+    ],
+    [
+     "1 card left\\.",
+     "1 Karte übrig."
+    ],
+    [
+     "(\\d+) cards left\\.",
+     "{1} Karten übrig."
+    ],
+    [
+     "1 card left in the pyramid\\.",
+     "1 Karte in der Pyramide übrig."
+    ],
+    [
+     "(\\d+) cards left in the pyramid\\.",
+     "{1} Karten in der Pyramide übrig."
+    ],
+    [
+     "1 card left in the pyramid",
+     "1 Karte in der Pyramide übrig"
+    ],
+    [
+     "(\\d+) cards left in the pyramid",
+     "{1} Karten in der Pyramide übrig"
+    ],
+    [
+     "(\\w+) and (\\w+) make (\\d+), not 13",
+     "{1} und {2} ergeben {3}, nicht 13"
+    ],
+    [
+     "Cleared in (\\d+) pass(?:es)? through the deck\\.",
+     "Abgeräumt in {1} Durchgang/Durchgängen."
+    ],
+    [
+     "New best score: (\\d+)\\.?",
+     "Neuer Bestwert: {1}"
+    ],
+    [
+     "Good round: (\\d+)\\.?",
+     "Gute Runde: {1}"
+    ],
+    [
+     "Score: (\\d+)\\.?",
+     "Punkte: {1}"
+    ],
+    [
+     "Your best is (\\d+)\\.",
+     "Dein Bestwert ist {1}."
     ]
    ]
   }

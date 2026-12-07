@@ -1,0 +1,131 @@
+<!-- title: Ocho loco online gratis, solo o con amigos | BoardGameSite -->
+<!-- description: Juega gratis al Ocho loco (Crazy Eights), el clásico que inspiró el Uno. Iguala palo o número, los ochos cambian el palo. Contra el ordenador o con un amigo. -->
+<!-- path: /es/jugar/ocho-loco -->
+<!-- out: es/jugar/ocho-loco.html -->
+<!-- alt: /play/crazy-eights -->
+<!-- nav: play -->
+<!-- script: /assets/js/crazy-eights.js -->
+<!-- kind: game -->
+<!-- game: crazy-eights -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos los juegos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Ocho loco</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Sonido" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Tu turno: iguala el palo o el número</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nueva partida</button>
+        <p id="ce-suit" class="ce-suit" hidden></p>
+        <div id="suit-pick" class="ce-pick" role="group" aria-label="Elige el palo siguiente" hidden><span>Elige un palo</span><button type="button" id="suit-cancel" class="ce-pick-x" aria-label="Devolver el ocho">✕</button><button type="button" data-suit="0" class="btn btn-outline" aria-label="Picas"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-0"/></svg></button><button type="button" data-suit="1" class="btn btn-outline" aria-label="Corazones"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-1"/></svg></button><button type="button" data-suit="2" class="btn btn-outline" aria-label="Diamantes"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-2"/></svg></button><button type="button" data-suit="3" class="btn btn-outline" aria-label="Tréboles"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-3"/></svg></button></div>
+        <div id="ce-drawn" class="ce-drawn" hidden><button id="drawn-play" type="button" class="btn btn-gold">Jugarla</button><button id="drawn-keep" type="button" class="btn btn-outline">Quedármela</button></div>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa de Ocho loco"></div></div>
+      <p class="board-hint">Toca una carta para jugarla. Toca el mazo para robar una carta. Tu historial: <span id="record">0 victorias · 0 derrotas</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label" data-cpu-only>Jugadores</p>
+        <div class="seg" role="group" aria-label="Número de jugadores (empieza una partida nueva)" data-cpu-only>
+          <button type="button" data-cn="2">Tú + 1</button>
+          <button type="button" data-cn="3">Tú + 2</button>
+          <button type="button" data-cn="4">Tú + 3</button>
+        </div>
+        <p class="seg-label" data-cpu-only>Quién empieza</p>
+        <div class="seg" role="group" aria-label="Quién empieza (desde la próxima partida)" data-cpu-only>
+          <button type="button" data-start="you">Tú</button>
+          <button type="button" data-start="cpu">Ordenador</button>
+          <button type="button" data-start="random">Al azar</button>
+        </div>
+        <p class="seg-label" data-cpu-only>Nivel del ordenador</p>
+        <div class="seg" role="group" aria-label="Nivel del ordenador" data-cpu-only>
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Medio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jugar otra vez</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Cómo se juega</h2>
+        <p>Juega una carta del mismo palo o número que la de arriba. Los ochos son comodines: juégalos cuando quieras y elige el palo siguiente. O roba una carta: juégala si encaja o quédatela. Gana quien primero se quede sin cartas.</p>
+        <p class="text-2" style="font-size: 14px">En Fácil se iluminan las cartas que puedes jugar. En Medio y Difícil las encuentras tú. ¿Atascado? Toca Ver pista (el resultado cuenta las pistas usadas).</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crea una cuenta gratis para guardar tu historial en cualquier dispositivo.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Regístrate gratis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Cómo jugar al Ocho loco</h2>
+  <p>El Ocho loco (Crazy Eights) es un juego de cartas rápido y sencillo que se juega con una baraja normal; es el clásico que inspiró el Uno y muchos otros juegos de descartarse. Sé el primero en quedarte sin cartas.</p>
+  <h2>Juega al Ocho loco online con un amigo</h2>
+  <p>Toca <strong>Crear un enlace de partida</strong> y envía el enlace a un amigo. Cuando lo abra, jugaréis la misma partida en dos dispositivos: cada uno ve solo su mano, y el mazo y los descartes son compartidos. Sin cuenta ni descargas. ¿Prefieres jugar solo? Enfréntate a uno, dos o tres jugadores del ordenador en tres niveles.</p>
+  <ol>
+    <li><strong>El reparto.</strong> Con dos jugadores, cada uno recibe 7 cartas; con tres o cuatro, 5 cada uno. Se pone una carta boca arriba para empezar la pila de descartes.</li>
+    <li><strong>Iguala la carta de arriba</strong> por palo (un corazón sobre un corazón) o por número (un 9 sobre un 9).</li>
+    <li><strong>Los ochos son comodines.</strong> Juega un 8 sobre cualquier carta y elige el palo que debe seguir el siguiente jugador.</li>
+    <li><strong>O roba una carta.</strong> En lugar de jugar, coge una carta del mazo (es obligatorio si nada de tu mano encaja). Si la carta robada encaja, juégala o quédatela. Si no, pasa tu turno.</li>
+    <li><strong>Gana quien juega primero su última carta.</strong></li>
+  </ol>
+  <h3>Niveles, pistas y quién empieza</h3>
+  <ul>
+    <li><strong>Fácil:</strong> el ordenador juega cualquier carta que encaje, y se iluminan las cartas que puedes jugar.</li>
+    <li><strong>Medio:</strong> el ordenador guarda sus ochos y juega hacia su palo más largo. Sin cartas iluminadas: tú encuentras tus jugadas.</li>
+    <li><strong>Difícil:</strong> el ordenador recuerda lo que se ha jugado y en qué palos tuvo que robar cada jugador, y piensa por adelantado cada jugada. Solo sabe lo que tú podrías saber en la mesa.</li>
+    <li><strong>Ver pista</strong> funciona en todos los niveles e ilumina la carta que elegiría un buen jugador. El resultado te dice cuántas pistas has usado.</li>
+    <li><strong>Quién empieza:</strong> tú, el ordenador o un jugador al azar (lo predeterminado). Empezar es una pequeña ventaja.</li>
+  </ul>
+
+  <h2>El Ocho loco y el Uno</h2>
+  <p>Si has jugado al Uno, ya sabes cómo funciona el Ocho loco: iguala el color (aquí, el palo) o el número, juega un comodín para cambiarlo y corre a vaciar tu mano. El Uno se creó en 1971 como versión del Ocho loco con su propia baraja especial. El Ocho loco solo necesita una baraja normal, y los ochos hacen el papel de los comodines del Uno.</p>
+
+  <h2>Consejos para ganar</h2>
+  <ul>
+    <li><strong>Guarda tus ochos.</strong> Te sacan de apuros, así que no los gastes pronto.</li>
+    <li><strong>Dirige el palo.</strong> Cuando juegues un 8, elige el palo del que tengas más cartas.</li>
+    <li><strong>Cambia de número para cambiar de palo.</strong> Jugar un 6 de tréboles sobre un 6 de corazones cambia el palo sin gastar un 8.</li>
+    <li><strong>Vigila a quien está a punto de ganar.</strong> Cuando a alguien le quede una carta, intenta pasar a un palo que probablemente no pueda seguir.</li>
+  </ul>
+
+
+  <h2>Preguntas frecuentes sobre el Ocho loco</h2>
+  <section class="faq">
+    <h3>¿El Ocho loco es gratis?</h3>
+    <p>Sí. Juega todas las partidas que quieras contra uno, dos o tres jugadores del ordenador, u online con un amigo, gratis en tu navegador.</p>
+    <h3>¿Cómo juego al Ocho loco online con amigos?</h3>
+    <p>Toca Crear un enlace de partida y envía el enlace. Tu amigo lo abre en su móvil u ordenador y empieza la partida. Las partidas online son para dos jugadores.</p>
+    <h3>¿Puedo jugar un 8 en cualquier momento?</h3>
+    <p>Sí. Un 8 puede ir sobre cualquier carta, y luego eliges el palo para el siguiente jugador.</p>
+    <h3>¿Qué pasa si no puedo jugar?</h3>
+    <p>Roba una carta del mazo. Si encaja, toca Jugarla o Quedármela. Si no encaja, tu turno pasa solo.</p>
+    <h3>¿Puedo robar aunque pueda jugar?</h3>
+    <p>Sí. Puedes robar una carta en lugar de jugar, por ejemplo para guardar un ocho para más tarde. Después de robar, solo se puede jugar la carta robada.</p>
+    <h3>¿Y si se acaba el mazo?</h3>
+    <p>La pila de descartes, salvo su carta de arriba, se baraja para formar un mazo nuevo.</p>
+    <h3>¿Es lo mismo que el Uno?</h3>
+    <p>No exactamente. El Ocho loco es el juego de cartas tradicional en el que se basó el Uno, y se juega con una baraja normal en lugar de las cartas especiales del Uno. Si te gusta el Uno, te sentirás como en casa enseguida. (UNO es una marca de Mattel; BoardGameSite no tiene relación con Mattel.)</p>
+  </section>
+</section>
+
+{{related:crazy-eights}}

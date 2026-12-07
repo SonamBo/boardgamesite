@@ -1,0 +1,131 @@
+<!-- title: Verrückte Acht kostenlos online | BoardGameSite -->
+<!-- description: Spiel Verrückte Acht (Crazy Eights) kostenlos, den Klassiker hinter Uno. Gleiche Farbe oder Zahl, Achten wechseln die Farbe. Gegen den Computer oder online. -->
+<!-- path: /de/spielen/verrueckte-acht -->
+<!-- out: de/spielen/verrueckte-acht.html -->
+<!-- alt: /play/crazy-eights -->
+<!-- nav: play -->
+<!-- script: /assets/js/crazy-eights.js -->
+<!-- kind: game -->
+<!-- game: crazy-eights -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Alle Spiele
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Verrückte Acht</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Ton" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Du bist dran: gleiche Farbe oder gleiche Zahl</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Neues Spiel</button>
+        <p id="ce-suit" class="ce-suit" hidden></p>
+        <div id="suit-pick" class="ce-pick" role="group" aria-label="Wähl die nächste Farbe" hidden><span>Wähl eine Farbe</span><button type="button" id="suit-cancel" class="ce-pick-x" aria-label="Die Acht zurücknehmen">✕</button><button type="button" data-suit="0" class="btn btn-outline" aria-label="Pik"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-0"/></svg></button><button type="button" data-suit="1" class="btn btn-outline" aria-label="Herz"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-1"/></svg></button><button type="button" data-suit="2" class="btn btn-outline" aria-label="Karo"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-2"/></svg></button><button type="button" data-suit="3" class="btn btn-outline" aria-label="Kreuz"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-3"/></svg></button></div>
+        <div id="ce-drawn" class="ce-drawn" hidden><button id="drawn-play" type="button" class="btn btn-gold">Ausspielen</button><button id="drawn-keep" type="button" class="btn btn-outline">Behalten</button></div>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Tisch für Verrückte Acht"></div></div>
+      <p class="board-hint">Tipp eine Karte an, um sie zu spielen. Tipp den Stapel an, um eine Karte zu ziehen. Deine Bilanz: <span id="record">0 Siege · 0 Niederlagen</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label" data-cpu-only>Spieler</p>
+        <div class="seg" role="group" aria-label="Anzahl der Spieler (startet ein neues Spiel)" data-cpu-only>
+          <button type="button" data-cn="2">Du + 1</button>
+          <button type="button" data-cn="3">Du + 2</button>
+          <button type="button" data-cn="4">Du + 3</button>
+        </div>
+        <p class="seg-label" data-cpu-only>Wer beginnt</p>
+        <div class="seg" role="group" aria-label="Wer beginnt (ab dem nächsten Spiel)" data-cpu-only>
+          <button type="button" data-start="you">Du</button>
+          <button type="button" data-start="cpu">Computer</button>
+          <button type="button" data-start="random">Zufällig</button>
+        </div>
+        <p class="seg-label" data-cpu-only>Computer-Stufe</p>
+        <div class="seg" role="group" aria-label="Computer-Stufe" data-cpu-only>
+          <button type="button" data-level="easy">Leicht</button>
+          <button type="button" data-level="medium">Mittel</button>
+          <button type="button" data-level="hard">Schwer</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Nochmal spielen</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>So wird gespielt</h2>
+        <p>Spiel eine Karte mit derselben Farbe oder Zahl wie die oberste Karte. Achten sind Joker: Spiel sie jederzeit und wähl die nächste Farbe. Oder zieh eine Karte: Spiel sie, wenn sie passt, oder behalte sie. Wer zuerst keine Karten mehr hat, gewinnt.</p>
+        <p class="text-2" style="font-size: 14px">Auf Leicht leuchten die spielbaren Karten auf. Auf Mittel und Schwer findest du sie selbst. Kommst du nicht weiter? Tipp auf Tipp zeigen (das Ergebnis zählt die Tipps).</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Erstelle ein kostenloses Konto, um deine Bilanz auf jedem Gerät zu speichern.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Kostenlos registrieren</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">So wird Verrückte Acht gespielt</h2>
+  <p>Verrückte Acht (Crazy Eights) ist ein schnelles, geselliges Kartenspiel mit einem normalen Kartenspiel und der Klassiker, der Uno und viele andere Ablegespiele inspiriert hat. Werde als Erster alle deine Karten los.</p>
+  <h2>Verrückte Acht online mit Freunden spielen</h2>
+  <p>Tipp auf <strong>Spiel-Link erstellen</strong> und schick den Link an einen Freund. Sobald er ihn öffnet, spielt ihr dieselbe Partie auf zwei Geräten: Jeder sieht nur seine eigene Hand, Ziehstapel und Ablage teilt ihr euch. Ohne Konto und ohne Download. Lieber allein? Spiel gegen einen, zwei oder drei Computerspieler auf drei Stufen.</p>
+  <ol>
+    <li><strong>Das Geben.</strong> Bei zwei Spielern bekommt jeder 7 Karten, bei drei oder vier je 5. Eine Karte wird aufgedeckt und beginnt den Ablagestapel.</li>
+    <li><strong>Bedien die oberste Karte</strong> in der Farbe (Herz auf Herz) oder in der Zahl (9 auf 9).</li>
+    <li><strong>Achten sind Joker.</strong> Leg eine 8 auf jede beliebige Karte und wähl dann die Farbe, die der nächste Spieler bedienen muss.</li>
+    <li><strong>Oder zieh eine Karte.</strong> Statt zu spielen, nimm eine Karte vom Stapel (das musst du, wenn nichts auf deiner Hand passt). Passt die gezogene Karte, spiel sie oder behalte sie. Wenn nicht, ist der Nächste dran.</li>
+    <li><strong>Wer zuerst seine letzte Karte spielt, gewinnt.</strong></li>
+  </ol>
+  <h3>Stufen, Tipps und wer beginnt</h3>
+  <ul>
+    <li><strong>Leicht:</strong> Der Computer spielt irgendeine passende Karte, und deine spielbaren Karten leuchten auf.</li>
+    <li><strong>Mittel:</strong> Der Computer hebt seine Achten auf und spielt auf seine längste Farbe hin. Keine leuchtenden Karten: Deine Züge findest du selbst.</li>
+    <li><strong>Schwer:</strong> Der Computer merkt sich, was gespielt wurde und bei welchen Farben jeder ziehen musste, und denkt vor jedem Zug voraus. Er weiß nur, was auch du am Tisch wissen könntest.</li>
+    <li><strong>Tipp zeigen</strong> funktioniert auf jeder Stufe und hebt die Karte hervor, die ein guter Spieler wählen würde. Das Ergebnis zeigt, wie viele Tipps du gebraucht hast.</li>
+    <li><strong>Wer beginnt:</strong> du, der Computer oder ein zufälliger Spieler (Standard). Anfangen ist ein kleiner Vorteil.</li>
+  </ul>
+
+  <h2>Verrückte Acht und Uno</h2>
+  <p>Wenn du Uno kennst, weißt du schon, wie Verrückte Acht geht: gleiche Farbe oder Zahl, eine Joker-Karte zum Farbwechsel, und wer zuerst seine Hand leer hat, gewinnt. Uno entstand 1971 als Version von Verrückte Acht mit eigenem Spezialdeck. Verrückte Acht braucht nur ein normales Kartenspiel, und die Achten übernehmen die Rolle der Uno-Joker.</p>
+
+  <h2>Tipps zum Gewinnen</h2>
+  <ul>
+    <li><strong>Heb deine Achten auf.</strong> Sie holen dich aus der Klemme, also verschwende sie nicht früh.</li>
+    <li><strong>Lenk die Farbe.</strong> Wenn du eine 8 spielst, wähl die Farbe, von der du am meisten hast.</li>
+    <li><strong>Wechsel die Zahl, um die Farbe zu wechseln.</strong> Eine Kreuz 6 auf eine Herz 6 wechselt die Farbe, ohne eine 8 zu verbrauchen.</li>
+    <li><strong>Achte darauf, wer fast fertig ist.</strong> Hat jemand nur noch eine Karte, wechsle zu einer Farbe, die er wahrscheinlich nicht bedienen kann.</li>
+  </ul>
+
+
+  <h2>Häufige Fragen zu Verrückte Acht</h2>
+  <section class="faq">
+    <h3>Ist Verrückte Acht kostenlos?</h3>
+    <p>Ja. Spiel so viele Partien, wie du willst, gegen einen, zwei oder drei Computerspieler oder online mit einem Freund, kostenlos im Browser.</p>
+    <h3>Wie spiele ich Verrückte Acht online mit Freunden?</h3>
+    <p>Tipp auf Spiel-Link erstellen und schick den Link. Dein Freund öffnet ihn auf Handy oder Computer, und die Partie beginnt. Online-Partien sind für zwei Spieler.</p>
+    <h3>Kann ich eine 8 jederzeit spielen?</h3>
+    <p>Ja. Eine 8 passt auf jede Karte, und dann wählst du die Farbe für den nächsten Spieler.</p>
+    <h3>Was passiert, wenn ich nicht spielen kann?</h3>
+    <p>Zieh eine Karte vom Stapel. Passt sie, tipp auf Ausspielen oder Behalten. Passt sie nicht, ist automatisch der Nächste dran.</p>
+    <h3>Darf ich ziehen, obwohl ich spielen könnte?</h3>
+    <p>Ja. Du darfst statt zu spielen eine Karte ziehen, zum Beispiel um eine Acht für später aufzuheben. Nach dem Ziehen kann nur die gezogene Karte gespielt werden.</p>
+    <h3>Was ist, wenn der Ziehstapel leer ist?</h3>
+    <p>Der Ablagestapel wird, bis auf die oberste Karte, gemischt und zum neuen Ziehstapel.</p>
+    <h3>Ist das dasselbe wie Uno?</h3>
+    <p>Nicht ganz. Verrückte Acht ist das traditionelle Kartenspiel, auf dem Uno beruht, gespielt mit einem normalen Kartenspiel statt mit den Uno-Sonderkarten. Wenn du Uno magst, fühlst du dich sofort zu Hause. (UNO ist eine Marke von Mattel; BoardGameSite steht in keiner Verbindung zu Mattel.)</p>
+  </section>
+</section>
+
+{{related:crazy-eights}}

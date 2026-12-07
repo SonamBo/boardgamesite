@@ -1,0 +1,125 @@
+<!-- title: Gin Rami gratuit en ligne contre l’ordinateur | BoardGameSite -->
+<!-- description: Jouez gratuitement au Gin Rami contre l’ordinateur. Piochez et défaussez pour former brelans et suites, frappez avec 10 points ou moins, ou faites gin. -->
+<!-- path: /fr/jouer/gin-rami -->
+<!-- out: fr/jouer/gin-rami.html -->
+<!-- alt: /play/gin-rummy -->
+<!-- nav: play -->
+<!-- script: /assets/js/gin-rummy.js -->
+<!-- kind: game -->
+<!-- game: gin-rummy -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Tous les jeux
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Gin Rami</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Son" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">À vous : piochez dans le talon ou prenez la défausse</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nouvelle partie</button>
+        <div id="gin-acts" class="gin-acts" hidden>
+          <button id="knock-btn" type="button" class="btn btn-gold raised" hidden disabled>Frapper</button>
+          <button id="discard-btn" type="button" class="btn btn-outline" hidden disabled>Défausser</button>
+        </div>
+        <div id="hand-end" class="table-act hand-end" role="group" aria-label="Résultat de cette donne" hidden>
+          <span id="hand-title" class="tb-title"></span>
+          <small id="hand-note" class="tb-note"></small>
+          <button id="next-hand" type="button" class="btn btn-gold raised" hidden>Donne suivante</button>
+        </div>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Table de Gin Rami"></div></div>
+      <p class="board-hint">Piochez en touchant le talon ou la défausse. Puis touchez une carte, et touchez-la de nouveau (ou touchez la défausse) pour la jeter. Frapper apparaît quand vous pouvez frapper. Vos combinaisons sont rangées à gauche. Votre bilan : <span id="record">0 victoire · 0 défaite</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card">
+        <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Vous</b><small id="score-you">0</small></div>
+        <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Ordinateur</b><small id="score-cpu">0</small></div>
+        <p class="muted" style="font-size: 14px">Le premier à 100 points gagne.</p>
+      </div>
+      <div class="panel-box card trick-panel">
+        <div class="score-scroll"><table><thead><tr><th>Donne</th><th>Vous</th><th>Ordi</th><th>Résultat</th></tr></thead><tbody id="hand-body"></tbody><tfoot><tr id="hand-foot"></tr></tfoot></table></div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label" data-cpu-only>Niveau de l’ordinateur</p>
+        <div class="seg" role="group" aria-label="Niveau de l’ordinateur" data-cpu-only>
+          <button type="button" data-level="easy">Facile</button>
+          <button type="button" data-level="medium">Moyen</button>
+          <button type="button" data-level="hard">Difficile</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Rejouer</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Comment jouer</h2>
+        <p>Formez des brelans (trois ou quatre cartes de même valeur) et des suites (trois cartes ou plus qui se suivent dans la même couleur). Les cartes hors combinaison sont des points morts. Frappez quand vos points morts font 10 ou moins, ou faites gin sans aucun.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Créez un compte gratuit pour retrouver votre historique sur tous vos appareils.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Inscription gratuite</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Comment jouer au Gin Rami</h2>
+  <p>Le Gin Rami (Gin Rummy) est le grand classique des jeux de cartes à deux. Vous jouez contre l’ordinateur et devez ranger vos dix cartes en combinaisons avant lui.</p>
+  <ol>
+    <li><strong>La donne.</strong> Chaque joueur reçoit 10 cartes. Une carte commence la défausse.</li>
+    <li><strong>Qui commence.</strong> Vous commencez la première donne. Ensuite, celui qui a perdu la donne précédente commence. Après une donne nulle, le même joueur recommence.</li>
+    <li><strong>Piochez.</strong> À votre tour, prenez la carte du dessus du talon ou celle du dessus de la défausse.</li>
+    <li><strong>Défaussez.</strong> Puis jetez une carte face visible sur la défausse : touchez-la, puis touchez-la de nouveau (ou touchez la défausse). Vous ne pouvez pas rejeter la carte que vous venez d’y prendre.</li>
+    <li><strong>Combinaisons.</strong> Un <strong>brelan</strong> est formé de trois ou quatre cartes de même valeur. Une <strong>suite</strong> est formée de trois cartes ou plus qui se suivent dans la même couleur (l’As est bas). Par exemple, 7♠ 7♥ 7♦ est un brelan, 4♥ 5♥ 6♥ 7♥ est une suite, et dans une main de ces sept cartes plus K♣ 9♦ 2♠, les points morts valent 10 + 9 + 2 = 21. Le jeu range vos combinaisons pour vous.</li>
+    <li><strong>Les points morts</strong> sont toutes les cartes hors combinaison. Les As valent 1, les cartes numérotées leur valeur, et les figures 10.</li>
+    <li><strong>Frappez</strong> quand vos points morts font 10 ou moins : défaussez et terminez la donne. Votre adversaire montre sa main et peut poser ses points morts sur vos combinaisons.</li>
+    <li><strong>Gin</strong>, c’est frapper sans aucun point mort. Personne ne peut alors poser de cartes.</li>
+  </ol>
+
+  <h2>Points</h2>
+  <p>Si vous frappez avec moins de points morts, vous marquez la différence. Si votre adversaire en a autant ou moins, c’est un <strong>contre</strong> : il marque la différence plus 25. Faire <strong>gin</strong> rapporte 25 plus les points morts de l’adversaire. S’il ne reste que deux cartes dans le talon, la donne est nulle. Le premier à 100 points gagne.</p>
+  <p>C’est le décompte simple utilisé par la plupart des joueurs occasionnels : pas de bonus pour chaque donne gagnée ni pour la victoire finale, le premier à 100 gagne, tout simplement.</p>
+
+  <h2>Conseils pour gagner</h2>
+  <ul>
+    <li><strong>Jetez tôt les grosses cartes.</strong> Rois et Dames coûtent 10 si vous restez avec.</li>
+    <li><strong>Surveillez la défausse.</strong> Si l’ordinateur prend un 7, ne lui donnez plus de 7 ni de cartes voisines.</li>
+    <li><strong>Frappez tôt</strong> si vous le pouvez. Attendre le gin laisse du temps à l’adversaire.</li>
+    <li><strong>Gardez des cartes souples.</strong> Un 6 de cœur avec un 6 de trèfle et un 7 de cœur peut devenir un brelan ou une suite.</li>
+  </ul>
+
+
+  <h2>Questions fréquentes sur le Gin Rami</h2>
+  <section class="faq">
+    <h3>Le Gin Rami est-il gratuit ?</h3>
+    <p>Oui. Jouez autant de parties que vous voulez contre l’ordinateur, gratuitement dans votre navigateur.</p>
+    <h3>Avec combien puis-je frapper ?</h3>
+    <p>Vous pouvez frapper quand vos points morts, après la défausse, font 10 points ou moins.</p>
+    <h3>Qu’est-ce qu’un contre ?</h3>
+    <p>Quand le joueur qui n’a pas frappé a autant ou moins de points morts après avoir posé ses cartes. Il marque la différence plus un bonus de 25 points.</p>
+    <h3>Qui commence chaque donne ?</h3>
+    <p>Vous commencez la première donne. Ensuite, le perdant de chaque donne commence la suivante ; après une donne nulle, le même joueur recommence.</p>
+    <h3>Dois-je ranger mes combinaisons ?</h3>
+    <p>Non. Le jeu range automatiquement votre main dans les combinaisons qui laissent le moins de points morts.</p>
+    <h3>L’ordinateur est-il fort ?</h3>
+    <p>En Facile, il joue un peu au hasard. En Moyen et Difficile, il ramasse les défausses utiles et jette les cartes qui laissent le moins de points morts. En Difficile, il attend parfois le gin.</p>
+  </section>
+</section>
+
+{{related:gin-rummy}}

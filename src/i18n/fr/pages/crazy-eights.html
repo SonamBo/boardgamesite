@@ -1,0 +1,131 @@
+<!-- title: Huit américain gratuit en ligne | BoardGameSite -->
+<!-- description: Jouez gratuitement au Huit américain (Crazy Eights), l’ancêtre du Uno. Même couleur ou même valeur, les 8 changent la couleur. Contre l’ordinateur ou un ami. -->
+<!-- path: /fr/jouer/huit-americain -->
+<!-- out: fr/jouer/huit-americain.html -->
+<!-- alt: /play/crazy-eights -->
+<!-- nav: play -->
+<!-- script: /assets/js/crazy-eights.js -->
+<!-- kind: game -->
+<!-- game: crazy-eights -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Tous les jeux
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Huit américain</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Son" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">À vous : même couleur ou même valeur</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Nouvelle partie</button>
+        <p id="ce-suit" class="ce-suit" hidden></p>
+        <div id="suit-pick" class="ce-pick" role="group" aria-label="Choisissez la couleur suivante" hidden><span>Choisissez une couleur</span><button type="button" id="suit-cancel" class="ce-pick-x" aria-label="Reprendre le 8">✕</button><button type="button" data-suit="0" class="btn btn-outline" aria-label="Pique"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-0"/></svg></button><button type="button" data-suit="1" class="btn btn-outline" aria-label="Cœur"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-1"/></svg></button><button type="button" data-suit="2" class="btn btn-outline" aria-label="Carreau"><svg class="ce-ic red" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-2"/></svg></button><button type="button" data-suit="3" class="btn btn-outline" aria-label="Trèfle"><svg class="ce-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-3"/></svg></button></div>
+        <div id="ce-drawn" class="ce-drawn" hidden><button id="drawn-play" type="button" class="btn btn-gold">La jouer</button><button id="drawn-keep" type="button" class="btn btn-outline">La garder</button></div>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Table de Huit américain"></div></div>
+      <p class="board-hint">Touchez une carte pour la jouer. Touchez la pioche pour piocher une carte. Votre bilan : <span id="record">0 victoire · 0 défaite</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label" data-cpu-only>Joueurs</p>
+        <div class="seg" role="group" aria-label="Nombre de joueurs (lance une nouvelle partie)" data-cpu-only>
+          <button type="button" data-cn="2">Vous + 1</button>
+          <button type="button" data-cn="3">Vous + 2</button>
+          <button type="button" data-cn="4">Vous + 3</button>
+        </div>
+        <p class="seg-label" data-cpu-only>Qui commence</p>
+        <div class="seg" role="group" aria-label="Qui commence (à partir de la prochaine partie)" data-cpu-only>
+          <button type="button" data-start="you">Vous</button>
+          <button type="button" data-start="cpu">Ordinateur</button>
+          <button type="button" data-start="random">Au hasard</button>
+        </div>
+        <p class="seg-label" data-cpu-only>Niveau de l’ordinateur</p>
+        <div class="seg" role="group" aria-label="Niveau de l’ordinateur" data-cpu-only>
+          <button type="button" data-level="easy">Facile</button>
+          <button type="button" data-level="medium">Moyen</button>
+          <button type="button" data-level="hard">Difficile</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Rejouer</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Comment jouer</h2>
+        <p>Jouez une carte de la même couleur ou de la même valeur que celle du dessus. Les 8 sont des jokers : jouez-en un à tout moment et choisissez la couleur suivante. Ou piochez une carte : jouez-la si elle convient, ou gardez-la. Le premier à vider sa main gagne.</p>
+        <p class="text-2" style="font-size: 14px">En Facile, les cartes jouables s’allument. En Moyen et Difficile, à vous de les repérer. Bloqué ? Touchez Voir un indice (le résultat compte les indices utilisés).</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Créez un compte gratuit pour retrouver votre historique sur tous vos appareils.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Inscription gratuite</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Comment jouer au Huit américain</h2>
+  <p>Le Huit américain (Crazy Eights) est un jeu de cartes rapide et convivial qui se joue avec un jeu ordinaire ; c’est le classique qui a inspiré le Uno et bien d’autres jeux où il faut se défausser. Soyez le premier à vous débarrasser de toutes vos cartes.</p>
+  <h2>Jouez au Huit américain en ligne avec un ami</h2>
+  <p>Touchez <strong>Créer un lien de partie</strong> et envoyez le lien à un ami. Quand il l’ouvre, vous jouez la même partie sur deux appareils : chacun ne voit que sa main, la pioche et la défausse sont communes. Sans compte ni téléchargement. Vous préférez jouer seul ? Affrontez un, deux ou trois joueurs de l’ordinateur, sur trois niveaux.</p>
+  <ol>
+    <li><strong>La donne.</strong> À deux joueurs, chacun reçoit 7 cartes ; à trois ou quatre, 5 chacun. Une carte est retournée pour commencer la défausse.</li>
+    <li><strong>Couvrez la carte du dessus</strong> avec la même couleur (un cœur sur un cœur) ou la même valeur (un 9 sur un 9).</li>
+    <li><strong>Les 8 sont des jokers.</strong> Posez un 8 sur n’importe quelle carte, puis choisissez la couleur que le joueur suivant doit suivre.</li>
+    <li><strong>Ou piochez une carte.</strong> Au lieu de jouer, prenez une carte dans la pioche (obligatoire si rien dans votre main ne convient). Si la carte piochée convient, jouez-la ou gardez-la. Sinon, votre tour passe.</li>
+    <li><strong>Le premier à poser sa dernière carte gagne.</strong></li>
+  </ol>
+  <h3>Niveaux, indices et qui commence</h3>
+  <ul>
+    <li><strong>Facile :</strong> l’ordinateur joue n’importe quelle carte qui convient, et vos cartes jouables s’allument.</li>
+    <li><strong>Moyen :</strong> l’ordinateur garde ses 8 et joue vers sa couleur la plus longue. Pas de cartes allumées : à vous de repérer vos coups.</li>
+    <li><strong>Difficile :</strong> l’ordinateur se souvient de ce qui a été joué et des couleurs pour lesquelles chacun a dû piocher, et anticipe avant chaque coup. Il ne sait que ce que vous pourriez savoir à la table.</li>
+    <li><strong>Voir un indice</strong> fonctionne à tous les niveaux et allume la carte qu’un bon joueur choisirait. Le résultat indique combien d’indices vous avez utilisés.</li>
+    <li><strong>Qui commence :</strong> vous, l’ordinateur ou un joueur au hasard (par défaut). Commencer est un petit avantage.</li>
+  </ul>
+
+  <h2>Le Huit américain et le Uno</h2>
+  <p>Si vous avez joué au Uno, vous savez déjà jouer au Huit américain : même couleur ou même valeur, un joker pour changer de couleur, et la course pour vider sa main. Le Uno a été créé en 1971 comme une version du Huit américain avec son propre jeu de cartes. Le Huit américain n’a besoin que d’un jeu de cartes classique, et les 8 font office de jokers.</p>
+
+  <h2>Conseils pour gagner</h2>
+  <ul>
+    <li><strong>Gardez vos 8.</strong> Ils vous sortent du pétrin, ne les gaspillez pas trop tôt.</li>
+    <li><strong>Orientez la couleur.</strong> Quand vous jouez un 8, choisissez la couleur que vous avez le plus.</li>
+    <li><strong>Changez de valeur pour changer de couleur.</strong> Poser un 6 de trèfle sur un 6 de cœur change la couleur sans utiliser de 8.</li>
+    <li><strong>Surveillez qui va finir.</strong> Quand quelqu’un n’a plus qu’une carte, essayez de passer à une couleur qu’il ne peut sans doute pas suivre.</li>
+  </ul>
+
+
+  <h2>Questions fréquentes sur le Huit américain</h2>
+  <section class="faq">
+    <h3>Le Huit américain est-il gratuit ?</h3>
+    <p>Oui. Jouez autant de parties que vous voulez contre un, deux ou trois joueurs de l’ordinateur, ou en ligne avec un ami, gratuitement dans votre navigateur.</p>
+    <h3>Comment jouer au Huit américain en ligne avec des amis ?</h3>
+    <p>Touchez Créer un lien de partie et envoyez le lien. Votre ami l’ouvre sur son téléphone ou son ordinateur, et la partie commence. Les parties en ligne se jouent à deux.</p>
+    <h3>Puis-je jouer un 8 à tout moment ?</h3>
+    <p>Oui. Un 8 peut se poser sur n’importe quelle carte, puis vous choisissez la couleur pour le joueur suivant.</p>
+    <h3>Que se passe-t-il si je ne peux pas jouer ?</h3>
+    <p>Piochez une carte. Si elle convient, touchez La jouer ou La garder. Sinon, votre tour passe tout seul.</p>
+    <h3>Puis-je piocher même si je peux jouer ?</h3>
+    <p>Oui. Vous pouvez piocher une carte au lieu de jouer, par exemple pour garder un 8 pour plus tard. Après avoir pioché, seule la carte piochée peut être jouée.</p>
+    <h3>Et si la pioche est vide ?</h3>
+    <p>La défausse, sauf sa carte du dessus, est mélangée pour former une nouvelle pioche.</p>
+    <h3>Est-ce la même chose que le Uno ?</h3>
+    <p>Pas tout à fait. Le Huit américain est le jeu de cartes traditionnel dont s’inspire le Uno, joué avec un jeu ordinaire au lieu des cartes spéciales du Uno. Si vous aimez le Uno, vous serez tout de suite à l’aise. (UNO est une marque de Mattel ; BoardGameSite n’a aucun lien avec Mattel.)</p>
+  </section>
+</section>
+
+{{related:crazy-eights}}

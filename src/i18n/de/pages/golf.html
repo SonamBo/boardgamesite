@@ -1,0 +1,103 @@
+<!-- title: Golf-Solitär kostenlos online spielen | BoardGameSite -->
+<!-- description: Spiel Golf-Solitär kostenlos. Spiel Karten, die eins höher oder niedriger sind als die Ablage, und räum sieben Spalten ab. Wie beim Golf gilt: weniger ist besser. -->
+<!-- path: /de/spielen/golf-solitaer -->
+<!-- out: de/spielen/golf-solitaer.html -->
+<!-- alt: /play/golf -->
+<!-- i18n: peaks -->
+<!-- nav: play -->
+<!-- script: /assets/js/golf.js -->
+<!-- kind: game -->
+<!-- game: golf -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Alle Spiele
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Golf-Solitär</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Ton" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Spiel eine Karte, die eins höher oder niedriger ist als die Ablage</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Neues Spiel</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Rückgängig</button>
+        <p class="sol-stats"><span>Übrig <b id="left">35</b></span><span>Stapel <b id="stock-left">16</b></span><span>Zeit <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Tisch für Golf-Solitär"></div></div>
+      <p class="board-hint">Tipp die unterste Karte einer Spalte an, wenn sie eins höher oder niedriger ist als die Ablagekarte. Tipp den Stapel an, wenn du nicht weiterkommst. Rückgängig kann keine vom Stapel gezogene Karte zurücknehmen. Deine Bilanz: <span id="record">0 Runden gespielt</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Regeln</p>
+        <div class="seg" role="group" aria-label="Regeln (startet ein neues Spiel)">
+          <button type="button" data-level="easy">Leicht</button>
+          <button type="button" data-level="classic">Klassisch</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Nochmal spielen</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>So wird gespielt</h2>
+        <p>Leg die unterste Karte einer beliebigen Spalte auf die Ablage, wenn sie eins höher oder niedriger ist als deren oberste Karte. Auf einen König passt nichts. Räum alle Spalten ab oder lass so wenige Karten wie möglich übrig.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Erstelle ein kostenloses Konto, um deine Bilanz auf jedem Gerät zu speichern.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Kostenlos registrieren</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">So wird Golf-Solitär gespielt</h2>
+  <p>Golf ist ein schnelles Solitär, das wie der Sport gewertet wird: Je weniger Karten am Ende übrig sind, desto besser deine Runde.</p>
+  <ol>
+    <li><strong>Das Geben.</strong> 35 Karten werden offen in sieben Spalten zu je fünf ausgelegt. Eine Karte beginnt die Ablage, der Rest bildet den Stapel.</li>
+    <li><strong>Eins hoch oder eins runter.</strong> Leg die unterste Karte einer beliebigen Spalte auf die Ablage, wenn sie eins höher oder niedriger ist als die oberste Ablagekarte.</li>
+    <li><strong>Auf einen König passt nichts.</strong> Liegt ein König auf der Ablage, musst du vom Stapel ziehen.</li>
+    <li><strong>Asse und Könige schließen nicht aneinander an.</strong> Auf ein Ass passt nur eine 2.</li>
+    <li><strong>Leichte Regeln</strong> (wahlweise): Könige und Asse schließen aneinander an, also passen ein Ass oder eine Dame auf einen König und ein König oder eine 2 auf ein Ass. Leicht hat eigene Bestwerte und Durchschnitte.</li>
+    <li><strong>Zieh, wenn du feststeckst.</strong> Tipp den Stapel an, um eine neue Ablagekarte aufzudecken.</li>
+    <li><strong>Deine Punktzahl</strong> ist die Anzahl der Karten, die in den Spalten liegen bleiben, wenn der Stapel leer ist und keine Karte mehr passt. Räum alle Spalten ab für eine perfekte 0.</li>
+  </ol>
+
+  <h2>Tipps für eine niedrigere Punktzahl</h2>
+  <ul>
+    <li><strong>Such die längste Folge.</strong> Schau vor dem Spielen, mit welcher Wahl du die meisten Karten am Stück spielen kannst.</li>
+    <li><strong>Heb Brückenkarten auf.</strong> Liegen in einer Spalte eine 5 und eine 7, halt eine frei, um später Ketten zu verbinden.</li>
+    <li><strong>Pass auf Könige auf.</strong> Ein König auf der Ablage stoppt alles, also spiel vorher andere Karten, wenn du kannst.</li>
+  </ul>
+
+
+  <h2>Häufige Fragen zu Golf-Solitär</h2>
+  <section class="faq">
+    <h3>Ist Golf-Solitär kostenlos?</h3>
+    <p>Ja. Spiel so viele Runden, wie du willst, im Browser auf jedem Gerät. Ohne Download und ohne Konto.</p>
+    <h3>Warum kann ich nichts auf einen König legen?</h3>
+    <p>Beim Golf passt nichts auf einen König, ein König auf der Ablage zwingt dich also zum Ziehen. Genau das macht das Spiel knifflig.</p>
+    <h3>Wie wird die Punktzahl berechnet?</h3>
+    <p>Deine Punktzahl ist die Anzahl der Karten, die am Ende in den Spalten liegen. Weniger ist besser, und 0 heißt, du hast alles abgeräumt.</p>
+    <h3>Schließen Asse und Könige aneinander an?</h3>
+    <p>Nicht bei Klassisch: Auf ein Ass passt nur eine 2, und auf einen König gar nichts. Wähl Leicht, damit Könige und Asse aneinander anschließen.</p>
+    <h3>Lässt sich jedes Spiel abräumen?</h3>
+    <p>Nein, und genau darum geht es: Golf-Spiele sind zufällig und werden auf die beste Punktzahl gespielt. Nur etwa jedes vierte Spiel lässt sich ganz abräumen. Tipp zeigt dir eine Karte, die du spielen kannst.</p>
+    <h3>Kann ich Züge zurücknehmen?</h3>
+    <p>Ja. Rückgängig nimmt die Karten zurück, die du seit dem letzten Ziehen vom Stapel gespielt hast, auch nach dem Neuladen der Seite oder wenn keine Züge mehr gehen. Eine vom Stapel gezogene Karte kann es nicht zurücknehmen, du kannst also nicht nachsehen, was kommt.</p>
+  </section>
+</section>
+
+{{related:golf}}

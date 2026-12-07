@@ -1,0 +1,128 @@
+<!-- title: Espadas (Spades) online grátis | BoardGameSite -->
+<!-- description: Jogue Espadas (Spades) grátis com um parceiro do computador contra dois rivais. Aposte suas vazas, espadas são trunfo e cuidado com os sacos. -->
+<!-- path: /pt/jogar/espadas -->
+<!-- out: pt/jogar/espadas.html -->
+<!-- alt: /play/spades -->
+<!-- nav: play -->
+<!-- script: /assets/js/spades.js -->
+<!-- kind: game -->
+<!-- game: spades -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos os jogos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Espadas</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Som" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Sua aposta</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Novo jogo</button>
+        <div id="bid-box" class="bid-box" role="group" aria-label="Sua aposta" hidden>
+          <span class="tb-title">Quantas vazas você vai fazer?</span>
+          <div class="bid-row">
+            <button id="bid-down" type="button" class="icon-btn" aria-label="Apostar menos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <b id="bid-n">3</b>
+            <button id="bid-up" type="button" class="icon-btn" aria-label="Apostar mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+          <small id="bid-say" class="tb-note"></small>
+          <button id="bid-btn" type="button" class="btn btn-gold raised">Apostar</button>
+        </div>
+        <div id="round-sum" class="round-sum" role="group" aria-label="Pontos desta rodada" hidden>
+          <span class="tb-title">Pontos da rodada</span>
+          <table id="round-lines"></table>
+          <button id="next-round" type="button" class="btn btn-gold raised" hidden>Próxima rodada</button>
+        </div>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa de Espadas"></div></div>
+      <p class="board-hint">Toque numa carta para jogá-la. As que você não pode jogar ficam apagadas. Seu histórico: <span id="record">0 vitórias · 0 derrotas</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-box card trick-panel">
+        <p class="muted" style="font-size: 14px; margin: 0 0 8px">Nesta rodada, vazas feitas das apostadas: você + Norte <b id="b0">–</b>, Oeste + Leste <b id="b1">–</b></p>
+        <div class="score-scroll"><table><thead><tr><th>Rodada</th><th>Você + N</th><th>O + L</th></tr></thead><tbody id="score-body"></tbody><tfoot><tr id="score-foot"></tr><tr id="score-bags" class="bags-row"></tr></tfoot></table></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Nível do computador</p>
+        <div class="seg" role="group" aria-label="Nível do computador">
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="medium">Médio</button>
+          <button type="button" data-level="hard">Difícil</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jogar de novo</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Como jogar</h2>
+        <p>Você e o Norte são parceiros. Cada jogador aposta quantas vazas vai fazer, ou nil para nenhuma. Espadas sempre vencem os outros naipes. Cumpra a aposta da sua dupla para marcar 10 pontos por vaza; vazas a mais são sacos. Vence quem chegar primeiro a 250.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crie uma conta grátis para salvar seu histórico em qualquer aparelho.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Cadastre-se grátis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Como jogar Espadas</h2>
+  <p>Espadas (Spades) é um jogo de vazas em duplas. Você e o jogador do computador à sua frente (Norte) jogam contra Oeste e Leste.</p>
+  <div class="card-basics card">
+    <h3>O básico das cartas</h3>
+    <p>O baralho tem 52 cartas em quatro naipes: espadas ♠, copas ♥, ouros ♦ e paus ♣. Em cada naipe o Ás é a mais alta, depois Rei, Dama, Valete, 10 e assim por diante até o 2. Cada jogador recebe 13 cartas. Uma <strong>vaza</strong> é uma carta de cada jogador, jogadas na vez de cada um; a primeira carta define o naipe <strong>de saída</strong>, e a melhor carta leva as quatro.</p>
+  </div>
+  <ol>
+    <li><strong>Aposte.</strong> Depois da distribuição, cada jogador aposta quantas vazas espera fazer. A sua aposta e a do seu parceiro somam a meta da dupla. A sua aposta aparece na mesa, e a de cada um ao lado do nome.</li>
+    <li><strong>Ou aposte nil.</strong> Aposte nil (aperte − abaixo de 1) se acha que não vai fazer nenhuma vaza. Sem nenhuma vaza, sua dupla marca +100; com uma só, perde 100. A aposta do seu parceiro conta à parte.</li>
+    <li><strong>Siga o naipe</strong> se puder. Se não puder, jogue qualquer carta, inclusive uma de espadas.</li>
+    <li><strong>Espadas são trunfo.</strong> A espada mais alta vence qualquer vaza em que estiver; senão, vence a carta mais alta do naipe de saída.</li>
+    <li><strong>Espadas precisam ser quebradas.</strong> Você não pode sair com espadas até que alguma tenha sido jogada, a menos que só tenha espadas.</li>
+    <li><strong>Pontuação.</strong> Se a sua dupla cumpre a aposta, marca 10 pontos por vaza apostada, mais 1 ponto por vaza a mais (um <strong>saco</strong>). Se não cumpre, perde 10 pontos por vaza apostada. Por exemplo, aposta 5 e faz 7: 50 + 2 = 52 pontos e 2 sacos. Aposta 5 e faz 4: −50.</li>
+    <li><strong>Cuidado com os sacos.</strong> Os sacos se acumulam de uma rodada para outra. Cada vez que a sua dupla chega a 10 sacos, perde 100 pontos e 10 sacos saem da conta. As vazas feitas por quem apostou nil também contam como sacos.</li>
+    <li><strong>A primeira dupla a chegar a 250 vence.</strong></li>
+  </ol>
+
+  <h2>Dicas para vencer</h2>
+  <ul>
+    <li><strong>Aposte com precisão, não para baixo.</strong> Não cumprir a aposta custa 10 pontos por vaza, enquanto cada vaza a mais vale só 1 ponto e aproxima você da penalidade de 100 pontos dos sacos. A melhor pontuação vem de fazer exatamente o que apostou.</li>
+    <li><strong>Conte suas vazas certas.</strong> Ases, Reis protegidos e espadas longas e altas são as apostas mais seguras.</li>
+    <li><strong>Proteja um nil.</strong> Se o seu parceiro apostar nil, faça você as vazas que ele poderia ser obrigado a levar: jogue alto quando ele estiver para ganhar.</li>
+    <li><strong>Não passe por cima do parceiro.</strong> Se o Norte já está ganhando a vaza, jogue baixo.</li>
+    <li><strong>Naipes curtos valem muito.</strong> Sem cartas de um naipe, você pode cortar com uma espada.</li>
+    <li><strong>Não corra atrás de vazas extras.</strong> Depois de cumprir a aposta, vazas a mais só somam sacos.</li>
+  </ul>
+
+
+  <h2>Perguntas frequentes sobre Espadas</h2>
+  <section class="faq">
+    <h3>Espadas é grátis?</h3>
+    <p>Sim. Jogue quantas partidas quiser, de graça no navegador. Sem download e sem conta.</p>
+    <h3>Quem é meu parceiro?</h3>
+    <p>O jogador do computador sentado à sua frente, o Norte. Você e o Norte pontuam juntos contra Oeste e Leste.</p>
+    <h3>O que são sacos?</h3>
+    <p>Vazas que a sua dupla faz além da aposta. Cada uma vale 1 ponto, mas quando a dupla junta 10 sacos perde 100 pontos (e volta a contar do 0). O placar mostra os sacos de cada dupla.</p>
+    <h3>Apostar baixo é mais seguro?</h3>
+    <p>Na verdade, não. Apostar baixo traz vazas a mais, e cada 10 delas custam 100 pontos. Não cumprir uma aposta custa 10 pontos por vaza apostada. Aposte o que espera fazer.</p>
+    <h3>Posso apostar nil?</h3>
+    <p>Sim. Nil quer dizer que você não fará nenhuma vaza: +100 para a dupla se conseguir, −100 se levar alguma. A aposta do seu parceiro é pontuada à parte. Não existe nil às cegas.</p>
+    <h3>Quando posso sair com espadas?</h3>
+    <p>Depois que uma espada tiver sido jogada numa vaza anterior, ou quando você só tiver espadas.</p>
+  </section>
+</section>
+
+{{related:spades}}

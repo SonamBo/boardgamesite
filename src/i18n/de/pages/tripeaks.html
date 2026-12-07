@@ -1,0 +1,105 @@
+<!-- title: TriPeaks Solitär kostenlos online spielen | BoardGameSite -->
+<!-- description: Spiel TriPeaks Solitär kostenlos. Räum drei Kartengipfel ab, indem du Karten spielst, die eins höher oder niedriger sind als die Ablage. Jedes Spiel ist lösbar. -->
+<!-- path: /de/spielen/tripeaks -->
+<!-- out: de/spielen/tripeaks.html -->
+<!-- alt: /play/tripeaks -->
+<!-- i18n: peaks -->
+<!-- nav: play -->
+<!-- script: /assets/js/tripeaks.js -->
+<!-- kind: game -->
+<!-- game: tripeaks -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Alle Spiele
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">TriPeaks</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Ton" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Spiel eine Karte, die eins höher oder niedriger ist als die Ablage</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Neues Spiel</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Rückgängig</button>
+        <p class="sol-stats"><span>Kette <b id="chain">0</b></span><span>Stapel <b id="stock-left">23</b></span><span>Zeit <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="TriPeaks-Tisch"></div></div>
+      <p class="board-hint">Tipp eine offene Karte an, die eins höher oder niedriger ist als die Ablagekarte. Tipp den Stapel an, wenn du nicht weiterkommst. Rückgängig kann keine vom Stapel gezogene Karte zurücknehmen. Deine Bilanz: <span id="record">0 von 0 Spielen gewonnen</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Stufe</p>
+        <div class="seg" role="group" aria-label="Stufe (startet ein neues Spiel)">
+          <button type="button" data-level="easy">Leicht</button>
+          <button type="button" data-level="medium">Mittel</button>
+          <button type="button" data-level="hard">Schwer</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Nochmal spielen</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>So wird gespielt</h2>
+        <p>Leg offene Karten von den Gipfeln auf die Ablage, wenn sie eins höher oder niedriger sind als deren oberste Karte. Könige und Asse schließen aneinander an. Räum alle drei Gipfel ab, um zu gewinnen.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Erstelle ein kostenloses Konto, um deine Bilanz auf jedem Gerät zu speichern.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Kostenlos registrieren</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">So wird TriPeaks gespielt</h2>
+  <p>TriPeaks ist ein schnelles, unterhaltsames Solitär mit drei überlappenden Kartengipfeln. Räum sie alle ab, indem du lange Ketten auf der Ablage bildest.</p>
+  <ol>
+    <li><strong>Das Geben.</strong> 28 Karten bilden drei Gipfel. Die unterste Reihe liegt offen; die übrigen werden umgedreht, sobald die Karten darüber weg sind.</li>
+    <li><strong>Eins hoch oder eins runter.</strong> Leg eine offene Karte auf die Ablage, wenn sie eins höher oder niedriger ist als die oberste Ablagekarte. Eine 7 passt auf eine 6 oder eine 8.</li>
+    <li><strong>Könige und Asse schließen aneinander an,</strong> also passt ein Ass auf einen König und ein König auf ein Ass.</li>
+    <li><strong>Zieh, wenn du feststeckst.</strong> Tipp den Stapel an, um eine neue Karte auf die Ablage zu legen.</li>
+    <li><strong>Räum alle drei Gipfel ab</strong>, um zu gewinnen. Ist der Stapel leer und passt keine Karte mehr, ist das Spiel vorbei.</li>
+  </ol>
+  <h3>Jedes Spiel ist lösbar</h3>
+  <p>Bevor ein Spiel ausgeteilt wird, prüft ein Löser, dass sich alle drei Gipfel abräumen lassen. Die Stufe bestimmt, wie gnädig das Spiel ist: Auf <strong>Leicht</strong> führen fast alle vernünftigen Züge zum Sieg, auf <strong>Mittel</strong> musst du deine Ketten planen, und auf <strong>Schwer</strong> gibt es nur wenige Gewinnwege, also zählt jede Entscheidung. <strong>Tipp</strong> funktioniert auf jeder Stufe und zeigt den nächsten Schritt eines Gewinnwegs (oder sagt, wenn das Spiel nicht mehr zu gewinnen ist, damit du zurücknehmen kannst). Das Ergebnis zeigt, wie viele Tipps du gebraucht hast.</p>
+
+  <h2>Tipps zum Abräumen der Gipfel</h2>
+  <ul>
+    <li><strong>Bilde lange Ketten.</strong> Rauf und runter lässt dich viele Karten spielen, bevor du wieder ziehen musst.</li>
+    <li><strong>Nimm lieber Karten, die andere freilegen.</strong> Passen zwei Karten, spiel die, unter der eine neue Karte aufgedeckt wird.</li>
+    <li><strong>Denk die Kette voraus.</strong> 6, 7, 8, 7, 6: Im Zickzack räumst du oft mehr ab als in nur eine Richtung.</li>
+    <li><strong>Arbeite an allen drei Gipfeln.</strong> Die Spitzen sind am schwersten zu erreichen, also öffne jeden Gipfel früh.</li>
+  </ul>
+
+
+  <h2>Häufige Fragen zu TriPeaks</h2>
+  <section class="faq">
+    <h3>Ist TriPeaks kostenlos?</h3>
+    <p>Ja. Spiel so viele Partien, wie du willst, im Browser auf jedem Gerät. Ohne Download und ohne Konto.</p>
+    <h3>Schließen Könige und Asse aneinander an?</h3>
+    <p>Ja. Du kannst ein Ass auf einen König und einen König auf ein Ass legen, Ketten können also rundherum laufen.</p>
+    <h3>Kann ich den Stapel mehrmals durchgehen?</h3>
+    <p>Nein. Jede Karte im Stapel wird nur einmal umgedreht. Ist er leer und passt keine Karte, endet das Spiel.</p>
+    <h3>Was ist eine Kette?</h3>
+    <p>Die Anzahl der Karten, die du am Stück von den Gipfeln spielst, ohne vom Stapel zu ziehen. Deine längste Kette wird gespeichert.</p>
+    <h3>Ist jedes Spiel zu gewinnen?</h3>
+    <p>Ja. Jedes Spiel wird auf allen drei Stufen von einem Löser geprüft, bevor du es siehst. Wenn du feststeckst, nimm Züge zurück und versuch eine andere Kette.</p>
+    <h3>Kann ich Züge zurücknehmen?</h3>
+    <p>Ja. Rückgängig nimmt die Karten zurück, die du seit dem letzten Ziehen vom Stapel gespielt hast, auch nach dem Neuladen der Seite oder wenn keine Züge mehr gehen. Eine vom Stapel gezogene Karte kann es nicht zurücknehmen, du kannst also nicht nachsehen, was kommt.</p>
+  </section>
+</section>
+
+{{related:tripeaks}}

@@ -1,0 +1,103 @@
+<!-- title: Paciência Golf online grátis | BoardGameSite -->
+<!-- description: Jogue Paciência Golf grátis. Jogue cartas um acima ou um abaixo da carta do descarte para limpar sete colunas. Como no golfe, quanto menos, melhor. -->
+<!-- path: /pt/jogar/paciencia-golf -->
+<!-- out: pt/jogar/paciencia-golf.html -->
+<!-- alt: /play/golf -->
+<!-- i18n: peaks -->
+<!-- nav: play -->
+<!-- script: /assets/js/golf.js -->
+<!-- kind: game -->
+<!-- game: golf -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos os jogos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.25">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Paciência Golf</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Som" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Jogue uma carta um acima ou um abaixo da carta do descarte</p>
+      </div>
+      <div class="card-bar">
+        <button id="new-game" type="button" class="btn btn-gold raised">Novo jogo</button>
+        <button id="undo" type="button" class="btn btn-outline" disabled>Desfazer</button>
+        <p class="sol-stats"><span>Restam <b id="left">35</b></span><span>Monte <b id="stock-left">16</b></span><span>Tempo <b id="time">0:00</b></span></p>
+      </div>
+      <div class="card-table"><div id="area" class="card-area" role="application" aria-label="Mesa de Paciência Golf"></div></div>
+      <p class="board-hint">Toque na carta de baixo de uma coluna se ela for um acima ou um abaixo da carta do descarte. Toque no monte quando travar. Desfazer não devolve uma carta tirada do monte. Seu histórico: <span id="record">0 rodadas jogadas</span></p>
+    </section>
+
+    <aside class="panel">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Regras</p>
+        <div class="seg" role="group" aria-label="Regras (começa um novo jogo)">
+          <button type="button" data-level="easy">Fácil</button>
+          <button type="button" data-level="classic">Clássicas</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jogar de novo</button>
+      </div>
+
+
+      <div class="panel-box card-dark">
+        <h2>Como jogar</h2>
+        <p>Passe a carta de baixo de qualquer coluna para o descarte se ela for um valor acima ou abaixo da carta de cima. Nada vai sobre um Rei. Limpe todas as colunas, ou deixe o mínimo de cartas que puder.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crie uma conta grátis para salvar seu histórico em qualquer aparelho.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Cadastre-se grátis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Como jogar Paciência Golf</h2>
+  <p>Golf é uma paciência rápida pontuada como o esporte: quanto menos cartas sobrarem no fim, melhor a sua rodada.</p>
+  <ol>
+    <li><strong>A distribuição.</strong> 35 cartas são distribuídas viradas para cima em sete colunas de cinco. Uma carta começa o descarte e o resto forma o monte.</li>
+    <li><strong>Jogue um acima ou um abaixo.</strong> Passe a carta de baixo de qualquer coluna para o descarte se ela for um valor acima ou abaixo da carta de cima do descarte.</li>
+    <li><strong>Nada vai sobre um Rei.</strong> Quando há um Rei no descarte, você precisa comprar do monte.</li>
+    <li><strong>Ases e Reis não se ligam.</strong> Sobre um Ás só pode ir um 2.</li>
+    <li><strong>Regras fáceis</strong> (opcional): Reis e Ases se ligam, então um Ás ou uma Dama podem ir sobre um Rei, e um Rei ou um 2 sobre um Ás. O Fácil guarda suas próprias melhores pontuações e médias.</li>
+    <li><strong>Compre quando travar.</strong> Toque no monte para virar uma nova carta no descarte.</li>
+    <li><strong>Sua pontuação</strong> é o número de cartas que sobram nas colunas quando o monte está vazio e nenhuma carta serve. Limpe todas as colunas para um 0 perfeito.</li>
+  </ol>
+
+  <h2>Dicas para uma pontuação mais baixa</h2>
+  <ul>
+    <li><strong>Procure a sequência mais longa.</strong> Antes de jogar, veja qual escolha deixa você jogar mais cartas seguidas.</li>
+    <li><strong>Guarde as cartas de ligação.</strong> Se uma coluna tem um 5 e um 7, deixe um livre para ligar sequências depois.</li>
+    <li><strong>Cuidado com os Reis.</strong> Um Rei no descarte trava tudo, então jogue outras cartas antes quando puder.</li>
+  </ul>
+
+
+  <h2>Perguntas frequentes sobre Paciência Golf</h2>
+  <section class="faq">
+    <h3>Paciência Golf é grátis?</h3>
+    <p>Sim. Jogue quantas rodadas quiser no navegador, em qualquer aparelho. Sem download e sem conta.</p>
+    <h3>Por que não posso jogar sobre um Rei?</h3>
+    <p>No Golf nada vai sobre um Rei, então um Rei no descarte obriga você a comprar. É isso que deixa o jogo difícil.</p>
+    <h3>Como a pontuação é calculada?</h3>
+    <p>Sua pontuação é o número de cartas que sobram nas colunas no fim. Quanto menos, melhor, e 0 quer dizer que você limpou tudo.</p>
+    <h3>Ases e Reis se ligam?</h3>
+    <p>Não nas Clássicas: sobre um Ás só vai um 2, e sobre um Rei nada. Escolha Fácil para Reis e Ases se ligarem.</p>
+    <h3>Todos os jogos podem ser limpos?</h3>
+    <p>Não, e essa é a graça: os jogos do Golf são aleatórios e jogados pela melhor pontuação. Só cerca de um em cada quatro pode ser limpo por completo. Dica mostra uma carta que você pode jogar.</p>
+    <h3>Dá para desfazer?</h3>
+    <p>Sim. Desfazer devolve as cartas que você jogou desde a última compra do monte, mesmo depois de recarregar a página ou ficar sem jogadas. Não devolve uma carta tirada do monte, então não serve para espiar o que vem.</p>
+  </section>
+</section>
+
+{{related:golf}}
