@@ -294,7 +294,11 @@
     "Send this exact deal to a friend and see who’s faster.": "Schick genau dieses Blatt einem Freund und seht, wer schneller ist.",
     "Send this exact board to a friend and see who’s faster.": "Schick genau dieses Feld einem Freund und seht, wer schneller ist.",
     "Send this exact puzzle to a friend and see who’s faster.": "Schick genau dieses Rätsel einem Freund und seht, wer schneller ist.",
-    "Try again?": "Nochmal versuchen?"
+    "Try again?": "Nochmal versuchen?",
+    "Hint": "Tipp",
+    "Looking for a good move…": "Suche einen guten Zug…",
+    "Try Hint again": "Tipp noch einmal versuchen",
+    "The game is over": "Das Spiel ist vorbei"
    },
    "patterns": [
     [
@@ -428,6 +432,10 @@
     [
      "Step (\\d+) of (\\d+)",
      "Schritt {1} von {2}"
+    ],
+    [
+     "(\\d+) hints? used\\.",
+     "{1} Tipp(s) genutzt."
     ]
    ]
   },
@@ -1126,7 +1134,14 @@
    "exact": {
     "Build each suit from Ace to King": "Leg jede Farbe vom Ass bis zum König ab",
     "Draw from the deck": "Vom Stapel ziehen",
-    "Welcome back. Your game is where you left it": "Willkommen zurück. Dein Spiel ist noch da, wo du aufgehört hast"
+    "Welcome back. Your game is where you left it": "Willkommen zurück. Dein Spiel ist noch da, wo du aufgehört hast",
+    "Shuffling a deal that can be won…": "Mische eine Partie, die zu gewinnen ist…",
+    "Hint: move the highlighted card to the highlighted place": "Tipp: Leg die markierte Karte auf den markierten Platz",
+    "Hint: turn the deck: the card you need is in it": "Tipp: Zieh vom Stapel, die Karte, die du brauchst, liegt darin",
+    "The solver couldn’t see a way through from here. Try turning the deck": "Von hier ist kein sicherer Weg zu sehen. Zieh vom Stapel",
+    "No way to win from here": "Von hier aus ist es nicht mehr zu gewinnen",
+    "This deal can’t be won from here any more. Undo some moves, or start a new game.": "Diese Partie ist von hier aus nicht mehr zu gewinnen. Nimm Züge zurück oder starte ein neues Spiel.",
+    "No more moves, even after turning the deck. Undo some moves, or start a new game.": "Keine Züge mehr, auch nicht mit dem Stapel. Nimm Züge zurück oder starte ein neues Spiel."
    },
    "patterns": [
     [

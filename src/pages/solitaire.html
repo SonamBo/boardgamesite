@@ -30,10 +30,6 @@
     <button id="new-game" type="button" class="btn btn-gold raised">New game</button>
     <button id="undo" type="button" class="btn btn-outline" disabled>Undo</button>
     <button id="finish" type="button" class="btn btn-green off" disabled aria-hidden="true">Finish</button>
-    <div class="seg" role="group" aria-label="Cards to draw (starts a new game)" style="flex: 0 0 auto">
-      <button type="button" data-draw="1">Draw 1</button>
-      <button type="button" data-draw="3">Draw 3</button>
-    </div>
     <p class="sol-stats"><span>Moves <b id="moves">0</b></span><span>Time <b id="time">0:00</b></span></p>
   </div>
 
@@ -50,6 +46,17 @@
   </div>
   </div>
   <p class="board-hint">Tap a card to move it to the best spot, or drag it. Tap the deck to draw. Your record: <span id="record">0 games won</span></p>
+  <div class="sol-options">
+    <div class="seg" role="group" aria-label="Cards to draw (starts a new game)">
+      <button type="button" data-draw="1">Draw 1</button>
+      <button type="button" data-draw="3">Draw 3</button>
+    </div>
+    <div class="seg" role="group" aria-label="Level (starts a new game)">
+      <button type="button" data-level="easy">Easy</button>
+      <button type="button" data-level="medium">Medium</button>
+      <button type="button" data-level="hard">Hard</button>
+    </div>
+  </div>
 
 </div>
 
@@ -69,6 +76,10 @@
   <h2>Draw 1 or Draw 3?</h2>
   <p><strong>Draw 1</strong> turns over one card at a time, so every card in the deck is always reachable. It wins far more often and makes a good relaxed game. <strong>Draw 3</strong> is the classic, harder version: cards come three at a time and only the top one is playable, so some cards stay buried until the next pass. Switching between them starts a new game.</p>
 
+  <h2>Every deal can be won: Easy, Medium and Hard</h2>
+  <p>Before you see a deal, a solver plays it out (it’s allowed to see the face-down cards) and keeps it only if it can be won. The level is how hard the solver had to look: <strong>Easy</strong> deals have a fairly direct way through, <strong>Medium</strong> ones need some planning, and <strong>Hard</strong> ones are full of dead ends, where an early choice decides the game. Deals are found fresh each time, so they’re truly random and never repeat. The levels work for Draw 1 and Draw 3.</p>
+  <p><strong>Hint</strong> works on every level: it asks the solver for the next move from your position and lights the card and where it goes (or the deck, when the card you need is in it). If the game can no longer be won from where you are, it tells you, so you can Undo. When no card can move at all, even after turning the deck, a bar on the table says so. The result counts the hints you used.</p>
+
   <h2>Quick tips for winning more games</h2>
   <ul>
     <li><strong>Turn over face-down cards first.</strong> Every hidden card you reveal gives you new options. Work on the columns with the most face-down cards.</li>
@@ -87,7 +98,7 @@
     <h3>Is this Solitaire game free?</h3>
     <p>Yes. Play as many games as you like in your browser on a phone, tablet or computer. There’s nothing to download and no account to make.</p>
     <h3>Is every game of Solitaire winnable?</h3>
-    <p>No. Some deals can’t be won however well you play, especially in Draw 3. If you’re truly stuck, start a new game; it doesn’t mean you did anything wrong.</p>
+    <p>With a random shuffle, no: some deals can’t be won however well you play, especially in Draw 3. Here, every deal you’re given has been won by a solver first, so a way through always exists. Hint shows the next step, or tells you when a game can no longer be won from where you are.</p>
     <h3>How many times can I go through the deck?</h3>
     <p>As many times as you like. When the deck is empty, tap it to turn the pile back over.</p>
     <h3>Is there a limit on undo?</h3>

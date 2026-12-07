@@ -294,7 +294,11 @@
     "Send this exact deal to a friend and see who’s faster.": "Envoyez cette même donne à un ami et voyez qui est le plus rapide.",
     "Send this exact board to a friend and see who’s faster.": "Envoyez ce même terrain à un ami et voyez qui est le plus rapide.",
     "Send this exact puzzle to a friend and see who’s faster.": "Envoyez cette même grille à un ami et voyez qui est le plus rapide.",
-    "Try again?": "Nouvel essai ?"
+    "Try again?": "Nouvel essai ?",
+    "Hint": "Indice",
+    "Looking for a good move…": "Recherche d’un bon coup…",
+    "Try Hint again": "Redemandez un indice",
+    "The game is over": "La partie est terminée"
    },
    "patterns": [
     [
@@ -424,6 +428,10 @@
     [
      "Step (\\d+) of (\\d+)",
      "Étape {1} sur {2}"
+    ],
+    [
+     "(\\d+) hints? used\\.",
+     "{1} indice(s) utilisé(s)."
     ]
    ]
   },
@@ -1102,7 +1110,14 @@
    "exact": {
     "Build each suit from Ace to King": "Rangez chaque couleur de l’As au Roi",
     "Draw from the deck": "Piocher",
-    "Welcome back. Your game is where you left it": "Bon retour. Votre partie vous attend là où vous l’avez laissée"
+    "Welcome back. Your game is where you left it": "Bon retour. Votre partie vous attend là où vous l’avez laissée",
+    "Shuffling a deal that can be won…": "Mélange d’une donne gagnable…",
+    "Hint: move the highlighted card to the highlighted place": "Indice : déplacez la carte en surbrillance vers l’endroit en surbrillance",
+    "Hint: turn the deck: the card you need is in it": "Indice : tirez dans la pioche, la carte qu’il vous faut s’y trouve",
+    "The solver couldn’t see a way through from here. Try turning the deck": "Aucun chemin clair d’ici. Essayez de tirer dans la pioche",
+    "No way to win from here": "Plus moyen de gagner d’ici",
+    "This deal can’t be won from here any more. Undo some moves, or start a new game.": "Cette donne ne peut plus être gagnée d’ici. Annulez quelques coups ou commencez une nouvelle partie.",
+    "No more moves, even after turning the deck. Undo some moves, or start a new game.": "Plus aucun coup, même en tirant toute la pioche. Annulez quelques coups ou commencez une nouvelle partie."
    },
    "patterns": [
     [

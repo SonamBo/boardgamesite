@@ -1,6 +1,8 @@
 // Spider Solitaire: build runs from King down to Ace in the same suit to clear them away. Two decks, ten columns.
 import { store } from './site.js';
-import { setStatus, levelSwitch, gameInProgress, confirmNewGame } from './game-ui.js';
+import { setStatus, levelSwitch, gameInProgress, confirmNewGame, hintButton, stuckBar } from './game-ui.js';
+import { askSolver, askDeal } from './solver-client.js';
+import { anyMoveLeft, dealFrom } from './spider-solver.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
@@ -16,7 +18,11 @@ const stockSlot = slotEl(area, 'click stock', '', 'Deal a new row');
 const timer = clock($('time'));
 const rec = soloRecord('bgs-spider-stats', { onPaint: paintRecord });
 
-let S, history, moves, sel, started, done, level, L = {};
+// level: the number of suits ('easy' 1, 'medium' 2, 'hard' 4, as saved before levels came in);
+// diff: the deal's level within that, Easy / Medium / Hard, from how hard a solver had to look to win it
+let S, history, moves, sel, started, done, level, diff, L = {};
+const SUITS_N = { easy: 1, medium: 2, hard: 4 };
+const DIFF_NAME = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 // the last tap-to-move: tapping the same card again straight away sends it to the next place instead
 let cycle = null;
 // card id → its face: with fewer suits, the 104 cards are spades (and hearts) only
@@ -106,6 +112,7 @@ function measure() {
 }
 const colX = (i) => L.left + i * (L.cw + L.gap);
 function render() {
+  if (!S) return;
   T.hideAll();
   // stock (top left) and completed runs (top right)
   placeSlot(stockSlot, colX(0), 0, L.cw, L.ch);
@@ -155,7 +162,7 @@ function setFace(id, f) {
 // ---------- Input ----------
 function locate(id) { for (let i = 0; i < 10; i++) { const k = S.cols[i].findIndex((x) => x.id === id); if (k >= 0) return { i, k }; } return null; }
 area.addEventListener('click', (e) => {
-  if (done) return;
+  if (done || !S) return;
   if (e.target.closest('.stock') || (T.idFrom(e) != null && S.stock.includes(T.idFrom(e)))) { sel = null; dealRow(); return; }
   const id = T.idFrom(e);
   const slotI = colSlots.indexOf(e.target.closest('.slot'));
@@ -204,8 +211,9 @@ function after(keepCycle) {
   if (!keepCycle) cycle = null;
   render();
   if (S.done === 8) return win();
-  setStatus(LEVEL_NAME[level] + ': build King to Ace in one suit', 'neutral');
+  setStatus(LEVEL_NAME[level] + ', ' + DIFF_NAME[diff] + ': build King to Ace in one suit', 'neutral');
   save();
+  checkStuck();
 }
 function win() {
   done = true;
@@ -215,7 +223,7 @@ function win() {
   store.set(SAVE, null);
   setStatus('All eight runs cleared!');
   $('result-text').textContent = 'You won!';
-  $('result-sub').textContent = LEVEL_NAME[level] + ', ' + moves + ' moves in ' + fmt(t) + '.' + (record ? ' A new best time!' : '');
+  $('result-sub').textContent = LEVEL_NAME[level] + ', ' + DIFF_NAME[diff] + ', ' + moves + ' moves in ' + fmt(t) + '.' + (record ? ' A new best time!' : '');
   $('result').hidden = false;
   play('win', 0.1);
   track('game_end', { game: 'spider', result: 'win', level, moves });
@@ -225,38 +233,90 @@ function paintRecord(stats, best) {
   Object.keys(LEVEL_NAME).forEach((l) => { if (best[l]) parts.push(LEVEL_NAME[l] + ' best ' + fmt(best[l])); });
   $('record').textContent = parts.join(' · ');
 }
-function newGame() {
-  S = deal(); history = []; moves = 0; sel = null; started = false; done = false;
+// the next deal is looked for while you play, so New game is usually instant
+let nextDeal = null, dealing = 0;
+const want = () => level + ':' + getDiff();
+function prefetch() { nextDeal = { key: want(), ids: askDeal('spider', getDiff(), SUITS_N[level]) }; }
+async function newGame() {
+  const ticket = ++dealing;
+  if (!S) area.dataset.dealt = '0';   // the first deal is on its way (tests wait for it)
+  if (!nextDeal || nextDeal.key !== want()) prefetch();
+  const p = nextDeal.ids; nextDeal = null;
+  setStatus('Shuffling a deal that can be won…', 'neutral');
+  const ids = await p;
+  if (ticket !== dealing) return;
+  diff = getDiff();
+  S = ids ? dealFrom(ids) : deal(); history = []; moves = 0; sel = null; started = false; done = false;
+  area.dataset.dealt = '1';
+  hint.reset(); bar.hide();
   timer.reset();
   $('result').hidden = true;
   store.set(SAVE, null);
   render();
-  setStatus(LEVEL_NAME[level] + ': build King to Ace in one suit', 'neutral');
+  setStatus(LEVEL_NAME[level] + ', ' + DIFF_NAME[diff] + ': build King to Ace in one suit', 'neutral');
+  prefetch();
 }
 // the last 60 positions are kept for Undo, so Undo still works after a reload
-function save() { if (started && !done) store.set(SAVE, { level, S, moves, elapsed: timer.elapsed(), history: history.slice(-60) }); }
+function save() { if (S && started && !done) store.set(SAVE, { level, diff, S, moves, elapsed: timer.elapsed(), history: history.slice(-60) }); }
 const validState = (s) => s && Array.isArray(s.cols) && s.cols.length === 10 && Array.isArray(s.stock)
   && s.cols.flat().length + s.stock.length + (s.done | 0) * 13 === 104;
 function resume() {
   const g = store.get(SAVE, null);
   if (!g || g.level !== level || !validState(g.S)) return false;
-  S = g.S; moves = g.moves | 0; history = Array.isArray(g.history) ? g.history.filter(validState) : []; sel = null; cycle = null; started = true; done = false;
+  area.dataset.dealt = '1';
+  S = g.S; diff = g.diff || getDiff(); moves = g.moves | 0; history = Array.isArray(g.history) ? g.history.filter(validState) : []; sel = null; cycle = null; started = true; done = false;
   // the clock shows the saved time and waits for the next move
   timer.start(Number(g.elapsed) || 0); timer.stop();
   render();
   setStatus('Your game is where you left it', 'neutral');
+  checkStuck();
+  prefetch();
   return true;
 }
 window.addEventListener('pagehide', save);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
 // Undo takes the move back, so it takes it off the move count too
-$('undo').addEventListener('click', () => { if (!history.length || done) return; S = history.pop(); moves = Math.max(0, moves - 1); sel = null; cycle = null; play('card'); render(); save(); });
+$('undo').addEventListener('click', () => { if (!history.length || done) return; S = history.pop(); moves = Math.max(0, moves - 1); sel = null; cycle = null; bar.hide(); play('card'); render(); save(); });
+// Hint: the solver's next move (in a worker): a run and where it goes, or deal a new row
+const hint = hintButton({
+  label: 'Hint',
+  shown: () => true,
+  find: () => {
+    if (done || !S) return 'The game is over';
+    const at = JSON.stringify(S);
+    return askSolver('spider', S, { suits: SUITS_N[level], cap: 25000 }).then((r) => {
+      if (JSON.stringify(S) !== at) return 'Try Hint again';
+      if (r.win && r.move) {
+        const m = r.move;
+        if (m.deal) return { els: [stockSlot], say: 'Hint: deal a new row' };
+        const to = S.cols[m.to];
+        return { els: [T.els.get(S.cols[m.from][m.k].id), to.length ? T.els.get(to[to.length - 1].id) : colSlots[m.to]], say: 'Hint: move the highlighted cards to the highlighted place' };
+      }
+      if (r.win === false) { bar.show('This game can’t be won from here any more. Undo some moves, or start a new game.'); return 'No way to win from here'; }
+      return 'The solver couldn’t see a way through from here. Keep building same-suit runs';
+    });
+  }
+});
+// When nothing can move and there's nothing left to deal, say so on the table
+const bar = stuckBar(area);
+function checkStuck() {
+  if (done || !S) return bar.hide();
+  if (anyMoveLeft(S, SUITS_N[level])) bar.hide(); else bar.show('No more moves and nothing left to deal. Undo some moves, or start a new game.');
+}
 $('new-game').addEventListener('click', async () => { if (!(await confirmNewGame())) return; play('shuffle'); newGame(); });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
 let raf = 0;
 window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { measure(); render(); }); });
-const getLevel = levelSwitch('spider', (l) => { level = l; newGame(); });
-level = getLevel();
+// Suits (1, 2 or 4) and the deal's level are two settings; either starts a new game, after asking
+const SUITS_KEY = 'bgs-spider-level';   // the number of suits, under its old name
+level = ['easy', 'medium', 'hard'].includes(store.get(SUITS_KEY, 'easy')) ? store.get(SUITS_KEY, 'easy') : 'easy';
+const paintSuits = () => document.querySelectorAll('[data-suits]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.suits === level)));
+paintSuits();
+document.querySelectorAll('[data-suits]').forEach((b) => b.addEventListener('click', async () => {
+  if (b.dataset.suits === level || !(await confirmNewGame())) return;
+  level = b.dataset.suits; store.set(SUITS_KEY, level); paintSuits(); newGame();
+}));
+const getDiff = levelSwitch('spider-deal', () => newGame());
 measure();
 if (!resume()) newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first

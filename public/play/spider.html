@@ -44,6 +44,8 @@
 <link rel="modulepreload" href="/assets/js/accounts.js">
 <link rel="modulepreload" href="/assets/js/games-data.js">
 <link rel="modulepreload" href="/assets/js/game-ui.js">
+<link rel="modulepreload" href="/assets/js/solver-client.js">
+<link rel="modulepreload" href="/assets/js/spider-solver.js">
 <link rel="modulepreload" href="/assets/js/sound.js">
 <link rel="modulepreload" href="/assets/js/solo.js">
 <link rel="modulepreload" href="/assets/js/cards.js">
@@ -160,7 +162,7 @@
      "name": "Is every game winnable?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Most 1-suit games can be won. With 2 and 4 suits, some deals are much harder or impossible, which is part of the challenge."
+      "text": "Here, yes. With a random shuffle some 2- and 4-suit deals can’t be won, but every deal you’re given has been won by a solver first, at every number of suits and every level."
      }
     }
    ]
@@ -262,9 +264,15 @@
       <div style="display: flex; flex-direction: column; gap: 16px">
         <p class="seg-label">Suits</p>
         <div class="seg" role="group" aria-label="Suits (starts a new game)">
-          <button type="button" data-level="easy">1 suit</button>
-          <button type="button" data-level="medium">2 suits</button>
-          <button type="button" data-level="hard">4 suits</button>
+          <button type="button" data-suits="easy">1 suit</button>
+          <button type="button" data-suits="medium">2 suits</button>
+          <button type="button" data-suits="hard">4 suits</button>
+        </div>
+        <p class="seg-label">Level</p>
+        <div class="seg" role="group" aria-label="Level (starts a new game)">
+          <button type="button" data-level="easy">Easy</button>
+          <button type="button" data-level="medium">Medium</button>
+          <button type="button" data-level="hard">Hard</button>
         </div>
       </div>
 
@@ -303,6 +311,10 @@
   </ol>
   <p>Choose <strong>1 suit</strong> to learn (all spades), <strong>2 suits</strong> for a real challenge, or <strong>4 suits</strong> for experts.</p>
 
+  <h2>Suits and levels</h2>
+  <p>Choose how many suits to play with (1, 2 or 4), and a level for the deal. Every deal is played out by a solver first (it may look at the face-down cards) and kept only if it can be won. The level is how hard the solver had to work: <strong>Easy</strong> deals have a fairly direct way through, <strong>Hard</strong> ones need a lot of rearranging. So a 4-suit Easy deal is still harder than a 1-suit Hard one, but every deal you get can be won.</p>
+  <p><strong>Hint</strong> works on every level: it asks the solver for the next move and lights the cards and where they go, or the deck when it’s time to deal. If the game can no longer be won from your position, it tells you, so you can Undo. When nothing can move and there’s nothing left to deal, a bar on the table says so. The result counts the hints you used.</p>
+
   <h2>Quick tips for winning</h2>
   <ul>
     <li><strong>Build in suit whenever you can.</strong> A same-suit run can move as one; a mixed run is stuck.</li>
@@ -327,7 +339,7 @@
     <h3>Can I move a run of mixed suits?</h3>
     <p>No. Only runs of the same suit in order can move together. You can still place any card on one rank higher.</p>
     <h3>Is every game winnable?</h3>
-    <p>Most 1-suit games can be won. With 2 and 4 suits, some deals are much harder or impossible, which is part of the challenge.</p>
+    <p>Here, yes. With a random shuffle some 2- and 4-suit deals can’t be won, but every deal you’re given has been won by a solver first, at every number of suits and every level.</p>
   </section>
 </section>
 

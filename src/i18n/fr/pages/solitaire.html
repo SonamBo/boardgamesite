@@ -31,10 +31,6 @@
     <button id="new-game" type="button" class="btn btn-gold raised">Nouvelle partie</button>
     <button id="undo" type="button" class="btn btn-outline" disabled>Annuler</button>
     <button id="finish" type="button" class="btn btn-green off" disabled aria-hidden="true">Terminer</button>
-    <div class="seg" role="group" aria-label="Cartes à tirer (lance une nouvelle partie)" style="flex: 0 0 auto">
-      <button type="button" data-draw="1">Tirer 1</button>
-      <button type="button" data-draw="3">Tirer 3</button>
-    </div>
     <p class="sol-stats"><span>Coups <b id="moves">0</b></span><span>Temps <b id="time">0:00</b></span></p>
   </div>
 
@@ -51,6 +47,17 @@
   </div>
   </div>
   <p class="board-hint">Touchez une carte pour l’envoyer au meilleur endroit, ou faites-la glisser. Touchez la pioche pour tirer. Votre historique : <span id="record">0 partie gagnée</span></p>
+  <div class="sol-options">
+    <div class="seg" role="group" aria-label="Cartes à tirer (lance une nouvelle partie)">
+      <button type="button" data-draw="1">Tirer 1</button>
+      <button type="button" data-draw="3">Tirer 3</button>
+    </div>
+    <div class="seg" role="group" aria-label="Niveau">
+      <button type="button" data-level="easy">Facile</button>
+      <button type="button" data-level="medium">Moyen</button>
+      <button type="button" data-level="hard">Difficile</button>
+    </div>
+  </div>
 
 </div>
 

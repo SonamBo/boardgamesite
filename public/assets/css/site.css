@@ -1760,6 +1760,19 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .nm-board .hinted .hitc, .nm-board g.hinted .hitc { fill: rgba(63,182,168,.45); }
 @keyframes hint-pulse { 50% { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .hinted { animation: none; } }
+/* "No more useful moves": a bar across the middle of a solitaire table, with Undo and New game */
+.stuck-bar { position: absolute; left: 50%; top: 40%; z-index: 400; transform: translate(-50%, -50%); width: min(420px, calc(100% - 24px));
+  display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 16px; text-align: center;
+  background: var(--surface); color: var(--text); border: 2px solid #E8711A; border-radius: 16px; box-shadow: 0 14px 40px rgba(0, 0, 0, .45); }
+.stuck-bar[hidden] { display: none; }
+.stuck-bar p { margin: 0; font-weight: 700; font-size: 15px; }
+.stuck-bar div { display: flex; gap: 8px; }
+.stuck-bar .btn { min-height: 42px; }
+/* narrow phones: a little less padding so New game, Undo, Hint and the deal fit on one row */
+@media (max-width: 420px) { .card-bar .btn { padding: 0 10px; } .card-bar { gap: 5px; } .card-bar .sol-stats { flex-direction: column; align-items: flex-end; font-size: 11px; line-height: 1.25; white-space: nowrap; } }
+/* Solitaire: Draw 1 / Draw 3 and the level, under the table */
+.sol-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.sol-options .seg { flex: 0 0 auto; }
 /* captured checkers and Morris pieces under each player (game-ui.js showCaptures) */
 .pc-cap { display: flex; flex-wrap: wrap; gap: 3px; min-height: 14px; padding-left: 52px; margin-top: -6px; }
 .pc-cap:empty { display: none; }

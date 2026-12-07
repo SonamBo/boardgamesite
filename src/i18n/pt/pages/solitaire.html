@@ -31,10 +31,6 @@
     <button id="new-game" type="button" class="btn btn-gold raised">Novo jogo</button>
     <button id="undo" type="button" class="btn btn-outline" disabled>Desfazer</button>
     <button id="finish" type="button" class="btn btn-green off" disabled aria-hidden="true">Terminar</button>
-    <div class="seg" role="group" aria-label="Cartas viradas por vez (começa um novo jogo)" style="flex: 0 0 auto">
-      <button type="button" data-draw="1">Virar 1</button>
-      <button type="button" data-draw="3">Virar 3</button>
-    </div>
     <p class="sol-stats"><span>Movimentos <b id="moves">0</b></span><span>Tempo <b id="time">0:00</b></span></p>
   </div>
 
@@ -51,6 +47,17 @@
   </div>
   </div>
   <p class="board-hint">Toque em uma carta para mandá-la ao melhor lugar, ou arraste. Toque no monte para virar cartas. Seu histórico: <span id="record">0 de 0 partidas vencidas</span></p>
+  <div class="sol-options">
+    <div class="seg" role="group" aria-label="Cartas viradas por vez (começa um novo jogo)">
+      <button type="button" data-draw="1">Virar 1</button>
+      <button type="button" data-draw="3">Virar 3</button>
+    </div>
+    <div class="seg" role="group" aria-label="Nível">
+      <button type="button" data-level="easy">Fácil</button>
+      <button type="button" data-level="medium">Médio</button>
+      <button type="button" data-level="hard">Difícil</button>
+    </div>
+  </div>
 
 </div>
 

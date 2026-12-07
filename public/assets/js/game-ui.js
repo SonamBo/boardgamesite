@@ -96,19 +96,47 @@ export function hintButton({ shown, find, label = 'Show hint', after }) {
   const unlight = () => { lit.forEach((el) => el.classList.remove('hinted')); lit = []; };
   const paint = () => { btn.hidden = !shown(); };
   document.addEventListener('click', (e) => { if (e.target.closest('[data-level], [data-opponent]')) setTimeout(paint); });
-  btn.addEventListener('click', () => {
-    const got = find();
+  btn.addEventListener('click', async () => {
+    // find() may take a moment (a solver): say so, and ignore extra taps meanwhile
+    let got = find();
+    if (got && typeof got.then === 'function') {
+      if (btn.disabled) return;
+      btn.disabled = true; setStatus('Looking for a good move…', 'neutral');
+      try { got = await got; } finally { btn.disabled = false; }
+    }
     if (got == null) { setStatus('Hints are for your turn', 'neutral'); return; }
+    // { els, say }: light the elements and say something other than the usual line
+    let say = 'Hint: try the highlighted move';
+    if (got && !Array.isArray(got) && typeof got === 'object') { say = got.say || say; got = got.els || got.say; }
     hintsUsed++;
     unlight(); clearTimeout(timer);
     if (typeof got === 'string') { setStatus(got, 'neutral'); return; }
     lit = got.filter(Boolean);
     lit.forEach((el) => el.classList.add('hinted'));
-    setStatus('Hint: try the highlighted move', 'neutral');
+    setStatus(say, 'neutral');
     timer = setTimeout(unlight, 3000);
   });
   setTimeout(paint);   // once the game script has set itself up
   return { reset() { hintsUsed = 0; unlight(); paint(); }, paint };
+}
+
+// ---------- "No more useful moves": a bar across the table with Undo and New game ----------
+// show(text) puts it up; hide() takes it down. The buttons click the page's own Undo and New game.
+export function stuckBar(area) {
+  const bar = document.createElement('div');
+  bar.className = 'stuck-bar';
+  bar.setAttribute('role', 'alert');
+  bar.hidden = true;
+  bar.innerHTML = '<p></p><div><button type="button" class="btn btn-gold" data-u>Undo</button><button type="button" class="btn btn-outline" data-n>New game</button></div>';
+  area.appendChild(bar);
+  bar.querySelector('[data-u]').addEventListener('click', () => { const u = $('undo'); if (u) u.click(); });
+  bar.querySelector('[data-n]').addEventListener('click', () => { const n = $('new-game'); if (n) n.click(); });
+  bar.addEventListener('click', (e) => e.stopPropagation());
+  return {
+    show(text) { bar.querySelector('p').textContent = text; bar.hidden = false; bar.querySelector('[data-u]').disabled = !!($('undo') && $('undo').disabled); },
+    hide() { bar.hidden = true; },
+    get shown() { return !bar.hidden; }
+  };
 }
 
 // ---------- Move list, and a replay once the game is over ----------

@@ -168,7 +168,11 @@
     "Send this exact deal to a friend and see who’s faster.": "Отправьте этот расклад другу и узнайте, кто быстрее.",
     "Send this exact board to a friend and see who’s faster.": "Отправьте это поле другу и узнайте, кто быстрее.",
     "Send this exact puzzle to a friend and see who’s faster.": "Отправьте эту головоломку другу и узнайте, кто быстрее.",
-    "Try again?": "Ещё раз?"
+    "Try again?": "Ещё раз?",
+    "Hint": "Подсказка",
+    "Looking for a good move…": "Ищу хороший ход…",
+    "Try Hint again": "Попросите подсказку ещё раз",
+    "The game is over": "Игра окончена"
    },
    "patterns": [
     [
@@ -270,6 +274,10 @@
     [
      "Step (\\d+) of (\\d+)",
      "Шаг {1} из {2}"
+    ],
+    [
+     "(\\d+) hints? used\\.",
+     "Подсказок: {1}."
     ]
    ]
   },
@@ -277,7 +285,14 @@
    "exact": {
     "Build each suit from Ace to King": "Соберите каждую масть от туза до короля",
     "Draw from the deck": "Взять карту из колоды",
-    "Welcome back. Your game is where you left it": "С возвращением. Расклад сохранён там, где вы остановились"
+    "Welcome back. Your game is where you left it": "С возвращением. Расклад сохранён там, где вы остановились",
+    "Shuffling a deal that can be won…": "Тасую расклад, который можно выиграть…",
+    "Hint: move the highlighted card to the highlighted place": "Подсказка: переложите выделенную карту на выделенное место",
+    "Hint: turn the deck: the card you need is in it": "Подсказка: открывайте колоду: нужная карта в ней",
+    "The solver couldn’t see a way through from here. Try turning the deck": "Отсюда путь к победе не виден. Попробуйте открыть колоду",
+    "No way to win from here": "Отсюда уже не выиграть",
+    "This deal can’t be won from here any more. Undo some moves, or start a new game.": "Этот расклад отсюда уже не выиграть. Отмените несколько ходов или начните новую игру.",
+    "No more moves, even after turning the deck. Undo some moves, or start a new game.": "Ходов больше нет, даже с колодой. Отмените несколько ходов или начните новую игру."
    },
    "patterns": [
     [

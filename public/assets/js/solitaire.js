@@ -3,7 +3,9 @@ import * as S from './solitaire-engine.js';
 import { faceHTML, faceClass, stackUp, stackDown, roomBelow, fitWidth, keyNav } from './cards.js';
 import { store } from './site.js';
 import { onProgressLoaded } from './store.js';
-import { setStatus, confirmNewGame, gameInProgress } from './game-ui.js';
+import { setStatus, confirmNewGame, gameInProgress, levelSwitch, hintButton, stuckBar } from './game-ui.js';
+import { askSolver, askDeal } from './solver-client.js';
+import { anyMoveLeft } from './klondike-solver.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { rng } from './solo.js';
@@ -28,6 +30,19 @@ let seed = null;              // the deal's seed, for a challenge link
 const CH = challengeFor('solitaire');
 if (CH && (CH.o === 1 || CH.o === 3)) { drawMode = CH.o; store.set('bgs-sol-draw', CH.o); }
 const stats = store.get('bgs-sol-stats', { played: 0, won: 0, best: null });
+// Every deal is one a solver has won, and the level says how hard it had to look: Easy deals have a direct
+// way through, Hard ones are full of dead ends. Deals are found as you need them, so they're truly random.
+let level = null;
+const getLevel = levelSwitch('sol', () => newGame());
+// the next deal is looked for while you play, so New game is instant
+let nextDeal = null;
+const want = () => getLevel() + ':' + drawMode;
+function prefetch() { const key = want(); nextDeal = { key, seed: askDeal('klondike', getLevel(), drawMode) }; }
+async function dealSeed() {
+  if (!nextDeal || nextDeal.key !== want()) prefetch();
+  const p = nextDeal.seed; nextDeal = null;
+  return p;
+}
 const L = {};                 // layout numbers
 const locOf = new Map();      // card → where it is right now
 
@@ -97,6 +112,7 @@ function place(c, left, top, z, up, loc) {
 }
 
 function render() {
+  if (!state) return;
   locOf.clear();
   state.stock.forEach((c, i) => place(c, x(0), 0, 5 + i, false, { from: 'stock' }));
   const w = state.waste;
@@ -146,8 +162,35 @@ function commit(next, sound) {
   }
   render();
   if (S.isWon(state)) onWin();
-  else saveGame();
+  else { saveGame(); checkStuck(); }
 }
+// When no card can move anywhere, even after turning the whole deck, say so on the table
+const bar = stuckBar(area);
+function checkStuck() {
+  if (won || finishing) return bar.hide();
+  if (anyMoveLeft(state)) bar.hide(); else bar.show('No more moves, even after turning the deck. Undo some moves, or start a new game.');
+}
+// Hint: the solver's next move (in a worker). A card from the deck lights the deck until it's on top.
+const hint = hintButton({
+  label: 'Hint',
+  shown: () => true,
+  find: () => {
+    if (won || finishing || !state) return 'The game is over';
+    const at = JSON.stringify(state);
+    return askSolver('klondike', state, { cap: 40000 }).then((r) => {
+      if (JSON.stringify(state) !== at) return 'Try Hint again';
+      if (r.win && r.move) {
+        const m = r.move;
+        if (m.fromDeck && !m.onTop) return { els: [stockSlot], say: 'Hint: turn the deck: the card you need is in it' };
+        const dest = m.to === 'found' ? (state.found[Math.floor(m.card / 13)].length ? cardEls[state.found[Math.floor(m.card / 13)].slice(-1)[0]] : foundSlots[Math.floor(m.card / 13)])
+          : state.tab[m.col].length ? cardEls[state.tab[m.col][state.tab[m.col].length - 1].c] : tabSlots[m.col];
+        return { els: [cardEls[m.card], dest], say: 'Hint: move the highlighted card to the highlighted place' };
+      }
+      if (r.win === false) { bar.show('This deal can’t be won from here any more. Undo some moves, or start a new game.'); return 'No way to win from here'; }
+      return 'The solver couldn’t see a way through from here. Try turning the deck';
+    });
+  }
+});
 
 function draw() {
   if (won || finishing || !S.canDraw(state)) return;
@@ -320,21 +363,34 @@ function autoFinish() {
   })();
 }
 
-function newGame() {
+let dealing = 0;
+async function newGame() {
   clearInterval(timerId); paused = false; cycle = null;
-  seed = takeSeed().seed;
+  const ticket = ++dealing;
+  if (!state) area.dataset.dealt = '0';   // the first deal is on its way (tests wait for it)
+  let pick = takeSeed(-1).seed;   // a friend's challenge deal comes first
+  if (pick === -1) {
+    setStatus('Shuffling a deal that can be won…', 'neutral');
+    pick = await dealSeed();
+    if (ticket !== dealing) return;   // a newer New game took over
+    level = getLevel();
+  } else level = null;
+  seed = pick;
   state = S.deal(rng(seed), drawMode);
+  area.dataset.dealt = '1';
+  hint.reset(); bar.hide();
   history = []; moves = 0; started = false; won = false; finishing = false;
   store.set(SAVE, null);
   $('time').textContent = '0:00';
   $('sol-result').hidden = true;
   setStatus(DEFAULT_STATUS, 'neutral');
   render();
+  prefetch();
 }
 
 // ---------- Save and resume ----------
 function saveGame() {
-  if (won || !started) return;
+  if (won || !started || !state) return;
   store.set(SAVE, { state, history: history.slice(-150), moves, elapsed: elapsed(), seed });
 }
 function validState(s) {
@@ -347,6 +403,7 @@ function resume() {
   const g = store.get(SAVE, null);
   if (!g || !validState(g.state) || S.isWon(g.state)) return false;
   state = g.state;
+  area.dataset.dealt = '1';
   history = Array.isArray(g.history) ? g.history.filter(validState) : [];
   moves = g.moves | 0;
   seed = Number.isFinite(g.seed) ? g.seed : null;
@@ -361,6 +418,8 @@ function resume() {
   $('sol-result').hidden = true;
   setStatus('Your game is where you left it', 'neutral');
   render();
+  checkStuck();
+  prefetch();
   return true;
 }
 // Keep the clock right if the page is closed or hidden.
@@ -392,6 +451,7 @@ $('again').addEventListener('click', newGame);
 // Undo takes the move back, so it takes it off the move count too
 $('undo').addEventListener('click', () => {
   if (!history.length || won || finishing) return;
+  bar.hide();
   state = history.pop();
   moves = Math.max(0, moves - 1);
   cycle = null;
