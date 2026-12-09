@@ -131,6 +131,13 @@ export function fitWidth(cw, min, room, height) {
   while (cw > min && height(cw) > room) cw--;
   return cw;
 }
+// The card width for the cards on the table now: the usual width `cw`, or smaller when the tallest column
+// (height(width) for the whole table) would run past the window. Never under 48px, so the cards stay easy to
+// read and tap; past that the page scrolls. A table whose cards are already under 48px (a phone) is left alone.
+export function fitColumns(cw, room, height) {
+  if (height(cw) <= room) return cw;
+  return fitWidth(cw, Math.min(cw, 48), room, height);
+}
 export function placeSlot(el, x, y, w, h) { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px'; }
 
 // ---------- Keyboard order on a card table ----------

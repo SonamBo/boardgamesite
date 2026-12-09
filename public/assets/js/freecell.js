@@ -8,7 +8,7 @@ import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
 import { challengeFor, takeSeed, challengeWin } from './challenge.js';
-import { Table, slotEl, placeSlot, suit, rank, isRed, suitIcon, stackUp, stackMin, roomBelow, fitWidth } from './cards.js';
+import { Table, slotEl, placeSlot, suit, rank, isRed, suitIcon, stackUp, stackMin, roomBelow, fitWidth, fitColumns } from './cards.js';
 
 const $ = (id) => document.getElementById(id);
 const SAVE = 'bgs-fc-game';
@@ -152,14 +152,22 @@ function autoPlay() {
 const scaledUp = () => (area.currentCSSZoom || 1) > 1.01;
 function measure() {
   const W = area.clientWidth;
+  L.W = W;
   L.gap = Math.max(4, Math.round(W * 0.014));
   L.room = roomBelow(area);
-  L.cw = scaledUp() && L.cw ? L.cw : fitWidth(Math.floor(Math.min(116, (W - 7 * L.gap) / 8)), 30, L.room, (c) => Math.round(c * 1.4) * 4.2 + L.gap * 3);
+  L.base = scaledUp() && L.cw ? L.base || L.cw : fitWidth(Math.floor(Math.min(116, (W - 7 * L.gap) / 8)), 30, L.room, (c) => Math.round(c * 1.4) * 4.2 + L.gap * 3);
+  setSize(L.base);
+}
+function setSize(cw) {
+  L.cw = cw;
   L.ch = Math.round(L.cw * 1.4);
-  L.left = Math.floor((W - (8 * L.cw + 7 * L.gap)) / 2);
+  L.left = Math.floor((L.W - (8 * L.cw + 7 * L.gap)) / 2);
   L.colY = L.ch + L.gap * 3;
   T.size(L.cw);
 }
+// A column too long for the window even at the tightest spacing makes every card smaller, so the table
+// still fits; the cards grow back as the column gets shorter (see fitColumns in cards.js)
+const tableHeight = (c) => Math.round(c * 1.4) * 2 + L.gap * 3 + Math.max(...S.cols.map((col) => Math.max(0, col.length - 1) * stackMin(c)));
 const colX = (i) => L.left + i * (L.cw + L.gap);
 // A free cell, foundation or empty column you can move the selected card to is a button, so it can be chosen
 // with the keyboard too (Tab or the arrow keys, then Enter).
@@ -169,6 +177,7 @@ function asButton(el, on, label) {
 }
 const SUITS = ['Spades', 'Hearts', 'Diamonds', 'Clubs'];
 function render() {
+  if (S && !scaledUp()) { const cw = fitColumns(L.base, L.room, tableHeight); if (cw !== L.cw) setSize(cw); }
   const destSet = sel ? bestDest(sel) : [];
   const isDest = (t, i) => destSet.some((d) => d.type === t && d.i === i);
   S.cells.forEach((c, i) => {
