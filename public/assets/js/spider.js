@@ -6,7 +6,7 @@ import { anyMoveLeft, dealFrom } from './spider-solver.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
-import { Table, slotEl, placeSlot, suit, rank, name, shuffle, faceHTML, faceClass, stackUp, stackDown, stackMin, roomBelow, fitWidth } from './cards.js';
+import { Table, slotEl, placeSlot, suit, rank, name, shuffle, faceHTML, faceClass, stackUp, stackDown, stackMin, roomBelow, fitWidth, fitColumns } from './cards.js';
 
 const $ = (id) => document.getElementById(id);
 const SAVE = 'bgs-spider-game';
@@ -104,18 +104,30 @@ function bestDest(from, k) {
 const scaledUp = () => (area.currentCSSZoom || 1) > 1.01;
 function measure() {
   const W = area.clientWidth;
+  L.W = W;
   L.gap = Math.max(3, Math.round(W * 0.01));
   L.room = roomBelow(area);
   // as wide as the columns allow, but small enough that a new deal (deck row and columns) fits the window
-  L.cw = scaledUp() && L.cw ? L.cw : fitWidth(Math.floor(Math.min(112, (W - 9 * L.gap) / 10)), 26, L.room, (c) => Math.round(c * 1.4) * 4.4 + L.gap * 3);
+  L.base = scaledUp() && L.cw ? L.base || L.cw : fitWidth(Math.floor(Math.min(112, (W - 9 * L.gap) / 10)), 26, L.room, (c) => Math.round(c * 1.4) * 4.4 + L.gap * 3);
+  setSize(L.base);
+}
+function setSize(cw) {
+  L.cw = cw;
   L.ch = Math.round(L.cw * 1.4);
-  L.left = Math.floor((W - (10 * L.cw + 9 * L.gap)) / 2);
+  L.left = Math.floor((L.W - (10 * L.cw + 9 * L.gap)) / 2);
   L.top = L.ch + L.gap * 3;
   T.size(L.cw);
 }
+// A column too long for the window even at the tightest spacing makes every card smaller, so the table
+// still fits; the cards grow back as the column gets shorter (see fitColumns in cards.js)
+const tableHeight = (c) => Math.round(c * 1.4) * 2 + L.gap * 3 + Math.max(...S.cols.map((col) => {
+  const down = col.filter((x) => !x.up).length, up = col.length - down;
+  return down * stackDown(c) + Math.max(0, up - 1) * stackMin(c);
+}));
 const colX = (i) => L.left + i * (L.cw + L.gap);
 function render() {
   if (!S) return;
+  if (!scaledUp()) { const cw = fitColumns(L.base, L.room, tableHeight); if (cw !== L.cw) setSize(cw); }
   T.hideAll();
   // stock (top left) and completed runs (top right)
   placeSlot(stockSlot, colX(0), 0, L.cw, L.ch);

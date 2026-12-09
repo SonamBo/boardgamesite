@@ -587,7 +587,7 @@ button.slot:focus-visible { outline: 3px solid var(--brand); outline-offset: 8px
   position: absolute; border-radius: calc(var(--cw) * 0.1); box-sizing: border-box; overflow: hidden; isolation: isolate;   /* keeps the corner index inside its own card when cards overlap */
   background: #FFFAF0; border: 1px solid #CDBB9E; color: #1E1A1A;
   box-shadow: 0 -1px 2px rgba(0,0,0,.14), 0 1px 2px rgba(0,0,0,.3);   /* a soft edge on top too, so overlapping cards stay apart */
-  transition: left .18s ease, top .18s ease; will-change: left, top;
+  transition: left .18s ease, top .18s ease, width .18s ease, height .18s ease; will-change: left, top;
 }
 :root:not([data-theme="light"]) .pc { box-shadow: 0 -1px 2px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.6); }
 .pc.red { color: #B3122E; }

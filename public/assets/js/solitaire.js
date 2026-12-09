@@ -1,6 +1,6 @@
 // Klondike Solitaire page: tap a card to auto-move it, or drag it.
 import * as S from './solitaire-engine.js';
-import { faceHTML, faceClass, stackUp, stackDown, roomBelow, fitWidth, keyNav } from './cards.js';
+import { faceHTML, faceClass, stackUp, stackDown, stackMin, roomBelow, fitWidth, fitColumns, keyNav } from './cards.js';
 import { store } from './site.js';
 import { onProgressLoaded } from './store.js';
 import { setStatus, confirmNewGame, gameInProgress, levelSwitch, hintButton, stuckBar } from './game-ui.js';
@@ -79,11 +79,17 @@ const tabSlots = [0, 1, 2, 3, 4, 5, 6].map(() => slot('tab'));
 const scaledUp = () => (area.currentCSSZoom || 1) > 1.01;
 function measure() {
   const W = area.clientWidth;
+  L.W = W;
   L.gap = Math.max(4, Math.round(W * 0.014));
+  L.room = roomBelow(area);
   const cap = document.body.classList.contains('maxed') ? 190 : 110; // full screen: cards grow with the table
-  L.cw = scaledUp() && L.cw ? L.cw : fitWidth(Math.floor(Math.min(cap, (W - 6 * L.gap) / 7)), 30, roomBelow(area), (c) => Math.round(c * 1.4) * 3.9 + L.gap * 2.5);
+  L.base = scaledUp() && L.cw ? L.base || L.cw : fitWidth(Math.floor(Math.min(cap, (W - 6 * L.gap) / 7)), 30, L.room, (c) => Math.round(c * 1.4) * 3.9 + L.gap * 2.5);
+  setSize(L.base);
+}
+function setSize(cw) {
+  L.cw = cw;
   L.ch = Math.round(L.cw * 1.4);
-  L.left0 = Math.max(0, Math.floor((W - (7 * L.cw + 6 * L.gap)) / 2));
+  L.left0 = Math.max(0, Math.floor((L.W - (7 * L.cw + 6 * L.gap)) / 2));
   L.fd = stackDown(L.cw);   // face-down cards show a thin edge
   L.fu = stackUp(L.cw);     // face-up cards show their whole corner
   L.tabY = L.ch + Math.round(L.gap * 2.5);
@@ -97,6 +103,13 @@ function measure() {
   foundSlots.forEach((el, s) => put(el, 3 + s, 0));
   tabSlots.forEach((el, col) => put(el, col, L.tabY));
 }
+// A column too long for the window is squeezed (never so far that a card's corner is hidden); one too long
+// even then makes every card smaller, so the table still fits, and the cards grow back as it gets shorter
+const pileHeight = (pile, c) => {
+  const down = pile.filter((p) => !p.up).length, up = pile.length - down;
+  return down * stackDown(c) + Math.max(0, up - 1) * stackMin(c);
+};
+const tableHeight = (c) => Math.round(c * 1.4) * 2 + Math.round(L.gap * 2.5) + Math.max(...state.tab.map((p) => pileHeight(p, c)));
 const x = (col) => L.left0 + col * (L.cw + L.gap);
 
 // ---------- Render ----------
@@ -116,6 +129,7 @@ function place(c, left, top, z, up, loc) {
 
 function render() {
   if (!state) return;
+  if (!scaledUp()) { const cw = fitColumns(L.base, L.room, tableHeight); if (cw !== L.cw) setSize(cw); }
   locOf.clear();
   state.stock.forEach((c, i) => place(c, x(0), 0, 5 + i, false, { from: 'stock' }));
   const w = state.waste;
@@ -128,9 +142,12 @@ function render() {
   let bottom = L.tabY + L.ch;
   state.tab.forEach((pile, col) => {
     let y = L.tabY;
+    const down = pile.filter((p) => !p.up).length, up = pile.length - down;
+    // the corner spacing, squeezed for a long column but never so far that a card's corner is hidden
+    const fu = up > 1 ? Math.max(stackMin(L.cw), Math.min(L.fu, Math.floor((Math.max(L.ch * 3, L.room - L.tabY) - L.ch - down * L.fd) / (up - 1)))) : L.fu;
     pile.forEach((card, idx) => {
       place(card.c, x(col), y, 10 + idx, card.up, { from: 'tab', col, idx });
-      if (idx < pile.length - 1) y += card.up ? L.fu : L.fd;
+      if (idx < pile.length - 1) y += card.up ? fu : L.fd;
     });
     bottom = Math.max(bottom, y + L.ch);
   });
