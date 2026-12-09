@@ -39,6 +39,8 @@ test('with reduced motion the stage shows but nothing moves', async ({ browser }
 
 test('a Solitaire win plays the scene in the result window', async ({ page }) => {
   await page.goto('/play/solitaire');
+  // wait for the deal: a new game hides the result, which would close the window again
+  await expect(page.locator('#area[data-dealt="0"]')).toHaveCount(0, { timeout: 30000 });
   await page.evaluate(() => { document.getElementById('sol-result').hidden = false; });
   await expect(page.locator('#result.as-pop .celebrate.win')).toHaveCount(1);
   await page.evaluate(() => { document.getElementById('sol-result').hidden = true; });
