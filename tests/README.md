@@ -21,7 +21,7 @@ Every pull request runs these tests and gets its own preview link (see `.github/
 
 ## Computer levels
 
-`node levels.mjs` (no install or build needed) plays the site's own engines against each other in Node: each
+`node levels.mjs` (no install or build needed) plays the site’s own engines against each other in Node (about 5 minutes): each
 level must beat the one below it, and Chess's Easy and Medium must not give pieces away. The games are seeded,
 so every run is the same. `node levels.mjs chess c4` runs only the named checks. Pull requests run it too.
 

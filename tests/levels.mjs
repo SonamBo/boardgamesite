@@ -1,6 +1,6 @@
 // Computer-player checks: each level must beat the one below it, and Chess must not give pieces away.
 // Runs the site's own engine files in Node (no browser). Usage, from tests/:
-//   node levels.mjs            all checks (about 2 minutes)
+//   node levels.mjs            all checks (about 5 minutes)
 //   node levels.mjs chess c4   only the named checks
 // Random numbers are seeded, so a run gives the same games every time. Exits with 1 if a check fails.
 import { fileURLToPath } from 'node:url';
