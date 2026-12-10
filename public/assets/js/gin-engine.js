@@ -46,6 +46,14 @@ export function best(hand) {
   go(0, new Set(), []);
   return top;
 }
+// A beginner's discard (Easy): any card that isn't in a meld, without weighing which costs least. It never
+// breaks up a meld it has made.
+export function simpleDiscard(hand, avoid = null, rnd = Math.random) {
+  const loose = best(hand).dead.filter((c) => c !== avoid);
+  if (!loose.length) return bestDiscard(hand, avoid);
+  const card = loose[Math.floor(rnd() * loose.length)];
+  return { card, score: best(hand.filter((x) => x !== card)).score };
+}
 // After drawing (11 cards), the discard that leaves the least deadwood (ties: throw the higher card).
 export function bestDiscard(hand, avoid = null) {
   let pick = null;

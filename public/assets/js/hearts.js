@@ -147,12 +147,14 @@ async function next() {
   playCard(turn, aiPlay(turn));
 }
 
-// The computer: duck under the winning card when it can, dump points when it can't follow.
+// The computer: duck under the winning card when it can, dump points when it can't follow. Easy slips (see below).
 function aiPlay(seat, lvl = getLevel()) {
   const opts = legal(seat);
-  if (lvl === 'easy' && Math.random() < 0.35) return opts[Math.floor(Math.random() * opts.length)];
   const hi = (a) => a.slice().sort((x, y) => rankHi(y) - rankHi(x));
   const lo = (a) => hi(a).reverse();
+  // Easy slips like a beginner about a third of the time: it plays its highest card without thinking
+  // (fails to duck, leads high). Never a random card, and never the Q♠ by accident.
+  if (lvl === 'easy' && Math.random() < 0.35) return hi(opts.filter((c) => c !== QS))[0] ?? opts[0];
   if (!trick.length) {
     // lead low from the suit where we're safest; avoid leading spades while the queen is out and we hold high spades
     const qOut = !seen.has(QS) && !hands[seat].includes(QS);

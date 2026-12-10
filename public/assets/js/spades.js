@@ -200,7 +200,9 @@ const hiFirst = (a) => a.slice().sort((x, y) => rankHi(y) - rankHi(x));
 // its partner tries to win the tricks it would otherwise take, and the other side tries to make it take one.
 function aiPlay(seat, lvl = getLevel()) {
   const opts = legal(seat);
-  if (lvl === 'easy' && Math.random() < 0.3) return opts[Math.floor(Math.random() * opts.length)];
+  // Easy slips like a beginner about a third of the time: it plays its highest card (overtakes its partner,
+  // spends a high card too early), never a random one
+  if (lvl === 'easy' && Math.random() < 0.3) return hiFirst(opts)[0];
   const t = team(seat);
   const needMore = teamTricks(t) < teamBid(t);
   const beats = (c) => trickWinner(trick.concat([{ seat, card: c }]), SPADE) === seat;

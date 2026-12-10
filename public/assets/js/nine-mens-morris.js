@@ -112,13 +112,18 @@ function search(s, p, depth, alpha, beta, me) {
   }
   return best;
 }
+// Easy looks 2 moves ahead and picks among moves that cost it less than about half a piece, the better ones more
+// often (a believable slip, never a random move); Medium and Hard play their best move.
 function cpuMove(s, p, lvl = getLevel()) {
-  const depth = { easy: 1, medium: 2, hard: 4 }[lvl];
-  const ms = fullMoves(s, p);
-  if (lvl === 'easy' && Math.random() < 0.35) return ms[Math.floor(Math.random() * ms.length)];
-  let best = ms[0], bv = -Infinity;
-  for (const m of ms) { const v = search(apply(s, p, m), 3 - p, depth - 1, -Infinity, Infinity, p) + Math.random(); if (v > bv) { bv = v; best = m; } }
-  return best;
+  const depth = { easy: 2, medium: 2, hard: 4 }[lvl];
+  const scored = fullMoves(s, p).map((m) => ({ m, v: search(apply(s, p, m), 3 - p, depth - 1, -Infinity, Infinity, p) + Math.random() }));
+  const top = Math.max(...scored.map((x) => x.v));
+  if (lvl !== 'easy') return scored.find((x) => x.v === top).m;
+  const pool = scored.filter((x) => x.v >= top - 60);
+  const w = pool.map((x) => Math.exp((x.v - top) / 25));
+  let r = Math.random() * w.reduce((a, c) => a + c, 0);
+  for (let k = 0; k < pool.length; k++) { r -= w[k]; if (r <= 0) return pool[k].m; }
+  return pool[0].m;
 }
 
 // ---------- Page ----------

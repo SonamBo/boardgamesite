@@ -180,7 +180,8 @@ async function cpuTurn() {
   const h = hands[1], top = discard[discard.length - 1];
   const now = G.best(h).score;
   const withTop = G.bestDiscard(h.concat([top]), top);
-  const takeTop = lvl !== 'easy' ? withTop.score < now - (lvl === 'hard' ? 0 : 2) : Math.random() < 0.3;
+  // Easy takes your discard only when it obviously helps (completes a meld); Medium and Hard weigh it
+  const takeTop = withTop.score < now - (lvl === 'hard' ? 0 : lvl === 'medium' ? 2 : 6);
   draw(takeTop ? 'discard' : 'stock');
   if (phase !== 'discard') return; // the hand ended in a draw
   cpuNote = 'The computer ' + (takeTop ? 'took your ' + short(top) : 'drew from the deck');
@@ -192,7 +193,7 @@ async function cpuDiscard() {
   busy = true;
   if (!(await pause(700))) return;
   const lvl = getLevel();
-  const pick = lvl === 'easy' && Math.random() < 0.3 ? { card: hands[1].filter((c) => c !== took)[Math.floor(Math.random() * 10)], score: 99 } : G.bestDiscard(hands[1], took);
+  const pick = lvl === 'easy' ? G.simpleDiscard(hands[1], took) : G.bestDiscard(hands[1], took);
   const after = G.best(hands[1].filter((c) => c !== pick.card)).score;
   const knock = after === 0 || (after <= 10 && (lvl !== 'hard' || after <= 6 || stock.length < 14));
   busy = false;

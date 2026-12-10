@@ -90,3 +90,18 @@ for (const slug of ['spades', 'hearts']) {
     expect(errors).toEqual([]);
   });
 }
+
+// Easy's slips (it plays its highest card about a third of the time) must still be legal play
+test('Spades on Easy: a round of legal play wins exactly 13 tricks', async ({ page }) => {
+  const errors = await open(page, 'spades');
+  await page.click('[data-level="easy"]');
+  await drive(page, spadesStep, { arg: false });
+  expect(await tricksWon(page)).toBe(13);
+  expect(errors).toEqual([]);
+});
+test('Hearts on Easy: a round with passing and legal play ends cleanly', async ({ page }) => {
+  const errors = await open(page, 'hearts');
+  await page.click('[data-level="easy"]');
+  await drive(page, heartsStep);
+  expect(errors).toEqual([]);
+});
