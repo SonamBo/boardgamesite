@@ -211,6 +211,22 @@ checks.gomoku = async () => {
   return [await spacing('Five in a Row', 'easy', 'medium', 30, play), await spacing('Five in a Row', 'medium', 'hard', 12, play)];
 };
 
+// Hex (9×9; Hard gets 0.3 s a move here, 1.2 s on the site)
+checks.hex = async () => {
+  const H = await load('hex-ai.js');
+  const n = 9;
+  const play = (la, lb) => (aFirst) => {
+    const b = new Array(n * n).fill(0);
+    const lvl = { 1: aFirst ? la : lb, 2: aFirst ? lb : la }, who = { 1: aFirst ? 'a' : 'b', 2: aFirst ? 'b' : 'a' };
+    for (let k = 0, p = 1; k < n * n; k++, p = 3 - p) {
+      b[H.pickCell(b, n, p, lvl[p], Math.random, 300)] = p;
+      if (H.distance(b, n, p) === 0) return who[p];
+    }
+    return 'd';
+  };
+  return [await spacing('Hex', 'easy', 'medium', 20, play), await spacing('Hex', 'medium', 'hard', 8, play)];
+};
+
 // the stronger level (b) must win at least `need` of the decided games
 async function spacing(name, la, lb, n, play, need = 0.6) {
   reseed(n * 31 + la.length);

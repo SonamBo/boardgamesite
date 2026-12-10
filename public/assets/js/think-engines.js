@@ -8,12 +8,14 @@ const engines = {
   go: () => import('./go-engine.js'),
   morris: () => import('./morris-engine.js'),
   gomoku: () => import('./gomoku-ai.js'),
+  hex: () => import('./hex-ai.js'),
 };
 
 export async function choose(game, args) {
   const E = await engines[game]();
   switch (game) {
     case 'chess': { const [position, level] = args; return E.bestMove(position, level); }
+    case 'hex': { const [board, size, player, level] = args; return E.pickCell(board, size, player, level); }
     case 'gomoku': { const [board, player, level] = args; return E.pickSpot(board, player, level); }
     case 'morris': { const [state, player, level] = args; return E.pickMove(state, player, level); }
     case 'go': { const [board, colour, prev, level] = args; return E.bestMove(board, colour, prev, level); }
