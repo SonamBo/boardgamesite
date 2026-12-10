@@ -1,6 +1,7 @@
 // Shared bits for game pages: status line, result panel, computer level switch, win/loss record.
 import { store } from './site.js';
 import { onProgressLoaded } from './store.js';
+import { track } from './firebase.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -25,6 +26,8 @@ export function showResult(kind, text, sub) {
   $('result-sub').textContent = sub || '';
   addHintCount($('result-sub'));
   $('result-sub').hidden = !$('result-sub').textContent;
+  $('level-tip')?.remove();
+  showLevelTip();
 }
 // "2 hints used." after the result's line, in its own span (so a translated page can translate it on its own)
 export function addHintCount(el) {
@@ -41,12 +44,29 @@ export function setTurn(who) {
   $('row-cpu')?.classList.toggle('turn-cpu', who === 'cpu');
 }
 
-// Easy / Medium / Hard switch, remembered per game.
+// Easy / Medium / Hard switch, remembered per game, with a line under it saying what each level is like.
+const LEVEL_NOTES = {
+  easy: 'Easy: makes beginner mistakes',
+  medium: 'Medium: plays solidly, sometimes misses a trick',
+  hard: 'Hard: plays its best',
+};
+let currentLevel = null;   // the page's level getter, for the per-level record and the level tips below
 export function levelSwitch(gameKey, onChange) {
   const key = 'bgs-' + gameKey + '-level';
   let level = store.get(key, 'medium');
   const buttons = [...document.querySelectorAll('[data-level]')];
-  const paint = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.level === level)));
+  const group = buttons[0]?.closest('.seg');
+  let note = null;
+  if (group && !group.nextElementSibling?.classList.contains('level-note')) {
+    note = document.createElement('p');
+    note.className = 'level-note';
+    if (group.hasAttribute('data-cpu-only')) note.setAttribute('data-cpu-only', '');
+    group.after(note);
+  }
+  const paint = () => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.level === level)));
+    if (note) note.textContent = LEVEL_NOTES[level] || '';
+  };
   buttons.forEach((b) => b.addEventListener('click', async () => {
     if (b.dataset.level === level) return;
     // a level change that starts a new game asks first if a game is under way
@@ -57,7 +77,68 @@ export function levelSwitch(gameKey, onChange) {
     if (onChange) onChange(level);
   }));
   paint();
-  return () => level;
+  currentLevel = () => level;
+  return currentLevel;
+}
+
+// After a run of results at one level, the result panel suggests the next level up (3 wins in a row) or down
+// (5 losses in a row), with a button to switch.
+const LEVELS = ['easy', 'medium', 'hard'];
+const NAME = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+let levelTip = null;   // { text, level } waiting for the result panel
+function noteLevelResult(gameKey, result) {
+  if (!currentLevel || document.body.classList.contains('ladder')) return;   // rated games keep their own level
+  const level = currentLevel();
+  if (!LEVELS.includes(level)) return;
+  // the record at each level (kept in this browser)
+  const byKey = 'bgs-' + gameKey + '-by-level';
+  const by = store.get(byKey, {});
+  const r = by[level] || { w: 0, l: 0, d: 0 };
+  if (result === 'win') r.w++; else if (result === 'lose') r.l++; else r.d++;
+  by[level] = r;
+  store.set(byKey, by);
+  // so real players' win rates at each level can be seen (game = the record's key, e.g. 'chess', 'c4')
+  track('level_result', { game: gameKey, level, result: result === 'win' || result === 'lose' ? result : 'draw' });
+  // the current run at this level
+  const runKey = 'bgs-' + gameKey + '-run';
+  let run = store.get(runKey, null);
+  if (!run || run.level !== level) run = { level, w: 0, l: 0 };
+  if (result === 'win') { run.w++; run.l = 0; } else if (result === 'lose') { run.l++; run.w = 0; } else { run.w = 0; run.l = 0; }
+  const i = LEVELS.indexOf(level);
+  if (run.w >= 3 && i < 2) {
+    levelTip = { text: 'Three wins in a row on ' + NAME[level] + '. Ready for ' + NAME[LEVELS[i + 1]] + '?', level: LEVELS[i + 1] };
+    run = { level, w: 0, l: 0 };
+  } else if (run.l >= 5 && i > 0) {
+    levelTip = { text: 'A tough run on ' + NAME[level] + '. ' + NAME[LEVELS[i - 1]] + ' might be more fun.', level: LEVELS[i - 1] };
+    run = { level, w: 0, l: 0 };
+  }
+  store.set(runKey, run);
+  showLevelTip();
+}
+function showLevelTip() {
+  const box = $('result');
+  if (!levelTip || !box || box.hidden) return;
+  const { text, level } = levelTip;
+  levelTip = null;
+  $('level-tip')?.remove();
+  const p = document.createElement('p');
+  p.id = 'level-tip';
+  p.className = 'level-tip';
+  const span = document.createElement('span');
+  span.textContent = text;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn btn-outline';
+  btn.textContent = 'Try ' + NAME[level];
+  btn.addEventListener('click', () => {
+    p.remove();
+    document.querySelector('[data-level="' + level + '"]')?.click();
+    // games whose level switch doesn't start a new game by itself: start one
+    setTimeout(() => { if (!$('result').hidden) $('again')?.click(); }, 50);
+  });
+  p.append(span, ' ', btn);
+  const again = $('again');
+  if (again && again.parentElement === box) again.before(p); else box.append(p);
 }
 
 // Win / loss / draw record, remembered per game. { draws: false } for games that can't end in a draw (Go, Hex…).
@@ -79,6 +160,7 @@ export function record(gameKey, { draws = true } = {}) {
       if (result === 'draw') score.d++;
       store.set(key, score);
       paint();
+      noteLevelResult(gameKey, result);
     }
   };
 }
@@ -507,7 +589,9 @@ export function animationSwitch() {
     paint();
   });
   paint();
-  if (after) { after.after(seg); after.after(label); } else { const ng = panel.querySelector('#new-game'); panel.insertBefore(label, ng); panel.insertBefore(seg, ng); }
+  // below the last switch, and below the level's note when that's the last switch
+  const anchor = after && after.nextElementSibling?.classList.contains('level-note') ? after.nextElementSibling : after;
+  if (anchor) { anchor.after(seg); anchor.after(label); } else { const ng = panel.querySelector('#new-game'); panel.insertBefore(label, ng); panel.insertBefore(seg, ng); }
 }
 
 // ---------- Rules: a button at the top that goes to How to play (in full screen, a pop-up) ----------

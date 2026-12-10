@@ -1,13 +1,13 @@
 // Hearts: avoid taking hearts (1 point each) and the Queen of spades (13). Or take them all to shoot the moon.
 // You against three computer players; the game ends when someone reaches 100, and the lowest score wins.
-import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress, hintButton } from './game-ui.js';
+import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress, hintButton, animationSwitch } from './game-ui.js';
 import { store } from './site.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { shake } from './solo.js';
 import { deck, suit, rank, short, name } from './cards.js';
 import { TrickTable, sortHand, trickWinner, rankHi, SEAT_NAMES } from './tricks.js';
-import { wait } from './dice-ui.js';
+import { pace } from './dice-ui.js';
 import { rulePlay, hardPlay } from './hearts-ai.js';
 
 const $ = (id) => document.getElementById(id);
@@ -34,7 +34,9 @@ function setHint(text) { if (hintEl && hintEl.firstChild && hintEl.firstChild.no
 // Only one chain of turns may run. Every pause checks `loop` when it wakes: a new round or game bumps it,
 // so a step left over from before stops instead of playing a second set of moves.
 let loop = 0;
-const pause = async (ms) => { const id = loop; await wait(ms); return id === loop; };
+// the computer's pauses follow the Animation speed switch (Fast halves them)
+const pause = async (ms) => { const id = loop; await pace(ms); return id === loop; };
+animationSwitch();
 
 const pts = (c) => (suit(c) === 1 ? 1 : c === QS ? 13 : 0);
 function legal(seat) {

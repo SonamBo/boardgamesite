@@ -381,7 +381,10 @@
     "It will count as played, not won.": "Es zählt als gespielt, nicht als gewonnen.",
     "Game link": "Spiel-Link",
     "Play me online": "Spiel online gegen mich",
-    "Your friend joined.": "Dein Freund ist da."
+    "Your friend joined.": "Dein Freund ist da.",
+    "Easy: makes beginner mistakes": "Leicht: macht Anfängerfehler",
+    "Medium: plays solidly, sometimes misses a trick": "Mittel: spielt solide, übersieht manchmal etwas",
+    "Hard: plays its best": "Schwer: spielt so gut es kann"
    },
    "patterns": [
     [
@@ -523,6 +526,18 @@
     [
      "Time (\\d+:\\d\\d)\\.",
      "Zeit {1}."
+    ],
+    [
+     "Three wins in a row on (.+)\\. Ready for (.+)\\?",
+     "Drei Siege in Folge auf {1}. Bereit für {2}?"
+    ],
+    [
+     "A tough run on (.+)\\. (.+) might be more fun\\.",
+     "Eine schwere Phase auf {1}. {2} macht vielleicht mehr Spaß."
+    ],
+    [
+     "Try (Easy|Medium|Hard)",
+     "{1} ausprobieren"
     ]
    ]
   },

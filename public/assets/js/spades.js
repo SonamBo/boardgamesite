@@ -1,6 +1,6 @@
 // Spades: you and North are partners against West and East. Bid how many tricks you'll take (or nil: none);
 // spades are always trumps. Make your team's bid to score 10 a trick, plus 1 for each extra (bags). First to 250.
-import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress, hintButton } from './game-ui.js';
+import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress, hintButton, animationSwitch } from './game-ui.js';
 import { store } from './site.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
@@ -8,7 +8,7 @@ import { shake } from './solo.js';
 import { deck, suit, rank, name } from './cards.js';
 import { TrickTable, sortHand, trickWinner, rankHi, SEAT_NAMES } from './tricks.js';
 import { scoreRound } from './spades-score.js';
-import { wait } from './dice-ui.js';
+import { pace } from './dice-ui.js';
 
 const ALL = Array.from({ length: 52 }, (_, i) => i);
 const $ = (id) => document.getElementById(id);
@@ -31,7 +31,9 @@ let acted = false;   // the player has bid or played: leaving now counts as a lo
 // so a step left over from before stops instead of playing a second set of moves.
 let loop = 0, bidTimer = 0;
 let lastWin = '';   // who took the last trick, said with your next turn
-const pause = async (ms) => { const id = loop; await wait(ms); return id === loop; };
+// the computer's pauses follow the Animation speed switch (Fast halves them)
+const pause = async (ms) => { const id = loop; await pace(ms); return id === loop; };
+animationSwitch();
 
 function legal(seat) {
   const h = hands[seat];
