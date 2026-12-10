@@ -133,10 +133,12 @@ export const reversi = {
   name: rvName,
   index: rvIndex,
   load(p) {
-    const rows = String(p).split('/');
+    // 8 rows of 8 from . g b; ' b' after them: black is to move (gold otherwise)
+    const [pos, who] = String(p).split(' ');
+    const rows = pos.split('/');
     if (rows.length !== 8 || rows.some((r) => r.length !== 8 || /[^.gb]/.test(r))) fail('Reversi position needs 8 rows of 8 from . g b: ' + p);
     const b = rows.join('').split('').map((ch) => (ch === 'g' ? R.YOU : ch === 'b' ? R.CPU : 0));
-    return { b, side: R.YOU };
+    return { b, side: who === 'b' ? R.CPU : R.YOU };
   },
   list(s) { return R.legalMoves(s.b, s.side).map((i) => ({ name: rvName(i), i })); },
   find(s, name) { return this.list(s).find((x) => x.name === name); },

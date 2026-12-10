@@ -109,3 +109,22 @@ export function pickComputerMove(b, level = 'medium', rnd = Math.random, side = 
   }
   return best;
 }
+
+// Post-game review: score every legal move for `side` (exact, from side's point of view; 1000 per disc once the
+// end is in reach), searching deeper until the time budget runs out. Returns [{ move, score }] best first, and the
+// depth reached.
+export function analysePosition(b, side, timeMs = 600) {
+  const moves = legalMoves(b, side);
+  if (!moves.length) return { scores: [], depth: 0 };
+  const t0 = Date.now();
+  let scores = moves.map((m) => ({ move: m, score: 0 })), depth = 0;
+  const empty = count(b).empty;
+  for (let d = 1; d <= 12; d++) {
+    const exact = empty <= 12;
+    scores = moves.map((m) => ({ move: m, score: -negamax(play(b, m, side).board, -side, exact ? 64 : d - 1, -Infinity, Infinity, exact) }))
+      .sort((a, z) => z.score - a.score);
+    depth = exact ? empty : d;
+    if (exact || Date.now() - t0 > timeMs / 4) break;   // the next depth takes several times longer
+  }
+  return { scores, depth };
+}

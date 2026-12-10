@@ -134,7 +134,7 @@ function showLevelTip() {
     p.remove();
     document.querySelector('[data-level="' + level + '"]')?.click();
     // games whose level switch doesn't start a new game by itself: start one
-    setTimeout(() => { if (!$('result').hidden) $('again')?.click(); }, 50);
+    setTimeout(() => { if (!$('result').hidden) ($('again') || $('new-game'))?.click(); }, 50);
   });
   p.append(span, ' ', btn);
   const again = $('again');
