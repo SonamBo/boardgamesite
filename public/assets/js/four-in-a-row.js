@@ -5,6 +5,7 @@ import { onProgressLoaded } from './store.js';
 import { levelSwitch, opponentSwitch, record, sideSwitch, movesFirst, hintButton, askResume, modeName, gameInProgress, addHintCount } from './game-ui.js';
 import { play } from './sound.js';
 import { track } from './firebase.js';
+import { offerReview, hideReview } from './review.js';
 import { online, roomInLink } from './online.js';
 
 const $ = (id) => document.getElementById(id);
@@ -166,7 +167,20 @@ function finishClassic(result) {
   play(result);
   rec.add(result);
   track('game_end', { game: 'four_in_a_row', result, level: getLevel() });
+  offerReview(reviewGame);
 }
+// The game for the post-game review (review.js): each move (its column, 1–7) with the position before it, as
+// text (6 rows of . g b, top first). You are always gold against the computer.
+const asText = (b) => [0, 1, 2, 3, 4, 5].map((r) => b.slice(r * 7, r * 7 + 7).map((v) => (v === E.YOU ? 'g' : v === E.CPU ? 'b' : '.')).join('')).join('/');
+const reviewGame = () => ({
+  // the lesson board won't show a finished line, so a won game opens on the position before the last drop
+  game: 'c4', board: 'c4', me: E.YOU, final: E.findLine(board, E.YOU) || E.findLine(board, E.CPU) ? null : asText(board),
+  plies: history.map((h, k) => {
+    const after = k + 1 < history.length ? history[k + 1].board : board;
+    const cell = after.findIndex((v, i) => v !== h.board[i]);
+    return { position: asText(h.board), side: h.turn, move: String((cell % 7) + 1) };
+  })
+});
 function startComputerTurn() {
   busy = true;
   turn = E.CPU;
@@ -217,7 +231,7 @@ function newGame() {
   clearTimeout(cpuTimer);
   hint.reset();
   board = E.emptyBoard(); lastCell = -1;
-  history = [];
+  history = []; hideReview();
   over = false; busy = false; highlight = []; started = false; turn = E.YOU;
   clearGame();
   $('result').hidden = true;

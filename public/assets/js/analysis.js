@@ -1,5 +1,6 @@
 // Post-game analysis. Chess uses Stockfish 10 (GPL-3.0, /assets/engine/, run as a separate Web Worker);
-// Checkers, Russian Checkers and Mancala use the site's own engines searching deeper in a Web Worker (analysis-worker.js).
+// Checkers, Russian Checkers, Mancala, Reversi and Four in a Row use the site's own engines searching deeper in a Web
+// Worker (analysis-worker.js).
 //
 // analyseGame({ game, plies, me }, onProgress) → [{ ...ply, best, bestScore, playedScore, drop, cls, accuracy }]
 //   plies: [{ position, side, move, label }]   position before the move; move by its name (chess UCI,
@@ -12,7 +13,9 @@ const CHANCES = {
   chess: (s) => 2 / (1 + Math.exp(-0.00368208 * 0.7 * s)) - 1,
   checkers: (s) => 2 / (1 + Math.exp(-s / 140)) - 1,
   'russian-checkers': (s) => 2 / (1 + Math.exp(-s / 140)) - 1,
-  mancala: (s) => 2 / (1 + Math.exp(-s / 8)) - 1
+  mancala: (s) => 2 / (1 + Math.exp(-s / 8)) - 1,
+  reversi: (s) => 2 / (1 + Math.exp(-s / 40)) - 1,   // position units; 1000 a disc once the end is solved
+  c4: (s) => 2 / (1 + Math.exp(-s / 8)) - 1          // threat units; a forced win is about 1,000,000
 };
 // The size of the drop in winning chances that makes a move an inaccuracy, mistake or blunder (lichess's scale).
 export const CLASSES = [

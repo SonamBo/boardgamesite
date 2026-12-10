@@ -1,7 +1,7 @@
 // The player dashboard (/dashboard): learning progress, BGS Ratings, activity, daily puzzles and what to learn next.
 // Everything comes from this browser's saved progress (synced to the account when signed in).
 import { progress, streak, ACTIVITY, dayKey, LEARN_GAMES, LEARN_NAME } from './learn-progress.js';
-import { ratingOf, show, settlePending, nextBot, isProvisional, RATED_GAMES } from './rating.js';
+import { ratingOf, show, settlePending, nextBot, botRating, isProvisional, RATED_GAMES } from './rating.js';
 import { todayProgress, dailyStreak, noteToday } from './daily.js';
 import { GAMES } from './games-data.js';
 import { iconHtml, LEARN_ICONS } from './learn-icons.js';
@@ -68,7 +68,7 @@ function paint() {
   } else if (ladderNext) {
     const bot = nextBot(ladderNext);
     $('dash-next').textContent = 'You’ve finished the ' + NAME[ladderNext] + ' path. Play rated games on the practice ladder to earn your BGS Rating.';
-    cta.textContent = 'Play ' + bot.name + ' (' + bot.rating + ')';
+    cta.textContent = 'Play ' + bot.name + ' (' + botRating(bot, ladderNext) + ')';
     cta.href = '/play/' + ladderNext + '?bot=' + bot.id;
   } else {
     const g = COURSES.find((x) => !st[x].started) || 'chess';

@@ -4,6 +4,7 @@ import { think, stopThinking } from './think.js';
 import { online, roomInLink } from './online.js';
 import { setStatus, showResult, hideResult, setTurn, levelSwitch, record, opponentSwitch, sideSwitch, movesFirst, hintButton, moveHistory, askResume, modeName, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
+import { offerReview, hideReview } from './review.js';
 import { store } from './site.js';
 import { play } from './sound.js';
 
@@ -133,8 +134,16 @@ function finish() {
   if (mine === 'draw') { setStatus('It’s a draw', 'neutral'); showResult('draw', 'It’s a draw', '32 discs each.'); }
   rec.add(mine);
   track('game_end', { game: 'reversi', result: mine, level: getLevel() });
+  offerReview(reviewGame);
   render(); hist.end();
 }
+// The game for the post-game review (review.js): each move with the position before it, as text
+// (rows of . g b, top first; ' b' when black is to move).
+const asText = (b, side) => [0, 1, 2, 3, 4, 5, 6, 7].map((r) => b.slice(r * 8, r * 8 + 8).map((v) => (v === E.YOU ? 'g' : v === E.CPU ? 'b' : '.')).join('')).join('/') + (side === E.CPU ? ' b' : '');
+const reviewGame = () => ({
+  game: 'reversi', board: 'reversi', me, final: asText(board, E.YOU),
+  plies: history.map((h, k) => ({ position: asText(h.board, h.turn), side: h.turn, move: squareName(k + 1 < history.length ? history[k + 1].last : last) }))
+});
 
 function onSquare(i, remote = false) {
   if ((!remote && !humanToMove()) || !E.flipsFor(board, i, turn).length) return;
@@ -205,7 +214,7 @@ function newGame() {
   clearTimeout(cpuTimer); stopThinking();
   hint.reset();
   board = E.startBoard();
-  history = []; view = null; hist.reset();
+  history = []; view = null; hist.reset(); hideReview();
   over = false; busy = false; last = -1; started = false; turn = E.YOU;   // gold moves first
   me = movesFirst(getSide()) ? E.YOU : E.CPU;
   clearGame();

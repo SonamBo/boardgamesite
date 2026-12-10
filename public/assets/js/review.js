@@ -53,6 +53,8 @@ function label(game, position, move) {
     return m ? C.san(s, m) : move;
   }
   if (game === 'checkers' || game === 'russian-checkers') return move.replace(/-/g, move.split('-').length > 2 ? '×' : '-');
+  if (game === 'reversi') return move;
+  if (game === 'c4') return 'column ' + move;
   return 'pit ' + move.replace('t', '');
 }
 

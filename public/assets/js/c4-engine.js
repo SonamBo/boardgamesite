@@ -218,3 +218,25 @@ function hardMove(board) {
   }
   return bestCol;
 }
+
+// Post-game review: score every column for player p (from p's point of view; a forced win scores near 1,000,000),
+// searching deeper until the time budget runs out. Returns [{ col, score }] best first, and the depth reached.
+export function analysePosition(board, p = YOU, timeMs = 600) {
+  const o = p === YOU ? CPU : YOU;
+  const cols = ORDER.filter((c) => lowestRow(board, c) >= 0);
+  if (!cols.length) return { scores: [], depth: 0 };
+  const b = board.slice(), t0 = Date.now();
+  let scores = [], depth = 0;
+  for (let d = 2; d <= 12; d++) {
+    scores = cols.map((c) => {
+      const idx = lowestRow(b, c) * COLS + c;
+      b[idx] = p;
+      const v = winsAt(b, idx, p) ? WIN_SCORE + d : -negamax(b, o, d - 1, -Infinity, Infinity);
+      b[idx] = 0;
+      return { col: c, score: v };
+    }).sort((x, y) => y.score - x.score);
+    depth = d;
+    if (Date.now() - t0 > timeMs / 4) break;
+  }
+  return { scores, depth };
+}

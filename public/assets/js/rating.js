@@ -16,6 +16,17 @@ export const BOTS = [
   { id: 'monocle', name: 'The Monocle', rating: 1200, level: 'hard' }
 ];
 export const botById = (id) => BOTS.find((b) => b.id === id) || null;
+// Each bot's rating in each rated game. Penny (Easy) is 600 everywhere; the steps up to Mira (Medium) and The
+// Monocle (Hard) come from the levels' results against each other in tests/levels.mjs-style matches (December
+// 2026), as rating differences (a 75% score is about 200 points), capped at 400 a step. Bot-vs-bot gaps are
+// only a first estimate: revisit them once the level_result analytics show how people actually do.
+export const BOT_RATINGS = {
+  chess: { penny: 600, mira: 1000, monocle: 1350 },
+  checkers: { penny: 600, mira: 950, monocle: 1200 },
+  'russian-checkers': { penny: 600, mira: 1000, monocle: 1275 },
+  mancala: { penny: 600, mira: 1000, monocle: 1300 },
+};
+export const botRating = (bot, game) => BOT_RATINGS[game]?.[bot.id] ?? bot.rating;
 export const RATED_GAMES = ['chess', 'checkers', 'russian-checkers', 'mancala'];
 
 const KEY = (game) => 'bgs-rating-' + game;
@@ -69,7 +80,7 @@ export function recordResult(game, bot, result) {
   const p = ratingOf(game);
   const s = result === 'win' ? 1 : result === 'draw' ? 0.5 : 0;
   const before = p.r;
-  Object.assign(p, glicko(p, bot.rating, BOT_RD, s));
+  Object.assign(p, glicko(p, botRating(bot, game), BOT_RD, s));
   p.r = Math.max(100, p.r);
   p.n++;
   p[result === 'win' ? 'w' : result === 'draw' ? 'd' : 'l']++;
