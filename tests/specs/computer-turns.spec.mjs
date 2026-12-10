@@ -62,3 +62,27 @@ for (const [slug, move] of Object.entries(FULL)) {
     expect(errors).toEqual([]);
   });
 }
+
+// Chess's Expert level: Stockfish (in its own worker) plays the computer's move
+test('chess: Expert (Stockfish) opens without freezing the page', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.addInitScript(() => {
+    window.__gap = 0;
+    let last = 0;
+    const loop = (t) => { if (last) window.__gap = Math.max(window.__gap, t - last); last = t; requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  });
+  await page.goto('/play/chess');
+  await page.click('[data-opponent="cpu"]');
+  await page.click('[data-level="expert"]');
+  await expect(page.locator('.level-note')).toHaveText('Expert: the Stockfish engine, very strong');
+  await page.evaluate(() => { window.__gap = 0; });
+  await page.click('[data-side="b"]');
+  await expect(page.locator('#status')).toContainText(/thinking/i, { timeout: 5000 });
+  await expect(page.locator('#status')).not.toContainText(/thinking/i, { timeout: 15000 });
+  // the computer (white) has moved: a white piece left its starting rank or a pawn moved
+  expect(await page.locator('#moves li').count()).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.__gap)).toBeLessThan(250);
+  expect(errors).toEqual([]);
+});

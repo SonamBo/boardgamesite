@@ -49,6 +49,7 @@ const LEVEL_NOTES = {
   easy: 'Easy: makes beginner mistakes',
   medium: 'Medium: plays solidly, sometimes misses a trick',
   hard: 'Hard: plays its best',
+  expert: 'Expert: the Stockfish engine, very strong',   // Chess only
 };
 let currentLevel = null;   // the page's level getter, for the per-level record and the level tips below
 export function levelSwitch(gameKey, onChange) {
@@ -83,13 +84,15 @@ export function levelSwitch(gameKey, onChange) {
 
 // After a run of results at one level, the result panel suggests the next level up (3 wins in a row) or down
 // (5 losses in a row), with a button to switch.
-const LEVELS = ['easy', 'medium', 'hard'];
-const NAME = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+// the levels in the order the page's switch shows them (Chess adds Expert after Hard)
+const pageLevels = () => [...new Set([...document.querySelectorAll('[data-level]')].map((b) => b.dataset.level))];
+const NAME = { easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' };
 let levelTip = null;   // { text, level } waiting for the result panel
 function noteLevelResult(gameKey, result) {
   if (!currentLevel || document.body.classList.contains('ladder')) return;   // rated games keep their own level
   const level = currentLevel();
-  if (!LEVELS.includes(level)) return;
+  const LEVELS = pageLevels();
+  if (!LEVELS.includes(level) || !NAME[level]) return;
   // the record at each level (kept in this browser)
   const byKey = 'bgs-' + gameKey + '-by-level';
   const by = store.get(byKey, {});
@@ -105,7 +108,7 @@ function noteLevelResult(gameKey, result) {
   if (!run || run.level !== level) run = { level, w: 0, l: 0 };
   if (result === 'win') { run.w++; run.l = 0; } else if (result === 'lose') { run.l++; run.w = 0; } else { run.w = 0; run.l = 0; }
   const i = LEVELS.indexOf(level);
-  if (run.w >= 3 && i < 2) {
+  if (run.w >= 3 && i < LEVELS.length - 1) {
     levelTip = { text: 'Three wins in a row on ' + NAME[level] + '. Ready for ' + NAME[LEVELS[i + 1]] + '?', level: LEVELS[i + 1] };
     run = { level, w: 0, l: 0 };
   } else if (run.l >= 5 && i > 0) {

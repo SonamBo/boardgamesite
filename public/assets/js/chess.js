@@ -1,6 +1,7 @@
 // Chess page: tap a piece, then where it goes. Play the computer at three levels or a friend.
 import * as C from './chess-engine.js';
 import { think, stopThinking } from './think.js';
+import { stockfishMove, stopStockfish } from './stockfish-play.js';
 import { pieceSvg, PIECE_NAME } from './chess-pieces.js';
 import { store } from './site.js';
 import { setStatus, levelSwitch, opponentSwitch, record, showResult, animationSwitch, moveQueue, slide, fadeOut, popIn, hintButton, askResume, modeName, gameInProgress, confirmNewGame } from './game-ui.js';
@@ -164,10 +165,22 @@ function cpuMove() {
   render();
   setStatus(cpuName + ' is thinking…', 'cpu');
   // thinks in the background (think.js), and never replies sooner than a natural pause
-  think('chess', [S, getLevel()], { forced: C.legal(S).length === 1 }).then((m) => {
+  const forced = C.legal(S).length === 1, pos = S;
+  (getLevel() === 'expert' && !forced ? expertMove() : think('chess', [S, getLevel() === 'expert' ? 'hard' : getLevel()], { forced })).then((m) => {
+    if (S !== pos) return;   // a new game (or resign) since: this reply is for an old position
     busy = false;
     if (m && !over) doMove(m);
   });
+}
+// Expert: Stockfish plays (stockfish-play.js), after the same natural pause. If it can't load or doesn't answer
+// within 8 s, Hard plays instead.
+const uciOf = (m) => C.sqName(m.from) + C.sqName(m.to) + (m.promo ? m.promo.toLowerCase() : '');
+function expertMove() {
+  const pos = S;
+  const sf = Promise.all([stockfishMove(C.toFen(pos)), new Promise((r) => setTimeout(r, 700))])
+    .then(([u]) => C.legal(pos).find((x) => uciOf(x) === u) || null);
+  const fallback = new Promise((r) => setTimeout(r, 8000)).then(() => 'late');
+  return Promise.race([sf, fallback]).then((m) => (m && m !== 'late' ? m : (stopStockfish(), think('chess', [pos, 'hard']))));
 }
 
 function finish(st) {
@@ -207,7 +220,7 @@ function finish(st) {
 
 function resign() {
   if (over || !started) return;
-  stopThinking(); busy = false;   // resigning while the computer thinks
+  stopThinking(); stopStockfish(); busy = false;   // resigning while the computer thinks
   finish({ over: true, result: mySide === 'w' ? 'b' : 'w', reason: 'resignation' });
 }
 function save() { if (started && !over && !onlineOn && !L) store.set(SAVE, { opp: getOpp(), side: mySide, fen: C.toFen(S), sans, keys, last }); }
@@ -229,7 +242,7 @@ function resume() {
   return true;
 }
 function newGame() {
-  stopThinking();
+  stopThinking(); stopStockfish();
   Q.reset();
   hint.reset();
   if (L) { L.newGame(); mySide = L.side; }

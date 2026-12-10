@@ -384,7 +384,9 @@
     "Your friend joined.": "Votre ami est arrivé.",
     "Easy: makes beginner mistakes": "Facile : fait des erreurs de débutant",
     "Medium: plays solidly, sometimes misses a trick": "Moyen : joue solidement, rate parfois une occasion",
-    "Hard: plays its best": "Difficile : joue de son mieux"
+    "Hard: plays its best": "Difficile : joue de son mieux",
+    "Expert": "Expert",
+    "Expert: the Stockfish engine, very strong": "Expert : le moteur Stockfish, très fort"
    },
    "patterns": [
     [
@@ -532,7 +534,7 @@
      "Une série difficile en {1}. {2} serait peut-être plus amusant."
     ],
     [
-     "Try (Easy|Medium|Hard)",
+     "Try (Easy|Medium|Hard|Expert)",
      "Essayer {1}"
     ]
    ]
