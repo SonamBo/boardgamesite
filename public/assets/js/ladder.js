@@ -3,7 +3,7 @@
 // In the ladder: the computer plays at the bot's level, no take-backs (Undo is hidden and the pages ignore it), no
 // level changes, a Resign button,
 // and the result updates the player's BGS Rating. Leaving a started game counts as a loss.
-import { botById, BOTS, ratingOf, show, isProvisional, recordResult, markPending, clearPending, settlePending, markBeaten } from './rating.js';
+import { botById, BOTS, botRating, ratingOf, show, isProvisional, recordResult, markPending, clearPending, settlePending, markBeaten } from './rating.js';
 import { track } from './firebase.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -68,13 +68,13 @@ export function ladder(game, hooks = {}) {
     const idx = BOTS.indexOf(bot), next = BOTS[idx + 1];
     let html = '<img class="ladder-fox" src="/assets/img/' + (result === 'win' ? 'fox-trophy' : result ? 'fox-shrug' : 'fox-cross') + '.webp" alt="" width="280" height="280">' +
       '<p class="ladder-kicker">Rated game · Practice ladder</p>' +
-      '<div class="ladder-vs"><span><b>You</b><em>' + show(p) + '</em></span><i>vs</i><span><b>' + esc(bot.name) + '</b><em>' + bot.rating + '</em></span></div>';
+      '<div class="ladder-vs"><span><b>You</b><em>' + show(p) + '</em></span><i>vs</i><span><b>' + esc(bot.name) + '</b><em>' + botRating(bot, game) + '</em></span></div>';
     if (r) {
       const word = result === 'win' ? 'You beat ' + bot.name : result === 'draw' ? 'Draw with ' + bot.name : bot.name + ' won';
       html += '<p class="ladder-result ' + (r.delta >= 0 ? 'up' : 'down') + '">' + esc(word) + '. BGS Rating ' + r.before + ' → <b>' + r.after + '</b> (' + signed(r.delta) + ')</p>';
       if (isProvisional(p)) html += '<p class="muted ladder-note">Provisional until you’ve played ' + (5 - p.n) + ' more rated game' + (5 - p.n === 1 ? '' : 's') + '.</p>';
       html += '<div class="ladder-actions">' +
-        (result === 'win' && next ? '<a class="btn btn-gold" href="?bot=' + next.id + '">Next: ' + esc(next.name) + ' (' + next.rating + ')</a>' : '') +
+        (result === 'win' && next ? '<a class="btn btn-gold" href="?bot=' + next.id + '">Next: ' + esc(next.name) + ' (' + botRating(next, game) + ')</a>' : '') +
         '<button type="button" class="btn ' + (result === 'win' && next ? 'btn-outline' : 'btn-gold') + '" data-ladder="again">Rematch</button>' +
         '<a class="btn btn-outline" href="/dashboard">Your dashboard</a></div>';
     } else {

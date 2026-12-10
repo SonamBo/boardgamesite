@@ -3,7 +3,7 @@
 // chest; the practice-ladder bots wait at the end. Lesson pages still open directly (search visitors), and a lesson
 // finished that way shows as done here.
 import { progress, streak, openChest, jumpTo } from './learn-progress.js';
-import { ratingOf, show, BOTS, beatenBots } from './rating.js';
+import { ratingOf, show, BOTS, botRating, beatenBots } from './rating.js';
 import { iconHtml, LEARN_ICONS as GAMES } from './learn-icons.js';
 export { iconHtml };
 import { runLesson } from './lesson.js';
@@ -122,8 +122,8 @@ function paint(el, game, course) {
     course.ladder.forEach((b, k) => {
       const st = !S.ladderOpen ? 'locked' : beaten[b.id] ? 'done' : b === nextBot ? 'cur' : 'open';
       html += '<div class="prow" style="--off:' + [1, -1, 0][k % 3] + '">' + (st === 'cur' ? '<span class="pbubble">Play</span>' : '') +
-        (S.ladderOpen ? '<a' : '<span') + ' class="pboss ' + st + '"' + (S.ladderOpen ? ' href="/play/' + game + '?bot=' + b.id + '"' : '') + ' aria-label="' + esc(b.name) + ', rated ' + b.rating + (st === 'done' ? ' (beaten)' : '') + '">' +
-        '<span class="pboss-face">' + ({ penny: '🐣', mira: '🦉', monocle: '🧐' }[b.id] || esc(b.name[0])) + '</span><span class="pboss-name">' + esc(b.name) + '<small>' + b.rating + '</small></span>' + (st === 'done' ? '<span class="pcheck">✓</span>' : st === 'locked' ? '<span class="plock">🔒</span>' : '') +
+        (S.ladderOpen ? '<a' : '<span') + ' class="pboss ' + st + '"' + (S.ladderOpen ? ' href="/play/' + game + '?bot=' + b.id + '"' : '') + ' aria-label="' + esc(b.name) + ', rated ' + botRating(b, game) + (st === 'done' ? ' (beaten)' : '') + '">' +
+        '<span class="pboss-face">' + ({ penny: '🐣', mira: '🦉', monocle: '🧐' }[b.id] || esc(b.name[0])) + '</span><span class="pboss-name">' + esc(b.name) + '<small>' + botRating(b, game) + '</small></span>' + (st === 'done' ? '<span class="pcheck">✓</span>' : st === 'locked' ? '<span class="plock">🔒</span>' : '') +
         (S.ladderOpen ? '</a>' : '</span>') + '</div>';
     });
     html += '</div></section>';
