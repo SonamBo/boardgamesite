@@ -19,6 +19,12 @@ node baseline.mjs out     # screenshots of every card game at 3 window sizes
 
 Every pull request runs these tests and gets its own preview link (see `.github/workflows/preview.yml`).
 
+## Computer levels
+
+`node levels.mjs` (no install or build needed) plays the site's own engines against each other in Node: each
+level must beat the one below it, and Chess's Easy and Medium must not give pieces away. The games are seeded,
+so every run is the same. `node levels.mjs chess c4` runs only the named checks. Pull requests run it too.
+
 ## Load speed
 
 `node speed.mjs` (after `python3 build.py`) loads the home page and four game pages on a slowed connection

@@ -217,6 +217,7 @@ const order = (moves) => moves.sort((a, b) => (b.captured ? VAL[b.captured.toLow
 
 let nodes = 0, deadline = 0;
 function quiesce(s, alpha, beta, depth = 0) {
+  if ((nodes & 1023) === 0 && Date.now() > deadline) throw new Error('time');
   nodes++;
   const stand = evaluate(s);
   if (stand >= beta) return beta;
@@ -244,31 +245,48 @@ function search(s, depth, alpha, beta, ply) {
   }
   return alpha;
 }
-// level: easy (shallow, with mistakes), medium, hard (deeper, more time)
-export function bestMove(s, level = 'medium') {
+// Exact score of every root move (full window), best first. Used by the levels below and for testing.
+function scoreAll(s, moves, depth) {
+  const res = [];
+  for (const m of moves) res.push({ m, v: -search(make(s, m), depth - 1, -Infinity, Infinity, 1) });
+  return res.sort((a, b) => b.v - a.v);
+}
+export function judge(s, depth = 3) { deadline = Infinity; nodes = 1; return scoreAll(s, order(legal(s)), depth); }
+
+// Levels. temp: how loosely it chooses among good moves (centipawns); cap: never pick a move more than this
+// many centipawns worse than its best (so no queen giveaways on Medium). Hard always plays its best move.
+export const LEVELS = {
+  easy:   { depth: 2, ms: 400,  temp: 70, cap: 250 },
+  medium: { depth: 3, ms: 900,  temp: 20, cap: 70 },
+  hard:   { depth: 5, ms: 2200, temp: 0,  cap: 0 },
+};
+export function bestMove(s, level = 'medium', rnd = Math.random) {
   const moves = order(legal(s));
-  if (!moves.length) return null;
-  const cfg = { easy: { depth: 1, ms: 300, noise: 140 }, medium: { depth: 3, ms: 900, noise: 15 }, hard: { depth: 5, ms: 2200, noise: 0 } }[level] || { depth: 3, ms: 900, noise: 15 };
-  deadline = Date.now() + cfg.ms; nodes = 0;
-  let best = moves[0], scored = moves.map((m) => ({ m, v: 0 }));
+  if (moves.length <= 1) return moves[0] || null;   // forced: nothing to think about
+  const cfg = LEVELS[level] || LEVELS.medium;
+  deadline = Date.now() + cfg.ms; nodes = 1;
+  let scored = moves.map((m) => ({ m, v: 0 })), done = 0;
   for (let d = 1; d <= cfg.depth; d++) {
     try {
-      const res = [];
-      let alpha = -Infinity;
-      for (const { m } of scored) {
-        const v = -search(make(s, m), d - 1, -Infinity, -alpha + 1, 1);
-        res.push({ m, v });
-        if (v > alpha) alpha = v;
+      if (cfg.temp) scored = scoreAll(s, scored.map((x) => x.m), d);
+      else {
+        // Hard: only the best move matters, so refuted moves can stop early (their scores are bounds)
+        const res = []; let alpha = -Infinity;
+        for (const { m } of scored) { const v = -search(make(s, m), d - 1, -Infinity, -alpha, 1); res.push({ m, v }); if (v > alpha) alpha = v; }
+        scored = res.sort((a, b) => b.v - a.v);
       }
-      scored = res.sort((a, b) => b.v - a.v);
-      best = scored[0].m;
+      done = d;
     } catch (e) { break; }
   }
-  if (cfg.noise) {
-    const pick = scored.map((x) => ({ ...x, v: x.v + (Math.random() - 0.5) * cfg.noise })).sort((a, b) => b.v - a.v)[0];
-    best = pick.m;
-  }
-  return best;
+  if (!done) return moves[0];   // out of time before any full pass (very slow device): best-ordered move
+  const top = scored[0];
+  if (!cfg.temp || Math.abs(top.v) > 50000) return top.m;   // Hard, or a forced mate: play it
+  // choose among moves within `cap` of the best, favouring better ones
+  const pool = scored.filter((x) => x.v >= top.v - cfg.cap);
+  const w = pool.map((x) => Math.exp((x.v - top.v) / cfg.temp));
+  let r = rnd() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) return pool[i].m; }
+  return top.m;
 }
 // for testing: count positions to a given depth
 export function perft(s, d) { if (!d) return 1; let n = 0; for (const m of legal(s)) n += perft(make(s, m), d - 1); return n; }
