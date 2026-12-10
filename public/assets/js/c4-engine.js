@@ -44,7 +44,7 @@ export const winningCols = (b, p) => validCols(b).filter((c) => findLine(place(b
 
 // ---- Computer players ----
 // easy:   takes a win when it sees one, blocks only half the time, otherwise plays loosely
-// medium: wins, blocks, avoids handing over a win, prefers the centre
+// medium: looks 4 moves ahead (sees simple traps) and picks among moves close to its best
 // hard:   looks 8 moves ahead
 export function pickComputerMove(b, level = 'medium', rnd = Math.random) {
   if (level === 'easy') return easyMove(b, rnd);
@@ -64,17 +64,29 @@ function easyMove(b, rnd) {
   return v[v.length - 1];
 }
 
-function mediumMove(b, rnd) {
-  const v = validCols(b);
-  const win = winningCols(b, CPU);
+function mediumMove(board, rnd) {
+  const win = winningCols(board, CPU);
   if (win.length) return win[0];
-  const block = winningCols(b, YOU);
-  if (block.length) return block[0];
-  const order = [3, 2, 4, 1, 5, 0, 6].filter((c) => v.includes(c));
-  const safe = order.filter((c) => winningCols(place(b, c, CPU), YOU).length === 0);
-  const pool = safe.length ? safe : order;
-  return pool[Math.floor(rnd() * Math.min(pool.length, 2))];
+  // exact score for each column, 4 moves ahead
+  const b = board.slice();
+  const scored = [];
+  for (const c of ORDER) {
+    const r = lowestRow(b, c);
+    if (r < 0) continue;
+    b[r * COLS + c] = CPU;
+    scored.push({ c, v: -negamax(b, YOU, MEDIUM_DEPTH - 1, -Infinity, Infinity) });
+    b[r * COLS + c] = 0;
+  }
+  const top = Math.max(...scored.map((x) => x.v));
+  if (top <= -WIN_SCORE / 2) return scored.find((x) => x.v === top).c;   // lost anyway: hold out longest
+  // never a move that loses by force; among the rest, the better ones more often
+  const pool = scored.filter((x) => x.v > -WIN_SCORE / 2 && x.v >= top - MEDIUM_CAP);
+  const w = pool.map((x) => Math.exp((x.v - top) / MEDIUM_TEMP));
+  let r = rnd() * w.reduce((a, x) => a + x, 0);
+  for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) return pool[i].c; }
+  return pool[0].c;
 }
+const MEDIUM_DEPTH = 4, MEDIUM_CAP = 6, MEDIUM_TEMP = 3;
 
 // ---- Daily puzzle: same position for everyone on a given date ----
 function hashStr(s) {

@@ -8,6 +8,7 @@ import { shake } from './solo.js';
 import { deck, suit, rank, short, name } from './cards.js';
 import { TrickTable, sortHand, trickWinner, rankHi, SEAT_NAMES } from './tricks.js';
 import { wait } from './dice-ui.js';
+import { rulePlay, hardPlay } from './hearts-ai.js';
 
 const $ = (id) => document.getElementById(id);
 const QS = 11; // queen of spades: suit 0, rank 12 → id 11
@@ -24,6 +25,7 @@ const PASS_TO = { left: 'West, on your left', right: 'East, on your right', acro
 const PASS_ARROW = { left: '←', right: '→', across: '↑' };
 
 let hands, totals, roundPts, round, phase, trick, leader, turn, broken, picked, seen, busy, over, firstTrick, history;
+let voids = [0, 1, 2, 3].map(() => new Set());   // suits each player has shown they lack (for Hard)
 let acted = false;   // the player has passed or played: leaving now counts as a loss
 let received = new Set();   // the cards passed to you, marked until you play your first card
 let lastWin = '';           // who took the last trick, said with your next turn
@@ -83,7 +85,7 @@ function resume() {
     && ['pass', 'passed', 'play', 'between'].includes(g.phase);
   if (!ok) return false;
   ({ hands, totals, roundPts, round, phase, trick, leader, turn, broken, firstTrick, history } = g);
-  picked = new Set(g.picked || []); seen = new Set(g.seen || []); received = new Set(g.received || []); acted = !!g.acted; over = false; busy = false;
+  picked = new Set(g.picked || []); seen = new Set(g.seen || []); voids = [0, 1, 2, 3].map(() => new Set()); received = new Set(g.received || []); acted = !!g.acted; over = false; busy = false;
   loop++;
   $('result').hidden = true;
   setStatus('Your game is where you left it', 'neutral');
@@ -98,7 +100,7 @@ function newRound() {
   loop++;
   const d = deck();
   hands = [0, 1, 2, 3].map((s) => sortHand(d.slice(s * 13, s * 13 + 13)));
-  roundPts = [0, 0, 0, 0]; trick = []; broken = false; picked = new Set(); received = new Set(); seen = new Set(); firstTrick = true;
+  roundPts = [0, 0, 0, 0]; trick = []; broken = false; picked = new Set(); received = new Set(); seen = new Set(); firstTrick = true; voids = [0, 1, 2, 3].map(() => new Set());
   const dir = PASS_DIR[(round - 1) % 4];
   if (dir === 'none') { phase = 'play'; lastWin = 'Round ' + round + ': no passing this round. '; startPlay(); }
   else { phase = 'pass'; setStatus('Round ' + round + ': pick 3 cards to pass ' + dir, ''); draw(); }
@@ -147,41 +149,27 @@ async function next() {
   playCard(turn, aiPlay(turn));
 }
 
-// The computer: duck under the winning card when it can, dump points when it can't follow. Easy slips (see below).
+// The computer. Medium: duck under the winning card when it can, dump points when it can't follow
+// (hearts-ai.js). Hard plays each hand out many times over guessed deals and keeps the card that costs it
+// least. Easy slips (see below). The hints use Hard.
 function aiPlay(seat, lvl = getLevel()) {
   const opts = legal(seat);
-  const hi = (a) => a.slice().sort((x, y) => rankHi(y) - rankHi(x));
-  const lo = (a) => hi(a).reverse();
   // Easy slips like a beginner about a third of the time: it plays its highest card without thinking
   // (fails to duck, leads high). Never a random card, and never the Q♠ by accident.
-  if (lvl === 'easy' && Math.random() < 0.35) return hi(opts.filter((c) => c !== QS))[0] ?? opts[0];
-  if (!trick.length) {
-    // lead low from the suit where we're safest; avoid leading spades while the queen is out and we hold high spades
-    const qOut = !seen.has(QS) && !hands[seat].includes(QS);
-    const pool = opts.filter((c) => !(suit(c) === 0 && qOut && rankHi(c) >= 12) && c !== QS);
-    return lo(pool.length ? pool : opts)[0];
+  if (lvl === 'easy' && Math.random() < 0.35) {
+    const high = opts.filter((c) => c !== QS).sort((x, y) => rankHi(y) - rankHi(x));
+    return high[0] ?? opts[0];
   }
-  const led = suit(trick[0].card);
-  const following = suit(opts[0]) === led && opts.every((c) => suit(c) === led);
-  const win = trick.reduce((b, p) => (suit(p.card) === led && rankHi(p.card) > rankHi(b) ? p.card : b), trick[0].card);
-  const trickPts = trick.reduce((a, p) => a + pts(p.card), 0);
-  if (following) {
-    const under = opts.filter((c) => rankHi(c) < rankHi(win));
-    if (under.length) return hi(under)[0];
-    // must win: if last to play and nothing nasty, win big; else win as low as we can
-    if (trick.length === 3 && trickPts === 0) return hi(opts.filter((c) => c !== QS))[0] ?? hi(opts)[0];
-    return lo(opts.filter((c) => c !== QS))[0] ?? opts[0];
+  if (lvl === 'hard') {
+    return hardPlay({ seat, hand: hands[seat], trick, counts: hands.map((h) => h.length), seen, voids, broken, firstTrick, rollouts: 120 });
   }
-  // can't follow: dump the queen, then high hearts, then the highest card
-  if (opts.includes(QS)) return QS;
-  const hearts = hi(opts.filter((c) => suit(c) === 1));
-  if (hearts.length && lvl !== 'easy') return hearts[0];
-  return hi(opts)[0];
+  return rulePlay(opts, trick, !seen.has(QS) && !hands[seat].includes(QS));
 }
 
 async function playCard(seat, c) {
   if (seat === 0) { acted = true; received = new Set(); }
   else table.say(SEAT_NAMES[seat] + ' plays the ' + name(c));
+  if (trick.length && suit(c) !== suit(trick[0].card)) voids[seat].add(suit(trick[0].card));
   hands[seat] = hands[seat].filter((x) => x !== c);
   trick.push({ seat, card: c });
   seen.add(c);

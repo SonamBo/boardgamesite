@@ -105,3 +105,9 @@ test('Hearts on Easy: a round with passing and legal play ends cleanly', async (
   await drive(page, heartsStep);
   expect(errors).toEqual([]);
 });
+test('Hearts on Hard: a round with passing and legal play ends cleanly', async ({ page }) => {
+  const errors = await open(page, 'hearts');
+  await page.click('[data-level="hard"]');
+  await drive(page, heartsStep);
+  expect(errors).toEqual([]);
+});

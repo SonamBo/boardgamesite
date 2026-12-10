@@ -123,8 +123,39 @@ const checks = {
       return w < 0 ? 'd' : who[w];
     };
     // dice luck is large, so the bar is lower and the sample bigger
-    return [await spacing('Backgammon', 'easy', 'medium', 200, play, 0.6), await spacing('Backgammon', 'medium', 'hard', 200, play, 0.55)];
+    return [await spacing('Backgammon', 'easy', 'medium', 200, play, 0.6), await spacing('Backgammon', 'medium', 'hard', 100, play, 0.65)];
   },
+};
+
+// Hearts: one Hard player against three Medium players must take clearly fewer points per round
+checks.hearts = async () => {
+  const H = await load('hearts-ai.js');
+  const { trickWinner } = await load('tricks.js');
+  const suit = (c) => Math.floor(c / 13);
+  reseed(99);
+  const N = 100, tot = [0, 0, 0, 0];
+  for (let g = 0; g < N; g++) {
+    const d = [...Array(52).keys()];
+    for (let i = 51; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    const hands = [0, 1, 2, 3].map((k) => d.slice(k * 13, k * 13 + 13));
+    const voids = [0, 1, 2, 3].map(() => new Set()), seen = new Set(), got = [0, 0, 0, 0];
+    let trick = [], broken = false, first = true, turn = hands.findIndex((h) => h.includes(H.TWO_C));
+    for (let n = 0; n < 52; n++) {
+      const c = turn === 0
+        ? H.hardPlay({ seat: 0, hand: hands[0], trick, counts: hands.map((h) => h.length), seen, voids, broken, firstTrick: first, rollouts: 120 })
+        : H.rulePlay(H.legalCards(hands[turn], trick, broken, first), trick, !seen.has(H.QS) && !hands[turn].includes(H.QS));
+      if (trick.length && suit(c) !== suit(trick[0].card)) voids[turn].add(suit(trick[0].card));
+      hands[turn] = hands[turn].filter((x) => x !== c); trick.push({ seat: turn, card: c }); seen.add(c);
+      if (suit(c) === 1) broken = true;
+      if (trick.length === 4) { const w = trickWinner(trick); got[w] += trick.reduce((a, p) => a + H.pts(p.card), 0); trick = []; first = false; turn = w; }
+      else turn = (turn + 1) % 4;
+    }
+    const moon = got.findIndex((x) => x === 26);
+    if (moon >= 0) for (let k = 0; k < 4; k++) got[k] = k === moon ? 0 : 26;
+    got.forEach((x, k) => (tot[k] += x));
+  }
+  const hard = tot[0] / N, medium = (tot[1] + tot[2] + tot[3]) / 3 / N;
+  return [[`Hearts hard vs medium: ${hard.toFixed(1)} vs ${medium.toFixed(1)} points per round (need at least 1 fewer)`, hard <= medium - 1]];
 };
 
 // the stronger level (b) must win at least `need` of the decided games
