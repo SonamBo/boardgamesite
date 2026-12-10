@@ -1,7 +1,7 @@
 name: Preview and test
 
 # Every pull request gets its own private preview link (a Firebase preview channel that expires
-# after 7 days) and a run of the card-game tests. Nothing here touches the live site: only a push
+# after 7 days), a check of the computer players' levels and a run of the card-game tests. Nothing here touches the live site: only a push
 # to main (deploy.yml) does that.
 
 on:
@@ -27,6 +27,9 @@ jobs:
           node-version: 22
       - name: Build pages and check SEO basics
         run: python3 build.py
+      - name: Check the computer players' levels
+        working-directory: tests
+        run: node levels.mjs
       - name: Install test tools
         working-directory: tests
         run: npm ci && npx playwright install --with-deps chromium

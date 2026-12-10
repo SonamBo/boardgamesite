@@ -35,11 +35,12 @@ export function minimax(b, p, depth, alpha, beta, me) {
   return best;
 }
 
-// The computer's choice at a level: 'easy' | 'medium' | 'hard'.
+// The computer's choice at a level: 'easy' | 'medium' | 'hard'. Easy looks 2 moves ahead and picks among
+// moves at most 4 seeds worse than its best, favouring better ones; it never plays a random pit.
 export function pick(b, p, level = 'medium', rnd = Math.random) {
-  const depth = { easy: 1, medium: 4, hard: 9 }[level] || 4;
+  if (level === 'easy') return softPick(b, p, 2, 4, 1.5, rnd);
+  const depth = { medium: 4, hard: 9 }[level] || 4;
   const ms = moves(b, p);
-  if (level === 'easy' && rnd() < 0.4) return ms[Math.floor(rnd() * ms.length)];
   let best = ms[0], bv = -Infinity;
   for (const i of ms) {
     const r = sow(b, p, i);
@@ -47,6 +48,21 @@ export function pick(b, p, level = 'medium', rnd = Math.random) {
     if (v > bv) { bv = v; best = i; }
   }
   return best;
+}
+
+// Score every move `depth` moves ahead, then choose among those within `cap` seeds of the best, the better
+// ones more often (`temp`: how loose the choice is, in seeds).
+function softPick(b, p, depth, cap, temp, rnd) {
+  const scored = moves(b, p).map((i) => {
+    const r = sow(b, p, i);
+    return { i, v: minimax(r.b, r.again && !ended(r.b) ? p : 1 - p, depth - 1, -Infinity, Infinity, p) };
+  });
+  const top = Math.max(...scored.map((x) => x.v));
+  const pool = scored.filter((x) => x.v >= top - cap);
+  const w = pool.map((x) => Math.exp((x.v - top) / temp));
+  let r = rnd() * w.reduce((a, c) => a + c, 0);
+  for (let k = 0; k < pool.length; k++) { r -= w[k]; if (r <= 0) return pool[k].i; }
+  return pool[0].i;
 }
 
 // Post-game review: score every legal move for player p (final store difference from p's point of view),

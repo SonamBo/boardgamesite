@@ -5,6 +5,8 @@ import { track } from './firebase.js';
 import { play } from './sound.js';
 import { wait } from './dice-ui.js';
 import { online, roomInLink } from './online.js';
+import { pickCell } from './hex-ai.js';
+import { think, stopThinking } from './think.js';
 
 const $ = (id) => document.getElementById(id);
 const SIZE_KEY = 'bgs-hex-size';
@@ -27,7 +29,7 @@ const hint = hintButton({
   find: () => {
     if (!humanTurn()) return null;
     if (canSwap()) return 'Swapping is a good idea here';
-    return [cellEl(cpuPick(B, me, 'hard'))];
+    return [cellEl(pickCell(B, n, me, 'medium'))];
   }
 });
 const goal = (p) => (p === 1 ? 'join top to bottom' : 'join left to right');
@@ -65,40 +67,7 @@ function connected(b, p) {
   }
   return null;
 }
-// fewest empty cells p still needs to connect (own stones cost nothing)
-function distance(b, p) {
-  const dist = new Array(n * n).fill(Infinity);
-  const dq = [];
-  for (let i = 0; i < n * n; i++) if (startSide(p, i) && b[i] !== 3 - p) { dist[i] = b[i] === p ? 0 : 1; dq.push(i); }
-  dq.sort((a, c) => dist[a] - dist[c]);
-  while (dq.length) {
-    let k = 0; for (let t = 1; t < dq.length; t++) if (dist[dq[t]] < dist[dq[k]]) k = t;
-    const i = dq.splice(k, 1)[0];
-    if (endSide(p, i)) return dist[i];
-    for (const j of nbs(i)) {
-      if (b[j] === 3 - p) continue;
-      const d = dist[i] + (b[j] === p ? 0 : 1);
-      if (d < dist[j]) { dist[j] = d; dq.push(j); }
-    }
-  }
-  return 99;
-}
-function cpuPick(b, p, lvl = getLevel()) {
-  const empties = b.map((x, i) => (x ? -1 : i)).filter((i) => i >= 0);
-  if (empties.length === n * n) return Math.floor(n / 2) * n + Math.floor(n / 2);
-  const noise = lvl === 'easy' ? 3 : lvl === 'medium' ? 0.8 : 0.05;
-  let best = empties[0], bv = -Infinity;
-  for (const i of empties) {
-    b[i] = p;
-    const mine = distance(b, p), theirs = distance(b, 3 - p);
-    b[i] = 0;
-    // also value blocking: what if the opponent took this cell?
-    b[i] = 3 - p; const block = distance(b, 3 - p); b[i] = 0;
-    const v = theirs * 1.0 - mine * 1.1 - block * (lvl === 'hard' ? 0.5 : 0.2) + Math.random() * noise;
-    if (v > bv) { bv = v; best = i; }
-  }
-  return best;
-}
+// The computer lives in hex-ai.js; Hard thinks in the background (think.js).
 
 // ---------- Drawing: a rhombus of hexagons ----------
 const R = 1, W = Math.sqrt(3) * R;
@@ -153,12 +122,13 @@ async function put(i, remote = false) {
 const statusText = () => (vsCpu() ? (turn === me ? 'Your turn: ' + goal(me) : 'Computer is thinking…') : (turn === 1 ? 'Gold: ' : 'Ivory: ') + goal(turn));
 async function cpuTurn() {
   const g = gameNo;
-  busy = true; render(); await wait(500);
+  busy = true; render();
+  if (canSwap() && cpuWantsSwap()) { await wait(500); if (g !== gameNo) return; busy = false; if (!over) swap(); return; }
+  const i = await think('hex', [B, n, 3 - me, getLevel()]);   // in the background, at a natural pace
   if (g !== gameNo) return;
   busy = false;
   if (over) return;
-  if (canSwap() && cpuWantsSwap()) return swap();
-  put(cpuPick(B, 3 - me));
+  put(i);
 }
 // The computer takes over a first stone in the middle of the board, where it's strongest.
 function cpuWantsSwap() {
@@ -198,7 +168,7 @@ function finish(w) {
   track('game_end', { game: 'hex', result: w === (vsCpu() ? me : 1) ? 'win' : 'lose' });
 }
 function newGame() {
-  gameNo++;
+  gameNo++; stopThinking();
   stopAnimations();
   hint.reset();
   B = new Array(n * n).fill(0); turn = 1; history = []; over = false; busy = false; started = false; last = -1; winPath = null;

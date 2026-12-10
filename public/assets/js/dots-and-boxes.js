@@ -5,9 +5,9 @@ import { track } from './firebase.js';
 import { play } from './sound.js';
 import { wait } from './dice-ui.js';
 import { online, roomInLink } from './online.js';
+import { pickLine } from './dots-ai.js';
 
 const $ = (id) => document.getElementById(id);
-const SIZES = { easy: 3, medium: 4, hard: 5 };
 const SIZE_KEY = 'bgs-dots-size';
 const score = record('dots');
 const getLevel = levelSwitch('dots');
@@ -62,33 +62,8 @@ function draw(id, p) {
   return closed;
 }
 
-// ---------- The computer ----------
-function chainSize(L, id) {
-  // how many boxes the opponent could take after this line is drawn
-  const S = new Set(L); S.add(id);
-  let taken = 0, again = true;
-  while (again) {
-    again = false;
-    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
-      if (count(S, r, c) === 3) { for (const s of sidesOf(r, c)) if (!S.has(s)) S.add(s); taken++; again = true; }
-    }
-  }
-  return taken;
-}
-function cpuPick(lvl = getLevel()) {
-  const free = allLines().filter((l) => !lines.has(l));
-  // 1. take any box that's ready
-  const take = free.filter((l) => boxesOf(l).some(([r, c]) => count(lines, r, c) === 3));
-  if (take.length && (lvl !== 'easy' || Math.random() < 0.8)) return take[0];
-  // 2. a safe line that doesn't give a box away
-  const safe = free.filter((l) => boxesOf(l).every(([r, c]) => count(lines, r, c) < 2));
-  if (safe.length && (lvl !== 'easy' || Math.random() < 0.7)) return safe[Math.floor(Math.random() * safe.length)];
-  // 3. give away as little as possible
-  if (lvl === 'easy') return free[Math.floor(Math.random() * free.length)];
-  let best = free[0], bv = Infinity;
-  for (const l of free) { const v = chainSize(lines, l); if (v < bv) { bv = v; best = l; } }
-  return best;
-}
+// ---------- The computer (dots-ai.js) ----------
+function cpuPick(lvl = getLevel()) { return pickLine(lines, n, lvl); }
 
 // ---------- Drawing ----------
 const G = 100 / (n + 1);
@@ -226,7 +201,7 @@ ol = online('dots-and-boxes', {
   over: () => over,
   onlineChanged: (on) => { onlineOn = on; document.body.classList.toggle('online', on); render(); }
 });
-void SIZES; void G;
+void G;
 newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first
 gameInProgress(() => started && !over);

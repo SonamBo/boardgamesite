@@ -18,10 +18,11 @@ Every push to `main` builds the pages and deploys the site and the database rule
 | `tools/indexnow.py` | Run after each deploy: tells Bing and other IndexNow search engines which pages changed |
 | `public/assets/fonts/` | The site's two fonts, hosted here instead of Google Fonts (Latin characters only) |
 | `public/` | The website that gets deployed. Images, CSS and JS live in `public/assets/` |
-| `public/assets/js/*-engine.js` | Game rules and computer players (Four in a Row, Checkers, Russian Checkers, Reversi, Solitaire), no page code |
+| `public/assets/js/*-engine.js`, `*-ai.js` | Game rules and computer players, no page code (Chess, Go, Four in a Row, Checkers, Russian Checkers, Reversi, Nine Men's Morris, Backgammon, Solitaire; `hearts-ai.js`, `dots-ai.js`, `gomoku-ai.js`, `hex-ai.js`) |
+| `public/assets/js/think.js`, `think-worker.js`, `think-engines.js` | The board games' computer thinks in a background worker, so the page never freezes, and replies at a natural pace |
 | `public/assets/js/four-in-a-row.js`, `checkers.js`, `reversi.js`, `solitaire.js` | Each game's page |
 | `public/assets/js/solo.js` | Shared pieces for single-player games: clock, games played and won, best times, seeded daily puzzles |
-| `public/assets/js/game-ui.js` | Shared game page pieces: status line, result panel, difficulty switch, win/loss record |
+| `public/assets/js/game-ui.js` | Shared game page pieces: status line, result panel, difficulty switch (with a note on each level, and a tip to move up or down after a run of wins or losses), win/loss record (also per level) |
 | `public/assets/js/site.js` | Menu, cookie banner, newsletter and contact forms |
 | `public/assets/js/accounts.js` | Sign-up / log-in dialog (Google or email), the signed-in menu, and copying each player's record to their account |
 | `public/assets/js/account-page.js` | The `/account` page: record, name change, log out, delete account |

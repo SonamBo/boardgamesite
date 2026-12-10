@@ -1,6 +1,7 @@
 // Russian Checkers page. Same board and controls as the Checkers page (checkers.js), with the shashki rules
 // from russian-checkers-engine.js: flying kings, men capturing backwards, and the Russian draw rules.
 import * as E from './russian-checkers-engine.js';
+import { think, stopThinking } from './think.js';
 import { setStatus, showResult, hideResult, setTurn, levelSwitch, record, opponentSwitch, sideSwitch, animationSwitch, moveQueue, slide, fadeOut, showCaptures, hintButton, moveHistory, askResume, modeName, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
 import { store } from './site.js';
@@ -28,7 +29,7 @@ const DRAW_AFTER = 30;
 const REPEATS = 3;
 
 // Rated practice-ladder game (?bot=…): fixed level, no level changes. Null for an ordinary game.
-const L = ladder(GAME, { resign: () => { if (!over && started) { clearTimeout(cpuTimer); busy = false; finish('lose', true); } }, again: () => newGame() });
+const L = ladder(GAME, { resign: () => { if (!over && started) { clearTimeout(cpuTimer); stopThinking(); busy = false; finish('lose', true); } }, again: () => newGame() });
 const cpuName = L ? L.bot.name : 'Computer';
 const getLevel = L ? () => L.level : levelSwitch('rck');
 const rec = record('rck');
@@ -271,11 +272,12 @@ function startComputerTurn() {
   markTurn();
   setStatus(cpuName + ' is thinking…', 'cpu');
   render();
-  cpuTimer = setTimeout(computerMove, 450);
+  cpuTimer = setTimeout(computerMove, 0);
 }
 
-function computerMove() {
-  const m = E.pickComputerMove(board, getLevel(), Math.random, -me);
+async function computerMove() {
+  const forced = E.legalMoves(board, -me).length === 1;
+  const m = await think('russian-checkers', [board, getLevel(), -me], { forced });
   if (!m) { busy = false; return finish('win'); }
   Q.run(() => showMove(m), () => { busy = false; makeComputerMove(m); });
 }
@@ -303,7 +305,7 @@ function newGame() {
   board = E.startBoard();
   over = false; busy = false; partial = []; lastPath = null; quiet = 0; seen = {}; drawWhy = ''; started = false; turn = E.YOU;   // white moves first
   me = getSide() === 'black' ? E.CPU : E.YOU;
-  clearTimeout(cpuTimer);
+  clearTimeout(cpuTimer); stopThinking();
   clearGame();
   hideResult();
   paintSides();

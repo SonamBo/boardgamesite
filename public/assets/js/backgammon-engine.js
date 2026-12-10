@@ -125,10 +125,39 @@ function evaluate(s, side) {
   }
   return v;
 }
+// The 21 different rolls and how likely each is (a double 1 in 36, the others 2 in 36).
+const ROLLS = [];
+for (let a = 1; a <= 6; a++) for (let b = a; b <= 6; b++) ROLLS.push({ dice: [a, b], w: a === b ? 1 / 36 : 2 / 36 });
+
+// How good a position is for `side` once the opponent has replied: the average over every roll the opponent
+// could throw, assuming they make the play that looks best to them.
+function afterReply(s, side) {
+  const opp = 1 - side;
+  let total = 0;
+  for (const { dice, w } of ROLLS) {
+    let worst = evaluate(s, side);   // no legal play: the position stands
+    let bestForOpp = -Infinity;
+    for (const r of plays(s, opp, dice)) {
+      const v = evaluate(r.end, opp);
+      if (v > bestForOpp) { bestForOpp = v; worst = evaluate(r.end, side); }
+    }
+    total += w * worst;
+  }
+  return total;
+}
+
+// Easy and Medium judge each play by the position it leaves (with some randomness); Hard also looks at your
+// best reply to every possible roll, for its 6 most promising plays.
 export function choose(s, side, dice, level = 'hard') {
   const ps = plays(s, side, dice);
   if (!ps.length || !ps[0].seq.length) return [];
   const scored = ps.map((p) => ({ p, v: evaluate(p.end, side) + (level === 'easy' ? Math.random() * 40 : level === 'medium' ? Math.random() * 8 : 0) }));
   scored.sort((a, b) => b.v - a.v);
-  return scored[0].p.seq;
+  if (level !== 'hard' || scored.length === 1 || winner(scored[0].p.end) === side) return scored[0].p.seq;
+  let best = scored[0], bestV = -Infinity;
+  for (const c of scored.slice(0, 6)) {
+    const v = winner(c.p.end) === side ? Infinity : afterReply(c.p.end, side);
+    if (v > bestV) { bestV = v; best = c; }
+  }
+  return best.p.seq;
 }

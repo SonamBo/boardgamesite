@@ -381,7 +381,10 @@
     "It will count as played, not won.": "Vai contar como jogada, não como vitória.",
     "Game link": "Link do jogo",
     "Play me online": "Jogue comigo online",
-    "Your friend joined.": "Seu amigo entrou."
+    "Your friend joined.": "Seu amigo entrou.",
+    "Easy: makes beginner mistakes": "Fácil: comete erros de principiante",
+    "Medium: plays solidly, sometimes misses a trick": "Médio: joga com solidez, às vezes deixa escapar algo",
+    "Hard: plays its best": "Difícil: joga o melhor que sabe"
    },
    "patterns": [
     [
@@ -523,6 +526,18 @@
     [
      "Time (\\d+:\\d\\d)\\.",
      "Tempo {1}."
+    ],
+    [
+     "Three wins in a row on (.+)\\. Ready for (.+)\\?",
+     "Três vitórias seguidas no nível {1}. Pronto para o nível {2}?"
+    ],
+    [
+     "A tough run on (.+)\\. (.+) might be more fun\\.",
+     "Uma fase difícil no nível {1}. O nível {2} pode ser mais divertido."
+    ],
+    [
+     "Try (Easy|Medium|Hard)",
+     "Experimentar {1}"
     ]
    ]
   },

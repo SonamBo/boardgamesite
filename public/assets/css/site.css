@@ -520,6 +520,11 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 /* the option that is on: a solid dark pill in the light theme, a light one in the dark theme (well over 3:1 against the track) */
 .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 .seg-label { font-size: 13px; color: var(--muted); font-weight: 500; margin-bottom: -8px; }
+/* what the chosen computer level is like (game-ui.js), and the result panel's "try the next level" tip */
+.level-note { font-size: 13px; color: var(--muted); margin: -6px 0 0; }
+.seg[hidden] + .level-note { display: none; }
+.level-tip { margin: 4px 0 10px; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.result.as-pop .level-tip { color: rgba(255, 255, 255, .9); }
 
 /* ---------- 8×8 boards (Checkers, Reversi) ---------- */
 .grid8 {

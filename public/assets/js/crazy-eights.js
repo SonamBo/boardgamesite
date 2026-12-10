@@ -1,13 +1,13 @@
 // Crazy Eights: match the top card by suit or number. Eights are wild. First to empty their hand wins.
 import { store } from './site.js';
-import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress, hintButton } from './game-ui.js';
+import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress, hintButton, animationSwitch } from './game-ui.js';
 import { mediumPick, sensiblePick, hardPick, bestSuit } from './eights-ai.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { shake } from './solo.js';
 import { Table, slotEl, placeSlot, deck, suit, rank, shuffle, short, name as cardName, SUIT_NAMES, suitIcon, roomBelow, fitWidth } from './cards.js';
 import { sortHand } from './tricks.js';
-import { wait } from './dice-ui.js';
+import { pace } from './dice-ui.js';
 import { online, roomInLink } from './online.js';
 
 const $ = (id) => document.getElementById(id);
@@ -43,7 +43,9 @@ const guided = () => onlineOn || getLevel() === 'easy';
 const yourTurn = () => (!guided() ? 'Your turn' : playable(ME()).length ? 'Your turn: match the suit or number' : 'No match: tap the pile to draw');
 // Only one chain of computer turns may run: a new game bumps `loop`, and a pause left over from before stops.
 let loop = 0;
-const pause = async (ms) => { const id = loop; await wait(ms); return id === loop; };
+// the computer's pauses follow the Animation speed switch (Fast halves them)
+const pause = async (ms) => { const id = loop; await pace(ms); return id === loop; };
+animationSwitch();
 
 // Online with a friend (2 players): both boards deal from the same seeded deck (the room id is the
 // seed) and replay the same moves, so only the moves travel: 'd' draw, 'x' pass, 'p<card>[:<suit>]' play.

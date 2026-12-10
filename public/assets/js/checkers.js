@@ -1,5 +1,6 @@
 // Checkers page.
 import * as E from './checkers-engine.js';
+import { think, stopThinking } from './think.js';
 import { setStatus, showResult, hideResult, setTurn, levelSwitch, record, opponentSwitch, sideSwitch, animationSwitch, moveQueue, slide, fadeOut, showCaptures, hintButton, moveHistory, askResume, modeName, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
 import { store } from './site.js';
@@ -22,7 +23,7 @@ const CROWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18l-1.
 const DRAW_AFTER = 80;   // half-moves of kings shuffling with no capture
 
 // Rated practice-ladder game (?bot=…): fixed level, no level changes. Null for an ordinary game.
-const L = ladder('checkers', { resign: () => { if (!over && started) { clearTimeout(cpuTimer); busy = false; finish('lose', true); } }, again: () => newGame() });
+const L = ladder('checkers', { resign: () => { if (!over && started) { clearTimeout(cpuTimer); stopThinking(); busy = false; finish('lose', true); } }, again: () => newGame() });
 const cpuName = L ? L.bot.name : 'Computer';
 const getLevel = L ? () => L.level : levelSwitch('ck');
 const rec = record('ck');
@@ -250,11 +251,12 @@ function startComputerTurn() {
   markTurn();
   setStatus(cpuName + ' is thinking…', 'cpu');
   render();
-  cpuTimer = setTimeout(computerMove, 450);
+  cpuTimer = setTimeout(computerMove, 0);
 }
 
-function computerMove() {
-  const m = E.pickComputerMove(board, getLevel(), Math.random, -me);
+async function computerMove() {
+  const forced = E.legalMoves(board, -me).length === 1;
+  const m = await think('checkers', [board, getLevel(), -me], { forced });
   if (!m) { busy = false; return finish('win'); }
   Q.run(() => showMove(m), () => { busy = false; makeComputerMove(m); });
 }
@@ -282,7 +284,7 @@ function newGame() {
   board = E.startBoard();
   over = false; busy = false; partial = []; lastPath = null; quiet = 0; started = false; turn = E.CPU;   // Black moves first
   me = getSide() === 'black' ? E.CPU : E.YOU;
-  clearTimeout(cpuTimer);
+  clearTimeout(cpuTimer); stopThinking();
   clearGame();
   hideResult();
   paintSides();

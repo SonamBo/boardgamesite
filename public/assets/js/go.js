@@ -1,5 +1,6 @@
 // Go (9×9): place stones to surround territory and capture. Two passes in a row end the game.
 import * as G from './go-engine.js';
+import { think, stopThinking } from './think.js';
 import { store } from './site.js';
 import { setStatus, levelSwitch, opponentSwitch, record, showResult, sideSwitch, animationSwitch, moveQueue, popIn, fadeOut, settle, hintButton, moveHistory, askResume, modeName, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
@@ -132,17 +133,16 @@ let cpuTimer = 0;
 function cpuTurn() {
   busy = true; render();
   setStatus('Computer is thinking…', 'cpu');
-  // a short pause before the move, so it isn't missed (the search itself runs at full speed)
-  cpuTimer = setTimeout(() => {
-    const cpu = 3 - me;
-    const m = G.bestMove(B, cpu, prev, getLevel());
+  // thinks in the background (think.js), and never replies sooner than a natural pause
+  const cpu = 3 - me;
+  think('go', [B, cpu, prev, getLevel()]).then((m) => {
     busy = false;
     if (over) return;
     // pass when nothing useful is left, or when you passed and the computer is clearly ahead
     const ahead = cpu === 2 ? G.score(B).diff < 0 : G.score(B).diff > 0;
     if (m.pass || m.winrate < 0.02 || (passes === 1 && ahead && m.winrate > 0.9)) return pass();
     move(m.i, G.play(B, m.i, cpu, prev));
-  }, 450);
+  });
 }
 
 function finish() {
@@ -194,7 +194,7 @@ function resume() {
   return true;
 }
 function newGame() {
-  clearTimeout(cpuTimer);
+  clearTimeout(cpuTimer); stopThinking();
   Q.reset();
   hint.reset();
   B = new Array(N * N).fill(0); prev = null; turn = 1; caps = [0, 0, 0]; passes = 0; over = false; busy = false; started = false; last = -1; history = []; final = null;

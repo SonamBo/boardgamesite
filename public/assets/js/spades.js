@@ -1,6 +1,6 @@
 // Spades: you and North are partners against West and East. Bid how many tricks you'll take (or nil: none);
 // spades are always trumps. Make your team's bid to score 10 a trick, plus 1 for each extra (bags). First to 250.
-import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress, hintButton } from './game-ui.js';
+import { setStatus, levelSwitch, record, showResult, confirmNewGame, gameInProgress, hintButton, animationSwitch } from './game-ui.js';
 import { store } from './site.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
@@ -8,7 +8,7 @@ import { shake } from './solo.js';
 import { deck, suit, rank, name } from './cards.js';
 import { TrickTable, sortHand, trickWinner, rankHi, SEAT_NAMES } from './tricks.js';
 import { scoreRound } from './spades-score.js';
-import { wait } from './dice-ui.js';
+import { pace } from './dice-ui.js';
 
 const ALL = Array.from({ length: 52 }, (_, i) => i);
 const $ = (id) => document.getElementById(id);
@@ -31,7 +31,9 @@ let acted = false;   // the player has bid or played: leaving now counts as a lo
 // so a step left over from before stops instead of playing a second set of moves.
 let loop = 0, bidTimer = 0;
 let lastWin = '';   // who took the last trick, said with your next turn
-const pause = async (ms) => { const id = loop; await wait(ms); return id === loop; };
+// the computer's pauses follow the Animation speed switch (Fast halves them)
+const pause = async (ms) => { const id = loop; await pace(ms); return id === loop; };
+animationSwitch();
 
 function legal(seat) {
   const h = hands[seat];
@@ -200,7 +202,9 @@ const hiFirst = (a) => a.slice().sort((x, y) => rankHi(y) - rankHi(x));
 // its partner tries to win the tricks it would otherwise take, and the other side tries to make it take one.
 function aiPlay(seat, lvl = getLevel()) {
   const opts = legal(seat);
-  if (lvl === 'easy' && Math.random() < 0.3) return opts[Math.floor(Math.random() * opts.length)];
+  // Easy slips like a beginner about a third of the time: it plays its highest card (overtakes its partner,
+  // spends a high card too early), never a random one
+  if (lvl === 'easy' && Math.random() < 0.3) return hiFirst(opts)[0];
   const t = team(seat);
   const needMore = teamTricks(t) < teamBid(t);
   const beats = (c) => trickWinner(trick.concat([{ seat, card: c }]), SPADE) === seat;

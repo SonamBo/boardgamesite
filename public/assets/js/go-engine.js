@@ -112,30 +112,67 @@ function deadInner(b, toMove, samples) {
   return dead;
 }
 
-// Flat Monte Carlo: try each move with random playouts and keep the one that wins most often.
-export function bestMove(b, col, prev, level = 'medium') {
-  const ms = { easy: 250, medium: 900, hard: 2200 }[level] || 900;
+// The legal moves for col (not filling its own eyes), each with a small prior: captures are good, and early on
+// the edge is a poor place to play.
+function candidates(b, col, prev) {
   const cands = [];
+  const stones = b.filter(Boolean).length;
   for (let i = 0; i < N * N; i++) {
     if (b[i] || isEye(b, i, col)) continue;
     const r = play(b, i, col, prev);
     if (r) {
-      // early on, the edge is a poor place to play
       const rr = Math.floor(i / N), cc = i % N, line = Math.min(rr, cc, N - 1 - rr, N - 1 - cc);
-      const stones = b.filter(Boolean).length;
       const early = stones < 30 ? (line === 0 ? -0.15 : line === 1 ? -0.04 : 0) : 0;
       cands.push({ i, r, wins: 0, n: 0, bonus: r.captured * 0.08 + early });
     }
   }
+  return cands;
+}
+const wonBy = (end, col) => { const d = score(end).diff; return (col === 1 && d > 0) || (col === 2 && d < 0); };
+
+// Hard: Monte Carlo tree search. Instead of judging each move only by random games played straight after it,
+// it grows a tree of the most promising replies and counter-replies, so it reads a few moves ahead.
+function treeMove(b0, col, prev0, ms) {
+  const mk = (i, player, b, prev) => ({ i, player, b, prev, wins: 0, visits: 0, kids: null });
+  const root = mk(-1, 3 - col, b0, prev0);
+  const expand = (nd) => {
+    const toMove = 3 - nd.player;
+    // the prior counts as a few games already played, so a capture or a good point is tried first
+    nd.kids = candidates(nd.b, toMove, nd.prev).map((c) => { const k = mk(c.i, toMove, c.r.b, nd.b); k.visits = 4; k.wins = 4 * Math.max(0, Math.min(1, 0.5 + c.bonus)); return k; });
+  };
+  expand(root);
+  if (!root.kids.length) return { pass: true };
+  const stop = Date.now() + ms;
+  while (Date.now() < stop) {
+    let nd = root;
+    const path = [root];
+    while (nd.kids && nd.kids.length) {
+      const logN = Math.log(nd.visits + 1);
+      let pick = nd.kids[0], pv = -Infinity;
+      for (const k of nd.kids) { const v = k.wins / k.visits + 0.7 * Math.sqrt(logN / k.visits); if (v > pv) { pv = v; pick = k; } }
+      nd = pick; path.push(nd);
+      if (!nd.kids) { if (nd.visits >= 8) expand(nd); break; }   // grow the tree where it's been visited enough
+    }
+    const won = wonBy(playout(nd.b, 3 - nd.player, nd.prev), 1) ? 1 : 2;
+    for (const x of path) { x.visits++; if (x.player === won) x.wins++; }
+  }
+  const best = root.kids.reduce((a, k) => (k.visits > a.visits ? k : a));
+  return { i: best.i, winrate: best.wins / best.visits };
+}
+
+// Easy and Medium: flat Monte Carlo, trying each move with random games and keeping the one that wins most
+// often (Easy with less time and some randomness). Hard: the tree search above, for about 2 seconds.
+export function bestMove(b, col, prev, level = 'medium', msOverride = 0) {
+  const ms = msOverride || { easy: 250, medium: 900, hard: 2200 }[level] || 900;
+  if (level === 'hard') return treeMove(b, col, prev, ms);
+  const cands = candidates(b, col, prev);
   if (!cands.length) return { pass: true };
   // urgent: save own group in atari / capture
   const stop = Date.now() + ms;
   let rounds = 0;
   while (Date.now() < stop) {
     for (const c of cands) {
-      const end = playout(c.r.b, 3 - col, b);
-      const d = score(end).diff;
-      if ((col === 1 && d > 0) || (col === 2 && d < 0)) c.wins++;
+      if (wonBy(playout(c.r.b, 3 - col, b), col)) c.wins++;
       c.n++;
     }
     rounds++;
