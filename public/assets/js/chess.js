@@ -1,5 +1,6 @@
 // Chess page: tap a piece, then where it goes. Play the computer at three levels or a friend.
 import * as C from './chess-engine.js';
+import { think, stopThinking } from './think.js';
 import { pieceSvg, PIECE_NAME } from './chess-pieces.js';
 import { store } from './site.js';
 import { setStatus, levelSwitch, opponentSwitch, record, showResult, animationSwitch, moveQueue, slide, fadeOut, popIn, hintButton, askResume, modeName, gameInProgress, confirmNewGame } from './game-ui.js';
@@ -162,12 +163,11 @@ function cpuMove() {
   busy = true;
   render();
   setStatus(cpuName + ' is thinking…', 'cpu');
-  // a short pause before the move, so it isn't missed (the search itself runs at full speed)
-  setTimeout(() => {
-    const m = C.bestMove(S, getLevel());
+  // thinks in the background (think.js), and never replies sooner than a natural pause
+  think('chess', [S, getLevel()], { forced: C.legal(S).length === 1 }).then((m) => {
     busy = false;
     if (m && !over) doMove(m);
-  }, 500);
+  });
 }
 
 function finish(st) {
@@ -205,7 +205,11 @@ function finish(st) {
   track('game_end', { game: 'chess', result: st.result, reason: st.reason });
 }
 
-function resign() { if (!over && started) finish({ over: true, result: mySide === 'w' ? 'b' : 'w', reason: 'resignation' }); }
+function resign() {
+  if (over || !started) return;
+  stopThinking(); busy = false;   // resigning while the computer thinks
+  finish({ over: true, result: mySide === 'w' ? 'b' : 'w', reason: 'resignation' });
+}
 function save() { if (started && !over && !onlineOn && !L) store.set(SAVE, { opp: getOpp(), side: mySide, fen: C.toFen(S), sans, keys, last }); }
 function resume() {
   Q.reset();
@@ -225,6 +229,7 @@ function resume() {
   return true;
 }
 function newGame() {
+  stopThinking();
   Q.reset();
   hint.reset();
   if (L) { L.newGame(); mySide = L.side; }

@@ -1,5 +1,6 @@
 // Reversi page: against the computer, or two players taking turns on one device.
 import * as E from './reversi-engine.js';
+import { think, stopThinking } from './think.js';
 import { online, roomInLink } from './online.js';
 import { setStatus, showResult, hideResult, setTurn, levelSwitch, record, opponentSwitch, sideSwitch, movesFirst, hintButton, moveHistory, askResume, modeName, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
@@ -178,7 +179,7 @@ function afterMove(next) {
     setTurn(rowOf(turn));
     setStatus('Computer is thinking…', 'cpu');
     render();
-    cpuTimer = setTimeout(computerMove, 500);
+    cpuTimer = setTimeout(computerMove, 0);
     return;
   }
   busy = false;
@@ -187,8 +188,9 @@ function afterMove(next) {
   render();
 }
 
-function computerMove() {
-  const m = E.pickComputerMove(board, getLevel(), Math.random, -me);
+async function computerMove() {
+  const forced = E.legalMoves(board, -me).length === 1;
+  const m = await think('reversi', [board, getLevel(), -me], { forced });
   busy = false;
   if (m < 0) return afterMove(me);
   snapshot();
@@ -200,7 +202,7 @@ function computerMove() {
 }
 
 function newGame() {
-  clearTimeout(cpuTimer);
+  clearTimeout(cpuTimer); stopThinking();
   hint.reset();
   board = E.startBoard();
   history = []; view = null; hist.reset();
@@ -212,7 +214,7 @@ function newGame() {
   if (!friendish() && me !== E.YOU) {
     // the computer opens
     busy = true; setTurn('you'); setStatus('Computer is thinking…', 'cpu'); render();
-    cpuTimer = setTimeout(computerMove, 500);
+    cpuTimer = setTimeout(computerMove, 0);
     return;
   }
   setTurn('you');

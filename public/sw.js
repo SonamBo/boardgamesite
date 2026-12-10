@@ -1,6 +1,6 @@
 // Offline helper. Always tries the network first, so visitors get the latest version;
 // falls back to the last copy it saw when there is no connection.
-const CACHE = 'bgs-v8';
+const CACHE = 'bgs-v9';
 const CORE = [
   '/',
   '/play/solitaire',
@@ -22,6 +22,9 @@ const CORE = [
   '/assets/js/four-in-a-row.js',
   '/assets/js/checkers-engine.js',
   '/assets/js/checkers.js',
+  '/assets/js/think.js',
+  '/assets/js/think-engines.js',
+  '/assets/js/think-worker.js',
   '/assets/js/reversi-engine.js',
   '/assets/js/reversi.js',
   '/assets/js/solitaire-engine.js',
