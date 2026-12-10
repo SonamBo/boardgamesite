@@ -6,12 +6,16 @@ const engines = {
   'russian-checkers': () => import('./russian-checkers-engine.js'),
   reversi: () => import('./reversi-engine.js'),
   go: () => import('./go-engine.js'),
+  morris: () => import('./morris-engine.js'),
+  gomoku: () => import('./gomoku-ai.js'),
 };
 
 export async function choose(game, args) {
   const E = await engines[game]();
   switch (game) {
     case 'chess': { const [position, level] = args; return E.bestMove(position, level); }
+    case 'gomoku': { const [board, player, level] = args; return E.pickSpot(board, player, level); }
+    case 'morris': { const [state, player, level] = args; return E.pickMove(state, player, level); }
     case 'go': { const [board, colour, prev, level] = args; return E.bestMove(board, colour, prev, level); }
     default: { const [board, level, side] = args; return E.pickComputerMove(board, level, Math.random, side); }
   }

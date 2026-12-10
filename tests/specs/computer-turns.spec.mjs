@@ -1,5 +1,5 @@
-// The board games' computer thinks in a background worker (think.js): on Hard it still moves, and the page
-// keeps drawing while it thinks. Real clock here: the worker's search runs on real time.
+// The board games' computer thinks in a background worker (think.js) or quickly on the page: on Hard it still
+// moves, and the page keeps drawing while it thinks. Real clock here: the worker's search runs on real time.
 import { test, expect } from '@playwright/test';
 
 // for each game, the side button that makes the computer move first
@@ -9,6 +9,9 @@ const GAMES = [
   ['russian-checkers', 'black'],
   ['reversi', 'second'],
   ['go', 'white'],
+  ['nine-mens-morris', 'second'],
+  ['five-in-a-row', 'second'],
+  ['dots-and-boxes', 'second'],
 ];
 
 for (const [slug, side] of GAMES) {
@@ -32,6 +35,28 @@ for (const [slug, side] of GAMES) {
     await expect(page.locator('#status')).not.toContainText(/thinking/i, { timeout: 15000 });
     const gap = await page.evaluate(() => window.__gap);
     expect(gap, 'longest pause between frames (ms)').toBeLessThan(250);
+    expect(errors).toEqual([]);
+  });
+}
+
+// whole games against Hard, the human playing random moves, end with a result and no errors
+const FULL = {
+  'five-in-a-row': () => { const c = [...document.querySelectorAll('#gm-board .gm:not([disabled])')]; if (c.length) c[Math.floor(Math.random() * c.length)].click(); },
+  'dots-and-boxes': () => { const l = [...document.querySelectorAll('#db-board .hit')]; if (l.length) l[Math.floor(Math.random() * l.length)].dispatchEvent(new MouseEvent('click', { bubbles: true })); },
+};
+for (const [slug, move] of Object.entries(FULL)) {
+  test(`${slug}: a whole game against Hard ends cleanly`, async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('/play/' + slug);
+    await page.click('[data-opponent="cpu"]');
+    await page.click('[data-level="hard"]');
+    for (let i = 0; i < 400; i++) {
+      if (await page.locator('#result').isVisible()) break;
+      if (!/thinking/i.test(await page.locator('#status').textContent())) await page.evaluate(move);
+      await page.waitForTimeout(150);
+    }
+    await expect(page.locator('#result')).toBeVisible();
     expect(errors).toEqual([]);
   });
 }

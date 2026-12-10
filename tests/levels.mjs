@@ -158,6 +158,59 @@ checks.hearts = async () => {
   return [[`Hearts hard vs medium: ${hard.toFixed(1)} vs ${medium.toFixed(1)} points per round (need at least 1 fewer)`, hard <= medium - 1]];
 };
 
+// Dots and Boxes (4×4 boxes): Hard's double-cross must beat Medium's plain greed
+checks.dots = async () => {
+  const D = await load('dots-ai.js');
+  const n = 4, total = D.allLines(n).length;
+  const play = (la, lb) => (aFirst) => {
+    const L = new Set(), sc = { a: 0, b: 0 };
+    let p = aFirst ? 'a' : 'b';
+    while (L.size < total) {
+      const id = D.pickLine(L, n, p === 'a' ? la : lb);
+      const closed = D.boxesOf(n, id).filter(([r, c]) => D.count(L, r, c) === 3).length;
+      L.add(id);
+      if (closed) sc[p] += closed; else p = p === 'a' ? 'b' : 'a';
+    }
+    return sc.a === sc.b ? 'd' : sc.a > sc.b ? 'a' : 'b';
+  };
+  return [await spacing('Dots and Boxes', 'easy', 'medium', 60, play), await spacing('Dots and Boxes', 'medium', 'hard', 100, play)];
+};
+
+// Nine Men's Morris (Hard gets 0.2 s a move here, 1 s on the site)
+checks.morris = async () => {
+  const M = await load('morris-engine.js');
+  const play = (la, lb) => (aFirst) => {
+    let st = { b: new Array(24).fill(0), hand: [0, 9, 9] }, p = 1, quiet = 0;
+    const lvl = { 1: aFirst ? la : lb, 2: aFirst ? lb : la }, who = { 1: aFirst ? 'a' : 'b', 2: aFirst ? 'b' : 'a' };
+    for (let ply = 0; ply < 300; ply++) {
+      if (M.lost(st, p)) return who[3 - p];
+      const before = M.onBoard(st, 3 - p);
+      st = M.apply(st, p, M.pickMove(st, p, lvl[p], Math.random, 200));
+      quiet = M.onBoard(st, 3 - p) < before ? 0 : quiet + 1;
+      if (!st.hand[1] && !st.hand[2] && quiet >= 100) return 'd';
+      p = 3 - p;
+    }
+    return 'd';
+  };
+  return [await spacing("Nine Men's Morris", 'easy', 'medium', 30, play), await spacing("Nine Men's Morris", 'medium', 'hard', 10, play)];
+};
+
+// Five in a Row
+checks.gomoku = async () => {
+  const G = await load('gomoku-ai.js');
+  const play = (la, lb) => (aFirst) => {
+    const b = new Array(225).fill(0);
+    const lvl = { 1: aFirst ? la : lb, 2: aFirst ? lb : la }, who = { 1: aFirst ? 'a' : 'b', 2: aFirst ? 'b' : 'a' };
+    for (let n = 0, p = 1; n < 225; n++, p = 3 - p) {
+      const i = G.pickSpot(b, p, lvl[p]);
+      b[i] = p;
+      if (G.lineAt(b, i, p)) return who[p];
+    }
+    return 'd';
+  };
+  return [await spacing('Five in a Row', 'easy', 'medium', 30, play), await spacing('Five in a Row', 'medium', 'hard', 12, play)];
+};
+
 // the stronger level (b) must win at least `need` of the decided games
 async function spacing(name, la, lb, n, play, need = 0.6) {
   reseed(n * 31 + la.length);
