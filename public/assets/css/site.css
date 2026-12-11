@@ -1297,7 +1297,7 @@ body.maxed .wg-wrap .wg-key.wide { max-width: 100px; }
 .hv-hex.centre { background: linear-gradient(180deg, var(--you-hi), var(--you)); color: var(--on-you); }
 .hv-actions { display: flex; align-items: center; gap: 12px; }
 .hv-actions .btn { min-height: 48px; min-width: 104px; }
-.hv-actions .btn-outline { background: rgba(0,0,0,.2); border-color: rgba(255,255,255,.2); color: var(--text); }
+.hv-actions .btn-outline { background: rgba(0,0,0,.2); border-color: rgba(255,255,255,.45); color: var(--text-hi); }   /* light text on the felt in both themes */
 .hv-found { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 16px; font-size: 15px; text-transform: capitalize; max-height: 260px; overflow-y: auto; }
 .hv-found li { padding: 3px 0; border-bottom: 1px solid var(--border); break-inside: avoid; color: var(--text-2); }
 .hv-found li.pan { color: var(--accent-text); font-weight: 700; }

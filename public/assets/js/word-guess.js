@@ -5,7 +5,7 @@ import { setStatus, MASCOT, gameInProgress, confirmNewGame } from './game-ui.js'
 import { isName } from './word-names.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
-import { soloRecord, rng, today, dayNumber, shake } from './solo.js';
+import { soloRecord, rng, today, dayNumber, shake, focusByPointer } from './solo.js';
 
 const $ = (id) => document.getElementById(id);
 const split = (s) => s.match(/.{5}/g);
@@ -296,15 +296,12 @@ function start() {
 }
 
 // ---------- Input ----------
-let viaPointer = false;   // was the focused element reached by mouse or touch (not by Tab)?
-document.addEventListener('pointerdown', () => { viaPointer = true; }, true);
 kb.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { type(b.dataset.k); b.blur(); } });
 document.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea, [contenteditable]')) return;
   // Enter on a button or link reached with Tab presses it (an on-screen key included). A button that was only
   // clicked or tapped keeps the focus, but Enter then checks the word, as the player expects.
-  if (e.key === 'Tab') viaPointer = false;
-  if (e.key === 'Enter' && e.target.closest?.('button, a') && !viaPointer) return;
+  if (e.key === 'Enter' && e.target.closest?.('button, a') && !focusByPointer()) return;
   const k = e.key === 'Enter' || e.key === 'Backspace' ? e.key : e.key.length === 1 ? e.key.toLowerCase() : '';
   if (!k) return;
   if (k === 'Enter' || k === 'Backspace' || /^[a-z]$/.test(k)) { e.preventDefault(); type(k); }

@@ -101,3 +101,10 @@ export function shake(el, play) {
   if (play) play('error');
   setTimeout(() => el.classList.remove('shake'), 320);
 }
+
+// Was the focused element reached with a mouse or a finger (not with Tab)? Word games use it so that Enter
+// checks the word after a button was clicked, while Enter on a button reached with Tab still presses it.
+let viaPointer = false;
+document.addEventListener('pointerdown', () => { viaPointer = true; }, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Tab') viaPointer = false; }, true);
+export const focusByPointer = () => viaPointer;

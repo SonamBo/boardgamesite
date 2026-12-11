@@ -10,13 +10,17 @@
 .hv-hex:nth-child(6) { transform: translate(calc(var(--h) * -.9), calc(var(--h) * .52)); }
 .hv-hex:nth-child(7) { transform: translate(calc(var(--h) * -.9), calc(var(--h) * -.52)); }
 .hv-hex:active { filter: brightness(.9); }
-.hv-hex:focus-visible { outline: none; filter: drop-shadow(0 0 0 #fff) brightness(1.1); }
+/* the hex is cut with clip-path, so an outline or drop-shadow would be cut off: an inset ring shows instead */
+.hv-hex:focus-visible { outline: none; box-shadow: inset 0 0 0 5px #A84A0C; }
+.hv-hex.centre:focus-visible { box-shadow: inset 0 0 0 5px #3A2418; }
 .hv-side { gap: 10px; }
 .hv-rankline { display: flex; align-items: baseline; justify-content: space-between; }
 .hv-rankline b { font-family: var(--display); font-weight: 600; font-size: 30px; color: var(--text); }
 .hv-rankline span { font-weight: 700; font-size: 18px; color: var(--accent-text); }
 .hv-bar { --p: 0; position: relative; display: flex; justify-content: space-between; align-items: center; height: 14px; }
 .hv-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--border-strong); }
-.hv-bar::after { content: ""; position: absolute; left: 0; top: 6px; height: 2px; width: calc(var(--p) * 85.7%); background: var(--you); }
+.hv-bar::after { content: ""; position: absolute; left: 0; top: 6px; height: 2px; width: calc(var(--p) * 100%); background: var(--you); }
 .hv-bar i { position: relative; z-index: 1; width: 10px; height: 10px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--border-strong); }
 .hv-bar i.on { background: var(--you); border-color: var(--you); }
+/* Letters on the cream hexes: dark orange (4.7:1 or more), not the brand orange (2.5:1) */
+.hv-hex:not(.centre) { color: #A84A0C; }
