@@ -1,11 +1,11 @@
 // Word Search: find the hidden words in the grid. Drag across a word, in any allowed direction.
 import { THEMES, themeWords } from './themes.js';
 import { store } from './site.js';
-import { setStatus, levelSwitch, gameInProgress } from './game-ui.js';
+import { setStatus, levelSwitch, gameInProgress, confirmNewGame } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord } from './solo.js';
-import { shuffled, randomLetter } from './word-lib.js';
+import { shuffled, randomLetter } from './letters.js';
 
 const $ = (id) => document.getElementById(id);
 const LEVELS = {
@@ -65,6 +65,8 @@ function build() {
     d.className = 'ws-cell';
     d.textContent = ch;
     d.dataset.i = String(i);
+    d.id = 'ws-c' + i;
+    d.setAttribute('aria-label', ch.toUpperCase() + ', row ' + (Math.floor(i / N) + 1) + ', column ' + (i % N + 1));
     gridEl.appendChild(d);
     return d;
   });
@@ -87,7 +89,11 @@ function render() {
     const p = placed.find((x) => x.word === w);
     line(p.r, p.c, p.r + p.dr * (w.length - 1), p.c + p.dc * (w.length - 1), 'found', HUES[k % HUES.length]);
   });
-  document.querySelectorAll('#ws-words li').forEach((li) => li.classList.toggle('got', found.includes(li.dataset.w)));
+  document.querySelectorAll('#ws-words li').forEach((li) => {
+    const got = found.includes(li.dataset.w);
+    li.classList.toggle('got', got);
+    li.setAttribute('aria-label', li.dataset.w.toUpperCase() + (got ? ', found' : ''));
+  });
   $('left').textContent = String(placed.length - found.length);
 }
 function line(r1, c1, r2, c2, cls, colour) {
@@ -117,8 +123,14 @@ function snap(a, b) {
   while (len > 0 && (a.r + d[0] * len < 0 || a.r + d[0] * len >= N || a.c + d[1] * len < 0 || a.c + d[1] * len >= N)) len--;
   return { r: a.r + d[0] * len, c: a.c + d[1] * len, len, dr: d[0], dc: d[1] };
 }
+// The clock starts with the first touch of the grid (or key press in it), not with the first word found.
+function begin() {
+  if (started || done) return;
+  started = true; timer.start(0); rec.played(); track('game_start', { game: 'word-search', level }); save();
+}
 gridEl.addEventListener('pointerdown', (e) => {
   if (done) return;
+  begin();
   const a = cellAt(e.clientX, e.clientY);
   if (!a) return;
   e.preventDefault();
@@ -150,10 +162,13 @@ function finish(s) {
   let w = '';
   for (let k = 0; k <= s.len; k++) w += grid[(a.r + s.dr * k) * N + a.c + s.dc * k];
   const rev = [...w].reverse().join('');
-  const hit = placed.find((p) => !found.includes(p.word) && (p.word === w || p.word === rev) &&
-    ((p.r === a.r && p.c === a.c) || (p.r === s.r && p.c === s.c)));
+  // any straight run that spells a listed word counts, even a second copy made by the filler letters;
+  // its line is then drawn where the player found it
+  const hit = placed.find((p) => !found.includes(p.word) && (p.word === w || p.word === rev));
   if (!hit) { play('error'); setStatus(w.toUpperCase() + ' isn’t one of the words', 'neutral'); return; }
-  if (!started) { started = true; timer.start(0); rec.played(); track('game_start', { game: 'word-search', level }); }
+  begin();
+  if (hit.word === w) Object.assign(hit, { r: a.r, c: a.c, dr: s.dr, dc: s.dc });
+  else Object.assign(hit, { r: s.r, c: s.c, dr: -s.dr, dc: -s.dc });
   found.push(hit.word);
   play('found');
   render();
@@ -183,22 +198,23 @@ function paintRecord(stats, best) {
 
 function newGame() {
   make();
-  found = []; started = false; done = false; drag = null;
+  found = []; started = false; done = false; drag = null; cur = 0;
   timer.reset();
   $('result').hidden = true;
-  store.set(SAVE, null);
+  svg.querySelectorAll('line').forEach((l) => l.remove());   // a half-made selection too
   build(); render();
+  save();   // the puzzle is kept from the start, so a reload brings the same one back
   setStatus('Find the ' + placed.length + ' hidden words', 'neutral');
 }
-function save() { if (started && !done) store.set(SAVE, { level, N, grid, placed, found, theme, elapsed: timer.elapsed() }); }
+function save() { if (!done) store.set(SAVE, { level, N, grid, placed, found, theme, started, elapsed: timer.elapsed() }); }
 function resume() {
   const g = store.get(SAVE, null);
   if (!g || g.level !== level || !Array.isArray(g.grid) || !Array.isArray(g.placed)) return false;
   ({ N, grid, placed, found, theme } = g);
-  started = true; done = false;
+  started = g.started !== false; done = false; cur = 0;
   build(); render();
-  timer.start(Number(g.elapsed) || 0);
-  setStatus((placed.length - found.length) + ' words to go', 'neutral');
+  if (started) timer.start(Number(g.elapsed) || 0);
+  setStatus(started ? (placed.length - found.length) + ' words to go' : 'Find the ' + placed.length + ' hidden words', 'neutral');
   return true;
 }
 window.addEventListener('pagehide', save);
@@ -207,7 +223,39 @@ document.addEventListener('visibilitychange', () => {
   else if (started && !done && !timer.running) timer.start(timer.elapsed());
 });
 
-$('new-game').addEventListener('click', () => { play('shuffle'); newGame(); });
+$('new-game').addEventListener('click', async () => { if (!(await confirmNewGame())) return; play('shuffle'); newGame(); });
+
+// ---------- Keyboard: arrows move a cursor square, Enter or Space marks the first and then the last letter ----------
+let cur = 0;
+function paintCursor() {
+  cells.forEach((c, i) => c.classList.toggle('cur', i === cur && document.activeElement === gridEl));
+  gridEl.setAttribute('aria-activedescendant', 'ws-c' + cur);
+}
+gridEl.tabIndex = 0;
+gridEl.addEventListener('focus', paintCursor);
+gridEl.addEventListener('blur', paintCursor);
+gridEl.addEventListener('keydown', (e) => {
+  if (done) return;
+  const r = Math.floor(cur / N), c = cur % N;
+  const move = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+  if (move) {
+    e.preventDefault();
+    const nr = Math.min(N - 1, Math.max(0, r + move[0])), nc = Math.min(N - 1, Math.max(0, c + move[1]));
+    cur = nr * N + nc;
+    if (drag && drag.tapped) { const sn = snap(drag.a, { r: nr, c: nc }); drag.el.setAttribute('x2', sn.c + 0.5); drag.el.setAttribute('y2', sn.r + 0.5); }
+    paintCursor();
+    return;
+  }
+  if (e.key === 'Escape' && drag) { drag.el.remove(); drag = null; setStatus('Selection cleared', 'neutral'); return; }
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  begin();
+  const here = { r, c };
+  if (drag && drag.tapped) { finish(snap(drag.a, here)); return; }
+  drag = { a: here, el: line(r, c, r, c, 'sel'), moved: false, tapped: true };
+  play('select');
+  setStatus('Start: ' + grid[cur].toUpperCase() + '. Move to the last letter and press Enter', 'neutral');
+});
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
 const getLevel = levelSwitch('ws', (l) => { level = l; newGame(); });
 level = getLevel();

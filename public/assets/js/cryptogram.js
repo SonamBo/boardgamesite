@@ -4,7 +4,7 @@ import { setStatus, levelSwitch, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord } from './solo.js';
-import { shuffled } from './word-lib.js';
+import { shuffled } from './letters.js';
 
 const $ = (id) => document.getElementById(id);
 // Proverbs and sayings in the public domain.

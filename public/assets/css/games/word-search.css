@@ -13,3 +13,6 @@
 .ws-words { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; }
 .ws-words li { padding: 4px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
 .ws-words li.got { color: var(--muted); text-decoration: line-through; background: transparent; }
+/* keyboard cursor square */
+.ws-grid:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.ws-cell.cur { box-shadow: inset 0 0 0 3px #A84A0C; border-radius: 6px; }
