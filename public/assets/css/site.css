@@ -1227,7 +1227,9 @@ body.maxed .wg-wrap .wg-key.wide { max-width: 100px; }
 .hg-setup { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
 .hg-setup label { font-weight: 700; }
 .hg-setup .input { flex: 1; min-height: 48px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--input-bg); color: var(--input-text); padding: 0 14px; font: 600 18px var(--body); letter-spacing: .1em; }
-.hg-keys .wg-key:disabled { cursor: default; }
+.hg-keys .wg-key:disabled, .hg-keys .wg-key[aria-disabled="true"] { cursor: default; }
+.hg-keys .wg-key[aria-disabled="true"]:not(.s0):not(.s2) { opacity: .6; }   /* unused keys once the word is over */
+.hg-keys .wg-key[aria-disabled="true"]:hover { filter: none; }
 
 /* ---------- Unscramble ---------- */
 .un-answer, .un-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
