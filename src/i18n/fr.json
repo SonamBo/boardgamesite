@@ -386,9 +386,114 @@
     "Medium: plays solidly, sometimes misses a trick": "Moyen : joue solidement, rate parfois une occasion",
     "Hard: plays its best": "Difficile : joue de son mieux",
     "Expert": "Expert",
-    "Expert: the Stockfish engine, very strong": "Expert : le moteur Stockfish, très fort"
+    "Expert: the Stockfish engine, very strong": "Expert : le moteur Stockfish, très fort",
+    "Review game": "Analyser la partie",
+    "Game review": "Analyse de la partie",
+    "The fox is reviewing your game…": "Le renard analyse votre partie…",
+    "Your moves": "Vos coups",
+    "Analysis by": "Analyse par",
+    "Brilliant game!": "Partie brillante !",
+    "Great game!": "Superbe partie !",
+    "Good game, with a few slips.": "Bonne partie, avec quelques faux pas.",
+    "Lots to learn from this one.": "Beaucoup à apprendre de celle-ci.",
+    "accuracy": "de précision",
+    "Better was": "Il valait mieux",
+    "Try it yourself": "Essayez vous-même",
+    "Next moment": "Moment suivant",
+    "First moment": "Premier moment",
+    "Find a better move than the one you played.": "Trouvez un meilleur coup que celui que vous avez joué.",
+    "Your turn: find the better move.": "À vous : trouvez le meilleur coup.",
+    "That’s it! The fox approves.": "C’est ça ! Le renard approuve.",
+    "Not that one. Look again.": "Pas celui-là. Regardez encore.",
+    "No real mistakes to show. Nicely played!": "Aucune vraie erreur à montrer. Bien joué !",
+    "good": "bon",
+    "inaccuracy": "imprécision",
+    "mistake": "erreur",
+    "blunder": "gaffe",
+    "Best": "Meilleur coup",
+    "Good": "Bon coup",
+    "Inaccuracy": "Imprécision",
+    "Mistake": "Erreur",
+    "Blunder": "Gaffe",
+    "You played": "Vous avez joué"
    },
    "patterns": [
+    [
+     "Move (\\d+) of (\\d+)",
+     "Coup {1} sur {2}"
+    ],
+    [
+     "Key moment (\\d+) of (\\d+)",
+     "Moment clé {1} sur {2}"
+    ],
+    [
+     "Your move (\\d+): red is what you played, green is better\\.",
+     "Votre coup {1} : en rouge ce que vous avez joué, en vert ce qui était mieux."
+    ],
+    [
+     "Your move (\\d+): best\\.",
+     "Votre coup {1} : le meilleur."
+    ],
+    [
+     "Your move (\\d+): (good|inaccuracy|mistake|blunder)\\. Best was column (\\d+)\\.",
+     "Votre coup {1} : {2}. Le meilleur était la colonne {3}."
+    ],
+    [
+     "Your move (\\d+): (good|inaccuracy|mistake|blunder)\\. Best was pit (\\d+)\\.",
+     "Votre coup {1} : {2}. Le meilleur était le trou {3}."
+    ],
+    [
+     "Your move (\\d+): (good|inaccuracy|mistake|blunder)\\. Best was (.+)\\.",
+     "Votre coup {1} : {2}. Le meilleur était {3}."
+    ],
+    [
+     "column (\\d+)",
+     "colonne {1}"
+    ],
+    [
+     "pit (\\d+)",
+     "trou {1}"
+    ],
+    [
+     "1 best",
+     "1 meilleur coup"
+    ],
+    [
+     "(\\d+) best",
+     "{1} meilleurs coups"
+    ],
+    [
+     "1 good",
+     "1 bon coup"
+    ],
+    [
+     "(\\d+) good",
+     "{1} bons coups"
+    ],
+    [
+     "1 inaccuracy",
+     "1 imprécision"
+    ],
+    [
+     "(\\d+) inaccuracies",
+     "{1} imprécisions"
+    ],
+    [
+     "1 mistake",
+     "1 erreur"
+    ],
+    [
+     "(\\d+) mistakes",
+     "{1} erreurs"
+    ],
+    [
+     "1 blunder",
+     "1 gaffe"
+    ],
+    [
+     "(\\d+) blunders",
+     "{1} gaffes"
+    ],
     [
      "Same time, but you used (\\d+) fewer moves\\.",
      "Même temps, mais avec {1} coups de moins."

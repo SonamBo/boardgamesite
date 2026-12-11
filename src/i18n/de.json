@@ -386,9 +386,114 @@
     "Medium: plays solidly, sometimes misses a trick": "Mittel: spielt solide, übersieht manchmal etwas",
     "Hard: plays its best": "Schwer: spielt so gut es kann",
     "Expert": "Experte",
-    "Expert: the Stockfish engine, very strong": "Experte: die Stockfish-Engine, sehr stark"
+    "Expert: the Stockfish engine, very strong": "Experte: die Stockfish-Engine, sehr stark",
+    "Review game": "Partie analysieren",
+    "Game review": "Partieanalyse",
+    "The fox is reviewing your game…": "Der Fuchs analysiert deine Partie…",
+    "Your moves": "Deine Züge",
+    "Analysis by": "Analyse von",
+    "Brilliant game!": "Brillante Partie!",
+    "Great game!": "Tolle Partie!",
+    "Good game, with a few slips.": "Gute Partie, mit ein paar Patzern.",
+    "Lots to learn from this one.": "Aus dieser Partie kannst du viel lernen.",
+    "accuracy": "Genauigkeit",
+    "Better was": "Besser war",
+    "Try it yourself": "Probier es selbst",
+    "Next moment": "Nächster Moment",
+    "First moment": "Erster Moment",
+    "Find a better move than the one you played.": "Finde einen besseren Zug als den, den du gespielt hast.",
+    "Your turn: find the better move.": "Du bist dran: finde den besseren Zug.",
+    "That’s it! The fox approves.": "Genau! Der Fuchs ist zufrieden.",
+    "Not that one. Look again.": "Der nicht. Schau noch mal.",
+    "No real mistakes to show. Nicely played!": "Keine echten Fehler zu zeigen. Gut gespielt!",
+    "good": "gut",
+    "inaccuracy": "Ungenauigkeit",
+    "mistake": "Fehler",
+    "blunder": "grober Fehler",
+    "Best": "Bester Zug",
+    "Good": "Guter Zug",
+    "Inaccuracy": "Ungenauigkeit",
+    "Mistake": "Fehler",
+    "Blunder": "Grober Fehler",
+    "You played": "Du hast gespielt"
    },
    "patterns": [
+    [
+     "Move (\\d+) of (\\d+)",
+     "Zug {1} von {2}"
+    ],
+    [
+     "Key moment (\\d+) of (\\d+)",
+     "Schlüsselmoment {1} von {2}"
+    ],
+    [
+     "Your move (\\d+): red is what you played, green is better\\.",
+     "Dein Zug {1}: Rot ist, was du gespielt hast, Grün ist besser."
+    ],
+    [
+     "Your move (\\d+): best\\.",
+     "Dein Zug {1}: der beste."
+    ],
+    [
+     "Your move (\\d+): (good|inaccuracy|mistake|blunder)\\. Best was column (\\d+)\\.",
+     "Dein Zug {1}: {2}. Am besten war Spalte {3}."
+    ],
+    [
+     "Your move (\\d+): (good|inaccuracy|mistake|blunder)\\. Best was pit (\\d+)\\.",
+     "Dein Zug {1}: {2}. Am besten war Mulde {3}."
+    ],
+    [
+     "Your move (\\d+): (good|inaccuracy|mistake|blunder)\\. Best was (.+)\\.",
+     "Dein Zug {1}: {2}. Am besten war {3}."
+    ],
+    [
+     "column (\\d+)",
+     "Spalte {1}"
+    ],
+    [
+     "pit (\\d+)",
+     "Mulde {1}"
+    ],
+    [
+     "1 best",
+     "1 bester Zug"
+    ],
+    [
+     "(\\d+) best",
+     "{1} beste Züge"
+    ],
+    [
+     "1 good",
+     "1 guter Zug"
+    ],
+    [
+     "(\\d+) good",
+     "{1} gute Züge"
+    ],
+    [
+     "1 inaccuracy",
+     "1 Ungenauigkeit"
+    ],
+    [
+     "(\\d+) inaccuracies",
+     "{1} Ungenauigkeiten"
+    ],
+    [
+     "1 mistake",
+     "1 Fehler"
+    ],
+    [
+     "(\\d+) mistakes",
+     "{1} Fehler"
+    ],
+    [
+     "1 blunder",
+     "1 grober Fehler"
+    ],
+    [
+     "(\\d+) blunders",
+     "{1} grobe Fehler"
+    ],
     [
      "Same time, but you used (\\d+) fewer moves\\.",
      "Gleiche Zeit, aber {1} Züge weniger."
