@@ -1237,7 +1237,7 @@ body.maxed .wg-wrap .wg-key.wide { max-width: 100px; }
   width: clamp(38px, 10vw, 56px); aspect-ratio: 1; border: 0; padding: 0; border-radius: 10px; font: 700 clamp(20px, 5.5vw, 30px)/1 var(--body); text-transform: uppercase;
   display: flex; align-items: center; justify-content: center; cursor: pointer;
 }
-.un-tile { background: linear-gradient(180deg, #F7F0E4, var(--ck-light)); color: var(--brand); box-shadow: inset 0 -4px 0 #CDBFA8, 0 3px 6px rgba(0,0,0,.35); transition: transform .1s; }
+.un-tile { background: linear-gradient(180deg, #F7F0E4, var(--ck-light)); color: #A84A0C; box-shadow: inset 0 -4px 0 #CDBFA8, 0 3px 6px rgba(0,0,0,.35); transition: transform .1s; }
 .un-tile:hover:not(:disabled) { transform: translateY(-2px); }
 .un-tile.used { opacity: .18; box-shadow: none; cursor: default; }
 .un-slot { background: rgba(0,0,0,.25); color: var(--you-hi); box-shadow: inset 0 -3px 0 var(--accent-text); }
