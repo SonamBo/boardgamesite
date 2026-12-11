@@ -386,9 +386,114 @@
     "Medium: plays solidly, sometimes misses a trick": "Medio: juega con solidez, a veces se le escapa algo",
     "Hard: plays its best": "Difícil: juega lo mejor que sabe",
     "Expert": "Experto",
-    "Expert: the Stockfish engine, very strong": "Experto: el motor Stockfish, muy fuerte"
+    "Expert: the Stockfish engine, very strong": "Experto: el motor Stockfish, muy fuerte",
+    "Review game": "Revisar partida",
+    "Game review": "Análisis de la partida",
+    "The fox is reviewing your game…": "El zorro está revisando tu partida…",
+    "Your moves": "Tus jugadas",
+    "Analysis by": "Análisis de",
+    "Brilliant game!": "¡Partida brillante!",
+    "Great game!": "¡Gran partida!",
+    "Good game, with a few slips.": "Buena partida, con algunos despistes.",
+    "Lots to learn from this one.": "De esta partida se aprende mucho.",
+    "accuracy": "de precisión",
+    "Better was": "Mejor era",
+    "Try it yourself": "Pruébalo tú",
+    "Next moment": "Siguiente momento",
+    "First moment": "Primer momento",
+    "Find a better move than the one you played.": "Encuentra una jugada mejor que la que hiciste.",
+    "Your turn: find the better move.": "Te toca: encuentra la jugada mejor.",
+    "That’s it! The fox approves.": "¡Eso es! El zorro lo aprueba.",
+    "Not that one. Look again.": "Esa no. Mira otra vez.",
+    "No real mistakes to show. Nicely played!": "No hay errores de verdad que mostrar. ¡Bien jugado!",
+    "good": "buena",
+    "inaccuracy": "imprecisión",
+    "mistake": "error",
+    "blunder": "error grave",
+    "Best": "Mejor jugada",
+    "Good": "Buena",
+    "Inaccuracy": "Imprecisión",
+    "Mistake": "Error",
+    "Blunder": "Error grave",
+    "You played": "Jugaste"
    },
    "patterns": [
+    [
+     "Move (\\d+) of (\\d+)",
+     "Jugada {1} de {2}"
+    ],
+    [
+     "Key moment (\\d+) of (\\d+)",
+     "Momento clave {1} de {2}"
+    ],
+    [
+     "Your move (\\d+): red is what you played, green is better\\.",
+     "Tu jugada {1}: en rojo, lo que jugaste; en verde, lo mejor."
+    ],
+    [
+     "Your move (\\d+): best\\.",
+     "Tu jugada {1}: la mejor."
+    ],
+    [
+     "Your move (\\d+): (good|inaccuracy|mistake|blunder)\\. Best was column (\\d+)\\.",
+     "Tu jugada {1}: {2}. Lo mejor era la columna {3}."
+    ],
+    [
+     "Your move (\\d+): (good|inaccuracy|mistake|blunder)\\. Best was pit (\\d+)\\.",
+     "Tu jugada {1}: {2}. Lo mejor era el hoyo {3}."
+    ],
+    [
+     "Your move (\\d+): (good|inaccuracy|mistake|blunder)\\. Best was (.+)\\.",
+     "Tu jugada {1}: {2}. Lo mejor era {3}."
+    ],
+    [
+     "column (\\d+)",
+     "columna {1}"
+    ],
+    [
+     "pit (\\d+)",
+     "hoyo {1}"
+    ],
+    [
+     "1 best",
+     "1 mejor jugada"
+    ],
+    [
+     "(\\d+) best",
+     "{1} mejores jugadas"
+    ],
+    [
+     "1 good",
+     "1 buena"
+    ],
+    [
+     "(\\d+) good",
+     "{1} buenas"
+    ],
+    [
+     "1 inaccuracy",
+     "1 imprecisión"
+    ],
+    [
+     "(\\d+) inaccuracies",
+     "{1} imprecisiones"
+    ],
+    [
+     "1 mistake",
+     "1 error"
+    ],
+    [
+     "(\\d+) mistakes",
+     "{1} errores"
+    ],
+    [
+     "1 blunder",
+     "1 error grave"
+    ],
+    [
+     "(\\d+) blunders",
+     "{1} errores graves"
+    ],
     [
      "Same time, but you used (\\d+) fewer moves\\.",
      "Mismo tiempo, pero con {1} movimientos menos."

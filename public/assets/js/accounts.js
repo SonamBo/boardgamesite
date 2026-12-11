@@ -14,7 +14,9 @@ import { GAMES } from './games-data.js';
 // Learning paths, BGS Ratings, the practice ladder, daily puzzles and the activity log sync too.
 const LEARN_GAMES = ['chess', 'checkers', 'russian-checkers', 'mancala', 'go', 'reversi', 'four-in-a-row', 'five-in-a-row', 'hex', 'nine-mens-morris', 'dots-and-boxes', 'spades', 'hearts', 'gin-rummy', 'freecell', 'mines', 'picture-logic', 'liars-dice', 'spider', 'hot-dice', 'dice-poker', 'cryptogram', 'sudoku', 'backgammon', 'solitaire'];   // as learn-progress.js
 const LEARN_KEYS = LEARN_GAMES.flatMap((g) => ['bgs-learn-' + g, 'bgs-rating-' + g, 'bgs-ladder-' + g]).concat('bgs-activity', 'bgs-puzzles', 'bgs-daily-log');
-export const SYNC_KEYS = [...new Set(GAMES.map((g) => g.key))].concat('bgs-daily', LEARN_KEYS);
+// the win/loss record at each computer level (game-ui.js: bgs-<game>-by-level), for games with a win/loss record
+const BY_LEVEL_KEYS = [...new Set(GAMES.filter((g) => g.record === 'wld').map((g) => g.key.replace(/-score$/, '-by-level')))];
+export const SYNC_KEYS = [...new Set(GAMES.map((g) => g.key))].concat('bgs-daily', LEARN_KEYS, BY_LEVEL_KEYS);
 const AUTH_FLAG = 'bgs-auth'; // set while signed in, so pages only load the sign-in code when needed
 
 let user = null;
@@ -90,6 +92,15 @@ function mergeDays(a, b) {
 const MERGE = { 'bgs-daily': mergeDaily, 'bgs-activity': mergeDays, 'bgs-puzzles': mergeDays, 'bgs-daily-log': mergeDays };
 LEARN_GAMES.forEach((g) => { MERGE['bgs-learn-' + g] = mergeLearn; MERGE['bgs-rating-' + g] = mergeRating; MERGE['bgs-ladder-' + g] = mergeUnion; });
 GAMES.forEach((g) => { MERGE[g.key] = g.record === 'wld' ? mergeScore : mergeStats; });
+// per level: { easy: { w, l, d }, … }, each level combined like a record
+const mergeByLevel = (a, b) => {
+  if (!a) return b || null;
+  if (!b) return a;
+  const out = {};
+  for (const lv of new Set([...Object.keys(a), ...Object.keys(b)])) out[lv] = mergeScore(a[lv], b[lv]);
+  return out;
+};
+BY_LEVEL_KEYS.forEach((k) => { MERGE[k] = mergeByLevel; });
 
 // ---------- Saving changes to the account ----------
 let pending = {};

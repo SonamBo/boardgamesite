@@ -50,7 +50,8 @@ service cloud.firestore {
         && (!('lastSeen' in d) || (d.lastSeen is timestamp && d.lastSeen <= request.time))
         && (!('emails' in d) || (d.emails is map && d.emails.keys().hasOnly(['reminders', 'at'])
             && d.emails.reminders is bool && d.emails.at is timestamp && d.emails.at <= request.time))
-        && (!('progress' in d) || (d.progress is map && d.progress.size() <= 150))
+        // (about 160 keys today: each game's record, its record per computer level, lessons, ratings, daily)
+        && (!('progress' in d) || (d.progress is map && d.progress.size() <= 200))
         && d.updatedAt == request.time;
     }
 

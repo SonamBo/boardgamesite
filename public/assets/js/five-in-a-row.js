@@ -4,8 +4,8 @@ import { setStatus, levelSwitch, opponentSwitch, record, showResult, sideSwitch,
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { online, roomInLink } from './online.js';
-import { lineAt, pickSpot } from './gomoku-ai.js';
-import { think, stopThinking } from './think.js';
+import { lineAt } from './gomoku-ai.js';
+import { think, stopThinking, hintMove } from './think.js';
 
 const $ = (id) => document.getElementById(id);
 const N = 15, SAVE = 'bgs-gomoku-game';
@@ -24,7 +24,8 @@ const hint = hintButton({
   shown: () => vsCpu() && !onlineOn && getLevel() === 'easy',
   find: () => {
     if (over || busy || cpuTurnNow()) return null;
-    return [cells[pickSpot(B, me, 'hard')]];
+    const n = B.filter(Boolean).length;   // worked out in the background; dropped if a stone was placed meanwhile
+    return hintMove('gomoku', [B, me, 'hard']).then((i) => (B.filter(Boolean).length === n && !over ? [cells[i]] : null));
   }
 });
 // your stones so far (gold plays the even moves of the history)
