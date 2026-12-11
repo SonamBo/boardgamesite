@@ -1,0 +1,12 @@
+The files stockfish.js, stockfish.wasm.js and stockfish.wasm in this folder are stockfish.js version 10.0.2
+(npm package "stockfish.js", published 2019-08-15), unchanged. Their SHA-256 hashes match that package exactly:
+
+  stockfish.js       723fda70117bfa8d5053a7bc4ae50cdc96dc9e3fd41b57627e4dfa0a0025957a
+  stockfish.wasm.js  064175042d8b72eb9fba8311b730f6f5cebcfec736494698d675dc433f3bd275
+  stockfish.wasm     45816b436eb8c180acb2c5b9fda0148101f411edbfa6bf919918e0a362eafca8
+
+Source code: stockfish.js-10.0.2-source.tar.gz, an archive of https://github.com/niklasf/stockfish.js at commit
+e105072e84cf8ee5dd5219e2c5be29c3b8bf8a5a ("stockfish.js: Bump 10.0.2"), including build.sh, which builds these files
+with Emscripten. Licence: GNU General Public License v3 (Copying.txt).
+
+If you replace the engine, replace the source archive and this note with the matching ones.
