@@ -22,18 +22,26 @@ const graphs = {};
 function graph(n) {
   if (graphs[n]) return graphs[n];
   const ws = words().filter((w) => w.length === n);
-  const set = new Set(ws);
-  const nb = new Map();
-  for (const w of ws) {
-    const out = [];
-    for (let i = 0; i < n; i++) for (let c = 97; c < 123; c++) {
-      const ch = String.fromCharCode(c);
-      if (ch === w[i]) continue;
-      const x = w.slice(0, i) + ch + w.slice(i + 1);
-      if (set.has(x)) out.push(x);
-    }
-    nb.set(w, out);
+  // words sharing a pattern such as "c_ld" are a letter apart: group them once, then look neighbours up on
+  // demand (much quicker than trying 26 letters in every place of every word)
+  const groups = new Map();
+  for (const w of ws) for (let i = 0; i < n; i++) {
+    const key = w.slice(0, i) + '_' + w.slice(i + 1);
+    const g = groups.get(key);
+    if (g) g.push(w); else groups.set(key, [w]);
   }
+  const cache = new Map();
+  const nb = {
+    get(w) {
+      let out = cache.get(w);
+      if (!out) {
+        out = [];
+        for (let i = 0; i < n; i++) for (const x of groups.get(w.slice(0, i) + '_' + w.slice(i + 1)) || []) if (x !== w) out.push(x);
+        cache.set(w, out);
+      }
+      return out;
+    }
+  };
   return (graphs[n] = { ws, nb });
 }
 // Shortest route from a to b, not going through the words in avoid (those already in the ladder)
