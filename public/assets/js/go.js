@@ -1,6 +1,6 @@
 // Go (9×9): place stones to surround territory and capture. Two passes in a row end the game.
 import * as G from './go-engine.js';
-import { think, stopThinking } from './think.js';
+import { think, stopThinking, hintMove } from './think.js';
 import { store } from './site.js';
 import { setStatus, levelSwitch, opponentSwitch, record, showResult, sideSwitch, animationSwitch, moveQueue, popIn, fadeOut, settle, hintButton, moveHistory, askResume, modeName, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
@@ -25,8 +25,8 @@ const hint = hintButton({
   shown: () => vsCpu() && !onlineOn && getLevel() === 'easy',
   find: () => {
     if (over || busy || Q.busy() || cpuTurnNow()) return null;
-    const m = G.bestMove(B, me, prev, 'easy');
-    return m.pass || m.winrate < 0.02 ? 'Nothing useful is left to play: pass' : [pts[m.i]];
+    const pos = B;   // worked out in the background; dropped if a stone was played meanwhile
+    return hintMove('go', [pos, me, prev, 'easy']).then((m) => (B !== pos ? null : m.pass || m.winrate < 0.02 ? 'Nothing useful is left to play: pass' : [pts[m.i]]));
   }
 });
 const boardEl = $('go-board');

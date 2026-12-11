@@ -1,6 +1,6 @@
 // Chess page: tap a piece, then where it goes. Play the computer at three levels or a friend.
 import * as C from './chess-engine.js';
-import { think, stopThinking } from './think.js';
+import { think, stopThinking, hintMove } from './think.js';
 import { stockfishMove, stopStockfish } from './stockfish-play.js';
 import { pieceSvg, PIECE_NAME } from './chess-pieces.js';
 import { store } from './site.js';
@@ -30,8 +30,8 @@ const hint = hintButton({
   shown: () => !L && vsCpu() && !onlineOn && getLevel() === 'easy',
   find: () => {
     if (!myTurn() || promo) return null;
-    const m = C.bestMove(S, 'medium');
-    return m ? [sqEls[sqToView(m.from)], sqEls[sqToView(m.to)]] : null;
+    const pos = S;   // worked out in the background (think.js); dropped if the position changes meanwhile
+    return hintMove('chess', [pos, 'medium']).then((m) => (m && S === pos ? [sqEls[sqToView(m.from)], sqEls[sqToView(m.to)]] : null));
   }
 });
 
