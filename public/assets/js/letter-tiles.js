@@ -2,10 +2,10 @@
 // Play the computer at three levels, or a friend on one device.
 import * as E from './letter-tiles-engine.js';
 import { store } from './site.js';
-import { setStatus, levelSwitch, opponentSwitch, record, showResult, gameInProgress } from './game-ui.js';
+import { setStatus, levelSwitch, opponentSwitch, record, showResult, gameInProgress, confirmNewGame } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
-import { shake } from './solo.js';
+import { shake, focusByPointer } from './solo.js';
 import { shuffled } from './word-lib.js';
 
 const $ = (id) => document.getElementById(id);
@@ -18,6 +18,9 @@ const vsCpu = () => getOpp() === 'cpu';
 const names = () => (vsCpu() ? ['You', 'Computer'] : ['Player 1', 'Player 2']);
 
 let board, bagT, racks, scores, turn, pending, sel, swapMode, swapPick, scoreless, over, busy, last, hidden, started;
+let cpuTimer = 0, gameId = 0;   // the computer's pending turn, and which game it belongs to
+let lastMsg = '';               // what was just played, kept on screen when the device is passed (2 players)
+let focusAt = E.CENTRE * N + E.CENTRE;   // the board's one Tab stop; arrow keys move it
 
 // ---------- Board ----------
 const boardEl = $('lt-board');
@@ -28,7 +31,8 @@ for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
   b.type = 'button';
   b.className = 'lt-cell ' + (E.BONUSES[r][c] || '') + (r === E.CENTRE && c === E.CENTRE ? ' star' : '');
   b.dataset.r = String(r); b.dataset.c = String(c);
-  b.addEventListener('click', () => tapCell(r, c));
+  b.addEventListener('click', () => { focusAt = r * N + c; tapCell(r, c); });
+  b.tabIndex = -1;
   boardEl.appendChild(b);
   cellEls.push(b);
 }
@@ -44,6 +48,7 @@ function render() {
     b.classList.toggle('filled', !!ch);
     b.classList.toggle('pend', !!p);
     b.classList.toggle('last', !!ch && last.has(i));
+    b.tabIndex = i === focusAt ? 0 : -1;
     b.setAttribute('aria-label', 'Row ' + (r + 1) + ', column ' + (c + 1) + ': ' + (ch || (p && p.ch) ? (ch || p.ch).toUpperCase() : bon ? { dl: 'double letter', tl: 'triple letter', dw: 'double word', tw: 'triple word' }[bon] : 'empty'));
   });
   // rack
@@ -75,7 +80,11 @@ function render() {
   $('score-cpu').textContent = String(scores[1]);
   $('lt-bag').textContent = String(bagT.length);
   $('row-you').classList.toggle('turn-you', turn === 0 && !over);
-  $('row-cpu').classList.toggle('turn-cpu', turn === 1 && !over);
+  // Player 2 is a person, not the computer: their turn uses the player style
+  $('row-cpu').classList.toggle('turn-cpu', vsCpu() && turn === 1 && !over);
+  $('row-cpu').classList.toggle('turn-you', !vsCpu() && turn === 1 && !over);
+  $('rec-line').hidden = !vsCpu();   // the record counts games against the computer only
+  markInProgress();
 }
 const myTurn = () => !(vsCpu() && turn === 1);
 const myRack = () => {
@@ -113,8 +122,10 @@ function commit(p, placed, pts, words) {
   scores[p] += pts;
   scoreless = 0;
   draw(p);
-  const who = p === 0 && vsCpu() ? 'You' : names()[p];
-  setStatus(who + ' played ' + words[0].toUpperCase() + ' for ' + pts + (placed.length === E.RACK ? ' (+' + E.BONUS + ' bonus)!' : ''), p ? 'cpu' : '');
+  started = true;
+  const who = p === 0 && vsCpu() ? 'You' : vsCpu() ? 'The computer' : names()[p];
+  lastMsg = who + ' played ' + words[0].toUpperCase() + ' for ' + pts + (placed.length === E.RACK ? ' (+' + E.BONUS + ' bonus)!' : '.');
+  setStatus(lastMsg, vsCpu() && p ? 'cpu' : '');
   play(placed.length === E.RACK ? 'king' : 'capture');
   if (!racks[p].length && !bagT.length) return endGame(p);
   nextTurn();
@@ -134,14 +145,18 @@ function doSwap() {
   bagT.push(...out);
   bagT = shuffled(bagT);
   swapMode = false; swapPick = new Set();
-  setStatus((vsCpu() ? 'You' : names()[p]) + ' swapped ' + out.length + (out.length === 1 ? ' tile' : ' tiles'), 'neutral');
+  started = true;
+  lastMsg = (vsCpu() ? 'You' : names()[p]) + ' swapped ' + out.length + (out.length === 1 ? ' tile.' : ' tiles.');
+  setStatus(lastMsg, 'neutral');
   play('shuffle');
   scoreless++;
   nextTurn();
 }
 function pass() {
   pending = []; sel = null; swapMode = false;
-  setStatus((turn === 0 && vsCpu() ? 'You' : names()[turn]) + ' passed', 'neutral');
+  started = true;
+  lastMsg = (turn === 0 && vsCpu() ? 'You' : names()[turn]) + ' passed.';
+  setStatus(lastMsg, 'neutral');
   scoreless++;
   play('flip');
   nextTurn();
@@ -154,25 +169,30 @@ function nextTurn() {
   render();
   save();
   if (vsCpu() && turn === 1) cpuTurn();
-  else if (!vsCpu()) setStatus(names()[turn] + ': tap Show my tiles', 'neutral');
+  else if (!vsCpu()) setStatus((lastMsg ? lastMsg + ' ' : '') + names()[turn] + ': tap Show my tiles', 'neutral');
 }
 
 function cpuTurn() {
   busy = true;
   render();
-  setTimeout(() => {
+  setStatus((lastMsg ? lastMsg + ' ' : '') + 'The computer is thinking…', 'cpu');
+  const id = gameId;
+  clearTimeout(cpuTimer);
+  cpuTimer = setTimeout(() => {
+    if (id !== gameId || over) return;   // a new game was started meanwhile: this turn belongs to the old one
     const moves = E.allMoves(board, racks[1]);
     busy = false;
-    if (over) return;
     if (!moves.length) {
       if (bagT.length >= E.RACK) {
         const out = racks[1].splice(0, racks[1].length);
         draw(1); bagT.push(...out); bagT = shuffled(bagT);
-        setStatus('The computer swapped its tiles', 'cpu');
+        lastMsg = 'The computer swapped its tiles.';
+        setStatus(lastMsg, 'cpu');
         scoreless++;
         return nextTurn();
       }
-      setStatus('The computer passed', 'cpu');
+      lastMsg = 'The computer passed.';
+      setStatus(lastMsg, 'cpu');
       scoreless++;
       return nextTurn();
     }
@@ -216,6 +236,7 @@ function endGame(out) {
 
 // ---------- New game, save and resume ----------
 function newGame() {
+  clearTimeout(cpuTimer); gameId++; lastMsg = '';
   board = E.empty(); bagT = E.bag(); racks = [[], []]; draw(0); draw(1);
   scores = [0, 0]; turn = 0; pending = []; sel = null; swapMode = false; swapPick = new Set(); scoreless = 0;
   over = false; busy = false; last = new Set(); hidden = !vsCpu(); started = false;
@@ -233,6 +254,7 @@ function resume() {
   if (!g || g.opp !== getOpp() || !Array.isArray(g.board) || g.board.length !== N || !Array.isArray(g.racks)) return false;
   ({ board, scores, turn, scoreless } = g); bagT = g.bag; racks = g.racks;
   pending = []; sel = null; swapMode = false; swapPick = new Set(); over = false; busy = false; last = new Set(); hidden = !vsCpu(); started = true;
+  clearTimeout(cpuTimer); gameId++; lastMsg = '';
   setStatus('Your game is where you left it', 'neutral');
   render();
   if (vsCpu() && turn === 1) cpuTurn();
@@ -249,17 +271,37 @@ $('lt-shuffle').addEventListener('click', () => {
 });
 $('lt-swap').addEventListener('click', () => { pending = []; sel = null; swapMode = !swapMode; swapPick = new Set(); render(); });
 $('lt-pass').addEventListener('click', () => { if (!over && !busy && myTurn()) pass(); });
-$('lt-show').addEventListener('click', () => { hidden = false; setStatus(names()[turn] + '’s turn', turn ? 'cpu' : ''); render(); });
-$('new-game').addEventListener('click', () => { play('shuffle'); newGame(); });
+$('lt-show').addEventListener('click', () => { hidden = false; setStatus(names()[turn] + '’s turn', ''); render(); });
+$('new-game').addEventListener('click', async () => { if (!(await confirmNewGame())) return; play('shuffle'); newGame(); });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
 // Keyboard: type a letter to select it in the rack, Enter to play, Escape to recall.
+// Arrow keys move around the board (one Tab stop for all 121 squares); Enter or Space on a square places the
+// selected tile there.
+boardEl.addEventListener('keydown', (e) => {
+  const d = { ArrowUp: -N, ArrowDown: N, ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (!d) return;
+  e.preventDefault();
+  const c = focusAt % N;
+  if ((e.key === 'ArrowLeft' && c === 0) || (e.key === 'ArrowRight' && c === N - 1) || focusAt + d < 0 || focusAt + d >= N * N) return;
+  focusAt += d;
+  cellEls.forEach((b, i) => { b.tabIndex = i === focusAt ? 0 : -1; });
+  cellEls[focusAt].focus();
+});
 document.addEventListener('keydown', (e) => {
   if (over || busy || !myTurn() || hidden || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea')) return;
   const k = e.key.toLowerCase();
   if (/^[a-z]$/.test(k)) { const i = myRack().indexOf(k); if (i >= 0) { sel = i; render(); } }
-  else if (e.key === 'Enter' && pending.length && !e.target.closest?.('button')) { e.preventDefault(); playPending(); }
+  // Enter plays the word, also when a square or tile was just clicked (it keeps the focus); on a square or
+  // button reached with Tab, Enter presses that instead (with a tile selected, a square places it)
+  else if (e.key === 'Enter' && pending.length && !(e.target.closest?.('button') && !focusByPointer() && (sel != null || !e.target.closest('.lt-cell')))) { e.preventDefault(); playPending(); }
   else if (e.key === 'Escape') { pending = []; sel = null; render(); }
 });
 if (!resume()) newGame();
-// a game under way (a move made, not finished): changing a setting that starts a new game asks first
-gameInProgress(() => started && !over);
+// build the computer's word tree while the player looks at the board, not on its first turn
+(window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => E.warm());
+// a game under way (a move made, not finished): changing a setting that starts a new game asks first.
+// Against the computer, leaving it part-way counts as a loss, so starting again can't tidy up the record.
+function markInProgress() {
+  gameInProgress(() => started && !over, { note: vsCpu() ? 'It will count as a loss.' : '', onAbandon: () => { if (vsCpu()) score.add('lose'); store.set(SAVE, null); } });
+}
+markInProgress();

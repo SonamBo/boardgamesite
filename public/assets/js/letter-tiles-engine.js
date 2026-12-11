@@ -101,6 +101,7 @@ function scoreWord(b, cells, newSet) {
 let T = null;
 const TWO_LIST = [...TWO];
 function tree() { if (!T) T = trie(words().filter((w) => w.length >= 3 && w.length <= N).concat(TWO_LIST)); return T; }
+export function warm() { tree(); }
 
 export function allMoves(board, rack) {
   const moves = [];
