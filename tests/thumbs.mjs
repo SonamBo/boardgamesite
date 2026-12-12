@@ -14,6 +14,8 @@ export const SHOTS = {
   mancala: '.board-fit > :first-child', backgammon: '.board-fit > :first-child', 'dots-and-boxes': '.board-fit > :first-child',
   'tic-tac-toe': '.board-fit > :first-child', ludo: '.board-fit > :first-child', 'snakes-and-ladders': '.board-fit > :first-child',
   sudoku: '#grid',
+  'five-dice': '.dice-tray', 'hot-dice': '.dice-felt.hd-play', 'liars-dice': '.dice-felt.ld-wrap', 'dice-poker': '.dice-felt.dp-wrap',
+  'shut-the-box': '.dice-felt.sb-wrap', pig: '.dice-felt.pig-board', 'ship-captain-crew': '.dice-felt.scc-board',
   solitaire: '#table', freecell: '.card-table', spider: '.card-table', hearts: '.card-table', spades: '.card-table',
   'gin-rummy': '.card-table', 'crazy-eights': '.card-table', tripeaks: '.card-table', pyramid: '.card-table', golf: '.card-table'
 };
@@ -24,6 +26,19 @@ const MOVES = {
   'tic-tac-toe': [0.5, 0.0], 'four-in-a-row': [0.45, 0.6, 0.45], go: [0.4, 0.62, 0.3], 'five-in-a-row': [0.5, 0.52, 0.47],
   'dots-and-boxes': [0.1, 0.3, 0.5, 0.7], hex: [0.5, 0.45, 0.6]
 };
+// dice games are photographed after a roll, so the dice show their faces: the buttons to press, in order
+const ROLLS = {
+  'five-dice': ['#roll'], 'hot-dice': ['#roll', '.hd-play button.die:has-text("Score")'], 'dice-poker': ['#roll'], 'shut-the-box': ['#sb-roll'], pig: ['#roll'],
+  'ship-captain-crew': ['#roll']
+};
+// boards much taller than the thumbnail's 4:3: only their top, this many times as tall as wide
+const CLIP = { 'five-dice': 0.72 };
+// a roll that shows the game well: rolled again on a new page until this is true (Pig: not a 1, which ends the
+// turn; Ship, Captain and Crew: the ship, captain and crew found, so no die is greyed out)
+const READY = {
+  pig: () => document.getElementById('pot').textContent.trim() !== '0',
+  'ship-captain-crew': () => !document.querySelector('.die.dim')
+};
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SHOTS);
 const server = await start(8791);
 await mkdir('thumbs-raw', { recursive: true });
@@ -31,9 +46,18 @@ const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath
 const ctx = await browser.newContext({ viewport: { width: 1074, height: 802 }, deviceScaleFactor: 2 });
 await ctx.addInitScript(() => { localStorage.setItem('bgs-consent', JSON.stringify('no')); localStorage.setItem('bgs-anim', JSON.stringify('off')); });
 for (const slug of slugs) {
-  const page = await ctx.newPage();
-  await page.goto('http://localhost:8791/play/' + slug, { waitUntil: 'load' });
-  await page.waitForTimeout(1500);
+  let page;
+  for (let tries = 0; tries < 20; tries++) {
+    page = await ctx.newPage();
+    await page.goto('http://localhost:8791/play/' + slug, { waitUntil: 'load' });
+    await page.waitForTimeout(1500);
+    for (const sel of ROLLS[slug] || []) {
+      await page.locator(sel).click().catch(() => {});
+      await page.waitForTimeout(2200);
+    }
+    if (!READY[slug] || await page.evaluate(READY[slug])) break;
+    await page.close();
+  }
   // no hover rings, selection or focus outlines in the picture
   await page.mouse.move(0, 0);
   await page.addStyleTag({ content: '*:focus { outline: none !important; } .resume-card { display: none !important; }' });
@@ -45,7 +69,11 @@ for (const slug of slugs) {
     await page.waitForTimeout(1800);
   }
   await page.mouse.move(0, 0);
-  await el.screenshot({ path: `thumbs-raw/${slug}.png`, animations: 'disabled' });
+  if (CLIP[slug]) {
+    await el.scrollIntoViewIfNeeded();
+    const r = await el.boundingBox();
+    await page.screenshot({ path: `thumbs-raw/${slug}.png`, animations: 'disabled', clip: { x: r.x, y: r.y, width: r.width, height: r.width * CLIP[slug] } });
+  } else await el.screenshot({ path: `thumbs-raw/${slug}.png`, animations: 'disabled' });
   console.log('shot', slug);
   await page.close();
 }
