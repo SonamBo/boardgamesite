@@ -1,9 +1,9 @@
 // Letter Hive: make words from seven letters. Every word must use the centre letter.
 import { store } from './site.js';
-import { setStatus } from './game-ui.js';
+import { setStatus, gameInProgress, confirmNewGame } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
-import { soloRecord, rng, seedFrom, today, dayNumber, shake } from './solo.js';
+import { soloRecord, rng, seedFrom, today, dayNumber, shake, focusByPointer } from './solo.js';
 import { words, shuffled } from './word-lib.js';
 
 const $ = (id) => document.getElementById(id);
@@ -55,6 +55,7 @@ function render() {
   const hexes = document.querySelectorAll('.hv-hex');
   hexes[0].textContent = P.centre;
   hexes[0].dataset.ch = P.centre;
+  hexes[0].setAttribute('aria-label', P.centre.toUpperCase() + ', centre letter, must be used');
   outer.forEach((ch, i) => { hexes[i + 1].textContent = ch; hexes[i + 1].dataset.ch = ch; });
   const t = $('hv-typed');
   t.innerHTML = [...typed].map((ch) => '<span class="' + (ch === P.centre ? 'c' : P.letters.includes(ch) ? '' : 'x') + '">' + ch + '</span>').join('') + '<i class="caret"></i>';
@@ -71,7 +72,12 @@ function render() {
     d.className = s >= Math.ceil(P.total * f) ? 'on' : '';
     bar.appendChild(d);
   });
-  bar.style.setProperty('--p', Math.min(1, s / Math.ceil(P.total * 0.7)));
+  // the line runs dot to dot: the dots are evenly spaced but the ranks aren't, so fill by rank, not by points
+  const th = RANKS.map(([, f]) => Math.ceil(P.total * f));
+  let i = 0;
+  while (i < th.length - 1 && s >= th[i + 1]) i++;
+  const part = i < th.length - 1 ? Math.min(1, (s - th[i]) / Math.max(1, th[i + 1] - th[i])) : 0;
+  bar.style.setProperty('--p', Math.min(1, (i + part) / (th.length - 1)));
   const list = $('hv-found');
   list.textContent = '';
   found.slice().sort().forEach((w) => {
@@ -103,7 +109,9 @@ function submit() {
   const pts = points(w, P.letters);
   const pangram = new Set(w).size === 7;
   play(pangram ? 'king' : 'found');
-  setStatus(pangram ? 'Pangram! +' + pts : (w.length >= 7 ? 'Brilliant word! ' : w.length >= 5 ? 'Nice! ' : 'Good! ') + '+' + pts);
+  const rankBefore = rankOf(score() - pts), rankNow = rankOf(score());
+  setStatus((pangram ? 'Pangram! +' + pts : (w.length >= 7 ? 'Great word! ' : w.length >= 5 ? 'Nice! ' : 'Good! ') + '+' + pts)
+    + (rankNow !== rankBefore ? '. You’re now ' + rankNow : ''));
   const before = wonOnce;
   if (!wonOnce && score() >= Math.ceil(P.total * 0.7)) { wonOnce = true; rec.won(); }
   render();
@@ -112,6 +120,7 @@ function submit() {
   if (found.length === P.list.length) { celebrate('Hive mind!', 'You found all ' + P.list.length + ' words.'); play('win', 0.1); }
 }
 function celebrate(text, sub) {
+  typed = ''; render();   // a word half-typed when the card opens is dropped, not run on into the next one
   $('result-text').textContent = text;
   $('result-sub').textContent = sub;
   $('result').hidden = false;
@@ -127,16 +136,19 @@ function paintRecord(stats) {
 function save() {
   store.set(SAVE, { date: mode === 'daily' ? DATE : null, letters: P.letters, centre: P.centre, found, wonOnce });
 }
+const fromLetters = (letters, centre) => { const list = wordsFor(letters, centre); return { letters, centre, list, total: list.reduce((a, w) => a + points(w, letters), 0) }; };
 function load() {
   const g = store.get(SAVE, null);
   if (mode === 'daily') {
-    P = make(rng(seedFrom('hive-' + DATE)));
-    found = g && g.date === DATE && Array.isArray(g.found) ? g.found.filter((w) => P.list.includes(w)) : [];
-    wonOnce = !!(g && g.date === DATE && g.wonOnce);
+    // today's hive comes back from its saved letters (so a word-list update can't swap it mid-day, and the
+    // search is skipped); a new day builds it from the date
+    const today = g && g.date === DATE;
+    P = today && typeof g.letters === 'string' && g.letters.length === 7 && g.centre ? fromLetters(g.letters, g.centre) : make(rng(seedFrom('hive-' + DATE)));
+    found = today && Array.isArray(g.found) ? g.found.filter((w) => P.list.includes(w)) : [];
+    wonOnce = !!(today && g.wonOnce);
   } else if (g && typeof g.letters === 'string' && g.letters.length === 7 && g.centre) {
-    const list = wordsFor(g.letters, g.centre);
-    P = { letters: g.letters, centre: g.centre, list, total: list.reduce((a, w) => a + points(w, g.letters), 0) };
-    found = (g.found || []).filter((w) => list.includes(w));
+    P = fromLetters(g.letters, g.centre);
+    found = (g.found || []).filter((w) => P.list.includes(w));
     wonOnce = !!g.wonOnce;
   } else newPractice();
   started = found.length > 0;
@@ -145,6 +157,8 @@ function load() {
   $('result').hidden = true;
   setStatus(mode === 'daily' ? 'Daily hive #' + dayNumber(DATE) : 'Make words with the centre letter', 'neutral');
   render();
+  // a new hive is saved straight away, so a reload brings back the same one
+  if (!g || (mode === 'daily' ? g.date !== DATE : !(typeof g.letters === 'string' && g.letters.length === 7 && g.centre))) save();
 }
 function newPractice() {
   P = make(Math.random);
@@ -158,17 +172,26 @@ $('hv-del').addEventListener('click', () => { typed = typed.slice(0, -1); play('
 $('hv-shuffle').addEventListener('click', () => { outer = shuffled(outer); play('shuffle'); render(); });
 document.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea')) return;
-  if (e.key === 'Enter') { if (e.target.closest?.('button') && !e.target.closest('.hv-hex')) return; e.preventDefault(); submit(); return; }
+  // Enter or Space on a button reached with Tab presses it (a hex adds its letter); after a click or tap,
+  // Enter checks the word and Space shuffles, as usual
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('button, a') && !focusByPointer()) return;
+  // the Brilliant card is open: typing on closes it and goes into a fresh word
+  if (!$('result').hidden && /^[a-z]$/i.test(e.key)) $('result').hidden = true;
+  if (e.key === 'Enter') { e.preventDefault(); submit(); return; }
   if (e.key === 'Backspace') { e.preventDefault(); typed = typed.slice(0, -1); render(); return; }
   if (e.key === ' ') { e.preventDefault(); outer = shuffled(outer); render(); return; }
   const k = e.key.toLowerCase();
   if (/^[a-z]$/.test(k)) { e.preventDefault(); type(k); }
 });
-$('new-game').addEventListener('click', () => {
+// A practice hive with words found but not yet at Brilliant can't be brought back, so New hive asks first.
+gameInProgress(() => mode === 'practice' && found.length > 0 && !wonOnce);
+$('new-game').addEventListener('click', async () => {
   if (mode === 'daily') { location.href = '/play/letter-hive?mode=practice'; return; }
-  play('shuffle'); newPractice(); store.set(SAVE, null); load(); save();
+  if (!(await confirmNewGame())) return;
+  play('shuffle'); newPractice(); save(); load();   // saved first, so load() restores this hive instead of making another
 });
-$('again').addEventListener('click', () => { $('result').hidden = true; });
+$('board-title').tabIndex = -1;
+$('again').addEventListener('click', () => { $('result').hidden = true; $('board-title').focus({ preventScroll: true }); });
 document.querySelectorAll('[data-mode-link]').forEach((a) => { if (a.dataset.modeLink === mode) a.setAttribute('aria-current', 'page'); });
 $('new-game').textContent = mode === 'daily' ? 'Play practice hives' : 'New hive';
 load();

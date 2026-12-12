@@ -22,7 +22,7 @@
         <p id="status" class="status" role="status" aria-live="polite">Type any word to start</p>
       </div>
       <div class="board-fit wc-wrap">
-        <ol id="wc-chain" class="wc-chain" aria-label="The chain so far" aria-live="polite"></ol>
+        <ol id="wc-chain" class="wc-chain" aria-label="The chain so far"></ol>
         <p class="wc-need">Next word starts with <b id="wc-need">any letter</b></p>
         <div id="wc-timer" class="wc-timer" aria-hidden="true"><i></i><span id="wc-secs">20</span></div>
         <form id="wc-form" class="ld-form" autocomplete="off">
@@ -53,6 +53,12 @@
           <button type="button" data-level="easy">Easy</button>
           <button type="button" data-level="medium">Medium</button>
           <button type="button" data-level="hard">Hard</button>
+        </div>
+        <p class="seg-label">Time per turn</p>
+        <div class="seg" role="group" aria-label="Time per turn">
+          <button type="button" data-turn-time="20">20 s</button>
+          <button type="button" data-turn-time="40">40 s</button>
+          <button type="button" data-turn-time="0">No limit</button>
         </div>
       </div>
 
@@ -85,7 +91,7 @@
     <li><strong>The first player types any word.</strong></li>
     <li><strong>Each next word starts with the last letter</strong> of the word before. After APPLE comes a word starting with E, like EAGLE, then a word starting with E again.</li>
     <li><strong>Words need 3 or more letters,</strong> must be everyday English words, and can’t be used twice in the same game.</li>
-    <li><strong>You have 20 seconds a turn.</strong> Run out of time, or give up, and the other player wins.</li>
+    <li><strong>You have 20 seconds a turn.</strong> Run out of time, or give up, and the other player wins. Want longer? Choose 40 seconds or no limit under Time per turn.</li>
   </ol>
   <p>The computer has three levels. <strong>Easy</strong> knows the most common words and sometimes gets stuck. <strong>Medium</strong> knows many more. <strong>Hard</strong> knows thousands of words and loves to leave you with awkward letters like X, Y and K.</p>
 
@@ -107,7 +113,7 @@
     <h3>Is Word Chain free?</h3>
     <p>Yes. Play the computer or a friend as often as you like, free in your browser. No download and no account needed.</p>
     <h3>How long do I have for each turn?</h3>
-    <p>20 seconds. The bar shows how much time is left. The first word of a game has no time limit.</p>
+    <p>20 seconds, or 40 seconds or no limit if you choose that under Time per turn. The bar shows how much time is left, and the clock pauses while the page is hidden. The first word of a game has no time limit.</p>
     <h3>Can I use names or places?</h3>
     <p>No. Words must be everyday English words in our word list, so names of people and places don’t count.</p>
     <h3>Can I play with a friend?</h3>
