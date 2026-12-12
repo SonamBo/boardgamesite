@@ -12,7 +12,8 @@ export const LADDERS = { 3: 22, 8: 30, 21: 42, 28: 76, 36: 57, 50: 67, 71: 92, 8
 export const SNAKES = { 32: 10, 48: 26, 62: 18, 74: 53, 88: 24, 95: 56, 97: 78, 44: 23 };
 // Four strong colours that stay apart for colour-blind players, each with a letter on the pawn
 const COLOURS = ['#E2A82B', '#B3243B', '#1E8079', '#2B3F8C'];
-const SNAKE_COLOURS = { 32: '#7B3FA0', 48: '#E07B1F', 62: '#2E8B3A', 74: '#17908A', 88: '#2F6FC0', 95: '#C8312F', 97: '#2E8B3A', 44: '#C8312F' };
+// emerald, ruby, sapphire, amber and royal purple, each with gold detailing
+const SNAKE_COLOURS = { 32: '#6E2FA3', 48: '#E07A12', 62: '#1E7F3C', 74: '#E07A12', 88: '#1F5FBF', 95: '#B81F2D', 97: '#1E7F3C', 44: '#B81F2D' };
 const OPP_KEY = 'bgs-snakes-opp', N_KEY = 'bgs-snakes-n', SAVE = 'bgs-snakes-game';
 const guard = gameGuard();
 
@@ -32,37 +33,103 @@ function xy(sq) {
 }
 
 // ---------- The board ----------
-// a wavy snake from head (a) to tail (b): the spine points, its width tapering to the tail
+// A snake from its head (square a) to its tail (square b): its spine as points, head to tail, lying in smooth S-bends.
+// The head turns sideways, facing away from the tail, so the neck curves out behind it first.
+const SPINE = 90;
+const snakeFace = (a, b) => (xy(b)[0] > xy(a)[0] ? -1 : 1);   // 1: the head faces right, -1: left
+// where the head sits on its square: a head facing left sits a little lower, so the square's number never hides its eye
+const headAt = (a, b) => { const [x, y] = xy(a); return snakeFace(a, b) > 0 ? [x, y] : [x, y + 1.7]; };
 function snakeSpine(a, b) {
-  const [x1, y1] = xy(a), [x2, y2] = xy(b);
+  const [x1, y1] = headAt(a, b), [x2, y2] = xy(b);
   const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len;
-  const waves = Math.max(1.5, Math.round(len / 18) + 0.5), amp = Math.min(3, 1.2 + len / 30);
+  const bends = Math.max(1, Math.round(len / 14)) + 0.5;   // about one bend every square and a half
+  const amp = Math.min(3.4, 1.8 + len / 35);
   const pts = [];
-  for (let k = 0; k <= 40; k++) {
-    const t = k / 40, w = Math.sin(t * Math.PI * waves) * amp * Math.sin(Math.PI * Math.min(1, t * 1.6 + 0.1));
-    pts.push([x1 + dx * t + nx * w, y1 + dy * t + ny * w]);
+  for (let k = 0; k <= SPINE; k++) {
+    const t = k / SPINE;
+    const env = Math.pow(Math.sin(Math.PI * t), 0.7) * (1 - 0.25 * t);   // straight at the head and the tail
+    const w = Math.sin(Math.PI * bends * t) * amp * env;
+    const neck = t < 0.16 ? -snakeFace(a, b) * 2.6 * Math.sin(Math.PI * t / 0.16) : 0;   // the neck bows out behind the head
+    pts.push([x1 + dx * t + nx * w + neck, y1 + dy * t + ny * w]);
   }
   return pts;
 }
 const f = (v) => v.toFixed(2);
+// half the body's width at t (0 = head, 1 = tail): full behind the head, tapering to a fine point
+const halfWidth = (t) => 1.75 * (1 - 0.93 * Math.pow(t, 1.6)) * (t < 0.06 ? 0.85 + 2.5 * t : 1);
+// a smooth path through points (quadratic curves between their midpoints)
+function smooth(p, close) {
+  let d = 'M' + f(p[0][0]) + ' ' + f(p[0][1]);
+  for (let i = 1; i < p.length - 1; i++) d += 'Q' + f(p[i][0]) + ' ' + f(p[i][1]) + ' ' + f((p[i][0] + p[i + 1][0]) / 2) + ' ' + f((p[i][1] + p[i + 1][1]) / 2);
+  return d + 'L' + f(p[p.length - 1][0]) + ' ' + f(p[p.length - 1][1]) + (close ? 'Z' : '');
+}
+// a five-petal gold flower
+function flower(x, y, r, rot) {
+  let h = '<g class="flower" transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot) + ')">';
+  for (let i = 0; i < 5; i++) h += '<ellipse rx="' + f(r * 0.55) + '" ry="' + f(r * 0.33) + '" cx="' + f(r * 0.5) + '" transform="rotate(' + i * 72 + ')"/>';
+  return h + '<circle class="heart" r="' + f(r * 0.3) + '"/></g>';
+}
+// The snake, drawn like an illustrated board: a shaded body with fine scales, gold edge lines and a gold vine
+// with flowers along its back, and a head in profile with an open mouth, a forked tongue and a friendly eye
+// the head's upper half, reaching back over the neck so the two blend (its outline is drawn without the back edge)
+const SKULL = 'M-1.9 -.5C-1.75 -1.05 -1.1 -1.52 0 -1.86C.4 -1.88 .8 -1.86 1.2 -1.83C2 -1.76 3.64 -.9 3.64 -.26C3.64 -.06 3.45 0 3.25 -.01L.95 .08C.2 .62 -.8 1.15 -1.9 1.22Z';
 function snakeSvg(a, b, colour) {
-  const pts = snakeSpine(a, b);
-  // the body as a filled outline: wide at the head, thin at the tail
-  const left = [], right = [];
-  pts.forEach(([x, y], k) => {
-    const [px, py] = pts[Math.max(0, k - 1)], [qx, qy] = pts[Math.min(pts.length - 1, k + 1)];
-    const tx = qx - px, ty = qy - py, tl = Math.hypot(tx, ty) || 1, w = 1.75 * (1 - (k / pts.length) * 0.8);
-    left.push(f(x - ty / tl * w) + ' ' + f(y + tx / tl * w));
-    right.push(f(x + ty / tl * w) + ' ' + f(y - tx / tl * w));
-  });
-  const body = 'M' + left.join(' L') + ' L' + right.reverse().join(' L') + 'Z';
-  const spots = pts.filter((_, k) => k > 2 && k < 36 && k % 4 === 0).map(([x, y], k) => '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(0.55 - k * 0.03) + '"/>').join('');
-  const [hx, hy] = pts[0], [nx2, ny2] = pts[2];
-  const ang = Math.atan2(hy - ny2, hx - nx2) * 180 / Math.PI;
-  return '<g class="snake" style="--c:' + colour + '"><path class="body" d="' + body + '"/><g class="spots">' + spots + '</g>' +
-    '<g transform="translate(' + f(hx) + ' ' + f(hy) + ') rotate(' + f(ang) + ')"><path class="tongue" d="M1.9 0 L3.1 0 M3.1 0 L3.6 -.45 M3.1 0 L3.6 .45"/>' +
-    '<ellipse class="head" rx="2.1" ry="1.6"/><circle class="eye" cx=".7" cy="-.75" r=".42"/><circle class="eye" cx=".7" cy=".75" r=".42"/>' +
-    '<circle class="pupil" cx=".85" cy="-.75" r=".2"/><circle class="pupil" cx=".85" cy=".75" r=".2"/></g></g>';
+  const pts = snakeSpine(a, b), id = 'sl-snake-' + a;
+  const side = (k, off) => {   // the point `off` half-widths to the snake's left (negative: its right)
+    const [px, py] = pts[Math.max(0, k - 1)], [qx, qy] = pts[Math.min(SPINE, k + 1)];
+    const tx = qx - px, ty = qy - py, tl = Math.hypot(tx, ty) || 1, w = halfWidth(k / SPINE) * off;
+    return [pts[k][0] - ty / tl * w, pts[k][1] + tx / tl * w];
+  };
+  const ks = pts.map((_, k) => k);
+  const band = (from, to, k0 = 0, k1 = SPINE) => {
+    const r = ks.filter((k) => k >= k0 && k <= k1);
+    return smooth([...r.map((k) => side(k, from)), ...r.map((k) => side(k, to)).reverse()], true);
+  };
+  const body = smooth([...ks.map((k) => side(k, 1)), pts[SPINE], ...ks.map((k) => side(k, -1)).reverse()], true);
+  // the gold vine weaves along the back; flowers where it crosses the middle, leaves at its bends
+  const vineN = Math.max(3, Math.round(SPINE / 16));
+  const vineAt = (k) => side(k, 0.42 * Math.sin(k / SPINE * Math.PI * vineN));
+  const vk = ks.filter((k) => k >= 5 && k <= SPINE - 8);
+  let deco = '<path class="vine" d="' + smooth(vk.map(vineAt)) + '"/>';
+  for (let i = 1; i < vineN; i++) {
+    const k = Math.round(SPINE * i / vineN);
+    if (k < 6 || k > SPINE - 10) continue;
+    const [x, y] = vineAt(k), w = halfWidth(k / SPINE);
+    deco += flower(x, y, Math.max(0.35, w * 0.55), k * 17);
+    const kl = Math.round(SPINE * (i + 0.5) / vineN);
+    if (kl < SPINE - 10) {
+      const [lx, ly] = side(kl, (i % 2 ? 1 : -1) * 0.62), [qx, qy] = vineAt(kl);
+      deco += '<path class="leaf" d="M' + f(qx) + ' ' + f(qy) + 'Q' + f((qx + lx) / 2 + (ly - qy) * 0.4) + ' ' + f((qy + ly) / 2 - (lx - qx) * 0.4) + ' ' + f(lx) + ' ' + f(ly) + 'Q' + f((qx + lx) / 2 - (ly - qy) * 0.4) + ' ' + f((qy + ly) / 2 + (lx - qx) * 0.4) + ' ' + f(qx) + ' ' + f(qy) + 'Z"/>';
+    }
+  }
+  // the head in profile, raised a little and facing away from the tail; mirrored when it faces left, so the
+  // eye is always on top
+  const [hx, hy] = pts[0], face = snakeFace(a, b);
+  const ang = face > 0 ? -16 : 196, flip = face > 0 ? ' scale(1.35)' : ' scale(1.35 -1.35)';
+  return '<g class="snake" style="--c:' + colour + '">' +
+    '<clipPath id="' + id + '"><path d="' + body + '"/></clipPath>' +
+    '<path class="body" d="' + body + '"/>' +
+    '<g clip-path="url(#' + id + ')"><rect class="scales" width="100" height="100"/>' +
+      '<path class="shade" d="' + band(-0.15, -1.2) + '"/><path class="light" d="' + band(0.2, 0.7, 2, 80) + '"/></g>' +
+    '<path class="edge" d="' + smooth(ks.filter((k) => k > 3 && k < SPINE - 4).map((k) => side(k, 0.82))) + '"/>' +
+    '<path class="edge" d="' + smooth(ks.filter((k) => k > 3 && k < SPINE - 4).map((k) => side(k, -0.82))) + '"/>' +
+    deco +
+    '<g class="hd" transform="translate(' + f(hx) + ' ' + f(hy) + ') rotate(' + f(ang) + ')' + flip + '">' +
+      '<path class="mouth" d="M.9 .08L3.25 -.02L3.05 .78L.8 .2Z"/>' +
+      '<path class="tongue" d="M2 .38C2.9 .42 3.6 .3 4.35 .34M4.35 .34L4.95 .02M4.35 .34L4.95 .68"/>' +
+      '<path class="jaw" d="M.8 .16L3.02 .72C3.28 .8 3.28 1.08 3.02 1.15C2 1.34 .6 1.32 -.7 1.18C-.3 .8 .3 .4 .8 .16Z"/>' +
+      '<path class="line" d="M.8 .16L3.02 .72C3.28 .8 3.28 1.08 3.02 1.15C2 1.34 .8 1.32 -.2 1.24"/>' +
+      '<path class="fang" d="M2.75 .02L2.86 .3L2.97 .01Z"/>' +
+      '<path class="skull" d="' + SKULL + '"/><path class="skull-scales" d="' + SKULL + '"/>' +
+      '<path class="line" d="M-.9 -1.52C-.2 -1.8 .5 -1.88 1.2 -1.83C2 -1.76 3.64 -.9 3.64 -.26C3.64 -.06 3.45 0 3.25 -.01L.95 .08"/>' +
+      '<path class="crown" d="M.2 -1.5C1 -1.78 1.95 -1.7 2.7 -1.18"/>' +
+      '<path class="curl" d="M-.25 -.55C.05 -1.05 .65 -1 .62 -.62C.6 -.38 .3 -.36 .25 -.55"/>' +
+      '<path class="smile" d="M.98 .08C.78 .2 .74 .38 .86 .5"/>' +
+      '<ellipse class="nostril" cx="3.18" cy="-.46" rx=".13" ry=".07" transform="rotate(-20 3.18 -.46)"/>' +
+      '<circle class="eye" cx="1.6" cy="-.82" r=".52"/><circle class="iris" cx="1.68" cy="-.82" r=".37"/>' +
+      '<circle class="pupil" cx="1.73" cy="-.82" r=".2"/><circle class="glint" cx="1.8" cy="-.96" r=".09"/>' +
+      '<path class="brow" d="M1 -1.36Q1.6 -1.68 2.22 -1.3"/>' +
+    '</g></g>';
 }
 function ladderSvg(a, b) {
   const [x1, y1] = xy(a), [x2, y2] = xy(b);
@@ -99,6 +166,8 @@ function drawBoard() {
   h += '<g class="flag" transform="translate(' + (sx + 1.2) + ' ' + (sy - 0.5) + ')"><path class="pole" d="M-1.6 -2.6V2.6"/><path class="cloth" d="M-1.6 -2.6l3.2 1.1-3.2 1.1z"/></g>';
   h += '<text class="mark start" x="' + sx + '" y="' + (sy + 4.2) + '">START</text>';
   for (const [a, b] of Object.entries(LADDERS)) h += ladderSvg(+a, b);
+  // fine scales for every snake's body (a pattern of overlapping arcs, darker and lighter)
+  h += '<defs><pattern id="sl-scales" width="1" height="1.1" patternUnits="userSpaceOnUse"><path d="M-.5 1.1a.5 .5 0 0 1 1 0M.5 1.1a.5 .5 0 0 1 1 0M0 .55a.5 .5 0 0 1 1 0"/></pattern></defs>';
   for (const [a, b] of Object.entries(SNAKES)) h += snakeSvg(+a, b, SNAKE_COLOURS[a]);
   // numbers last, with a cream halo, so a snake or ladder never hides one
   for (let sq = 1; sq <= 100; sq++) {
@@ -193,7 +262,7 @@ async function roll() {
     play('error'); await pause(250);
     if (!guard.live(g)) return;
     // down the snake's own curves, head to tail
-    const spine = snakeSpine(a, b).filter((_, k) => k % 5 === 0 || k === 40).map(([x, y]) => pt(x, y + 0.6));
+    const spine = snakeSpine(a, b).filter((_, k) => k % 10 === 0 || k === SPINE).map(([x, y]) => pt(x, y + 0.6));
     await slide(tokEl(p), spine.slice(1), 620 / spine.length);
     if (!guard.live(g)) return;
     pos[p] = b; drawTokens(); await pause(250);
