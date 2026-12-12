@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Draws each game's pictures:
   public/assets/img/og/<game>.jpg      1200×630 link preview (WhatsApp, X, Facebook, Slack, Discord, Google Discover)
-  public/assets/img/thumb/<game>.webp  480×360 card picture on the home and category pages
+  public/assets/img/thumb/<game>.webp  480×360 card picture on the home and category pages, for games that
+                                       tests/thumbs.mjs doesn't photograph from the real board
 
 
 Re-run after adding a game (add its art function and an entry in ART below) or changing the brand colours.
@@ -878,9 +879,19 @@ body {{ width: 640px; height: 480px; }}
 </style></head><body><div class="right">{art()}</div></body></html>"""
 
 
+def photographed():
+    # games whose card picture is a photo of the real board (tests/thumbs.mjs): never overwritten by a drawing
+    import re
+    src = (ROOT / "tests" / "thumbs.mjs").read_text(encoding="utf-8")
+    block = src[src.index("export const SHOTS = {"):]
+    block = block[:block.index("};")]
+    return set(re.findall(r"['\"]?([a-z][a-z-]*)['\"]?\s*:", block))
+
+
 def main():
     # --og-only: redraw the link previews (and og.png) but leave the home-page card pictures as they are
     og_only = "--og-only" in sys.argv
+    real = photographed()
     only = set(a for a in sys.argv[1:] if not a.startswith("--"))
     missing = [s for s in GAMES if s not in ART and (not only or s in only)]
     if missing:
@@ -901,7 +912,7 @@ def main():
             tab.evaluate("document.fonts.ready")
             tab.wait_for_timeout(150)
             tab.screenshot(path=str(OUT / f"{slug}.jpg"), type="jpeg", quality=86)
-            if og_only:
+            if og_only or slug in real:
                 html_file.unlink()
                 print("drew", slug)
                 continue
