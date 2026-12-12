@@ -1531,11 +1531,32 @@ body.maxed .dice-wrap { max-width: none; }
 .sl-board .ladder .wood { stroke: #D9A35E; stroke-width: .7; }
 .sl-board .ladder .edge.rung { stroke-width: .8; }
 .sl-board .ladder .wood.rung { stroke-width: .42; }
-.sl-board .snake .body { fill: var(--c); stroke: color-mix(in srgb, var(--c) 55%, #000); stroke-width: .3; stroke-linejoin: round; filter: drop-shadow(0 .4px .3px rgba(0,0,0,.35)); }
-.sl-board .snake .spots circle { fill: #F6D35A; stroke: color-mix(in srgb, var(--c) 60%, #000); stroke-width: .08; }
-.sl-board .snake .head { fill: var(--c); stroke: color-mix(in srgb, var(--c) 55%, #000); stroke-width: .3; }
-.sl-board .snake .eye { fill: #fff; } .sl-board .snake .pupil { fill: #111; }
-.sl-board .snake .tongue { stroke: #D3202E; stroke-width: .25; stroke-linecap: round; fill: none; }
+/* the snakes, drawn like an illustrated board: shaded bodies with fine scales, gold edge lines, a gold vine with
+   flowers and leaves, and a head in profile with an open mouth and a forked tongue (snakes-and-ladders.js) */
+.sl-board .snake { --dark: color-mix(in srgb, var(--c) 52%, #000); --gold: #E6BE5A; --gold-dk: #8C5E10; }
+.sl-board .snake .body { fill: var(--c); stroke: var(--dark); stroke-width: .26; stroke-linejoin: round; filter: drop-shadow(.25px .6px .45px rgba(40, 20, 10, .4)); }
+.sl-board #sl-scales path { fill: none; stroke: #000; stroke-width: .07; opacity: .3; }
+.sl-board .snake .scales { fill: url(#sl-scales); }
+.sl-board .snake .shade { fill: var(--dark); opacity: .45; }
+.sl-board .snake .light { fill: color-mix(in srgb, var(--c) 45%, #fff); opacity: .4; }
+.sl-board .snake .edge { fill: none; stroke: var(--gold); stroke-width: .13; opacity: .9; stroke-linecap: round; }
+.sl-board .snake .vine { fill: none; stroke: var(--gold); stroke-width: .2; stroke-linecap: round; filter: drop-shadow(0 .08px .05px rgba(0, 0, 0, .45)); }
+.sl-board .snake .leaf { fill: var(--gold); stroke: var(--gold-dk); stroke-width: .05; }
+.sl-board .snake .flower ellipse { fill: var(--gold); stroke: var(--gold-dk); stroke-width: .06; }
+.sl-board .snake .flower .heart { fill: #FFF2BF; stroke: var(--gold-dk); stroke-width: .05; }
+.sl-board .snake .skull { fill: var(--c); }
+.sl-board .snake .skull-scales { fill: url(#sl-scales); }
+.sl-board .snake .jaw { fill: color-mix(in srgb, var(--c) 35%, #F6DFA0); }
+.sl-board .snake .line { fill: none; stroke: var(--dark); stroke-width: .19; stroke-linecap: round; stroke-linejoin: round; }
+.sl-board .snake .mouth { fill: #6E0F1E; }
+.sl-board .snake .fang { fill: #FFF8E8; }
+.sl-board .snake .tongue { fill: none; stroke: #E0283A; stroke-width: .22; stroke-linecap: round; stroke-linejoin: round; }
+.sl-board .snake .crown { fill: none; stroke: #fff; stroke-width: .3; stroke-linecap: round; opacity: .35; }
+.sl-board .snake .curl { fill: none; stroke: var(--gold); stroke-width: .14; stroke-linecap: round; }
+.sl-board .snake .smile, .sl-board .snake .brow { fill: none; stroke: var(--dark); stroke-width: .13; stroke-linecap: round; }
+.sl-board .snake .nostril { fill: var(--dark); }
+.sl-board .snake .eye { fill: #FFF8E4; stroke: var(--dark); stroke-width: .1; }
+.sl-board .snake .iris { fill: #D99A1E; } .sl-board .snake .pupil { fill: #1A120A; } .sl-board .snake .glint { fill: #fff; }
 .sl-board .tok .pb { fill: var(--c); stroke: #fff; stroke-width: .45; filter: drop-shadow(0 .5px .5px rgba(0,0,0,.55)); }
 .sl-board .tok .pl { font: 800 1.6px var(--body); fill: #fff; text-anchor: middle; }
 .sl-board .tok.now .pb { stroke: #FFE28A; stroke-width: .6; }
