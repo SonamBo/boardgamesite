@@ -37,8 +37,9 @@ function xy(sq) {
 // The head turns sideways, facing away from the tail, so the neck curves out behind it first.
 const SPINE = 90;
 const snakeFace = (a, b) => (xy(b)[0] > xy(a)[0] ? -1 : 1);   // 1: the head faces right, -1: left
-// where the head sits on its square: a head facing left sits a little lower, so the square's number never hides its eye
-const headAt = (a, b) => { const [x, y] = xy(a); return snakeFace(a, b) > 0 ? [x, y] : [x, y + 1.7]; };
+// Where the neck meets the head: placed so the whole head and its tongue sit inside the snake's square, centred
+// across it, clear of its edges and below the square's number (which sits in its top-left corner)
+const headAt = (a, b) => { const [x, y] = xy(a); return [x - snakeFace(a, b) * 2.2, y + 1.75]; };
 function snakeSpine(a, b) {
   const [x1, y1] = headAt(a, b), [x2, y2] = xy(b);
   const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len;
@@ -49,14 +50,20 @@ function snakeSpine(a, b) {
     const t = k / SPINE;
     const env = Math.pow(Math.sin(Math.PI * t), 0.7) * (1 - 0.25 * t);   // straight at the head and the tail
     const w = Math.sin(Math.PI * bends * t) * amp * env;
-    const neck = t < 0.16 ? -snakeFace(a, b) * 2.6 * Math.sin(Math.PI * t / 0.16) : 0;   // the neck bows out behind the head
+    // the neck bows out behind the head over the same distance on every snake (8 units: most of a square)
+    const d = t * len, neck = d < 8 ? -snakeFace(a, b) * 1.6 * Math.sin(Math.PI * d / 8) : 0;
     pts.push([x1 + dx * t + nx * w + neck, y1 + dy * t + ny * w]);
   }
   return pts;
 }
 const f = (v) => v.toFixed(2);
-// half the body's width at t (0 = head, 1 = tail): full behind the head, tapering to a fine point
-const halfWidth = (t) => 1.75 * (1 - 0.93 * Math.pow(t, 1.6)) * (t < 0.06 ? 0.85 + 2.5 * t : 1);
+// half the body's width at t (0 = head, 1 = tail) on a snake `len` long: a slim neck that widens into the body over
+// the same distance on every snake (as on the long ones), then a taper to a fine point
+const halfWidth = (t, len) => {
+  const d = t * len, neck = d < 7 ? 0.58 + 0.42 * (1 - Math.cos(Math.PI * d / 7)) / 2 : 1;
+  return 1.75 * (1 - 0.93 * Math.pow(t, 1.6)) * neck;
+};
+const snakeLen = (a, b) => { const [x1, y1] = headAt(a, b), [x2, y2] = xy(b); return Math.hypot(x2 - x1, y2 - y1); };
 // a smooth path through points (quadratic curves between their midpoints)
 function smooth(p, close) {
   let d = 'M' + f(p[0][0]) + ' ' + f(p[0][1]);
@@ -74,10 +81,10 @@ function flower(x, y, r, rot) {
 // the head's upper half, reaching back over the neck so the two blend (its outline is drawn without the back edge)
 const SKULL = 'M-1.9 -.5C-1.75 -1.05 -1.1 -1.52 0 -1.86C.4 -1.88 .8 -1.86 1.2 -1.83C2 -1.76 3.64 -.9 3.64 -.26C3.64 -.06 3.45 0 3.25 -.01L.95 .08C.2 .62 -.8 1.15 -1.9 1.22Z';
 function snakeSvg(a, b, colour) {
-  const pts = snakeSpine(a, b), id = 'sl-snake-' + a;
+  const pts = snakeSpine(a, b), id = 'sl-snake-' + a, len = snakeLen(a, b);
   const side = (k, off) => {   // the point `off` half-widths to the snake's left (negative: its right)
     const [px, py] = pts[Math.max(0, k - 1)], [qx, qy] = pts[Math.min(SPINE, k + 1)];
-    const tx = qx - px, ty = qy - py, tl = Math.hypot(tx, ty) || 1, w = halfWidth(k / SPINE) * off;
+    const tx = qx - px, ty = qy - py, tl = Math.hypot(tx, ty) || 1, w = halfWidth(k / SPINE, len) * off;
     return [pts[k][0] - ty / tl * w, pts[k][1] + tx / tl * w];
   };
   const ks = pts.map((_, k) => k);
@@ -94,7 +101,7 @@ function snakeSvg(a, b, colour) {
   for (let i = 1; i < vineN; i++) {
     const k = Math.round(SPINE * i / vineN);
     if (k < 6 || k > SPINE - 10) continue;
-    const [x, y] = vineAt(k), w = halfWidth(k / SPINE);
+    const [x, y] = vineAt(k), w = halfWidth(k / SPINE, len);
     deco += flower(x, y, Math.max(0.35, w * 0.55), k * 17);
     const kl = Math.round(SPINE * (i + 0.5) / vineN);
     if (kl < SPINE - 10) {
@@ -105,7 +112,7 @@ function snakeSvg(a, b, colour) {
   // the head in profile, raised a little and facing away from the tail; mirrored when it faces left, so the
   // eye is always on top
   const [hx, hy] = pts[0], face = snakeFace(a, b);
-  const ang = face > 0 ? -16 : 196, flip = face > 0 ? ' scale(1.35)' : ' scale(1.35 -1.35)';
+  const ang = face > 0 ? -8 : 188, flip = face > 0 ? ' scale(1.15)' : ' scale(1.15 -1.15)';
   return '<g class="snake" style="--c:' + colour + '">' +
     '<clipPath id="' + id + '"><path d="' + body + '"/></clipPath>' +
     '<path class="body" d="' + body + '"/>' +
@@ -113,10 +120,11 @@ function snakeSvg(a, b, colour) {
       '<path class="shade" d="' + band(-0.15, -1.2) + '"/><path class="light" d="' + band(0.2, 0.7, 2, 80) + '"/></g>' +
     '<path class="edge" d="' + smooth(ks.filter((k) => k > 3 && k < SPINE - 4).map((k) => side(k, 0.82))) + '"/>' +
     '<path class="edge" d="' + smooth(ks.filter((k) => k > 3 && k < SPINE - 4).map((k) => side(k, -0.82))) + '"/>' +
-    deco +
-    '<g class="hd" transform="translate(' + f(hx) + ' ' + f(hy) + ') rotate(' + f(ang) + ')' + flip + '">' +
+    deco + '</g>' +
+    // the head, drawn after every body (see drawBoard) so another snake never covers it
+    '\n<g class="snake head-layer" style="--c:' + colour + '"><g class="hd" transform="translate(' + f(hx) + ' ' + f(hy) + ') rotate(' + f(ang) + ')' + flip + '">' +
       '<path class="mouth" d="M.9 .08L3.25 -.02L3.05 .78L.8 .2Z"/>' +
-      '<path class="tongue" d="M2 .38C2.9 .42 3.6 .3 4.35 .34M4.35 .34L4.95 .02M4.35 .34L4.95 .68"/>' +
+      '<path class="tongue" d="M2 .38C2.8 .42 3.4 .32 4.1 .36M4.1 .36L4.65 .08M4.1 .36L4.65 .64"/>' +
       '<path class="jaw" d="M.8 .16L3.02 .72C3.28 .8 3.28 1.08 3.02 1.15C2 1.34 .6 1.32 -.7 1.18C-.3 .8 .3 .4 .8 .16Z"/>' +
       '<path class="line" d="M.8 .16L3.02 .72C3.28 .8 3.28 1.08 3.02 1.15C2 1.34 .8 1.32 -.2 1.24"/>' +
       '<path class="fang" d="M2.75 .02L2.86 .3L2.97 .01Z"/>' +
@@ -161,14 +169,16 @@ function drawBoard() {
   h += '<path class="grid" d="' + Array.from({ length: 9 }, (_, k) => 'M' + (k + 1) * 10 + ' 0V100M0 ' + (k + 1) * 10 + 'H100').join('') + '"/>';
   // the finish and start marks
   const [gx, gy] = xy(100), [sx, sy] = xy(1);
-  h += '<g class="trophy" transform="translate(' + gx + ' ' + (gy + 0.8) + ')"><path d="M-2 -2.6h4v1.3a2 2 0 0 1-4 0zM-.45 .6h.9v1.2h1.1v.8h-3.1v-.8h1.1zM-2 -2.2h-.9a1 1 0 0 0 1 1.6M2 -2.2h.9a1 1 0 0 1-1 1.6"/></g>';
-  h += '<text class="mark" x="' + gx + '" y="' + (gy + 4.2) + '">FINISH</text>';
+  h += '<g class="trophy" transform="translate(' + gx + ' ' + (gy + 0.55) + ') scale(.72)"><path d="M-2 -2.6h4v1.3a2 2 0 0 1-4 0zM-.45 .6h.9v1.2h1.1v.8h-3.1v-.8h1.1zM-2 -2.2h-.9a1 1 0 0 0 1 1.6M2 -2.2h.9a1 1 0 0 1-1 1.6"/></g>';
+  h += '<text class="mark" x="' + gx + '" y="' + (gy + 4.3) + '">FINISH</text>';
   h += '<g class="flag" transform="translate(' + (sx + 1.2) + ' ' + (sy - 0.5) + ')"><path class="pole" d="M-1.6 -2.6V2.6"/><path class="cloth" d="M-1.6 -2.6l3.2 1.1-3.2 1.1z"/></g>';
   h += '<text class="mark start" x="' + sx + '" y="' + (sy + 4.2) + '">START</text>';
   for (const [a, b] of Object.entries(LADDERS)) h += ladderSvg(+a, b);
   // fine scales for every snake's body (a pattern of overlapping arcs, darker and lighter)
   h += '<defs><pattern id="sl-scales" width="1" height="1.1" patternUnits="userSpaceOnUse"><path d="M-.5 1.1a.5 .5 0 0 1 1 0M.5 1.1a.5 .5 0 0 1 1 0M0 .55a.5 .5 0 0 1 1 0"/></pattern></defs>';
-  for (const [a, b] of Object.entries(SNAKES)) h += snakeSvg(+a, b, SNAKE_COLOURS[a]);
+  // every body first, then every head on top
+  const snakes = Object.entries(SNAKES).map(([a, b]) => snakeSvg(+a, b, SNAKE_COLOURS[a]).split('\n'));
+  h += snakes.map((x) => x[0]).join('') + snakes.map((x) => x[1]).join('');
   // numbers last, with a cream halo, so a snake or ladder never hides one
   for (let sq = 1; sq <= 100; sq++) {
     const [x, y] = xy(sq);
