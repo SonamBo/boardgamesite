@@ -460,20 +460,19 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .status { font-weight: 700; font-size: 17px; color: var(--brand-text); }
 .status.cpu { color: var(--rival-text); }
 .status.neutral { color: var(--nav-text); }
-/* The rack picture (assets/img/four-in-a-row/rack.webp, 839 × 790 with its legs): padding puts each button on a hole */
 .board {
-  width: 100%; max-width: 640px; aspect-ratio: 839 / 790; padding: 5.06% 7.77% 16.8% 7.41%;
-  background: url("/assets/img/four-in-a-row/rack.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 14px 18px rgba(0,0,0,.3));
-  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 0;
+  width: 100%; max-width: 640px; padding: 12px; border-radius: 18px; background: var(--felt);
+  box-shadow: inset 0 -6px 0 var(--felt-dark), 0 18px 40px rgba(0,0,0,.4);
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px;
 }
 .board button {
-  border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer;
+  aspect-ratio: 1; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer;
   display: flex; align-items: center; justify-content: center; min-width: 0; border-radius: 50%;
 }
 .board button:disabled { cursor: default; }
 .disc {
-  display: block; width: 70%; aspect-ratio: 1; border-radius: 50%; background: transparent;
-  transition: background .15s;
+  display: block; width: 88%; aspect-ratio: 1; border-radius: 50%; background: var(--felt-deep);
+  box-shadow: inset 0 4px 6px rgba(0,0,0,.45); transition: background .15s;
 }
 .board.hover-ok button.col-hover .disc:not(.p1):not(.p2) { background: var(--felt-hover); }
 .disc.p1 { background: var(--you); box-shadow: inset 0 -4px 0 rgba(0,0,0,.22); }
@@ -556,12 +555,12 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .must .piece.you { box-shadow: inset 0 -5px 0 var(--you-lo), 0 0 0 2px var(--ck-gold-rim), 0 0 0 5px var(--ck-ring); }
 .must .piece.cpu { box-shadow: inset 0 -5px 0 #0A0A0A, 0 0 0 2px var(--ck-black-rim), 0 0 0 5px var(--ck-gold-rim); }
 
-.rv { background: url("/assets/img/reversi/board.webp") center / 100% 100% no-repeat; gap: 0; padding: 5.49% 6.02% 6.13% 5.61%; border-radius: 4.4%; box-shadow: 0 0 0 10px var(--felt-dark), 0 18px 40px rgba(0,0,0,.45); }
-.rv button, .rv button:disabled { background: transparent; opacity: 1; }
+.rv { --rv-line: color-mix(in srgb, var(--felt) 55%, #E8C9A0); background: var(--rv-line); gap: 2px; padding: 2px; box-shadow: 0 0 0 10px var(--felt-dark), 0 18px 40px rgba(0,0,0,.45); }
+.rv button, .rv button:disabled { background: var(--felt); opacity: 1; }
 .rv button.last::after { content: ""; position: absolute; width: 14%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.85); box-shadow: 0 0 0 2px rgba(0,0,0,.35); }
 .rv .disc { width: 80%; aspect-ratio: 1; border-radius: 50%; transition: background .25s, box-shadow .25s; }
-.rv .disc.you { background: url("/assets/img/reversi/disc-gold.webp") center / 100% no-repeat; }
-.rv .disc.cpu { background: url("/assets/img/reversi/disc-ink.webp") center / 100% no-repeat; }
+.rv .disc.you { background: var(--you); box-shadow: inset 0 -5px 0 var(--you-lo); }
+.rv .disc.cpu { background: #262A27; box-shadow: inset 0 -5px 0 #141714, 0 0 0 2px #4C544E; }
 .rv .move-dot { width: 26%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--you) 55%, transparent); }
 .rv .move-dot.p2 { background: rgba(10, 12, 11, .55); box-shadow: 0 0 0 2px #4C544E; }
 .board-wrap { width: 100%; max-width: 660px; padding: 10px; }

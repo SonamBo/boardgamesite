@@ -33,8 +33,8 @@ const ROLLS = {
 };
 // boards much taller than the thumbnail's 4:3: only their top, this many times as tall as wide
 const CLIP = { 'five-dice': 0.72 };
-// boards whose picture isn't a plain rectangle (rounded corners, a rack on legs): photographed on a transparent page
-const CUTOUT = new Set(['reversi', 'four-in-a-row', 'tic-tac-toe']);
+// boards whose picture isn't a plain rectangle (rounded corners): photographed on a transparent page
+const CUTOUT = new Set(['tic-tac-toe']);
 // a roll that shows the game well: rolled again on a new page until this is true (Pig: not a 1, which ends the
 // turn; Ship, Captain and Crew: the ship, captain and crew found, so no die is greyed out)
 const READY = {
