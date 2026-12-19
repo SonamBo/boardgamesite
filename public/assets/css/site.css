@@ -1805,26 +1805,24 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 
 /* ---------- Go ---------- */
 .go-wrap { max-width: 580px; display: flex; flex-direction: column; gap: 10px; }
-.go-board { display: grid; grid-template-columns: repeat(9, 1fr); aspect-ratio: 1; padding: 5.5%; border-radius: 8px;
-  background: linear-gradient(135deg, #E2BE84, #CFA567); box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.45); }
-/* The grid is drawn once as a picture snapped to whole screen pixels, so every line is the same weight at any
-   browser zoom (lines drawn per point could land between pixels and look thicker, UX review 5.7) */
-.go-board:not(.lp-board) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' preserveAspectRatio='none'%3E%3Cg stroke='%23321E0F' stroke-opacity='.7' stroke-width='1' vector-effect='non-scaling-stroke' shape-rendering='crispEdges' fill='none'%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 0.5H8.5M0.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 1.5H8.5M1.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 2.5H8.5M2.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 3.5H8.5M3.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 4.5H8.5M4.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 5.5H8.5M5.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 6.5H8.5M6.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 7.5H8.5M7.5 .5V8.5'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M.5 8.5H8.5M8.5 .5V8.5'/%3E%3C/g%3E%3C/svg%3E") content-box no-repeat, linear-gradient(135deg, #E2BE84, #CFA567); background-size: 100% 100%, auto; }
-.go-board:not(.lp-board) .gp::before, .go-board:not(.lp-board) .gp::after { display: none; }
-.go-board:not(.lp-board) .gp.tb::after, .go-board:not(.lp-board) .gp.tw::after { display: none; }
+.go-board { display: grid; grid-template-columns: repeat(9, 1fr); aspect-ratio: 1; padding: 7.143%; border-radius: 3.6%;
+  background: url("/assets/img/go/board.webp") center / 100% 100% no-repeat; box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.45); }
+/* The board picture (assets/img/go/board.webp) carries the grid and the star points; padding puts each point
+   on its lines (first line 11.9% in, 9.52% apart). The lines drawn per point are only for other boards. */
+.go-board .gp:not([data-mark="hint"])::before, .go-board .gp::after { display: none; }
+.go-board .gp.tb::after, .go-board .gp.tw::after { display: none; }
 .gp { position: relative; border: 0; padding: 0; margin: 0; aspect-ratio: 1; background: transparent; cursor: pointer; }
 .gp::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(50,30,15,.7); }
 .gp::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(50,30,15,.7); }
 .gp:nth-child(9n+1)::before { left: 50%; } .gp:nth-child(9n)::before { right: 50%; }
 .gp:nth-child(-n+9)::after { top: 50%; } .gp:nth-last-child(-n+9)::after { bottom: 50%; }
-.gp.star { background: radial-gradient(circle closest-side, rgba(50,30,15,.85) 0 14%, transparent 18%); }
 .gp.bk, .gp.wh { z-index: 1; }
 .gp.bk::before, .gp.bk::after, .gp.wh::before, .gp.wh::after { display: none; }
-.gp.bk { background: radial-gradient(circle closest-side at 50% 50%, #4A4246 0%, #1A1416 70%, #0E0B0C 90%, transparent 93%); }
-.gp.wh { background: radial-gradient(circle closest-side at 50% 50%, #FFFFFF 0%, #EFE9DF 65%, #C9BFB0 90%, transparent 93%); }
+.gp.bk { background: url("/assets/img/go/stone-black.webp") center / 100% no-repeat; }
+.gp.wh { background: url("/assets/img/go/stone-white.webp") center / 100% no-repeat; }
 .gp.last { box-shadow: inset 0 0 0 calc(var(--x, 1) * 0px) transparent; }
-.gp.last.bk { background: radial-gradient(circle closest-side, var(--brand) 0 18%, #1A1416 22%, #0E0B0C 90%, transparent 93%); }
-.gp.last.wh { background: radial-gradient(circle closest-side, var(--brand) 0 18%, #EFE9DF 22%, #C9BFB0 90%, transparent 93%); }
+.gp.last.bk { background: radial-gradient(circle closest-side, var(--brand) 0 18%, transparent 19%), url("/assets/img/go/stone-black.webp") center / 100% no-repeat; }
+.gp.last.wh { background: radial-gradient(circle closest-side, var(--brand) 0 18%, transparent 19%), url("/assets/img/go/stone-white.webp") center / 100% no-repeat; }
 .gp.dead { opacity: .35; }
 .gp.tb::after, .gp.tw::after { display: block; }
 .gp.tb { background: radial-gradient(circle closest-side, #1A1416 0 26%, transparent 30%); }
@@ -1832,7 +1830,7 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .gp:disabled { cursor: default; opacity: 1; }
 .gp.dead:disabled { opacity: .35; }
 .gp:not(:disabled):hover { background: radial-gradient(circle closest-side, rgba(26,20,22,.25) 0 60%, transparent 65%); }
-.go-dot.bk { background: #1A1416; box-shadow: 0 0 0 2px #E8DCC8; } .go-dot.wh { background: #FFFFFF; }
+.go-dot.bk { background: url("/assets/img/go/stone-black.webp") center / 108% no-repeat; box-shadow: 0 0 0 2px #E8DCC8; } .go-dot.wh { background: url("/assets/img/go/stone-white.webp") center / 108% no-repeat; }
 .go-wrap .dice-btns .btn-outline { background: transparent; }
 .go-wrap .dice-btns { flex-wrap: nowrap; gap: 8px; }
 .go-wrap .dice-btns .btn { min-width: 0; flex: 0 1 120px; padding: 0 12px; }
