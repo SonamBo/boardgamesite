@@ -605,7 +605,7 @@ h1.long {{ font-size: 84px; }}
 .pc.d {{ background: radial-gradient(circle at 35% 30%, #4C544E, #262A27 60%, #141614); box-shadow: 0 0 0 2px #4C544E inset, 0 3px 0 #0B0C0B, 0 6px 10px rgba(0,0,0,.5); }}
 .pc.v {{ background: radial-gradient(circle at 35% 30%, #FFFFFF, {IVORY} 55%, #BFB3A2); box-shadow: 0 3px 0 #8C8273, 0 6px 10px rgba(0,0,0,.4); }}
 .pc.k::after {{ content: ""; width: 52%; height: 52%; border-radius: 50%; border: 3px solid #6E5626; }}
-.ttt {{ display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: 404px; height: 404px; box-sizing: border-box; gap: 8.1%; padding: 11.1% 11.86% 11.73% 10.97%; border-radius: 5.1%; background: url("{IMG_URI}/tic-tac-toe/tray.webp") center / 100% 100% no-repeat; }}
+.ttt {{ display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: 404px; height: 404px; box-sizing: border-box; gap: 8.1%; padding: 44.8px 47.9px 47.4px 44.3px; border-radius: 5.1%; background: url("{IMG_URI}/tic-tac-toe/tray.webp") center / 100% 100% no-repeat; }}
 .ttt b {{ background: url("{IMG_URI}/tic-tac-toe/tile.webp") center / 100% 100% no-repeat; border-radius: 7.9%; }}
 .ttt b.w {{ box-shadow: 0 0 0 4px #E0A23B, 0 0 16px rgba(224,162,59,.75); }}
 .ttt b.x {{ background-image: url("{IMG_URI}/tic-tac-toe/tile-x.webp"); }} .ttt b.o {{ background-image: url("{IMG_URI}/tic-tac-toe/tile-o.webp"); }}

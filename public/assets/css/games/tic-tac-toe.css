@@ -1,6 +1,7 @@
 /* tic-tac-toe: styles only this game uses (loaded on its page after site.css) */
 .ttt-wrap { display: flex; justify-content: center; }
-/* the tray picture (784 px): padding and gap put each tile in a recess */
-.ttt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8.1%; width: min(100%, 460px); aspect-ratio: 1; padding: 11.1% 11.86% 11.73% 10.97%; border-radius: 5.1%; background: url("/assets/img/tic-tac-toe/tray.webp") center / 100% 100% no-repeat; box-shadow: 0 10px 24px rgba(58, 36, 24, .18); }
+/* the tray picture (784 px): padding and gap put each tile in a recess. The padding is a share of the tray's own
+   width (--ttt-w), not of the column around it, which is wider on big screens and in full screen */
+.ttt { --ttt-w: min(100%, 460px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8.1%; width: var(--ttt-w); aspect-ratio: 1; padding: calc(var(--ttt-w) * .111) calc(var(--ttt-w) * .1186) calc(var(--ttt-w) * .1173) calc(var(--ttt-w) * .1097); border-radius: 5.1%; background: url("/assets/img/tic-tac-toe/tray.webp") center / 100% 100% no-repeat; box-shadow: 0 10px 24px rgba(58, 36, 24, .18); }
 .ttt-mark { display: inline-block; width: 22px; height: 22px; flex: none; }
 @media (prefers-reduced-motion: reduce) { .ttt-cell svg { animation: none; } }
