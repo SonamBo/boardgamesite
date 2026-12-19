@@ -25,6 +25,7 @@ from games import GAMES  # noqa: E402
 PUB = ROOT / "public"
 OUT = PUB / "assets" / "img" / "og"
 THUMBS = PUB / "assets" / "img" / "thumb"
+GO_IMG = (PUB / "assets" / "img" / "go").as_uri()   # Go board and stone pictures, the same as the game page
 
 GOLD, IVORY, MERLOT = "#CFAA62", "#EFE6D8", "#8A2443"
 
@@ -461,8 +462,9 @@ def chess():
 
 
 def go():
+    # The game page's 9×9 board picture, with the stones on its points
     stones = {(1, 2): "b", (2, 2): "w", (2, 3): "b", (3, 2): "b", (2, 1): "b", (3, 3): "w", (4, 3): "w", (3, 4): "w", (1, 3): "w", (4, 2): "b"}
-    cells = "".join(f'<b class="{stones.get((r, c), "")}"></b>' for r in range(6) for c in range(6))
+    cells = "".join(f'<b class="{stones.get((r - 2, c - 2), "")}"></b>' for r in range(9) for c in range(9))
     return f'<div class="gob">{cells}</div>'
 
 
@@ -776,11 +778,10 @@ h1.long {{ font-size: 84px; }}
 .chb {{ zoom: 1.2; display: grid; grid-template-columns: repeat(6, 64px); border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 10px #17110F, 0 30px 60px rgba(0,0,0,.55); transform: rotate(-3deg); margin-left: 40px; }}
 .chb b {{ height: 64px; background: {IVORY}; display: grid; place-items: center; }} .chb b.d {{ background: #B78A5E; }}
 .chb svg {{ width: 58px; height: 58px; stroke-linejoin: round; }}
-.gob {{ display: grid; grid-template-columns: repeat(6, 56px); padding: 28px; background: linear-gradient(135deg, #E2BE84, #CFA567); border-radius: 8px; box-shadow: 0 0 0 6px #17110F, 0 30px 60px rgba(0,0,0,.55); transform: rotate(-3deg); margin-left: 40px;
-  background-image: linear-gradient(rgba(50,30,15,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(50,30,15,.7) 1px, transparent 1px), linear-gradient(135deg, #E2BE84, #CFA567); background-size: 56px 56px, 56px 56px, auto; background-position: 56px 56px, 56px 56px, 0 0; }}
-.gob b {{ height: 56px; border-radius: 50%; transform: scale(.92); }}
-.gob b.b {{ background: radial-gradient(circle at 40% 35%, #4A4246, #0E0B0C 75%); box-shadow: 0 3px 4px rgba(0,0,0,.4); }}
-.gob b.w {{ background: radial-gradient(circle at 40% 35%, #FFFFFF, #CFC6B6 85%); box-shadow: 0 3px 4px rgba(0,0,0,.3); }}
+.gob {{ display: grid; grid-template-columns: repeat(9, 1fr); width: 420px; aspect-ratio: 1; box-sizing: border-box; padding: 7.143%; border-radius: 3.6%; background: url("{GO_IMG}/board.webp") center / 100% 100% no-repeat; box-shadow: 0 0 0 6px #17110F, 0 30px 60px rgba(0,0,0,.55); transform: rotate(-3deg); margin-left: 40px; }}
+.gob b {{ aspect-ratio: 1; }}
+.gob b.b {{ background: url("{GO_IMG}/stone-black.webp") center / 100% no-repeat; }}
+.gob b.w {{ background: url("{GO_IMG}/stone-white.webp") center / 100% no-repeat; }}
 .mcb {{ display: flex; gap: 10px; padding: 16px; border-radius: 80px; background: linear-gradient(#8B5E34, #5A3C24); box-shadow: 0 0 0 5px #3A2818, 0 30px 60px rgba(0,0,0,.55); margin-left: 20px; transform: scale(.95); }}
 .mcb .rows {{ display: flex; flex-direction: column; gap: 10px; }}
 .mcb .rows div {{ display: flex; gap: 10px; }}
