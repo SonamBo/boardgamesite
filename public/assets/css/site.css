@@ -2616,15 +2616,17 @@ body.returning #daily { display: none; }
 .footer-langs a[aria-current] { color: var(--text); font-weight: 800; }
 
 /* ---------- Tic Tac Toe ---------- */
-.ttt-cell { position: relative; border: 0; border-radius: 14px; background: #F6E7CF; cursor: pointer; padding: 10%; transition: background .15s; }
-.ttt-cell:not(:disabled):hover { background: #FFF3E0; }
+.ttt-cell { position: relative; min-width: 0; min-height: 0; border: 0; border-radius: 7.9%; background: url("/assets/img/tic-tac-toe/tile.webp") center / 100% 100% no-repeat; cursor: pointer; padding: 0; transition: filter .15s; }
+.ttt-cell:not(:disabled):hover { filter: brightness(1.05); }
 .ttt-cell:disabled { cursor: default; opacity: 1; filter: none; }
 .ttt-cell svg, .ttt-mark svg { width: 100%; height: 100%; fill: none; stroke-width: 12; stroke-linecap: round; }
-.ttt-cell.x svg, .ttt-mark svg path { stroke: #E0832B; }
-.ttt-cell.o svg, .ttt-mark svg circle { stroke: #3A2418; }
+.ttt-mark svg path { stroke: #B75113; }
+.ttt-mark svg circle { stroke: #40281A; }
+.ttt-cell.x svg, .ttt-cell.o svg { stroke: none; border-radius: 7.9%; background: url("/assets/img/tic-tac-toe/tile-x.webp") center / 100% 100% no-repeat; }
+.ttt-cell.o svg { background-image: url("/assets/img/tic-tac-toe/tile-o.webp"); }
 .ttt-cell svg { animation: ttt-in .22s ease-out; }
-.ttt-cell.win { background: #FFE2A8; box-shadow: inset 0 0 0 4px #E0A23B; }
-.ttt-cell.last { box-shadow: inset 0 0 0 3px rgba(224,131,43,.55); }
+.ttt-cell.win { box-shadow: 0 0 0 4px #E0A23B, 0 0 16px rgba(224,162,59,.75); }
+.ttt-cell.last { box-shadow: 0 0 0 3px rgba(224,131,43,.55); }
 @keyframes ttt-in { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* ---------- Simple tables and lists in guides (scoring charts, move counts) ---------- */

@@ -33,6 +33,8 @@ const ROLLS = {
 };
 // boards much taller than the thumbnail's 4:3: only their top, this many times as tall as wide
 const CLIP = { 'five-dice': 0.72 };
+// boards whose picture isn't a plain rectangle (rounded corners): photographed on a transparent page
+const CUTOUT = new Set(['tic-tac-toe']);
 // a roll that shows the game well: rolled again on a new page until this is true (Pig: not a 1, which ends the
 // turn; Ship, Captain and Crew: the ship, captain and crew found, so no die is greyed out)
 const READY = {
@@ -73,6 +75,10 @@ for (const slug of slugs) {
     await el.scrollIntoViewIfNeeded();
     const r = await el.boundingBox();
     await page.screenshot({ path: `thumbs-raw/${slug}.png`, animations: 'disabled', clip: { x: r.x, y: r.y, width: r.width, height: r.width * CLIP[slug] } });
+  } else if (CUTOUT.has(slug)) {
+    // clear the page behind the board (its parents only, never the board or its pieces)
+    await el.evaluate((node) => { for (let n = node.parentElement; n; n = n.parentElement) n.style.setProperty('background', 'transparent', 'important'); });
+    await el.screenshot({ path: `thumbs-raw/${slug}.png`, animations: 'disabled', omitBackground: true });
   } else await el.screenshot({ path: `thumbs-raw/${slug}.png`, animations: 'disabled' });
   console.log('shot', slug);
   await page.close();
