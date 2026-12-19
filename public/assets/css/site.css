@@ -1721,26 +1721,32 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 /* ---------- Mancala ---------- */
 /* Mancala fills the board column like the other games: the fit-height rule sizes it, the board being about
    3.7 times as wide as it's tall; seed counts grow with it (container units) */
-.mc-wrap { max-width: none; --fit-ratio: 3.7; }
-.game-layout:has(.mc-wrap) { --fit-ratio: 3.7; }
-.mc-board { display: grid; grid-template-columns: 1.1fr repeat(6, 1fr) 1.1fr; grid-template-rows: 1fr 1fr; gap: clamp(4px, 1.4vw, 10px); padding: clamp(8px, 2vw, 16px); border-radius: 999px / 40%;
-  background: linear-gradient(180deg, #8B5E34, #6B4A2E 60%, #5A3C24); box-shadow: inset 0 3px 0 rgba(255,255,255,.12), 0 0 0 4px #3A2818, 0 18px 40px rgba(0,0,0,.45); container-type: inline-size; }
+.mc-wrap { max-width: none; --fit-ratio: 3.17; }
+.game-layout:has(.mc-wrap) { --fit-ratio: 3.17; }
+/* The board picture (assets/img/mancala/board.webp, 920 × 290) has the pits and stores carved in: the tracks,
+   gaps and padding put each pit button on its hollow. The padding is a share of the board's own width (--mc-w). */
+.mc-board { --mc-w: 100%; display: grid; grid-template-columns: 92.2fr repeat(6, 88.8fr) 92.2fr; grid-template-rows: 1fr 1fr; column-gap: 2.175%; row-gap: 13.09%; aspect-ratio: 920 / 290;
+  padding: calc(var(--mc-w) * .04565) calc(var(--mc-w) * .0413) calc(var(--mc-w) * .04783) calc(var(--mc-w) * .03913); border-radius: 8.5% / 27%;
+  background: url("/assets/img/mancala/board.webp") center / 100% 100% no-repeat; box-shadow: 0 0 0 4px #3A2818, 0 18px 40px rgba(0,0,0,.45); container-type: inline-size; }
 .mc-row { display: contents; }
-.mc-pit { position: relative; aspect-ratio: 1; border: 0; padding: 0; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #3A2818, #24170E 75%); box-shadow: inset 0 4px 8px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.12); cursor: default; }
+.mc-pit { position: relative; aspect-ratio: 1; border: 0; padding: 0; border-radius: 50%; background: transparent; cursor: default; }
 .mc-pit.store { grid-row: 1 / span 2; aspect-ratio: auto; border-radius: 999px; }
 .mc-pit.store[data-i="13"] { grid-column: 1; } .mc-pit.store[data-i="6"] { grid-column: 8; }
 .mc-row.top .mc-pit { grid-row: 1; } .mc-row.bot .mc-pit { grid-row: 2; }
 .mc-pit .seeds { position: absolute; inset: 14%; }
-.mc-pit .seeds i { position: absolute; width: 30%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 35% 30%, hsl(calc(var(--h) * 1deg) 35% 85%), hsl(calc(var(--h) * 1deg) 30% 55%)); box-shadow: 0 1px 2px rgba(0,0,0,.5); }
-.mc-pit.store .seeds i { width: 24%; }
+.mc-pit .seeds i { position: absolute; width: 39%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+  background: url("/assets/img/mancala/seed-ivory.webp") center / 100% no-repeat; }
+.mc-pit .seeds i:nth-child(5n+2) { background-image: url("/assets/img/mancala/seed-clear.webp"); }
+.mc-pit .seeds i:nth-child(5n+3) { background-image: url("/assets/img/mancala/seed-sage.webp"); }
+.mc-pit .seeds i:nth-child(5n) { background-image: url("/assets/img/mancala/seed-rose.webp"); }
+.mc-pit.store .seeds i { width: 31%; }
 /* a seed on its way from pit to pit (mancala.js) */
 .mc-board { position: relative; }
 .mc-pit b { position: absolute; left: 50%; bottom: -2px; transform: translate(-50%, 50%); font: 700 clamp(13px, 2.2cqw, 24px)/1 var(--body); color: var(--text); background: rgba(0,0,0,.55); padding: 2px 6px; border-radius: 99px; z-index: 1; }
 .mc-pit.store b { bottom: 8%; transform: translate(-50%, 0); font-size: clamp(16px, 2.7cqw, 30px); }
-.mc-pit.can { cursor: pointer; box-shadow: inset 0 4px 8px rgba(0,0,0,.6), 0 0 0 3px var(--you); }
-.mc-pit.last { box-shadow: inset 0 4px 8px rgba(0,0,0,.6), 0 0 0 3px var(--text-hi); }
-.mc-pit.sown { box-shadow: inset 0 4px 8px rgba(0,0,0,.6), 0 0 0 3px transparent; outline: 2px dashed var(--text-hi); outline-offset: 1px; }
+.mc-pit.can { cursor: pointer; box-shadow: 0 0 0 3px var(--you); }
+.mc-pit.last { box-shadow: 0 0 0 3px var(--text-hi); }
+.mc-pit.sown { box-shadow: 0 0 0 3px transparent; outline: 2px dashed var(--text-hi); outline-offset: 1px; }
 .mc-pit:disabled { opacity: 1; }
 .mc-pit.shake { animation: shake .3s; }
 
@@ -1850,7 +1856,7 @@ body.online [data-cpu-only], body.online .online-hide { display: none !important
 .lp-bar { flex: 1; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .lp-bar span { display: block; height: 100%; width: 0; background: var(--accent-text); border-radius: inherit; transition: width .35s; }
 .lp-board.cs-board, .lp-board.grid8 { width: 100%; max-width: 560px; margin: 0 auto; }
-.lp-board.mc-board { width: 100%; max-width: 640px; margin: 0 auto; }
+.lp-board.mc-board { --mc-w: min(100%, 640px); width: var(--mc-w); margin: 0 auto; }
 /* square lesson boards never grow taller than the space they have: the window, less the lesson's top bar,
    and on phones the instruction sheet fixed at the bottom (lesson.js also scrolls the board into view) */
 .lp-board:is(.cs-board, .grid8, .gm-board, .go-board, .nm-lesson, .db-lesson, .sdk-lesson, .mines-lesson, .pic-lesson) { max-width: min(560px, max(260px, calc(100dvh - 90px))); }
@@ -2358,7 +2364,7 @@ body.returning #daily { display: none; }
 .game-review .rv-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, 1fr); gap: 24px; align-items: start; }
 .rv-board-wrap { display: flex; flex-direction: column; gap: 10px; padding: 10px; }
 .rv-board-wrap > .cs-board, .rv-board-wrap > .grid8 { width: 100%; max-width: 560px; margin: 0 auto; }
-.rv-board-wrap > .mc-board { width: 100%; max-width: 640px; margin: 0 auto; }
+.rv-board-wrap > .mc-board { --mc-w: min(100%, 640px); width: var(--mc-w); margin: 0 auto; }
 .rv-caption { margin: 0; text-align: center; font-size: 14px; }
 .rv-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .rv-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
