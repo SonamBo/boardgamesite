@@ -460,19 +460,20 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .status { font-weight: 700; font-size: 17px; color: var(--brand-text); }
 .status.cpu { color: var(--rival-text); }
 .status.neutral { color: var(--nav-text); }
+/* The rack picture (assets/img/four-in-a-row/rack.webp, 839 × 790 with its legs): padding puts each button on a hole */
 .board {
-  width: 100%; max-width: 640px; padding: 12px; border-radius: 18px; background: var(--felt);
-  box-shadow: inset 0 -6px 0 var(--felt-dark), 0 18px 40px rgba(0,0,0,.4);
-  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px;
+  width: 100%; max-width: 640px; aspect-ratio: 839 / 790; padding: 5.06% 7.77% 16.8% 7.41%;
+  background: url("/assets/img/four-in-a-row/rack.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 14px 18px rgba(0,0,0,.3));
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 0;
 }
 .board button {
-  aspect-ratio: 1; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer;
+  border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer;
   display: flex; align-items: center; justify-content: center; min-width: 0; border-radius: 50%;
 }
 .board button:disabled { cursor: default; }
 .disc {
-  display: block; width: 88%; aspect-ratio: 1; border-radius: 50%; background: var(--felt-deep);
-  box-shadow: inset 0 4px 6px rgba(0,0,0,.45); transition: background .15s;
+  display: block; width: 70%; aspect-ratio: 1; border-radius: 50%; background: transparent;
+  transition: background .15s;
 }
 .board.hover-ok button.col-hover .disc:not(.p1):not(.p2) { background: var(--felt-hover); }
 .disc.p1 { background: var(--you); box-shadow: inset 0 -4px 0 rgba(0,0,0,.22); }
@@ -555,12 +556,12 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .must .piece.you { box-shadow: inset 0 -5px 0 var(--you-lo), 0 0 0 2px var(--ck-gold-rim), 0 0 0 5px var(--ck-ring); }
 .must .piece.cpu { box-shadow: inset 0 -5px 0 #0A0A0A, 0 0 0 2px var(--ck-black-rim), 0 0 0 5px var(--ck-gold-rim); }
 
-.rv { --rv-line: color-mix(in srgb, var(--felt) 55%, #E8C9A0); background: var(--rv-line); gap: 2px; padding: 2px; box-shadow: 0 0 0 10px var(--felt-dark), 0 18px 40px rgba(0,0,0,.45); }
-.rv button, .rv button:disabled { background: var(--felt); opacity: 1; }
+.rv { background: url("/assets/img/reversi/board.webp") center / 100% 100% no-repeat; gap: 0; padding: 5.49% 6.02% 6.13% 5.61%; border-radius: 4.4%; box-shadow: 0 0 0 10px var(--felt-dark), 0 18px 40px rgba(0,0,0,.45); }
+.rv button, .rv button:disabled { background: transparent; opacity: 1; }
 .rv button.last::after { content: ""; position: absolute; width: 14%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.85); box-shadow: 0 0 0 2px rgba(0,0,0,.35); }
 .rv .disc { width: 80%; aspect-ratio: 1; border-radius: 50%; transition: background .25s, box-shadow .25s; }
-.rv .disc.you { background: var(--you); box-shadow: inset 0 -5px 0 var(--you-lo); }
-.rv .disc.cpu { background: #262A27; box-shadow: inset 0 -5px 0 #141714, 0 0 0 2px #4C544E; }
+.rv .disc.you { background: url("/assets/img/reversi/disc-gold.webp") center / 100% no-repeat; }
+.rv .disc.cpu { background: url("/assets/img/reversi/disc-ink.webp") center / 100% no-repeat; }
 .rv .move-dot { width: 26%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--you) 55%, transparent); }
 .rv .move-dot.p2 { background: rgba(10, 12, 11, .55); box-shadow: 0 0 0 2px #4C544E; }
 .board-wrap { width: 100%; max-width: 660px; padding: 10px; }
@@ -2618,15 +2619,17 @@ body.returning #daily { display: none; }
 .footer-langs a[aria-current] { color: var(--text); font-weight: 800; }
 
 /* ---------- Tic Tac Toe ---------- */
-.ttt-cell { position: relative; border: 0; border-radius: 14px; background: #F6E7CF; cursor: pointer; padding: 10%; transition: background .15s; }
-.ttt-cell:not(:disabled):hover { background: #FFF3E0; }
+.ttt-cell { position: relative; min-width: 0; min-height: 0; border: 0; border-radius: 7.9%; background: url("/assets/img/tic-tac-toe/tile.webp") center / 100% 100% no-repeat; cursor: pointer; padding: 0; transition: filter .15s; }
+.ttt-cell:not(:disabled):hover { filter: brightness(1.05); }
 .ttt-cell:disabled { cursor: default; opacity: 1; filter: none; }
 .ttt-cell svg, .ttt-mark svg { width: 100%; height: 100%; fill: none; stroke-width: 12; stroke-linecap: round; }
-.ttt-cell.x svg, .ttt-mark svg path { stroke: #E0832B; }
-.ttt-cell.o svg, .ttt-mark svg circle { stroke: #3A2418; }
+.ttt-mark svg path { stroke: #B75113; }
+.ttt-mark svg circle { stroke: #40281A; }
+.ttt-cell.x svg, .ttt-cell.o svg { stroke: none; border-radius: 7.9%; background: url("/assets/img/tic-tac-toe/tile-x.webp") center / 100% 100% no-repeat; }
+.ttt-cell.o svg { background-image: url("/assets/img/tic-tac-toe/tile-o.webp"); }
 .ttt-cell svg { animation: ttt-in .22s ease-out; }
-.ttt-cell.win { background: #FFE2A8; box-shadow: inset 0 0 0 4px #E0A23B; }
-.ttt-cell.last { box-shadow: inset 0 0 0 3px rgba(224,131,43,.55); }
+.ttt-cell.win { box-shadow: 0 0 0 4px #E0A23B, 0 0 16px rgba(224,162,59,.75); }
+.ttt-cell.last { box-shadow: 0 0 0 3px rgba(224,131,43,.55); }
 @keyframes ttt-in { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* ---------- Simple tables and lists in guides (scoring charts, move counts) ---------- */

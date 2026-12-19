@@ -92,7 +92,7 @@ def tic_tac_toe():
     X = '<svg viewBox="0 0 100 100"><path d="M24 24l52 52M76 24L24 76" fill="none" stroke="#E0832B" stroke-width="13" stroke-linecap="round"/></svg>'
     O = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="28" fill="none" stroke="#3A2418" stroke-width="13"/></svg>'
     grid = "XO.OX...X"
-    cells = "".join(f'<b class="{"w" if i in (0, 4, 8) else ""}">{X if ch == "X" else O if ch == "O" else ""}</b>' for i, ch in enumerate(grid))
+    cells = "".join(f'<b class="{"w" if i in (0, 4, 8) else ""} {ch.lower() if ch != "." else ""}">{X if ch == "X" else O if ch == "O" else ""}</b>' for i, ch in enumerate(grid))
     return f'<div class="ttt">{cells}</div>'
 
 
@@ -574,6 +574,8 @@ ART = {
     "hex": ("Join your sides.", hex),
 }
 
+IMG_URI = (PUB / "assets" / "img").as_uri()   # board and piece pictures, the same as the game pages
+
 CSS = f"""
 @font-face {{ font-family: 'Nunito'; src: url('{(PUB / "assets/fonts/nunito-latin.woff2").as_uri()}') format('woff2'); font-weight: 200 1000; }}
 @font-face {{ font-family: 'Fredoka'; src: url('{(PUB / "assets/fonts/fredoka-latin.woff2").as_uri()}') format('woff2'); font-weight: 300 700; }}
@@ -596,21 +598,24 @@ h1.long {{ font-size: 84px; }}
   background: #17110F; box-shadow: 0 30px 60px rgba(0,0,0,.55), 0 0 0 1px #2E2528; transform: rotate(-4deg); margin-left: 40px; }}
 .grid8 b {{ display: grid; place-items: center; }}
 .ck b.l {{ background: #EFE6D8; }} .ck b.d {{ background: #5E1A31; }}
-.rv {{ gap: 3px; background: #2C0A16; grid-template-columns: repeat(8, 51px); grid-template-rows: repeat(8, 51px); }}
-.rv b {{ background: #4F1428; border-radius: 4px; }}
+.rv {{ width: 457px; height: 457px; box-sizing: border-box; gap: 0; padding: 5.49% 6.02% 6.13% 5.61%; border-radius: 4.4%; background: url("{IMG_URI}/reversi/board.webp") center / 100% 100% no-repeat; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); }}
+.rv b {{ background: transparent; }}
+.rv .pc.g, .rv .pc.d {{ width: 80%; height: 80%; box-shadow: none; background: url("{IMG_URI}/reversi/disc-gold.webp") center / 100% no-repeat; }}
+.rv .pc.d {{ background-image: url("{IMG_URI}/reversi/disc-ink.webp"); }}
 .pc {{ width: 76%; height: 76%; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 22px; color: #2A1D0A; }}
 .pc.g {{ background: radial-gradient(circle at 35% 30%, #E6C88A, {GOLD} 55%, #97793A); box-shadow: 0 3px 0 #6E5626, 0 6px 10px rgba(0,0,0,.4); }}
 .pc.d {{ background: radial-gradient(circle at 35% 30%, #4C544E, #262A27 60%, #141614); box-shadow: 0 0 0 2px #4C544E inset, 0 3px 0 #0B0C0B, 0 6px 10px rgba(0,0,0,.5); }}
 .pc.v {{ background: radial-gradient(circle at 35% 30%, #FFFFFF, {IVORY} 55%, #BFB3A2); box-shadow: 0 3px 0 #8C8273, 0 6px 10px rgba(0,0,0,.4); }}
 .pc.k::after {{ content: ""; width: 52%; height: 52%; border-radius: 50%; border: 3px solid #6E5626; }}
-.ttt {{ display: grid; grid-template-columns: repeat(3, 116px); grid-template-rows: repeat(3, 116px); gap: 12px; padding: 16px; background: #6B4A2E; border-radius: 22px; box-shadow: inset 0 0 0 5px #84603F; }}
-.ttt b {{ background: #F6E7CF; border-radius: 14px; padding: 12px; }}
-.ttt b.w {{ background: #FFE2A8; }}
-.ttt svg {{ width: 100%; height: 100%; display: block; }}
-.c4 {{ display: grid; grid-template-columns: repeat(7, 62px); grid-template-rows: repeat(6, 62px); gap: 8px; padding: 18px;
-  background: {MERLOT}; border-radius: 22px; box-shadow: 0 30px 60px rgba(0,0,0,.55), inset 0 -6px 0 #5E1530; margin-left: 70px; }}
-.c4 b {{ background: #1A0D11; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 4px 6px rgba(0,0,0,.6); }}
-.c4 .pc {{ width: 92%; height: 92%; }}
+.ttt {{ display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: 404px; height: 404px; box-sizing: border-box; gap: 8.1%; padding: 11.1% 11.86% 11.73% 10.97%; border-radius: 5.1%; background: url("{IMG_URI}/tic-tac-toe/tray.webp") center / 100% 100% no-repeat; }}
+.ttt b {{ background: url("{IMG_URI}/tic-tac-toe/tile.webp") center / 100% 100% no-repeat; border-radius: 7.9%; }}
+.ttt b.w {{ box-shadow: 0 0 0 4px #E0A23B, 0 0 16px rgba(224,162,59,.75); }}
+.ttt b.x {{ background-image: url("{IMG_URI}/tic-tac-toe/tile-x.webp"); }} .ttt b.o {{ background-image: url("{IMG_URI}/tic-tac-toe/tile-o.webp"); }}
+.ttt svg {{ display: none; }}
+.c4 {{ display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(6, 1fr); width: 518px; height: 488px; box-sizing: border-box; padding: 5.06% 7.77% 16.8% 7.41%;
+  background: url("{IMG_URI}/four-in-a-row/rack.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); margin-left: 70px; }}
+.c4 b {{ display: grid; place-items: center; }}
+.c4 .pc {{ width: 70%; height: 70%; }}
 .fan {{ position: relative; width: 470px; height: 380px; margin-left: 80px; }}
 .card {{ position: absolute; left: calc(50% - 95px); top: 40px; width: 190px; height: 266px; border-radius: 16px; background: #FBF8F3;
   color: #110D0E; box-shadow: 0 20px 40px rgba(0,0,0,.5); transform-origin: 50% 140%; padding: 14px 16px; }}
