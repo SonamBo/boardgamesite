@@ -790,8 +790,8 @@ h1.long {{ font-size: 84px; }}
 .mcb .rows div {{ display: flex; gap: 12.1px; }}
 .mcb b, .mcb u {{ width: 58.5px; height: 58.5px; border-radius: 50%; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 1px; padding: 7px; box-sizing: border-box; }}
 .mcb u {{ width: 59.3px; height: 133px; border-radius: 40px; margin: 0; background: none; box-shadow: none; transform: none; flex: none; padding: 10px 6px; }}   /* u.st: clear the .st rules above */
-.mcb i {{ width: 17px; height: 17px; background: url("{IMG_URI}/mancala/seed-ivory.webp") center / 100% no-repeat; }}
-.mcb i:nth-child(3n+2) {{ background-image: url("{IMG_URI}/mancala/seed-clear.webp"); }} .mcb b:nth-child(2n) i:nth-child(3n) {{ background-image: url("{IMG_URI}/mancala/seed-sage.webp"); }} .mcb b:nth-child(3n+1) i:nth-child(4n) {{ background-image: url("{IMG_URI}/mancala/seed-rose.webp"); }}
+.mcb i {{ width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F0DEB4, #B5926A); }}
+.mcb b:nth-child(2n) i {{ background: radial-gradient(circle at 35% 30%, #D8E8E0, #7FA598); }}
 .gmb {{ display: grid; grid-template-columns: repeat(7, 48px); padding: 24px; border-radius: 8px; transform: rotate(-3deg); margin-left: 40px; box-shadow: 0 0 0 6px #17110F, 0 30px 60px rgba(0,0,0,.55);
   background-image: linear-gradient(rgba(60,40,20,.55) 1px, transparent 1px), linear-gradient(90deg, rgba(60,40,20,.55) 1px, transparent 1px), linear-gradient(135deg, #D8B47E, #C9A06A); background-size: 48px 48px, 48px 48px, auto; background-position: 48px 48px, 48px 48px, 0 0; }}
 .gmb b {{ height: 48px; border-radius: 50%; transform: scale(.88); }}

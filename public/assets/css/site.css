@@ -1734,12 +1734,9 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .mc-pit.store[data-i="13"] { grid-column: 1; } .mc-pit.store[data-i="6"] { grid-column: 8; }
 .mc-row.top .mc-pit { grid-row: 1; } .mc-row.bot .mc-pit { grid-row: 2; }
 .mc-pit .seeds { position: absolute; inset: 14%; }
-.mc-pit .seeds i { position: absolute; width: 39%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
-  background: url("/assets/img/mancala/seed-ivory.webp") center / 100% no-repeat; }
-.mc-pit .seeds i:nth-child(5n+2) { background-image: url("/assets/img/mancala/seed-clear.webp"); }
-.mc-pit .seeds i:nth-child(5n+3) { background-image: url("/assets/img/mancala/seed-sage.webp"); }
-.mc-pit .seeds i:nth-child(5n) { background-image: url("/assets/img/mancala/seed-rose.webp"); }
-.mc-pit.store .seeds i { width: 31%; }
+.mc-pit .seeds i { position: absolute; width: 30%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 30%, hsl(calc(var(--h) * 1deg) 35% 85%), hsl(calc(var(--h) * 1deg) 30% 55%)); box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.mc-pit.store .seeds i { width: 24%; }
 /* a seed on its way from pit to pit (mancala.js) */
 .mc-board { position: relative; }
 .mc-pit b { position: absolute; left: 50%; bottom: -2px; transform: translate(-50%, 50%); font: 700 clamp(13px, 2.2cqw, 24px)/1 var(--body); color: var(--text); background: rgba(0,0,0,.55); padding: 2px 6px; border-radius: 99px; z-index: 1; }
