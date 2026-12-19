@@ -30,7 +30,10 @@ def make(slug, bg):
     out = bg.copy().convert("RGBA")
     # a soft shadow under the board, like the other thumbnails
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle([x + 4, y + 10, x + art.width + 4, y + art.height + 10], radius=14, fill=(0, 0, 0, 120))
+    if art.getchannel("A").getextrema()[0] < 250:   # a cut-out picture (thumbs.mjs CUTOUT): the shadow follows its shape
+        shadow.paste((0, 0, 0, 120), (x + 4, y + 10), art.getchannel("A"))
+    else:
+        ImageDraw.Draw(shadow).rounded_rectangle([x + 4, y + 10, x + art.width + 4, y + art.height + 10], radius=14, fill=(0, 0, 0, 120))
     out = Image.alpha_composite(out, shadow.filter(ImageFilter.GaussianBlur(10)))
     out.alpha_composite(art, (x, y))
     out.convert("RGB").save(OUT / f"{slug}.webp", "WEBP", quality=84, method=6)
