@@ -51,9 +51,10 @@ function cpuPick(b, p) { return pick(b, p, getLevel()); }
 
 // ---------- Drawing ----------
 const pitEls = [...document.querySelectorAll('.mc-pit')];
-function seedsHtml(n) {
+// at most `cap` seeds are drawn (the count says how many): 24 in a pit, all 48 in a store
+function seedsHtml(n, cap = 24) {
   let h = '';
-  const shown = Math.min(n, 18);
+  const shown = Math.min(n, cap);
   for (let k = 0; k < shown; k++) {
     const a = k * 2.399, r = 15 * Math.sqrt((k + 0.5) / Math.max(shown, 6));
     h += '<i style="left:' + (50 + Math.cos(a) * r * 2.4).toFixed(1) + '%;top:' + (50 + Math.sin(a) * r * 2.4).toFixed(1) + '%;--h:' + ((k * 47) % 360) + '"></i>';
@@ -70,7 +71,7 @@ function render() {
   const names = owners();
   pitEls.forEach((el) => {
     const i = Number(el.dataset.i);
-    el.querySelector('.seeds').innerHTML = seedsHtml(B[i]);
+    el.querySelector('.seeds').innerHTML = seedsHtml(B[i], STORE.includes(i) ? 48 : 24);
     el.querySelector('b').textContent = String(B[i]);
     const mine = own(turn, i) && B[i] > 0 && humanCanMove();
     el.classList.toggle('can', mine);
@@ -94,16 +95,18 @@ const pitEl = (i) => pitEls.find((el) => Number(el.dataset.i) === i);
 // `n` seeds fly from one pit (or store) to another, a few at most, then disappear into it.
 async function fly(from, to, n, ms) {
   const box = boardEl.getBoundingClientRect(), a = pitEl(from).getBoundingClientRect();
+  // in full screen the board is enlarged with CSS zoom: screen pixels per CSS pixel, to place and move the seeds
+  const z = boardEl.currentCSSZoom || (boardEl.offsetWidth ? box.width / boardEl.offsetWidth : 1) || 1;
   const ghosts = Array.from({ length: Math.min(n, 8) }, (_, k) => {
     const g = document.createElement('i');
     g.className = 'mc-fly';
     g.style.setProperty('--h', String((from * 53 + k * 47) % 360));
-    g.style.left = (a.left - box.left + a.width / 2 + (k % 3 - 1) * a.width * 0.12) + 'px';
-    g.style.top = (a.top - box.top + a.height / 2 + (Math.floor(k / 3) - 1) * a.height * 0.12) + 'px';
+    g.style.left = ((a.left - box.left + a.width / 2 + (k % 3 - 1) * a.width * 0.12) / z) + 'px';
+    g.style.top = ((a.top - box.top + a.height / 2 + (Math.floor(k / 3) - 1) * a.height * 0.12) / z) + 'px';
     boardEl.appendChild(g);
     return g;
   });
-  await Promise.all(ghosts.map((g) => slide(g, [pitEl(to)], ms)));
+  await Promise.all(ghosts.map((g) => slide(g, [pitEl(to)], ms, null, z)));
   ghosts.forEach((g) => g.remove());
 }
 const clearFlying = () => boardEl.querySelectorAll('.mc-fly').forEach((g) => g.remove());
@@ -116,15 +119,15 @@ async function moveFrom(i) {
   sown = i;
   // sow seed by seed: each one hops from pit to pit and drops in
   let n = B[i]; B[i] = 0; let j = i;
+  let from = i;   // where the last seed went in: the next one hops on from there, past the store it skips
   const step = animMs(150);
   const g = gameNo;
   if (step) render();
   while (n) {
-    const from = j;
     j = (j + 1) % 14;
     if (j === STORE[1 - p]) continue;
     if (step) { await fly(from, j, 1, 150); if (g !== gameNo) return; }
-    B[j]++; n--; lastPit = j;
+    B[j]++; n--; lastPit = j; from = j;
     if (step) { render(); play('select'); }
   }
   // apply captures and the end of game using the rules function on the starting board
@@ -247,7 +250,8 @@ pitEls.forEach((el) => el.addEventListener('click', () => {
   if (!own(turn, i) || !B[i]) { shake(el, play); return; }
   play0(i);
 }));
-$('new-game').addEventListener('click', () => { if (!busy && !onlineOn) newGame(); });
+// New game works while seeds are moving too: newGame() stops the move (gameNo) and clears the flying seeds
+$('new-game').addEventListener('click', () => { if (!onlineOn) newGame(); });
 $('again').addEventListener('click', () => { if (!onlineOn) newGame(); });
 $('new-game').classList.add('online-hide');
 $('again').classList.add('online-hide');

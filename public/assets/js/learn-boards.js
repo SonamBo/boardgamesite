@@ -220,9 +220,9 @@ function mancalaBoard(el) {
   el.append(els[13], top, bot, els[6]);
   const pitName = (i) => (i <= 5 ? String(i + 1) : 't' + (13 - i));
   const pitIndex = (n) => (n[0] === 't' ? 13 - Number(n.slice(1)) : Number(n) - 1);
-  function seeds(n) {
+  function seeds(n, cap = 24) {   // at most 24 seeds drawn in a pit, all 48 in a store, as on the game page
     let h = '';
-    const shown = Math.min(n, 18);
+    const shown = Math.min(n, cap);
     for (let k = 0; k < shown; k++) {
       const a = k * 2.399, r = 15 * Math.sqrt((k + 0.5) / Math.max(shown, 6));
       h += '<i style="left:' + (50 + Math.cos(a) * r * 2.4).toFixed(1) + '%;top:' + (50 + Math.sin(a) * r * 2.4).toFixed(1) + '%;--h:' + ((k * 47) % 360) + '"></i>';
@@ -232,7 +232,7 @@ function mancalaBoard(el) {
   function render() {
     for (let i = 0; i < 14; i++) {
       const node = els[i];
-      node.querySelector('.seeds').innerHTML = seeds(P[i]);
+      node.querySelector('.seeds').innerHTML = seeds(P[i], i === 6 || i === 13 ? 48 : 24);
       node.querySelector('b').textContent = String(P[i]);
       const can = b.tapFn ? !(i === 6 || i === 13) : b.live && M.own(turn, i) && P[i] > 0;
       node.classList.toggle('can', can);

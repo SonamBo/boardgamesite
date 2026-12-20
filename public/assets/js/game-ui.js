@@ -476,11 +476,13 @@ const prep = (el) => { if (el && el.ownerSVGElement) { el.style.transformBox = '
 const unit = (el) => (el instanceof SVGElement && el.ownerSVGElement ? el.ownerSVGElement.getScreenCTM().a || 1 : 1);
 // Slide `el` from where it is now through `points` (cells or {x, y} screen points), `step` ms per leg.
 // `weights` (one per leg) makes some legs longer, e.g. a king flying several squares.
+// `scale`: screen pixels per CSS pixel where `el` is drawn, for a board enlarged with CSS zoom (Mancala in full
+// screen); left out, it is 1 for HTML and the SVG's own scale.
 // The element stays at the last point (the caller then redraws the board with the move made).
-export function slide(el, points, step = 220, weights = null) {
+export function slide(el, points, step = 220, weights = null, scale = null) {
   const ms = animMs(step);
   if (!ms || !el || !points.length) return Promise.resolve();
-  const c0 = centre(el), k = unit(el);
+  const c0 = centre(el), k = scale || unit(el);
   const w = weights || points.map(() => 1), total = w.reduce((a, b) => a + b, 0);
   let done = 0;
   const frames = [{ transform: 'translate(0, 0)', offset: 0 }].concat(points.map((pt, n) => {
