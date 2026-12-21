@@ -13,6 +13,7 @@ const CHANCES = {
   chess: (s) => 2 / (1 + Math.exp(-0.00368208 * 0.7 * s)) - 1,
   checkers: (s) => 2 / (1 + Math.exp(-s / 140)) - 1,
   'russian-checkers': (s) => 2 / (1 + Math.exp(-s / 140)) - 1,
+  'brazilian-checkers': (s) => 2 / (1 + Math.exp(-s / 140)) - 1,
   mancala: (s) => 2 / (1 + Math.exp(-s / 8)) - 1,
   reversi: (s) => 2 / (1 + Math.exp(-s / 40)) - 1,   // position units; 1000 a disc once the end is solved
   c4: (s) => 2 / (1 + Math.exp(-s / 8)) - 1          // threat units; a forced win is about 1,000,000

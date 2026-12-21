@@ -62,6 +62,22 @@ def russian_checkers():
     return f'<div class="grid8 ck">{"".join(cells)}</div>'
 
 
+def brazilian_checkers():
+    # The law of the majority: a gold man about to take three black pieces in one capture.
+    gold = {42, 56, 58, 60, 62, 51, 53, 47}
+    ivory = {33, 17, 19, 1, 3, 5, 7, 12, 14}
+    cells = []
+    for i in range(64):
+        dark = ((i >> 3) + (i & 7)) % 2 == 1
+        piece = ""
+        if dark and i in gold:
+            piece = '<i class="pc g"></i>'
+        elif dark and i in ivory:
+            piece = '<i class="pc d"></i>' if i != 1 else '<i class="pc d k"></i>'
+        cells.append(f'<b class="{"d" if dark else "l"}">{piece}</b>')
+    return f'<div class="grid8 ck">{"".join(cells)}</div>'
+
+
 def reversi():
     gold = {19, 27, 28, 29, 35, 36, 43, 20, 44, 37}
     ivory = {18, 26, 34, 42, 21, 30, 45, 52}
@@ -525,6 +541,7 @@ ART = {
     "solitaire": ("Classic Klondike.", solitaire),
     "checkers": ("Jump. Crown. Win.", checkers),
     "russian-checkers": ("Kings that fly.", russian_checkers),
+    "brazilian-checkers": ("Take the biggest capture.", brazilian_checkers),
     "reversi": ("Flip the board.", reversi),
     "four-in-a-row": ("Line up four.", four),
     "tic-tac-toe": ("Three in a row.", tic_tac_toe),

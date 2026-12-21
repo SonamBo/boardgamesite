@@ -1,0 +1,122 @@
+<!-- title: Damas brasileiras online grátis: jogo de dama | BoardGameSite -->
+<!-- description: Jogue dama online grátis com as regras brasileiras: dama voadora, captura para trás e lei da maioria. Contra o computador em três níveis ou um amigo. Sem download. -->
+<!-- path: /pt/jogar/damas-brasileiras -->
+<!-- out: pt/jogar/damas-brasileiras.html -->
+<!-- alt: /play/brazilian-checkers -->
+<!-- nav: play -->
+<!-- script: /assets/js/russian-checkers.js -->
+<!-- kind: game -->
+<!-- game: brazilian-checkers -->
+<!-- i18n: russian-checkers -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos os jogos
+  </a>
+
+  <div class="game-layout" data-max-root data-fit-height>
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Damas brasileiras</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Som" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Sua vez</p>
+      </div>
+      <div class="board-wrap">
+        <div id="board" class="grid8 ck" data-rules="brazilian" role="group" aria-label="Tabuleiro de damas brasileiras. Você joga com as douradas, de baixo."></div>
+      </div>
+      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer</button></div>
+      <p class="board-hint">Toque em uma das suas peças douradas e depois na casa para onde quer movê-la.</p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card">
+        <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Você</b><small id="count-you">12 peças</small></div>
+        <div id="row-cpu" class="player"><span class="dot" aria-hidden="true" style="background: #262A27; box-shadow: 0 0 0 2px #4C544E"></span><b data-name="p2">Computador</b><small id="count-cpu">12 peças</small></div>
+        <p class="muted" style="font-size: 14px" data-cpu-only>Seu histórico: <span id="record">Vitórias: 0 · Derrotas: 0 · Empates: 0</span></p>
+      </div>
+
+      <p class="seg-label">Adversário</p>
+      <div class="seg" role="group" aria-label="Adversário (começa uma nova partida)">
+        <button type="button" data-opponent="cpu">Computador</button>
+        <button type="button" data-opponent="friend">2 jogadores</button>
+      </div>
+
+      <p class="seg-label" data-cpu-only>Nível do computador</p>
+      <div class="seg" role="group" aria-label="Nível do computador" data-cpu-only>
+        <button type="button" data-level="easy">Fácil</button>
+        <button type="button" data-level="medium">Médio</button>
+        <button type="button" data-level="hard">Difícil</button>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Nova partida</button>
+
+      <div class="panel-box card-dark">
+        <h2>Como se joga</h2>
+        <p>Mova uma pedra na diagonal para a frente, para uma casa escura livre. Capture pulando uma peça adversária, para a frente ou para trás. A captura é obrigatória e, havendo mais de uma, vale a que leva mais peças (lei da maioria). A pedra que termina o lance na última fileira vira dama e voa pela diagonal. Capture ou bloqueie todas as peças adversárias para vencer.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crie uma conta grátis para salvar seu histórico em qualquer aparelho.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="brazilian-checkers">Cadastre-se grátis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Como jogar damas brasileiras</h2>
+  <p>As damas brasileiras são o jogo de damas mais jogado no Brasil, com as regras da Confederação Brasileira de Damas: tabuleiro de 64 casas, 12 pedras para cada lado, pedras que capturam para trás, dama voadora e a lei da maioria. As douradas fazem o papel das brancas e começam. Contra o computador, escolha jogar com as douradas ou as pretas; as suas pedras ficam sempre embaixo.</p>
+  <ol>
+    <li><strong>A pedra anda para a frente,</strong> uma casa na diagonal, para uma casa escura livre.</li>
+    <li><strong>A pedra captura para a frente e para trás.</strong> Se uma peça adversária estiver na diagonal ao lado da sua e a casa de trás estiver livre, pule por cima dela. Pedra captura dama e dama captura pedra.</li>
+    <li><strong>A captura é obrigatória.</strong> Não existe sopro: se puder capturar, você tem que capturar, e continua com a mesma peça enquanto houver capturas.</li>
+    <li><strong>Lei da maioria.</strong> Se houver mais de um jeito de capturar, é obrigatório o que leva o maior número de peças. Pedras e damas contam igual.</li>
+    <li><strong>A dama voa.</strong> A pedra que termina o lance na última fileira vira dama. A dama anda quantas casas livres quiser na diagonal, para a frente ou para trás, e captura à distância.</li>
+    <li><strong>Só vira dama quem para na última fileira.</strong> Se a pedra apenas passa pela fileira de coroação no meio de uma captura e segue capturando, ela continua pedra.</li>
+    <li><strong>Você vence</strong> se capturar todas as peças adversárias ou deixar o adversário sem lances.</li>
+  </ol>
+  <p>Para jogar, toque em uma das suas pedras e depois na casa de destino. Numa captura múltipla, toque em cada casa de parada, na ordem. Só os lances permitidos pelas regras ficam destacados, inclusive a lei da maioria, então você nunca faz um lance ilegal sem querer.</p>
+
+  <h2>Diferenças para outras regras de damas</h2>
+  <ul>
+    <li><strong>Damas americanas</strong> (<a href="/pt/jogar/damas">nossa outra versão</a>): a pedra só captura para a frente, a dama anda uma casa por vez e não há lei da maioria.</li>
+    <li><strong>Damas russas</strong> (<a href="/pt/jogar/damas-russas">jogue aqui</a>): quase iguais às brasileiras, mas você pode escolher qualquer captura, e a pedra promovida no meio de uma captura continua capturando como dama.</li>
+    <li><strong>Damas internacionais</strong>: as mesmas ideias das brasileiras, num tabuleiro maior de 100 casas, com 20 pedras para cada lado.</li>
+  </ul>
+
+  <h2>Dicas para vencer o computador</h2>
+  <ul>
+    <li><strong>Use a lei da maioria a seu favor.</strong> Como o adversário é obrigado a capturar o máximo, um sacrifício bem calculado pode levar as peças dele exatamente para onde você quer.</li>
+    <li><strong>Corra pela primeira dama.</strong> A dama voadora vale por várias pedras, e a primeira costuma decidir a partida.</li>
+    <li><strong>Domine a grande diagonal.</strong> A diagonal maior, de canto a canto, é a linha mais importante do tabuleiro. Uma dama nela é muito difícil de prender.</li>
+    <li><strong>Mantenha as pedras juntas.</strong> Como as pedras capturam para trás, uma peça isolada pode ser atacada de qualquer lado. Duas peças encostadas na mesma diagonal não podem ser capturadas.</li>
+  </ul>
+
+  <h2>Perguntas frequentes sobre damas brasileiras</h2>
+  <section class="faq">
+    <h3>Este jogo de dama online é grátis?</h3>
+    <p>Sim. Jogue quantas partidas quiser, de graça, no navegador, no celular, tablet ou computador. Não precisa baixar nada nem criar conta.</p>
+    <h3>O que é a lei da maioria?</h3>
+    <p>Quando existe mais de uma forma de capturar, você é obrigado a fazer a captura que leva mais peças. Aqui o jogo só deixa você fazer essas capturas.</p>
+    <h3>A pedra pode capturar para trás?</h3>
+    <p>Sim. Nas regras brasileiras a pedra só anda para a frente, mas captura para a frente e para trás.</p>
+    <h3>A pedra que passa pela última fileira durante uma captura vira dama?</h3>
+    <p>Não. Ela só é promovida se terminar o lance na fileira de coroação. Se apenas passar por ela e continuar capturando, segue como pedra.</p>
+    <h3>Existe sopro?</h3>
+    <p>Não. Nas regras oficiais o sopro não existe: a captura é obrigatória, e o jogo simplesmente não aceita outro lance quando há captura.</p>
+    <h3>Quando a partida termina empatada?</h3>
+    <p>Aqui a partida empata depois de 20 lances de cada jogador só com damas, sem captura nem movimento de pedra, ou quando a mesma posição se repete três vezes com o mesmo jogador na vez.</p>
+    <h3>Posso jogar com um amigo?</h3>
+    <p>Sim. Escolha “2 jogadores” para jogar no mesmo aparelho, um de cada vez, ou jogue online mandando um link para um amigo.</p>
+  </section>
+</section>
+
+{{related:brazilian-checkers}}

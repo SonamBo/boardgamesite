@@ -29,6 +29,13 @@ export const GAMES = [
   "key": "bgs-rck-score"
  },
  {
+  "slug": "brazilian-checkers",
+  "name": "Brazilian Checkers",
+  "cat": "strategy",
+  "record": "wld",
+  "key": "bgs-bck-score"
+ },
+ {
   "slug": "go",
   "name": "Go",
   "cat": "strategy",

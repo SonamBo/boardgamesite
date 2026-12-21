@@ -176,6 +176,12 @@
    "full": "Paciência Golf",
    "card": "Jogue cartas um acima ou um abaixo da carta do descarte para limpar sete colunas. Como no golfe, menos é melhor.",
    "blurb": "Limpe sete colunas, um acima ou abaixo. Pontuação baixa vence."
+  },
+  "brazilian-checkers": {
+   "name": "Damas brasileiras",
+   "full": "Damas brasileiras",
+   "card": "As damas do Brasil: as pedras capturam para trás, a dama voa pelas diagonais e vale a lei da maioria.",
+   "blurb": "Dama voadora, captura para trás e lei da maioria."
   }
  },
  "runtime": {
@@ -2392,6 +2398,17 @@
     [
      "Your best is (\\d+)\\.",
      "Sua melhor marca é {1}."
+    ]
+   ]
+  },
+  "brazilian-checkers": {
+   "exact": {
+    "20 moves each with only kings moving and nothing captured.": "20 lances de cada lado só com damas e sem capturas."
+   },
+   "patterns": [
+    [
+     "Brazilian Checkers board\\. (.*)",
+     "Tabuleiro de damas brasileiras. {1}"
     ]
    ]
   }

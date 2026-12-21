@@ -4,6 +4,7 @@ const engines = {
   chess: () => import('./chess-engine.js'),
   checkers: () => import('./checkers-engine.js'),
   'russian-checkers': () => import('./russian-checkers-engine.js'),
+  'brazilian-checkers': () => import('./brazilian-checkers-engine.js'),
   reversi: () => import('./reversi-engine.js'),
   go: () => import('./go-engine.js'),
   morris: () => import('./morris-engine.js'),

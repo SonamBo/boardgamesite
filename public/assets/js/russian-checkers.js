@@ -1,6 +1,7 @@
-// Russian Checkers page. Same board and controls as the Checkers page (checkers.js), with the shashki rules
-// from russian-checkers-engine.js: flying kings, men capturing backwards, and the Russian draw rules.
-import * as E from './russian-checkers-engine.js';
+// Russian Checkers page, and Brazilian Checkers (the same page with data-rules="brazilian" on the board).
+// Same board and controls as the Checkers page (checkers.js), with flying kings and men capturing backwards:
+// russian-checkers-engine.js (shashki, Russian draw rules) or brazilian-checkers-engine.js (law of the majority,
+// no crowning mid-capture, Brazilian draw rules).
 import { think, stopThinking } from './think.js';
 import { setStatus, showResult, hideResult, setTurn, levelSwitch, record, opponentSwitch, sideSwitch, animationSwitch, moveQueue, slide, fadeOut, showCaptures, hintButton, moveHistory, askResume, modeName, gameInProgress } from './game-ui.js';
 import { track } from './firebase.js';
@@ -10,33 +11,36 @@ import { online, roomInLink } from './online.js';
 import { ladder } from './ladder.js';
 import { offerReview, hideReview } from './review.js';
 
-const GAME = 'russian-checkers';
+const BR = document.getElementById('board')?.dataset.rules === 'brazilian';
+const E = BR ? await import('./brazilian-checkers-engine.js') : await import('./russian-checkers-engine.js');
+const GAME = BR ? 'brazilian-checkers' : 'russian-checkers';
+const KEY = BR ? 'bck' : 'rck';   // the stored level, record, opponent and side
 
 // every move this game, for the post-game review (squares named a1–h8, gold moves up from rank 1)
 let gameLog = [];
 const SQ = (i) => 'abcdefgh'[i % 8] + (8 - Math.floor(i / 8));
 const logMove = (b, side, m) => gameLog.push({ position: b.slice(), side, move: m.path.map(SQ).join('-') });
 
-const SAVE = 'bgs-rck-game';
+const SAVE = `bgs-${KEY}-game`;
 
 const boardEl = document.getElementById('board');
 const undoBtn = document.getElementById('undo');
 const FILES = 'abcdefgh';
 const CROWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18l-1.6-10.5-4.6 4.2L12 4.5 9.2 11.7 4.6 7.5z"/></svg>';
-// Russian draw rules: 15 moves each (30 half-moves) with only kings moving and nothing captured,
-// or the same position three times with the same player to move.
-const DRAW_AFTER = 30;
+// Draw rules: only kings moving and nothing captured for 15 moves each (Russian, 30 half-moves) or 20 moves each
+// (Brazilian, 40), or the same position three times with the same player to move.
+const DRAW_AFTER = BR ? 40 : 30;
 const REPEATS = 3;
 
 // Rated practice-ladder game (?bot=…): fixed level, no level changes. Null for an ordinary game.
 const L = ladder(GAME, { resign: () => { if (!over && started) { clearTimeout(cpuTimer); stopThinking(); busy = false; finish('lose', true); } }, again: () => newGame() });
 const cpuName = L ? L.bot.name : 'Computer';
-const getLevel = L ? () => L.level : levelSwitch('rck');
-const rec = record('rck');
-const getOpp = L ? () => 'cpu' : opponentSwitch('rck', () => newGame());
+const getLevel = L ? () => L.level : levelSwitch(KEY);
+const rec = record(KEY);
+const getOpp = L ? () => 'cpu' : opponentSwitch(KEY, () => newGame());
 const friend = () => getOpp() === 'friend';
 // Against the computer you play white (gold, moves first) or black. Playing black turns the board round.
-const getSide = L ? () => 'white' : sideSwitch('rck', ['white', 'black'], () => newGame());
+const getSide = L ? () => 'white' : sideSwitch(KEY, ['white', 'black'], () => newGame());
 let me = E.YOU;   // the side the person plays against the computer in this game
 animationSwitch();
 const Q = moveQueue();   // moves animate one at a time
@@ -76,7 +80,7 @@ function paintSides() {
   const white = document.querySelector('[data-name="p1"]'), black = document.querySelector('[data-name="p2"]');
   if (vsCpu) { white.textContent = me === E.YOU ? 'You' : cpuName; black.textContent = me === E.YOU ? cpuName : 'You'; }
   boardEl.classList.toggle('flipped', onlineOn ? !!ol && ol.mySeat() === 1 : vsCpu && me === E.CPU);
-  boardEl.setAttribute('aria-label', 'Russian Checkers board. ' + (vsCpu ? 'You play ' + (me === E.YOU ? 'white (gold)' : 'black') + ' from the bottom.' : 'White (gold) starts at the bottom.'));
+  boardEl.setAttribute('aria-label', (BR ? 'Brazilian' : 'Russian') + ' Checkers board. ' + (vsCpu ? 'You play ' + (me === E.YOU ? 'white (gold)' : 'black') + ' from the bottom.' : 'White (gold) starts at the bottom.'));
 }
 
 // ---------- Board DOM ----------
@@ -179,7 +183,7 @@ function drawNow(next) {
   const k = posKey(board, next);
   seen[k] = (seen[k] || 0) + 1;
   if (seen[k] >= REPEATS) { drawWhy = 'The same position came up three times.'; return true; }
-  if (quiet >= DRAW_AFTER) { drawWhy = '15 moves each with only kings moving and nothing captured.'; return true; }
+  if (quiet >= DRAW_AFTER) { drawWhy = BR ? '20 moves each with only kings moving and nothing captured.' : '15 moves each with only kings moving and nothing captured.'; return true; }
   return false;
 }
 
@@ -193,7 +197,7 @@ const clearGame = () => store.set(SAVE, null);
 
 function finish(result, resigned = false) {
   over = true;
-  if (!friend() && !onlineOn) offerReview(() => ({ game: GAME, board: GAME, plies: gameLog, me, final: board.slice() }));
+  if (!friend() && !onlineOn) offerReview(() => ({ game: GAME, board: 'russian-checkers', plies: gameLog, me, final: board.slice() }));
   clearGame();
   setTurn(null);
   const drawSub = drawWhy || 'Neither side can make progress.';
@@ -277,7 +281,7 @@ function startComputerTurn() {
 
 async function computerMove() {
   const forced = E.legalMoves(board, -me).length === 1;
-  const m = await think('russian-checkers', [board, getLevel(), -me], { forced });
+  const m = await think(GAME, [board, getLevel(), -me], { forced });
   if (!m) { busy = false; return finish('win'); }
   Q.run(() => showMove(m), () => { busy = false; makeComputerMove(m); });
 }
