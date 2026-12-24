@@ -198,6 +198,8 @@ const PST = {
   k: [-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20],
   ke: [-50,-40,-30,-20,-20,-30,-40,-50, -30,-20,-10,0,0,-10,-20,-30, -30,-10,20,30,30,20,-10,-30, -30,-10,30,40,40,30,-10,-30, -30,-10,30,40,40,30,-10,-30, -30,-10,20,30,30,20,-10,-30, -30,-30,0,0,0,0,-30,-30, -50,-30,-30,-30,-30,-30,-30,-50]
 };
+// what a side's pieces and pawns are worth (0: a bare king)
+const force = (board, white) => board.reduce((t, p) => t + (p && p.toLowerCase() !== 'k' && isWhite(p) === white ? VAL[p.toLowerCase()] : 0), 0);
 function evaluate(s) {
   let score = 0, material = 0;
   for (const p of s.board) if (p && p.toLowerCase() !== 'k' && p.toLowerCase() !== 'p') material += VAL[p.toLowerCase()];
@@ -211,11 +213,25 @@ function evaluate(s) {
     const v = VAL[t] + table[idx];
     score += w ? v : -v;
   }
+  // Against a bare king: drive it to the edge and bring your own king close, so a won ending gets finished.
+  if (material >= 500 && material <= 2300) {
+    const w = force(s.board, true) > 0;
+    if (!w || !force(s.board, false)) {
+      const lost = s.board.indexOf(w ? 'k' : 'K'), won = s.board.indexOf(w ? 'K' : 'k');
+      const r = lost >> 3, f = lost % 8;
+      const edge = Math.max(3 - r, r - 4) + Math.max(3 - f, f - 4);
+      const near = 14 - Math.abs(r - (won >> 3)) - Math.abs(f - won % 8);
+      const bonus = edge * 20 + near * 8;
+      score += w ? bonus : -bonus;
+    }
+  }
   return s.turn === 'w' ? score : -score;
 }
 const order = (moves) => moves.sort((a, b) => (b.captured ? VAL[b.captured.toLowerCase()] * 10 - VAL[b.piece.toLowerCase()] : 0) + (b.promo ? 800 : 0) - ((a.captured ? VAL[a.captured.toLowerCase()] * 10 - VAL[a.piece.toLowerCase()] : 0) + (a.promo ? 800 : 0)));
 
 let nodes = 0, deadline = 0;
+let blind = false;   // Easy, now and then: judge a move without looking at the reply
+let seen = null;     // positions already on the board this game: going back to one is worth no more than a draw
 function quiesce(s, alpha, beta, depth = 0) {
   if ((nodes & 1023) === 0 && Date.now() > deadline) throw new Error('time');
   nodes++;
@@ -234,7 +250,7 @@ function search(s, depth, alpha, beta, ply) {
   if ((nodes & 1023) === 0 && Date.now() > deadline) throw new Error('time');
   nodes++;
   if (s.half >= 100) return 0;
-  if (depth === 0) return quiesce(s, alpha, beta);
+  if (depth === 0) return blind ? evaluate(s) : quiesce(s, alpha, beta);
   const moves = legal(s);
   if (!moves.length) return inCheck(s) ? -100000 + ply : 0;
   order(moves);
@@ -246,25 +262,41 @@ function search(s, depth, alpha, beta, ply) {
   return alpha;
 }
 // Exact score of every root move (full window), best first. Used by the levels below and for testing.
+function rootScore(s, m, depth, alpha, beta) {
+  const n = make(s, m);
+  return seen && seen.has(key(n)) ? 0 : -search(n, depth - 1, alpha, beta, 1);
+}
 function scoreAll(s, moves, depth) {
   const res = [];
-  for (const m of moves) res.push({ m, v: -search(make(s, m), depth - 1, -Infinity, Infinity, 1) });
+  for (const m of moves) res.push({ m, v: rootScore(s, m, depth, -Infinity, Infinity) });
   return res.sort((a, b) => b.v - a.v);
 }
-export function judge(s, depth = 3) { deadline = Infinity; nodes = 1; return scoreAll(s, order(legal(s)), depth); }
+export function judge(s, depth = 3) { seen = null; blind = false; deadline = Infinity; nodes = 1; return scoreAll(s, order(legal(s)), depth); }
 
 // Levels. temp: how loosely it chooses among good moves (centipawns); cap: never pick a move more than this
 // many centipawns worse than its best (so no queen giveaways on Medium). Hard always plays its best move.
+// blind: how often Easy forgets to check the reply; slip: how often it plays a loose move, as a new player does.
+// hint: the move Show hint suggests.
 export const LEVELS = {
-  easy:   { depth: 2, ms: 400,  temp: 70, cap: 250 },
+  easy:   { depth: 2, ms: 400,  temp: 70, cap: 250, blind: .6, slip: .2 },
   medium: { depth: 3, ms: 900,  temp: 20, cap: 70 },
   hard:   { depth: 5, ms: 2200, temp: 0,  cap: 0 },
+  hint:   { depth: 4, ms: 1200, temp: 0,  cap: 0 },
 };
-export function bestMove(s, level = 'medium', rnd = Math.random) {
+// past: the keys of the positions so far this game, so the computer doesn't repeat a won game into a draw.
+export function bestMove(s, level = 'medium', rnd = Math.random, past = []) {
   const moves = order(legal(s));
   if (moves.length <= 1) return moves[0] || null;   // forced: nothing to think about
-  const cfg = LEVELS[level] || LEVELS.medium;
+  const base = LEVELS[level] || LEVELS.medium;
+  let cfg = { ...base };
+  if (!force(s.board, s.turn !== 'w')) cfg = { depth: 4, ms: Math.max(base.ms, 900), temp: 0 };   // a bare king to mate: every level finishes the job
+  else if (base.blind) {
+    const r = rnd();
+    if (r < base.slip) Object.assign(cfg, { depth: 1, temp: 160, cap: 500, blind: true });
+    else Object.assign(cfg, r < base.slip + base.blind ? { depth: 1, blind: true } : { blind: false });
+  }
   deadline = Date.now() + cfg.ms; nodes = 1;
+  seen = new Set(past); blind = !!cfg.blind;
   let scored = moves.map((m) => ({ m, v: 0 })), done = 0;
   for (let d = 1; d <= cfg.depth; d++) {
     try {
@@ -272,12 +304,13 @@ export function bestMove(s, level = 'medium', rnd = Math.random) {
       else {
         // Hard: only the best move matters, so refuted moves can stop early (their scores are bounds)
         const res = []; let alpha = -Infinity;
-        for (const { m } of scored) { const v = -search(make(s, m), d - 1, -Infinity, -alpha, 1); res.push({ m, v }); if (v > alpha) alpha = v; }
+        for (const { m } of scored) { const v = rootScore(s, m, d, -Infinity, -alpha); res.push({ m, v }); if (v > alpha) alpha = v; }
         scored = res.sort((a, b) => b.v - a.v);
       }
       done = d;
     } catch (e) { break; }
   }
+  blind = false;
   if (!done) return moves[0];   // out of time before any full pass (very slow device): best-ordered move
   const top = scored[0];
   if (!cfg.temp || Math.abs(top.v) > 50000) return top.m;   // Hard, or a forced mate: play it

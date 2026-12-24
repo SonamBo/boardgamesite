@@ -455,6 +455,8 @@ def golf():
 
 
 _PZ = {
+    "r": '<path d="M11 8h4v3h3V8h4v3h3V8h4v6l-3 2v12l3 3H11l3-3V16l-3-2z"/><path d="M9 34h22v3H9z"/>',
+    "b": '<path d="M20 5c-5 4-8 9-8 13 0 4 3 6 8 6s8-2 8-6c0-4-3-9-8-13z"/><path d="M15 25h10l2 6H13z"/><circle cx="20" cy="4.5" r="2"/><path d="M9 34h22v3H9z"/>',
     "k": '<path d="M18.5 3h3v4h4v3h-4v4h-3v-4h-4V7h4z"/><path d="M12 16c3-2 13-2 16 0l-2 15H14z"/><path d="M9 34h22v3H9z"/>',
     "q": '<path d="M9 13l4 11 3-12 4 11 4-11 3 12 4-11-2 18H11z"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="10.5" r="2"/><circle cx="24" cy="10.5" r="2"/><circle cx="31" cy="12" r="2"/><circle cx="20" cy="9" r="2"/><path d="M9 34h22v3H9z"/>',
     "n": '<path d="M13 31c0-6 3-9 6-12-2 0-5 1-7 3l-2-3c3-5 6-9 6-12l2 2c5 0 11 4 12 13l1 9z"/><path d="M9 34h22v3H9z"/>',
@@ -463,17 +465,16 @@ _PZ = {
 
 
 def chess():
+    # Scholar's mate, on the real board: the queen on f7 has just given checkmate
+    rows = ["r.bqkb.r", "pppp.Qpp", "..n..n..", "....p...", "..B.P...", "........", "PPPP.PPP", "RNB.K.NR"]
     cells = ""
-    pieces = {(2, 3): ("q", "b"), (3, 4): ("k", "w"), (1, 1): ("n", "b"), (4, 2): ("p", "w"), (2, 5): ("p", "b"), (4, 4): ("n", "w")}
-    for r in range(6):
-        for c in range(6):
-            pc = pieces.get((r, c))
+    for r, row in enumerate(rows):
+        for c, ch in enumerate(row):
             inner = ""
-            if pc:
-                t, col = pc
-                fill, stroke = ("#FBF6EA", "#2A1D20") if col == "w" else ("#2A1D20", "#FBF6EA")
-                inner = f'<svg viewBox="0 0 40 40" fill="{fill}" stroke="{stroke}" stroke-width="1.3">{_PZ[t]}</svg>'
-            cells += f'<b class="{"d" if (r + c) % 2 else ""}">{inner}</b>'
+            if ch != ".":
+                fill, stroke, w = ("#FFFFFF", "#1A1A1A", 1.9) if ch.isupper() else ("#1C1C1C", "#F4EBDC", 1.1)
+                inner = f'<svg viewBox="0 0 40 40" fill="{fill}" stroke="{stroke}" stroke-width="{w}">{_PZ[ch.lower()]}</svg>'
+            cells += f'<b class="{"d" if (r + c) % 2 else ""}{" x" if (r, c) == (1, 5) else ""}">{inner}</b>'
     return f'<div class="chb">{cells}</div>'
 
 
@@ -485,16 +486,23 @@ def go():
 
 
 def mancala():
+    # 48 seeds, as in every game
     pit = lambda n: '<b>' + "".join("<i></i>" for _ in range(n)) + "</b>"
-    top = "".join(pit(n) for n in [4, 5, 0, 6, 4, 3])
-    bot = "".join(pit(n) for n in [2, 4, 7, 1, 5, 4])
-    return f'<div class="mcb"><u class="st">{"<i></i>" * 9}</u><div class="rows"><div>{top}</div><div>{bot}</div></div><u class="st">{"<i></i>" * 13}</u></div>'
+    tops, bots, stores = [4, 5, 0, 6, 1, 3], [2, 4, 0, 1, 5, 0], (8, 9)
+    assert sum(tops) + sum(bots) + sum(stores) == 48
+    top, bot = ("".join(pit(n) for n in row) for row in (tops, bots))
+    return f'<div class="mcb"><u class="st">{"<i></i>" * stores[0]}</u><div class="rows"><div>{top}</div><div>{bot}</div></div><u class="st">{"<i></i>" * stores[1]}</u></div>'
 
 
 def five_in_a_row():
-    stones = {(1, 1): "g", (2, 2): "g", (3, 3): "g", (4, 4): "g", (5, 5): "g", (1, 2): "w", (2, 1): "w", (3, 2): "w", (4, 3): "w", (2, 4): "w"}
-    cells = "".join(f'<b class="{stones.get((r, c), "")}"></b>' for r in range(7) for c in range(7))
-    return f'<div class="gmb">{cells}</div>'
+    # the real 15x15 board; black has five on the diagonal
+    black, white = {(5, 5), (6, 6), (7, 7), (8, 8), (9, 9)}, {(5, 6), (6, 5), (7, 6), (8, 7), (5, 8)}
+    at = lambda k: 26 + k * 28
+    out = "".join(f'<path d="M{at(k)} 26V418M26 {at(k)}H418" stroke="#4A2A12" stroke-width="1.2"/>' for k in range(15))
+    out += "".join(f'<circle cx="{at(c)}" cy="{at(r)}" r="3.4" fill="#4A2A12"/>' for r, c in ((3, 3), (3, 11), (11, 3), (11, 11)))
+    for pts, kind in ((black, "black"), (white, "white")):
+        out += "".join(f'<image href="{GO_IMG}/stone-{kind}.webp" x="{at(c) - 14}" y="{at(r) - 14}" width="28" height="28"/>' for r, c in pts)
+    return f'<div class="gmb"><svg viewBox="0 0 444 444">{out}</svg></div>'
 
 
 def nine_mens_morris():
@@ -521,19 +529,24 @@ def dots_and_boxes():
 
 
 def hex():
+    # the real 7x7 board with its four edges: black has joined the top and bottom
     import math
-    n = 5
+    n, w, h = 7, 44, 38.1
+    black = {(0, 4), (1, 3), (2, 3), (3, 2), (4, 2), (5, 1), (6, 1)}
+    white = {(1, 5), (2, 1), (3, 3), (3, 4), (4, 0), (5, 3)}
+    x0, y0 = 62, 58
     out = ""
-    black = {(0, 2), (1, 2), (2, 1), (3, 1), (4, 0)}
-    white = {(2, 0), (1, 3), (2, 3), (3, 2), (2, 4)}
     for r in range(n):
         for c in range(n):
-            x = 40 + (c + r / 2) * 52
-            y = 40 + r * 45
-            pts = " ".join(f"{x + 29 * math.cos(math.pi / 6 + k * math.pi / 3):.1f},{y + 29 * math.sin(math.pi / 6 + k * math.pi / 3):.1f}" for k in range(6))
+            x, y = x0 + (c + r / 2) * w, y0 + r * h
+            pts = " ".join(f"{x + 25.4 * math.cos(math.pi / 6 + k * math.pi / 3):.1f},{y + 25.4 * math.sin(math.pi / 6 + k * math.pi / 3):.1f}" for k in range(6))
             fill = "#1A1A1A" if (r, c) in black else "#FFFFFF" if (r, c) in white else "#D9A15E"
             out += f'<polygon points="{pts}" fill="{fill}" stroke="#4A2A12" stroke-width="2"/>'
-    return f'<svg class="hxb" viewBox="0 0 420 260">{out}</svg>'
+    bar = lambda x1, y1, x2, y2, col, rim: f'<path d="M{x1:.0f} {y1:.0f}L{x2:.0f} {y2:.0f}" stroke="{rim}" stroke-width="11" stroke-linecap="round"/><path d="M{x1:.0f} {y1:.0f}L{x2:.0f} {y2:.0f}" stroke="{col}" stroke-width="8" stroke-linecap="round"/>'
+    bx, by, wide = (n - 1) / 2 * w, (n - 1) * h, (n - 1) * w
+    out += bar(x0 - 10, y0 - 34, x0 + wide + 10, y0 - 34, "#1A1A1A", "#F3E3C8") + bar(x0 + bx - 10, y0 + by + 34, x0 + bx + wide + 10, y0 + by + 34, "#1A1A1A", "#F3E3C8")
+    out += bar(x0 - 34, y0 - 8, x0 + bx - 34, y0 + by - 0, "#FFFFFF", "#FFFFFF") + bar(x0 + wide + 34, y0, x0 + bx + wide + 34, y0 + by + 8, "#FFFFFF", "#FFFFFF")
+    return f'<svg class="hxb" viewBox="0 0 520 345"><rect x="3" y="3" width="514" height="339" rx="12" fill="#5A3018" stroke="#3A1E0D" stroke-width="5"/>{out}</svg>'
 
 
 # Each game's tagline (on the share image) and art.
@@ -797,9 +810,10 @@ h1.long {{ font-size: 84px; }}
 .cdt.peaks {{ height: 200px; margin-top: 60px; }}
 .cdt.pyr {{ height: 260px; margin-top: 30px; }}
 
-.chb {{ zoom: 1.2; display: grid; grid-template-columns: repeat(6, 64px); border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 10px #17110F, 0 30px 60px rgba(0,0,0,.55); transform: rotate(-3deg); margin-left: 40px; }}
-.chb b {{ height: 64px; background: {IVORY}; display: grid; place-items: center; }} .chb b.d {{ background: #B78A5E; }}
-.chb svg {{ width: 58px; height: 58px; stroke-linejoin: round; }}
+.chb {{ zoom: 1.2; display: grid; grid-template-columns: repeat(8, 47px); border-radius: 4px; overflow: hidden; background: url("{IMG_URI}/hex/pine.webp") center / 100% 100% #D9A15E; box-shadow: 0 0 0 10px #17110F, 0 30px 60px rgba(0,0,0,.55); transform: rotate(-3deg); margin-left: 40px; }}
+.chb b {{ height: 47px; background: rgba(255,236,205,.5); display: grid; place-items: center; }} .chb b.d {{ background: rgba(110,62,32,.78); }}
+.chb b.x {{ box-shadow: inset 0 0 0 3px #E8590C; }}
+.chb svg {{ width: 43px; height: 43px; stroke-linejoin: round; }}
 .gob {{ display: grid; grid-template-columns: repeat(9, 1fr); width: 420px; aspect-ratio: 1; box-sizing: border-box; padding: 7.143%; border-radius: 3.6%; background: url("{GO_IMG}/board.webp") center / 100% 100% no-repeat; box-shadow: 0 0 0 6px #17110F, 0 30px 60px rgba(0,0,0,.55); transform: rotate(-3deg); margin-left: 40px; }}
 .gob b {{ aspect-ratio: 1; }}
 .gob b.b {{ background: url("{GO_IMG}/stone-black.webp") center / 100% no-repeat; }}
@@ -811,14 +825,11 @@ h1.long {{ font-size: 84px; }}
 .mcb u {{ width: 59.3px; height: 133px; border-radius: 40px; margin: 0; background: none; box-shadow: none; transform: none; flex: none; padding: 10px 6px; }}   /* u.st: clear the .st rules above */
 .mcb i {{ width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F0DEB4, #B5926A); }}
 .mcb b:nth-child(2n) i {{ background: radial-gradient(circle at 35% 30%, #D8E8E0, #7FA598); }}
-.gmb {{ display: grid; grid-template-columns: repeat(7, 48px); padding: 24px; border-radius: 8px; transform: rotate(-3deg); margin-left: 40px; box-shadow: 0 0 0 6px #17110F, 0 30px 60px rgba(0,0,0,.55);
-  background-image: linear-gradient(rgba(60,40,20,.55) 1px, transparent 1px), linear-gradient(90deg, rgba(60,40,20,.55) 1px, transparent 1px), linear-gradient(135deg, #E0B071, #D09A58); background-size: 48px 48px, 48px 48px, auto; background-position: 48px 48px, 48px 48px, 0 0; }}
-.gmb b {{ height: 48px; border-radius: 50%; transform: scale(.88); }}
-.gmb b.g {{ background: radial-gradient(circle at 38% 32%, #6A6A6A, #1C1C1C 55%, #050505); box-shadow: 0 3px 4px rgba(42,22,6,.5); }}
-.gmb b.w {{ background: radial-gradient(circle at 40% 35%, #FFFFFF, #E3DBCE 85%); box-shadow: 0 0 0 1.5px #5B4632, 0 3px 4px rgba(42,22,6,.5); }}
+.gmb {{ width: 444px; height: 444px; border-radius: 8px; overflow: hidden; transform: rotate(-3deg); margin-left: 40px; box-shadow: 0 0 0 8px #17110F, 0 30px 60px rgba(0,0,0,.55); background: url("{IMG_URI}/hex/pine.webp") center / 100% 100% #D9A15E; }}
+.gmb svg {{ width: 100%; height: 100%; display: block; }}
 .nmb {{ width: 360px; height: 360px; margin-left: 40px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }}
 .dbb {{ width: 330px; height: 330px; margin-left: 40px; transform: rotate(-3deg); filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }}
-.hxb {{ width: 480px; height: 300px; margin-left: 20px; filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); }}
+.hxb {{ width: 540px; height: 358px; margin-left: 0; filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); }}
 """
 
 

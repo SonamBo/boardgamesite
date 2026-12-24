@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="yandex-verification" content="91f80b62fa92c0fb">
 <title>Chess – Play Free Online vs Computer or a Friend | BoardGameSite</title>
-<meta name="description" content="Play chess free in your browser against the computer at three levels or a friend on one device. Full rules, move list, undo and saved games. No sign-up.">
+<meta name="description" content="Play chess free in your browser against the computer at four levels, or a friend on one device or online. Full rules, hints and game review. No sign-up.">
 <link rel="canonical" href="https://boardgamesite.com/play/chess">
 <link rel="alternate" hreflang="de" href="https://boardgamesite.com/de/spielen/schach">
 <link rel="alternate" hreflang="en" href="https://boardgamesite.com/play/chess">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="BoardGameSite">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Chess – Play Free Online vs Computer or a Friend | BoardGameSite">
-<meta property="og:description" content="Play chess free in your browser against the computer at three levels or a friend on one device. Full rules, move list, undo and saved games. No sign-up.">
+<meta property="og:description" content="Play chess free in your browser against the computer at four levels, or a friend on one device or online. Full rules, hints and game review. No sign-up.">
 <meta property="og:url" content="https://boardgamesite.com/play/chess">
 <meta property="og:image" content="https://boardgamesite.com/assets/img/og/chess.jpg">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
 <meta property="og:image:alt" content="Chess on BoardGameSite">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chess – Play Free Online vs Computer or a Friend | BoardGameSite">
-<meta name="twitter:description" content="Play chess free in your browser against the computer at three levels or a friend on one device. Full rules, move list, undo and saved games. No sign-up.">
+<meta name="twitter:description" content="Play chess free in your browser against the computer at four levels, or a friend on one device or online. Full rules, hints and game review. No sign-up.">
 <meta name="twitter:image" content="https://boardgamesite.com/assets/img/og/chess.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -76,7 +76,7 @@
    "@id": "https://boardgamesite.com/play/chess#game",
    "name": "Chess",
    "url": "https://boardgamesite.com/play/chess",
-   "description": "Play chess free in your browser against the computer at three levels or a friend on one device. Full rules, move list, undo and saved games. No sign-up.",
+   "description": "Play chess free in your browser against the computer at four levels, or a friend on one device or online. Full rules, hints and game review. No sign-up.",
    "image": "https://boardgamesite.com/assets/img/og/chess.jpg",
    "genre": [
     "Board game",
@@ -154,7 +154,7 @@
      "name": "How strong is the computer?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Easy looks only one move ahead and makes plenty of mistakes. Medium plays solid club-style chess. Hard looks further ahead and is a real challenge for most players."
+      "text": "There are four levels. Easy often forgets to check your reply, so a new player can win. Medium plays solidly but sometimes misses a trick. Hard looks several moves ahead and is a real challenge for most players. Expert is the Stockfish engine and is very strong. On Easy and Medium, Show hint suggests a good move."
      }
     },
     {
@@ -178,7 +178,23 @@
      "name": "Can I take back a move?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Undo takes back your last move (and the computer’s reply)."
+      "text": "Yes. Undo takes back your last move, and against the computer its reply too. Undo isn’t available in online games."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I play Chess online with a friend?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Tap Create a game link beside the board and send the link. Your friend opens it on their own phone, tablet or computer and you play the same game together. To share one device instead, choose 2 players."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I look back at my game?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. After a game against the computer, tap Review game to see how each of your moves rated and try the key moments again."
      }
     }
    ]
@@ -276,7 +292,7 @@
           <button type="button" class="btn btn-outline" data-promo="b">Bishop</button>
           <button type="button" class="btn btn-outline" data-promo="n">Knight</button>
         </div>
-        <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button></div>
+        <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Resign</button></div>
       </div>
     </section>
 
@@ -368,13 +384,17 @@
     <h3>Is Chess free?</h3>
     <p>Yes. Play the computer or a friend as often as you like, free in your browser. No download and no account needed.</p>
     <h3>How strong is the computer?</h3>
-    <p>Easy looks only one move ahead and makes plenty of mistakes. Medium plays solid club-style chess. Hard looks further ahead and is a real challenge for most players.</p>
+    <p>There are four levels. Easy often forgets to check your reply, so a new player can win. Medium plays solidly but sometimes misses a trick. Hard looks several moves ahead and is a real challenge for most players. Expert is the Stockfish engine and is very strong. On Easy and Medium, Show hint suggests a good move.</p>
     <h3>Can I play as Black?</h3>
     <p>Yes. When playing the computer, choose Black and the board turns round so your pieces are at the bottom.</p>
     <h3>Are castling, en passant and promotion included?</h3>
     <p>Yes. All the rules of chess are supported, including draws by stalemate, repetition, the 50-move rule and insufficient material.</p>
     <h3>Can I take back a move?</h3>
-    <p>Yes. Undo takes back your last move (and the computer’s reply).</p>
+    <p>Yes. Undo takes back your last move, and against the computer its reply too. Undo isn’t available in online games.</p>
+    <h3>Can I play Chess online with a friend?</h3>
+    <p>Yes. Tap Create a game link beside the board and send the link. Your friend opens it on their own phone, tablet or computer and you play the same game together. To share one device instead, choose 2 players.</p>
+    <h3>Can I look back at my game?</h3>
+    <p>Yes. After a game against the computer, tap Review game to see how each of your moves rated and try the key moments again.</p>
   </section>
 </section>
 

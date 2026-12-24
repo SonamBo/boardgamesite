@@ -1674,25 +1674,40 @@ body.maxed .dice-wrap { max-width: none; }
 .card-area .pc.meld { box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--you) 70%, transparent), 0 1px 2px rgba(0,0,0,.25); }
 
 /* ---------- Chess ---------- */
-.cs-board { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 10px var(--wood), 0 18px 40px rgba(0,0,0,.45); }
+/* Chess: light pine and dark walnut squares, like Hex and Reversi; the lessons, the review and the game share it.
+   Flat pieces with a bold outline, no shadow. */
+.cs-board { position: relative; background: url("/assets/img/hex/pine.webp") center / 100% 100% #D9A15E; display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 2px #4F2C17, 0 0 0 11px #7B4A2A, 0 0 0 12px #4F2C17, 0 18px 40px rgba(0,0,0,.45); }
 .cs { position: relative; border: 0; padding: 0; margin: 0; aspect-ratio: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.cs.lt { background: var(--ck-light); } .cs.dk { background: #B78A5E; }
-.cs.last.lt { background: #EBD593; } .cs.last.dk { background: #C9A256; }
-.cs.sel { box-shadow: inset 0 0 0 4px var(--brand); }
-.cs.chk { background: radial-gradient(circle, #E85D5D 0%, #C0392B 45%, transparent 75%), #B78A5E; }
-.cs::before, .cs::after { position: absolute; font: 700 clamp(8px, 1.6vw, 11px)/1 var(--body); color: rgba(60,40,30,.6); pointer-events: none; }
+.cs.lt { background: rgba(255,236,205,.5); } .cs.dk { background: rgba(110,62,32,.78); }
+.cs.last { box-shadow: inset 0 0 0 3px #E8590C; }
+.cs.sel { box-shadow: inset 0 0 0 4px #E8590C, inset 0 0 0 60px rgba(232,89,12,.38); }
+.cs.chk { background: radial-gradient(circle, #E85D5D 0%, #C0392B 45%, transparent 75%); } .cs.chk.lt { background-color: rgba(255,236,205,.5); } .cs.chk.dk { background-color: rgba(110,62,32,.78); }
+.cs::before, .cs::after { position: absolute; font: 700 clamp(8px, 1.6vw, 11px)/1 var(--body); color: #5B3218; pointer-events: none; }
+.cs.dk::before, .cs.dk::after { color: #F6E2C4; }
 .cs.edge-rank::before { content: attr(data-rank); left: 3px; top: 3px; }
 .cs.edge-file::after { content: attr(data-file); right: 3px; bottom: 3px; }
-.cs .pz { width: 86%; height: 86%; pointer-events: none; }
-.pz.w { fill: #FBF6EA; stroke: #2A1D20; stroke-width: 1.4; stroke-linejoin: round; }
-.pz.b { fill: #2A1D20; stroke: #FBF6EA; stroke-width: .9; stroke-linejoin: round; }
-.pz .eye { fill: currentColor; stroke: none; } .pz.w .eye { fill: #2A1D20; } .pz.b .eye { fill: #FBF6EA; }
-.pz .cut { fill: none; stroke-width: 1.6; } .pz.w .cut { stroke: #2A1D20; } .pz.b .cut { stroke: #FBF6EA; }
-.cs i.dot { position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(42,29,32,.35); pointer-events: none; }
-.cs i.cap { position: absolute; inset: 4%; border-radius: 50%; box-shadow: inset 0 0 0 5px rgba(42,29,32,.4); pointer-events: none; }
+.cs .pz { width: 90%; height: 90%; pointer-events: none; }
+.pz.w { fill: #FFFFFF; stroke: #1A1A1A; stroke-width: 1.9; stroke-linejoin: round; }
+.pz.b { fill: #1C1C1C; stroke: #F4EBDC; stroke-width: 1.1; stroke-linejoin: round; }
+.pz .eye { fill: currentColor; stroke: none; } .pz.w .eye { fill: #1A1A1A; } .pz.b .eye { fill: #F4EBDC; }
+.pz .cut { fill: none; stroke-width: 1.6; } .pz.w .cut { stroke: #1A1A1A; } .pz.b .cut { stroke: #F4EBDC; }
+.cs i.dot { position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(42,22,6,.42); pointer-events: none; }
+.cs.dk i.dot { background: rgba(255,240,215,.6); }
+.cs i.cap { position: absolute; inset: 4%; border-radius: 50%; box-shadow: inset 0 0 0 4px rgba(42,22,6,.5); pointer-events: none; }
+.cs.dk i.cap { box-shadow: inset 0 0 0 4px rgba(255,240,215,.7); }
 .cs:focus-visible { outline: 3px solid var(--accent-text); outline-offset: -3px; z-index: 1; }
 .cs-cap { display: flex; flex-wrap: wrap; gap: 0; min-height: 22px; padding-left: 34px; }
 .cs-cap .pz { width: 22px; height: 22px; }
+.cs-ahead { align-self: center; margin-left: 6px; font-size: 14px; color: var(--text-2); }
+/* promotion: the four pieces over the board, on the pawn's column, queen nearest the edge */
+.cs-promo { position: absolute; z-index: 3; top: 0; width: 12.5%; display: flex; flex-direction: column; background: #FFF9EE; box-shadow: 0 0 0 3px #E8590C, 0 10px 24px rgba(28,13,5,.5); }
+.cs-promo[hidden] { display: none; }
+.cs-promo.low { top: auto; bottom: 0; flex-direction: column-reverse; }
+.cs-pick { border: 0; margin: 0; padding: 0; aspect-ratio: 1; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.cs-pick + .cs-pick { box-shadow: inset 0 1px 0 #E2CDAE; } .cs-pick .pz { width: 90%; height: 90%; pointer-events: none; }
+@media (hover: hover) { .cs-pick:hover { background: #F6DDB8; } }
+.cs-pick:focus-visible { outline: 3px solid #1E6FE0; outline-offset: -3px; }
+.cs.hinted { outline: none; box-shadow: inset 0 0 0 3px #0B6B43, inset 0 0 0 6px #FFF3DC; }
    /* no captures yet: the two player rows sit together */
 /* Show hint (game-ui.js): the suggested move's squares pulse with a bright ring */
 .hinted { outline: 4px solid #3FB6A8; outline-offset: -2px; box-shadow: 0 0 0 4px rgba(63, 182, 168, .35), 0 0 22px rgba(63, 182, 168, .8); animation: hint-pulse 1s ease-in-out 3; z-index: 2; }
@@ -1876,6 +1891,10 @@ html[data-anim="off"] .hx-rail .rim { animation: none !important; }
 .hx-players .dot.you { background: #141414; box-shadow: 0 0 0 2px #D9BC8E; } .hx-players .dot.cpu { background: #FFF; box-shadow: 0 0 0 1.5px #5B4632; }
 .hx-players .player.turn-you, .hx-players .player.turn-cpu { border-color: #F0782A; }
 .hx-tools { flex-wrap: wrap; gap: 4px; min-height: 48px; }
+/* Chess: one row even under a small board (a short window), centred on it */
+.cs-wrap .hx-tools { flex-wrap: nowrap; width: max-content; position: relative; left: 50%; transform: translateX(-50%); }
+.cs-wrap .hx-tools .tool-btn { padding: 0 9px; white-space: nowrap; }
+@media (max-width: 380px) { .cs-wrap .hx-tools .tool-btn svg { display: none; } }
 .tool-btn.swap-now { background: var(--brand); color: #FFF; font-weight: 800; }
 .tool-btn.swap-now:hover:not(:disabled) { background: var(--brand); color: #FFF; }
 /* phones: the board reaches the edges of the screen, so the cells are larger */

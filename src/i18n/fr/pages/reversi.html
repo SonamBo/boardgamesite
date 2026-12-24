@@ -23,7 +23,7 @@
         <p id="status" class="status" role="status" aria-live="polite">À vous de jouer</p>
       </div>
       <div class="board-wrap">
-        <div id="board" class="grid8 rv" role="group" aria-label="Plateau de reversi. Vous jouez les pions noirs et commencez."></div>
+        <div id="board" class="grid8 rv" role="group" aria-label="Plateau de reversi. Les noirs commencent."></div>
       </div>
       <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Annuler</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Abandonner</button></div>
       <p class="board-hint">Touchez une case marquée d’un anneau. Tous les pions de l’autre couleur encadrés en ligne par les vôtres prennent votre couleur.</p>
@@ -40,6 +40,13 @@
       <div class="seg" role="group" aria-label="Adversaire (lance une nouvelle partie)">
         <button type="button" data-opponent="cpu">Ordinateur</button>
         <button type="button" data-opponent="friend">2 joueurs</button>
+      </div>
+
+      <p class="seg-label" data-cpu-only>Vous jouez</p>
+      <div class="seg" role="group" aria-label="Votre ordre de jeu (lance une nouvelle partie)" data-cpu-only>
+        <button type="button" data-side="first">En premier</button>
+        <button type="button" data-side="second">En second</button>
+        <button type="button" data-side="random">Au hasard</button>
       </div>
 
       <p class="seg-label" data-cpu-only>Niveau de l’ordinateur</p>
@@ -72,10 +79,10 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">Comment jouer au reversi</h2>
-  <p>Le reversi (commercialisé sous le nom d’Othello) se joue sur un plateau de 8×8 avec des pions d’une couleur différente sur chaque face. La partie commence avec quatre pions au centre, deux de chaque couleur. Vous jouez les noirs et commencez.</p>
+  <p>Le reversi (commercialisé sous le nom d’Othello) se joue sur un plateau de 8×8 avec des pions d’une couleur différente sur chaque face. La partie commence avec quatre pions au centre, deux de chaque couleur. Les noirs commencent. Contre l’ordinateur, à vous de choisir : En premier (noirs), En second (blancs) ou Au hasard.</p>
   <ol>
-    <li><strong>Posez un pion</strong> de façon à encadrer un ou plusieurs pions de l’ordinateur en ligne droite entre votre nouveau pion et un autre pion noir. Les lignes peuvent être horizontales, verticales ou diagonales.</li>
-    <li><strong>Retournez les pions encadrés.</strong> Tous les pions de l’ordinateur pris dans une ligne deviennent noirs, dans toutes les directions à la fois.</li>
+    <li><strong>Posez un pion</strong> de façon à encadrer un ou plusieurs pions de l’ordinateur en ligne droite entre votre nouveau pion et un autre de vos pions. Les lignes peuvent être horizontales, verticales ou diagonales.</li>
+    <li><strong>Retournez les pions encadrés.</strong> Tous les pions de l’ordinateur pris dans une ligne prennent votre couleur, dans toutes les directions à la fois.</li>
     <li><strong>Chaque coup doit retourner au moins un pion.</strong> Les cases jouables sont marquées d’un anneau. Touchez une fois pour voir quels pions seraient retournés.</li>
     <li><strong>Aucun coup ? Vous passez.</strong> Si vous ne pouvez rien retourner, votre tour est sauté et l’ordinateur rejoue.</li>
     <li><strong>La partie se termine</strong> quand plus personne ne peut jouer, en général quand le plateau est plein. Le plus de pions gagne.</li>

@@ -15,7 +15,7 @@ const engines = {
 export async function choose(game, args) {
   const E = await engines[game]();
   switch (game) {
-    case 'chess': { const [position, level] = args; return E.bestMove(position, level); }
+    case 'chess': { const [position, level, past] = args; return E.bestMove(position, level, Math.random, past); }
     case 'hex': { const [board, size, player, level, swap] = args; return E.pickCell(board, size, player, level, Math.random, 0, swap); }
     case 'gomoku': { const [board, player, level] = args; return E.pickSpot(board, player, level); }
     case 'morris': { const [state, player, level] = args; return E.pickMove(state, player, level); }

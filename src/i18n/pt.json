@@ -48,7 +48,7 @@
   "chess": {
    "name": "Xadrez",
    "full": "Xadrez",
-   "card": "O grande jogo de estratégia, com todas as regras. Jogue contra o computador em três níveis ou contra um amigo.",
+   "card": "O grande jogo de estratégia, com todas as regras. Jogue contra o computador em quatro níveis ou contra um amigo.",
    "blurb": "O clássico. Dê xeque-mate no rei para vencer."
   },
   "checkers": {
@@ -665,6 +665,11 @@
     "Checkmate!": "Xeque-mate!",
     "Checkmate! You won": "Xeque-mate! Você venceu",
     "Checkmate. You lost": "Xeque-mate. Você perdeu",
+    "You’re in check: save your king": "Você está em xeque: salve seu rei",
+    "You’re in check: that piece can’t help": "Você está em xeque: essa peça não ajuda",
+    "1 move played.": "1 lance jogado.",
+    "White wins!": "As brancas vencem!",
+    "Black wins!": "As pretas vencem!",
     "That piece can’t move": "Essa peça não pode se mover",
     "White to move": "Vez das brancas",
     "Black to move": "Vez das pretas",
@@ -941,6 +946,7 @@
     "All the discs are one colour.": "Todas as peças são da mesma cor.",
     "Neither side can move.": "Ninguém pode jogar.",
     "Reversi board. You play white and move second.": "Tabuleiro de reversi. Você joga com as brancas, em segundo.",
+    "Your turn: you move first this time": "Sua vez: desta vez você começa",
     "Reversi board. You play black and move first.": "Tabuleiro de reversi. Você joga com as pretas e começa.",
     "Animation speed": "Velocidade da animação",
     "Off": "Não",
@@ -1094,6 +1100,7 @@
   },
   "mancala": {
    "exact": {
+    "Your turn: pick a pit (you go first this time)": "Sua vez: escolha uma cova (desta vez você começa)",
     "Your turn: pick a pit": "Sua vez: escolha uma cova",
     "Computer’s turn": "Vez do computador"
    },

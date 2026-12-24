@@ -1,5 +1,5 @@
 <!-- title: Échecs gratuits en ligne contre l’ordinateur | BoardGameSite -->
-<!-- description: Jouez aux échecs gratuitement dans votre navigateur contre l’ordinateur sur trois niveaux ou contre un ami sur le même appareil. Toutes les règles, sans inscription. -->
+<!-- description: Jouez aux échecs gratuitement dans votre navigateur contre l’ordinateur sur quatre niveaux ou contre un ami, sur le même appareil ou en ligne. Sans inscription. -->
 <!-- path: /fr/jouer/echecs -->
 <!-- out: fr/jouer/echecs.html -->
 <!-- alt: /play/chess -->
@@ -31,7 +31,7 @@
           <button type="button" class="btn btn-outline" data-promo="b">Fou</button>
           <button type="button" class="btn btn-outline" data-promo="n">Cavalier</button>
         </div>
-        <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Annuler</button></div>
+        <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Annuler</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Abandonner</button></div>
       </div>
       <p class="board-hint">Touchez une pièce pour voir où elle peut aller, puis touchez une case. Annuler reprend votre dernier coup. Votre historique : <span id="record">Victoires : 0 · Défaites : 0 · Nuls : 0</span></p>
     </section>
@@ -119,13 +119,17 @@
     <h3>Peut-on jouer aux échecs gratuitement ici ?</h3>
     <p>Oui. Affrontez l’ordinateur ou un ami autant de fois que vous voulez, gratuitement, dans votre navigateur. Sans téléchargement et sans compte.</p>
     <h3>Quel est le niveau de l’ordinateur ?</h3>
-    <p>En Facile, il ne voit qu’un coup à l’avance et fait beaucoup d’erreurs. En Moyen, il joue des échecs solides, de niveau club. En Difficile, il calcule plus loin et représente un vrai défi pour la plupart des joueurs.</p>
+    <p>Il y a quatre niveaux. En Facile, il oublie souvent de vérifier votre réponse : un débutant peut donc gagner. En Moyen, il joue solidement mais laisse parfois passer quelque chose. En Difficile, il calcule plusieurs coups à l’avance et représente un vrai défi pour la plupart des joueurs. Expert, c’est le moteur Stockfish, très fort. En Facile et en Moyen, « Voir un indice » vous suggère un bon coup.</p>
     <h3>Peut-on jouer avec les Noirs ?</h3>
     <p>Oui. Contre l’ordinateur, choisissez Noirs et l’échiquier pivote pour que vos pièces soient en bas.</p>
     <h3>Le roque, la prise en passant et la promotion sont-ils inclus ?</h3>
     <p>Oui. Toutes les règles des échecs sont prises en charge, y compris la nulle par pat, par répétition, par la règle des 50 coups et par manque de matériel.</p>
     <h3>Peut-on reprendre un coup ?</h3>
-    <p>Oui. Annuler reprend votre dernier coup (et la réponse de l’ordinateur).</p>
+    <p>Oui. Annuler reprend votre dernier coup et, contre l’ordinateur, sa réponse aussi. Ce n’est pas possible dans les parties en ligne.</p>
+    <h3>Peut-on jouer en ligne avec un ami ?</h3>
+    <p>Oui. Touchez « Créer un lien de partie » à côté de l’échiquier et envoyez le lien. Votre ami l’ouvre sur son propre appareil et vous jouez la même partie.</p>
+    <h3>Peut-on revoir sa partie ?</h3>
+    <p>Oui. Après une partie contre l’ordinateur, touchez « Analyser la partie » : vous verrez la qualité de chacun de vos coups et pourrez rejouer les moments clés.</p>
   </section>
 </section>
 

@@ -842,6 +842,17 @@ if errors:
     sys.exit(1)
 print(f"SEO check passed ({len(pages)} pages)")
 
+# Do the pages agree with the games (levels, choices, lesson counts, in every language)?
+sys.path.insert(0, str(ROOT / "tools"))
+from check_content import check as check_content  # noqa: E402
+conflicts, gaps = check_content()
+if conflicts:
+    print("\nContent check failed:", file=sys.stderr)
+    for c in conflicts:
+        print("  -", c, file=sys.stderr)
+    sys.exit(1)
+print(f"Content check passed ({len(gaps)} known gaps to do: python3 tools/check_content.py)")
+
 # The game list for the browser (account page, syncing records). Generated: edit games.py instead.
 games_js = [
     {"slug": s, "name": g["name"], "cat": g["cat"], "record": g["record"], "key": g["key"], **({"draws": False} if g.get("draws") is False else {})}
