@@ -1714,6 +1714,7 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 /* Solitaire: Draw 1 / Draw 3 and the level, under the table */
 .sol-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .sol-options .seg { flex: 0 0 auto; }
+.sol-options .level-note { align-self: center; margin: 0; }
 /* captured checkers and Morris pieces under each player (game-ui.js showCaptures) */
 .pc-cap { display: flex; flex-wrap: wrap; gap: 3px; min-height: 14px; padding-left: 52px; margin-top: -6px; }
 .pc-cap:empty { display: none; }

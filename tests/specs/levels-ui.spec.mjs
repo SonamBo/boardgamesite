@@ -37,3 +37,34 @@ test('five losses in a row on Hard suggest Medium, and the button switches to it
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('bgs-ttt-by-level')).hard.l)).toBeGreaterThan(0);
   expect(errors).toEqual([]);
 });
+
+// A solitaire has no computer opponent: the note says what the level changes about the deal or the rules
+for (const [slug, notes] of Object.entries({
+  solitaire: { easy: /direct way to win/, medium: /planning/, hard: /dead ends/ },
+  freecell: { easy: /2 free cells/, medium: /3 free cells/, hard: /all 4 free cells/ },
+  spider: { easy: /direct way to win/, medium: /some rearranging/, hard: /a lot of rearranging/ },
+  tripeaks: { easy: /forgives/, medium: /plan your chains/, hard: /few ways to win/ },
+  pyramid: { easy: /as often as you like/, medium: /3 times/, hard: /once/ },
+  golf: { easy: /Kings and Aces connect/, classic: /nothing goes on a King/ }
+})) {
+  test(slug + ': each level says what it changes, in every language', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('bgs-consent', '"no"'));
+    await page.goto('/play/' + slug);
+    const others = await page.evaluate(() => [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map((l) => new URL(l.href).pathname));
+    const english = [];
+    for (const [level, note] of Object.entries(notes)) {
+      await page.click('[data-level="' + level + '"]');
+      await expect(page.locator('.level-note')).toHaveText(note);
+      english.push(await page.locator('.level-note').textContent());
+    }
+    for (const path of new Set(others.filter((p) => !p.startsWith('/play/')))) {
+      await page.goto(path);
+      for (const level of Object.keys(notes)) {
+        await page.click('[data-level="' + level + '"]');
+        const said = await page.locator('.level-note').textContent();
+        expect(said, path).toBeTruthy();
+        expect(english, path).not.toContain(said);
+      }
+    }
+  });
+}

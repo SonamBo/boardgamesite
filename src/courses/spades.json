@@ -206,7 +206,7 @@
         "hand": "AS KS 8S 4S AH QH 6H 2H KD 9D 5D 7C 3C",
         "trick": ""
        },
-       "text": "<p>If your team makes its bid, you score <strong>10 points per trick bid</strong>, plus 1 for each extra trick. Fall short and you <strong>lose</strong> 10 points per trick bid.</p><p>Extra tricks are <strong>bags</strong>. Every 10 bags cost your team 100 points, so overbidding is bad, but so is winning far more than you bid.</p>"
+       "text": "<p>If your team makes its bid, you score <strong>10 points per trick bid</strong>, plus 1 for each extra trick. Fall short and you <strong>lose</strong> 10 points per trick bid.</p><p>Extra tricks are <strong>bags</strong>. Every 10 bags cost your team 100 points. So bid what you expect to win: bid too high and you may fall short, bid too low and you collect bags.</p>"
       },
       {
        "type": "choice",
@@ -222,7 +222,7 @@
       },
       {
        "type": "choice",
-       "text": "<p>Many players also allow a bid of <strong>nil</strong>: you promise to win no tricks at all. It usually scores 100 if you make it and loses 100 if you win even one, and your partner’s bid counts separately. (BoardGameSite’s game doesn’t use nil, but you’ll meet it at most tables.)</p>",
+       "text": "<p>You can also bid <strong>nil</strong>: you promise to win no tricks at all. It scores 100 if you make it and loses 100 if you win even one, and your partner’s bid counts separately. In the game, press − below 1 to bid nil.</p>",
        "prompt": "Which hand is better for nil?",
        "options": [
         "Lots of low cards and few spades",
@@ -371,7 +371,7 @@
         "trick": "KH 6H"
        },
        "goal": "duck",
-       "text": "<p>Your partner led the king of hearts and it’s still winning. East played low. You play last.</p>",
+       "text": "<p>Your partner led the king of hearts and it’s still winning. East played low. You play third, and West is still to play.</p>",
        "prompt": "Help your team without wasting a winner.",
        "wrong": "Your partner’s king is already winning. Play a low heart and keep your ace.",
        "done": "Your team wins the trick anyway, and your ace is still in your hand."

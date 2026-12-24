@@ -17,6 +17,7 @@ cardGame({
   slug: 'golf', key: 'bgs-golf-stats', save: 'bgs-golf-game', cols: 7, maxCw: 96, scale: 0.9,
   // deals stay random: Golf is played for your best score. Easy lets Kings and Aces join up.
   levels: ['easy', 'classic'], defaultLevel: 1,
+  levelNotes: { easy: 'Easy: Kings and Aces connect', classic: 'Classic: nothing goes on a King' },
   emptyDeck: 'The deck is empty. Golf has no second pass',
   intro: 'Play a column’s bottom card one higher or lower than the waste card',
   // Golf is scored like golf: what counts is your score, so the record leads with the best and the average

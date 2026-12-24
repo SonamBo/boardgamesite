@@ -1365,7 +1365,10 @@
     "This deal can’t be won from here any more. Undo some moves, or start a new game.": "Cette donne ne peut plus être gagnée d’ici. Annulez quelques coups ou commencez une nouvelle partie.",
     "No more moves, even after turning the deck. Undo some moves, or start a new game.": "Plus aucun coup, même en tirant toute la pioche. Annulez quelques coups ou commencez une nouvelle partie.",
     "The solver couldn’t see a way through from here.": "Aucun chemin clair d’ici.",
-    "Undo 1 move to get back to a way that wins": "Annulez 1 coup pour revenir à un chemin gagnant"
+    "Undo 1 move to get back to a way that wins": "Annulez 1 coup pour revenir à un chemin gagnant",
+    "Easy: a fairly direct way to win": "Facile : un chemin assez direct vers la victoire",
+    "Medium: needs some planning": "Moyen : demande un peu de prévoyance",
+    "Hard: full of dead ends": "Difficile : plein d’impasses"
    },
    "patterns": [
     [
@@ -1550,7 +1553,10 @@
     "hearts": "cœur",
     "diamonds": "carreau",
     "clubs": "trèfle",
-    "Undo 1 move to get back to a way that wins": "Annulez 1 coup pour revenir à un chemin gagnant"
+    "Undo 1 move to get back to a way that wins": "Annulez 1 coup pour revenir à un chemin gagnant",
+    "Medium: needs some rearranging": "Moyen : demande un peu de réorganisation",
+    "Hard: needs a lot of rearranging": "Difficile : demande beaucoup de réorganisation",
+    "Easy: a fairly direct way to win": "Facile : un chemin assez direct vers la victoire"
    },
    "patterns": [
     [
@@ -1618,7 +1624,10 @@
     "diamonds": "carreau",
     "clubs": "trèfle",
     "The solver couldn’t see a way through from here.": "Le solveur ne voit pas de chemin d’ici.",
-    "Undo 1 move to get back to a way that wins": "Annulez 1 coup pour revenir à un chemin gagnant"
+    "Undo 1 move to get back to a way that wins": "Annulez 1 coup pour revenir à un chemin gagnant",
+    "Easy: can be solved with 2 free cells": "Facile : faisable avec 2 cellules libres",
+    "Medium: needs 3 free cells": "Moyen : demande 3 cellules libres",
+    "Hard: needs all 4 free cells": "Difficile : demande les 4 cellules libres"
    },
    "patterns": [
     [
@@ -2312,7 +2321,15 @@
     "No more moves and the deck is empty.": "Plus de coups et le talon est vide.",
     "Like golf, lower is better.": "Comme au golf, moins c’est mieux.",
     "0 rounds played on Easy": "0 manche jouée en Facile",
-    "Start a new game, or play on": "Commencez une nouvelle partie, ou continuez à jouer"
+    "Start a new game, or play on": "Commencez une nouvelle partie, ou continuez à jouer",
+    "Easy: forgives most choices": "Facile : pardonne la plupart des choix",
+    "Medium: plan your chains": "Moyen : prévoyez vos séries",
+    "Hard: few ways to win": "Difficile : peu de façons de gagner",
+    "Easy: go through the deck as often as you like": "Facile : autant de tours de talon que vous voulez",
+    "Medium: 3 times through the deck": "Moyen : 3 tours de talon",
+    "Hard: once through the deck": "Difficile : un seul tour de talon",
+    "Easy: Kings and Aces connect": "Facile : les Rois et les As se suivent",
+    "Classic: nothing goes on a King": "Classique : rien ne va sur un Roi"
    },
    "patterns": [
     [

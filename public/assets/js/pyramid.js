@@ -24,6 +24,7 @@ cardGame({
   // the top two waste cards can both be played (pair a newly drawn card with the one under it), so both show
   wasteOpen: 2, fanWaste: true,
   winnable: true, levels: ['easy', 'medium', 'hard'], defaultLevel: 1,
+  levelNotes: { easy: 'Easy: go through the deck as often as you like', medium: 'Medium: 3 times through the deck', hard: 'Hard: once through the deck' },
   emptyDeck: 'No passes left through the deck',
   intro: 'Remove pairs that add up to 13. Kings go alone',
   recordText: (s) => (s.won || 0) + ' of ' + (s.played || 0) + (s.played === 1 ? ' pyramid' : ' pyramids') + ' cleared',

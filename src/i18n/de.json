@@ -1389,7 +1389,10 @@
     "This deal can’t be won from here any more. Undo some moves, or start a new game.": "Diese Partie ist von hier aus nicht mehr zu gewinnen. Nimm Züge zurück oder starte ein neues Spiel.",
     "No more moves, even after turning the deck. Undo some moves, or start a new game.": "Keine Züge mehr, auch nicht mit dem Stapel. Nimm Züge zurück oder starte ein neues Spiel.",
     "The solver couldn’t see a way through from here.": "Von hier ist kein sicherer Weg zu sehen.",
-    "Undo 1 move to get back to a way that wins": "Nimm 1 Zug zurück, um wieder auf einen Gewinnweg zu kommen"
+    "Undo 1 move to get back to a way that wins": "Nimm 1 Zug zurück, um wieder auf einen Gewinnweg zu kommen",
+    "Easy: a fairly direct way to win": "Leicht: ein recht direkter Weg zum Sieg",
+    "Medium: needs some planning": "Mittel: braucht etwas Planung",
+    "Hard: full of dead ends": "Schwer: voller Sackgassen"
    },
    "patterns": [
     [
@@ -1586,7 +1589,10 @@
     "hearts": "Herz",
     "diamonds": "Karo",
     "clubs": "Kreuz",
-    "Undo 1 move to get back to a way that wins": "Nimm 1 Zug zurück, um wieder auf einen Gewinnweg zu kommen"
+    "Undo 1 move to get back to a way that wins": "Nimm 1 Zug zurück, um wieder auf einen Gewinnweg zu kommen",
+    "Medium: needs some rearranging": "Mittel: braucht etwas Umsortieren",
+    "Hard: needs a lot of rearranging": "Schwer: braucht viel Umsortieren",
+    "Easy: a fairly direct way to win": "Leicht: ein recht direkter Weg zum Sieg"
    },
    "patterns": [
     [
@@ -1654,7 +1660,10 @@
     "diamonds": "Karo",
     "clubs": "Kreuz",
     "The solver couldn’t see a way through from here.": "Der Löser sieht von hier keinen Weg.",
-    "Undo 1 move to get back to a way that wins": "Nimm 1 Zug zurück, um wieder auf einen Gewinnweg zu kommen"
+    "Undo 1 move to get back to a way that wins": "Nimm 1 Zug zurück, um wieder auf einen Gewinnweg zu kommen",
+    "Easy: can be solved with 2 free cells": "Leicht: mit 2 freien Zellen lösbar",
+    "Medium: needs 3 free cells": "Mittel: braucht 3 freie Zellen",
+    "Hard: needs all 4 free cells": "Schwer: braucht alle 4 freien Zellen"
    },
    "patterns": [
     [
@@ -2348,7 +2357,15 @@
     "No more moves and the deck is empty.": "Keine Züge mehr und der Stapel ist leer.",
     "Like golf, lower is better.": "Wie beim Golf: weniger ist besser.",
     "0 rounds played on Easy": "0 Runden gespielt auf Leicht",
-    "Start a new game, or play on": "Starte ein neues Spiel oder spiel weiter"
+    "Start a new game, or play on": "Starte ein neues Spiel oder spiel weiter",
+    "Easy: forgives most choices": "Leicht: verzeiht die meisten Züge",
+    "Medium: plan your chains": "Mittel: plane deine Ketten",
+    "Hard: few ways to win": "Schwer: nur wenige Gewinnwege",
+    "Easy: go through the deck as often as you like": "Leicht: beliebig oft durch den Stapel",
+    "Medium: 3 times through the deck": "Mittel: dreimal durch den Stapel",
+    "Hard: once through the deck": "Schwer: einmal durch den Stapel",
+    "Easy: Kings and Aces connect": "Leicht: Könige und Asse schließen aneinander an",
+    "Classic: nothing goes on a King": "Klassisch: Auf einen König passt nichts"
    },
    "patterns": [
     [

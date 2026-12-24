@@ -325,15 +325,24 @@
     <p>Un jeu compte 52 cartes en quatre couleurs : pique ♠, cœur ♥, carreau ♦ et trèfle ♣. Dans chaque couleur, l’As est la plus forte, puis le Roi, la Dame, le Valet, le 10 et ainsi de suite jusqu’au 2. Chaque joueur reçoit 13 cartes. Un <strong>pli</strong> se compose d’une carte de chaque joueur, à tour de rôle ; la première carte jouée donne la couleur <strong>demandée</strong>, et la meilleure carte remporte les quatre.</p>
   </div>
   <ol>
-    <li><strong>Annonce.</strong> Après la donne, chaque joueur annonce combien de plis il pense faire. Votre annonce et celle de votre partenaire forment l’objectif de l’équipe. Votre annonce s’affiche sur la table, et celle de chacun à côté de son nom.</li>
+    <li><strong>Annonce.</strong> Après la donne, chaque joueur annonce combien de plis il pense faire. Votre annonce et celle de votre partenaire forment l’objectif de l’équipe. Votre annonce s’affiche sur la table, et celle de chacun à côté de son nom. Il n’y a que 13 plis : si Nord a déjà annoncé, votre annonce ne peut pas porter le total au-delà de 13.</li>
     <li><strong>Ou annoncez nil.</strong> Annoncez nil (appuyez sur − en dessous de 1) si vous pensez ne faire aucun pli. Sans aucun pli, votre équipe marque +100 ; avec un seul pli, elle perd 100. L’annonce de votre partenaire compte à part.</li>
     <li><strong>Fournissez la couleur</strong> si vous le pouvez. Sinon, jouez n’importe quelle carte, y compris un pique.</li>
     <li><strong>Le pique est atout.</strong> Le plus fort pique remporte le pli ; s’il n’y en a pas, c’est la plus forte carte de la couleur demandée qui gagne.</li>
     <li><strong>Le pique doit être ouvert.</strong> Vous ne pouvez pas entamer à pique tant qu’aucun pique n’a été joué, sauf si vous n’avez que des piques.</li>
     <li><strong>Points.</strong> Si votre équipe réussit son annonce, elle marque 10 points par pli annoncé, plus 1 point par pli en trop (un <strong>sac</strong>). Sinon, elle perd 10 points par pli annoncé. Par exemple, annonce de 5 et 7 plis faits : 50 + 2 = 52 points et 2 sacs. Annonce de 5 et 4 plis faits : −50.</li>
     <li><strong>Surveillez vos sacs.</strong> Les sacs s’accumulent d’une manche à l’autre. Chaque fois que votre équipe atteint 10 sacs, elle perd 100 points et 10 sacs sont retirés du compte. Les plis faits par un joueur qui a annoncé nil comptent aussi comme sacs.</li>
-    <li><strong>La première équipe à 250 gagne.</strong></li>
+    <li><strong>La première équipe à 250 gagne.</strong> Si les deux équipes dépassent 250 dans la même manche, le score le plus haut gagne. En cas d’égalité, on joue une manche de plus.</li>
   </ol>
+
+  <h2>Niveaux et indices</h2>
+  <p>Le niveau règle le jeu des trois joueurs de l’ordinateur, votre partenaire Nord compris.</p>
+  <ul>
+    <li><strong>Facile :</strong> ils annoncent à peu près, n’annoncent jamais nil et jouent parfois leur plus forte carte sans réfléchir.</li>
+    <li><strong>Moyen :</strong> ils comptent leurs plis probables avant d’annoncer, gagnent les plis au moindre coût, ne surpassent pas leur partenaire et cherchent à faire échouer un nil.</li>
+    <li><strong>Difficile :</strong> ils se souviennent en plus des cartes tombées, et savent donc quand un Roi ou une Dame est devenu un pli sûr.</li>
+    <li><strong>Indice</strong> fonctionne à tous les niveaux : il propose une annonce, ou éclaire la carte qu’un bon joueur choisirait.</li>
+  </ul>
 
   <h2>Conseils pour gagner</h2>
   <ul>

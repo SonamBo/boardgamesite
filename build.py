@@ -182,6 +182,12 @@ def url_for(path):
     return SITE + ("/" if path == "/" else path)
 
 
+def cat_title(c):
+    """A category as a heading: "Strategy games", "Card games", "Puzzles"."""
+    t = CATS[c].get("noun", CATS[c]["name"].lower() + " games")
+    return t[0].upper() + t[1:]
+
+
 def crumbs_for(meta):
     path = meta["path"]
     if path == "/" or "noindex" in meta.get("robots", ""):
@@ -201,7 +207,7 @@ def crumbs_for(meta):
         items.append(("Articles", "/articles"))
     if path.startswith("/play/") and meta.get("game"):
         c = GAMES[meta["game"]]["cat"]
-        items.append((CATS[c]["name"] + " games", "/games/" + c))
+        items.append((cat_title(c), "/games/" + c))
     name = GAMES[meta["game"]]["name"] if meta.get("game") else plain(meta["h1"])
     if path.startswith("/learn/") and meta.get("game"):
         name = "How to play " + name
@@ -457,7 +463,7 @@ def structured_data(meta, body, image, modified):
     elif kind == "category":
         graph.append({
             "@type": "ItemList",
-            "name": CATS[meta["cat"]]["name"] + " games on " + SITE_NAME,
+            "name": cat_title(meta["cat"]) + " on " + SITE_NAME,
             "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/play/{slug}", "name": g["name"]}
                 for i, (slug, g) in enumerate(in_cat(meta["cat"]))

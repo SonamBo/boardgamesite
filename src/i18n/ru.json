@@ -322,7 +322,10 @@
     "This deal can’t be won from here any more. Undo some moves, or start a new game.": "Этот расклад отсюда уже не выиграть. Отмените несколько ходов или начните новую игру.",
     "No more moves, even after turning the deck. Undo some moves, or start a new game.": "Ходов больше нет, даже с колодой. Отмените несколько ходов или начните новую игру.",
     "The solver couldn’t see a way through from here.": "Решатель не видит пути отсюда.",
-    "Undo 1 move to get back to a way that wins": "Отмените 1 ход, чтобы вернуться на выигрышный путь"
+    "Undo 1 move to get back to a way that wins": "Отмените 1 ход, чтобы вернуться на выигрышный путь",
+    "Easy: a fairly direct way to win": "Лёгкий: довольно прямой путь к победе",
+    "Medium: needs some planning": "Средний: нужно немного планировать",
+    "Hard: full of dead ends": "Сложный: много тупиков"
    },
    "patterns": [
     [

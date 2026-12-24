@@ -57,6 +57,8 @@ export function setTurn(who) {
 }
 
 // Easy / Medium / Hard switch, remembered per game, with a line under it saying what each level is like.
+// These describe a computer opponent; a game without one passes its own notes (the solitaires: what the level
+// changes about the deal or the rules).
 const LEVEL_NOTES = {
   easy: 'Easy: makes beginner mistakes',
   medium: 'Medium: plays solidly, sometimes misses a trick',
@@ -64,7 +66,7 @@ const LEVEL_NOTES = {
   expert: 'Expert: the Stockfish engine, very strong',   // Chess only
 };
 let currentLevel = null;   // the page's level getter, for the per-level record and the level tips below
-export function levelSwitch(gameKey, onChange) {
+export function levelSwitch(gameKey, onChange, notes = LEVEL_NOTES) {
   const key = 'bgs-' + gameKey + '-level';
   let level = store.get(key, 'medium');
   const buttons = [...document.querySelectorAll('[data-level]')];
@@ -78,7 +80,7 @@ export function levelSwitch(gameKey, onChange) {
   }
   const paint = () => {
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.level === level)));
-    if (note) note.textContent = LEVEL_NOTES[level] || '';
+    if (note) note.textContent = notes[level] || '';
   };
   buttons.forEach((b) => b.addEventListener('click', async () => {
     if (b.dataset.level === level) return;

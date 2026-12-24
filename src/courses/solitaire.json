@@ -452,7 +452,7 @@
         "stock": "QH 6C JH JS 5C 6D QC 3C 7S 4D 10D 10H 2C 9D QS 4S JC 8D 9S 2H 5S 2D 7C KD",
         "waste": ""
        },
-       "text": "<p>Aces and 2s should always go up straight away: nothing can be built on them in the columns.</p><p>Higher cards are different. A black 6 on the foundation can no longer hold a red 5 in the columns. If the red 5s are still buried, you might need that 6 below.</p>"
+       "text": "<p>Aces and 2s should always go up straight away: nothing goes on an Ace in the columns, and only an Ace goes on a 2.</p><p>Higher cards are different. A black 6 on the foundation can no longer hold a red 5 in the columns. If the red 5s are still buried, you might need that 6 below.</p>"
       },
       {
        "type": "choice",
@@ -463,7 +463,7 @@
         "Leave it in the column for now, in case a red 5 needs a home"
        ],
        "answer": 1,
-       "explain": "Keep it below until the red 5s are free or the 6 is in the way. A card on the foundation can’t hold anything in the columns."
+       "explain": "Keep it below until the red 5s are free or the 6 is in the way. A card on the foundation can’t hold anything in the columns. (In the game you can bring the top card of a foundation back down, but it costs a move and needs a place to go.)"
       }
      ]
     },
