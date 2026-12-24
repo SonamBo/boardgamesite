@@ -1412,7 +1412,10 @@
     "Easy puzzle": "Grille facile",
     "Medium puzzle": "Grille moyenne",
     "Hard puzzle": "Grille difficile",
-    "A new puzzle arrives at midnight.": "Une nouvelle grille arrive à minuit."
+    "A new puzzle arrives at midnight.": "Une nouvelle grille arrive à minuit.",
+    "Easy: about 40 numbers filled in": "Facile : environ 40 chiffres déjà placés",
+    "Medium: about 32 numbers filled in": "Moyen : environ 32 chiffres déjà placés",
+    "Hard: about 26 numbers filled in": "Difficile : environ 26 chiffres déjà placés"
    },
    "patterns": [
     [
@@ -1478,7 +1481,10 @@
     "Boom! You hit a mine": "Boum ! Vous avez touché une mine",
     "You hit a mine": "Vous avez touché une mine",
     "Field cleared!": "Terrain déminé !",
-    "A new best time!": "Nouveau record !"
+    "A new best time!": "Nouveau record !",
+    "Easy: 9×9 field with 10 mines": "Facile : grille 9×9 avec 10 mines",
+    "Medium: 16×16 field with 40 mines": "Moyen : grille 16×16 avec 40 mines",
+    "Hard: 30×16 field with 99 mines": "Difficile : grille 30×16 avec 99 mines"
    },
    "patterns": [
     [

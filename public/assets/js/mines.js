@@ -288,7 +288,11 @@ document.addEventListener('keydown', (e) => {
 
 $('new-game').addEventListener('click', () => { play('shuffle'); newGame(); });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
-const getLevel = levelSwitch('mines', (l) => { levelKey = l; newGame(); });
+const getLevel = levelSwitch('mines', (l) => { levelKey = l; newGame(); }, {
+  easy: 'Easy: 9×9 field with 10 mines',
+  medium: 'Medium: 16×16 field with 40 mines',
+  hard: 'Hard: 30×16 field with 99 mines'
+});
 levelKey = getLevel();
 paintMode();
 newGame();

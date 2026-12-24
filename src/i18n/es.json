@@ -1412,7 +1412,10 @@
     "Easy puzzle": "Sudoku fácil",
     "Medium puzzle": "Sudoku medio",
     "Hard puzzle": "Sudoku difícil",
-    "A new puzzle arrives at midnight.": "A medianoche llega uno nuevo."
+    "A new puzzle arrives at midnight.": "A medianoche llega uno nuevo.",
+    "Easy: about 40 numbers filled in": "Fácil: unos 40 números ya puestos",
+    "Medium: about 32 numbers filled in": "Medio: unos 32 números ya puestos",
+    "Hard: about 26 numbers filled in": "Difícil: unos 26 números ya puestos"
    },
    "patterns": [
     [
@@ -1478,7 +1481,10 @@
     "Boom! You hit a mine": "¡Bum! Has pisado una mina",
     "You hit a mine": "Has pisado una mina",
     "Field cleared!": "¡Campo despejado!",
-    "A new best time!": "¡Nuevo récord!"
+    "A new best time!": "¡Nuevo récord!",
+    "Easy: 9×9 field with 10 mines": "Fácil: campo de 9×9 con 10 minas",
+    "Medium: 16×16 field with 40 mines": "Medio: campo de 16×16 con 40 minas",
+    "Hard: 30×16 field with 99 mines": "Difícil: campo de 30×16 con 99 minas"
    },
    "patterns": [
     [

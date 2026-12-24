@@ -157,7 +157,11 @@ document.addEventListener('keydown', (e) => {
 
 $('new-game').addEventListener('click', () => { play('shuffle'); newGame(); });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
-const getLevel = levelSwitch('slide', (l) => { level = l; newGame(); });
+const getLevel = levelSwitch('slide', (l) => { level = l; newGame(); }, {
+  easy: '3×3: 8 tiles to put in order',
+  medium: '4×4: 15 tiles, the classic size',
+  hard: '5×5: 24 tiles to put in order'
+});
 level = getLevel();
 if (CH || !resume()) newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first

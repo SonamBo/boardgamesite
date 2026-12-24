@@ -1436,7 +1436,10 @@
     "Easy puzzle": "Leichtes Sudoku",
     "Medium puzzle": "Mittleres Sudoku",
     "Hard puzzle": "Schweres Sudoku",
-    "A new puzzle arrives at midnight.": "Um Mitternacht kommt ein neues."
+    "A new puzzle arrives at midnight.": "Um Mitternacht kommt ein neues.",
+    "Easy: about 40 numbers filled in": "Leicht: etwa 40 Zahlen vorgegeben",
+    "Medium: about 32 numbers filled in": "Mittel: etwa 32 Zahlen vorgegeben",
+    "Hard: about 26 numbers filled in": "Schwer: etwa 26 Zahlen vorgegeben"
    },
    "patterns": [
     [
@@ -1514,7 +1517,10 @@
     "Boom! You hit a mine": "Bumm! Du hast eine Mine erwischt",
     "You hit a mine": "Du hast eine Mine erwischt",
     "Field cleared!": "Feld geräumt!",
-    "A new best time!": "Neue Bestzeit!"
+    "A new best time!": "Neue Bestzeit!",
+    "Easy: 9×9 field with 10 mines": "Leicht: Feld 9×9 mit 10 Minen",
+    "Medium: 16×16 field with 40 mines": "Mittel: Feld 16×16 mit 40 Minen",
+    "Hard: 30×16 field with 99 mines": "Schwer: Feld 30×16 mit 99 Minen"
    },
    "patterns": [
     [

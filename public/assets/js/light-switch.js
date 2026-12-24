@@ -177,7 +177,11 @@ gridEl.addEventListener('keydown', (e) => {
   const j = i + d;
   if (j >= 0 && j < N * N && !(Math.abs(d) === 1 && Math.floor(j / N) !== Math.floor(i / N))) els[j].focus();
 });
-const getLevel = levelSwitch('lights', (l) => { level = l; newGame(); });
+const getLevel = levelSwitch('lights', (l) => { level = l; newGame(); }, {
+  easy: '3×3: 9 lights to turn off',
+  medium: '5×5: 25 lights, the classic size',
+  hard: '7×7: 49 lights, for a long puzzle'
+});
 level = getLevel();
 if (!resume()) newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first
