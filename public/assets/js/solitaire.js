@@ -33,7 +33,9 @@ const stats = store.get('bgs-sol-stats', { played: 0, won: 0, best: null });
 // Every deal is one a solver has won, and the level says how hard it had to look: Easy deals have a direct
 // way through, Hard ones are full of dead ends. Deals are found as you need them, so they're truly random.
 let level = null;
-const getLevel = levelSwitch('sol', () => newGame());
+const getLevel = levelSwitch('sol', () => newGame(), {
+  easy: 'Easy: a fairly direct way to win', medium: 'Medium: needs some planning', hard: 'Hard: full of dead ends'
+});
 // the next deal is looked for while you play, so New game is instant
 let nextDeal = null;
 const want = () => getLevel() + ':' + drawMode;

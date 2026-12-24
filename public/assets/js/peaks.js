@@ -18,7 +18,7 @@ export function cardGame(cfg) {
   const g = { S: null, history: [], sel: null, started: false, done: false, won: false, L: {} };
   // Levels (Easy / Medium / Hard, or Golf's two): a level change starts a new game, after asking if one is under way
   if (cfg.levels && !cfg.levels.includes(store.get('bgs-' + cfg.slug + '-level', null))) store.set('bgs-' + cfg.slug + '-level', cfg.levels[cfg.defaultLevel || 0]);
-  const getLevel = cfg.levels ? levelSwitch(cfg.slug, () => g.newGame()) : () => 'all';
+  const getLevel = cfg.levels ? levelSwitch(cfg.slug, () => g.newGame(), cfg.levelNotes) : () => 'all';
   g.level = () => { const l = getLevel(); return cfg.levels && cfg.levels.includes(l) ? l : cfg.levels ? cfg.levels[cfg.defaultLevel || 0] : 'all'; };
   // Winnable deals come from a worker that tries shuffles until its solver finds a way to clear them
   let worker = null, dealId = 0;

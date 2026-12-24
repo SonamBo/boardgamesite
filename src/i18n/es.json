@@ -1365,7 +1365,10 @@
     "This deal can’t be won from here any more. Undo some moves, or start a new game.": "Esta partida ya no se puede ganar desde aquí. Deshaz algunas jugadas o empieza una nueva.",
     "No more moves, even after turning the deck. Undo some moves, or start a new game.": "No quedan jugadas, ni siquiera robando del mazo. Deshaz algunas jugadas o empieza una nueva.",
     "The solver couldn’t see a way through from here.": "No se ve un camino claro desde aquí.",
-    "Undo 1 move to get back to a way that wins": "Deshaz 1 jugada para volver a un camino ganador"
+    "Undo 1 move to get back to a way that wins": "Deshaz 1 jugada para volver a un camino ganador",
+    "Easy: a fairly direct way to win": "Fácil: un camino bastante directo para ganar",
+    "Medium: needs some planning": "Medio: pide algo de planificación",
+    "Hard: full of dead ends": "Difícil: lleno de callejones sin salida"
    },
    "patterns": [
     [
@@ -1550,7 +1553,10 @@
     "hearts": "corazones",
     "diamonds": "diamantes",
     "clubs": "tréboles",
-    "Undo 1 move to get back to a way that wins": "Deshaz 1 jugada para volver a un camino ganador"
+    "Undo 1 move to get back to a way that wins": "Deshaz 1 jugada para volver a un camino ganador",
+    "Medium: needs some rearranging": "Medio: hay que reorganizar un poco",
+    "Hard: needs a lot of rearranging": "Difícil: hay que reorganizar mucho",
+    "Easy: a fairly direct way to win": "Fácil: un camino bastante directo para ganar"
    },
    "patterns": [
     [
@@ -1618,7 +1624,10 @@
     "diamonds": "diamantes",
     "clubs": "tréboles",
     "The solver couldn’t see a way through from here.": "El resolutor no ve el camino desde aquí.",
-    "Undo 1 move to get back to a way that wins": "Deshaz 1 jugada para volver a un camino ganador"
+    "Undo 1 move to get back to a way that wins": "Deshaz 1 jugada para volver a un camino ganador",
+    "Easy: can be solved with 2 free cells": "Fácil: se puede resolver con 2 celdas libres",
+    "Medium: needs 3 free cells": "Medio: necesita 3 celdas libres",
+    "Hard: needs all 4 free cells": "Difícil: necesita las 4 celdas libres"
    },
    "patterns": [
     [
@@ -2312,7 +2321,15 @@
     "No more moves and the deck is empty.": "No quedan jugadas y el mazo está vacío.",
     "Like golf, lower is better.": "Como en el golf, menos es mejor.",
     "0 rounds played on Easy": "0 rondas jugadas en Fácil",
-    "Start a new game, or play on": "Empieza una partida nueva o sigue jugando"
+    "Start a new game, or play on": "Empieza una partida nueva o sigue jugando",
+    "Easy: forgives most choices": "Fácil: perdona casi todas las decisiones",
+    "Medium: plan your chains": "Medio: planea tus cadenas",
+    "Hard: few ways to win": "Difícil: pocas formas de ganar",
+    "Easy: go through the deck as often as you like": "Fácil: recorre el mazo las veces que quieras",
+    "Medium: 3 times through the deck": "Medio: 3 pasadas por el mazo",
+    "Hard: once through the deck": "Difícil: una pasada por el mazo",
+    "Easy: Kings and Aces connect": "Fácil: reyes y ases se conectan",
+    "Classic: nothing goes on a King": "Clásico: nada va sobre un Rey"
    },
    "patterns": [
     [

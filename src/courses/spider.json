@@ -71,7 +71,7 @@
        ],
        "text": "<p>A run that is in order <strong>and all one suit</strong> moves as a block.</p>",
        "prompt": "Move the 9♥ 8♥ together onto a 10.",
-       "wrong": "Drag the 9♥, and the 8♥ comes with it.",
+       "wrong": "Tap the 9♥, and the 8♥ comes with it. Then tap a 10.",
        "done": "The whole run moved."
       },
       {

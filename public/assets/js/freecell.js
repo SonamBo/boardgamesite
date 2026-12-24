@@ -26,7 +26,9 @@ let S, history, moves, sel, started, done, dealNo, L = {};
 const LEVEL_OF = { E: 'easy', M: 'medium', H: 'hard' };
 const LEVEL_NAME = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 const gradeOf = (n) => LEVEL_OF[GRADES[n - 1]] || null;
-const getLevel = levelSwitch('fc', () => newGame());
+const getLevel = levelSwitch('fc', () => newGame(), {
+  easy: 'Easy: can be solved with 2 free cells', medium: 'Medium: needs 3 free cells', hard: 'Hard: needs all 4 free cells'
+});
 // Deals you've had are remembered (one bit per deal), so a random deal is a new one until a level runs out
 const SEEN = 'bgs-fc-seen';
 const seenBits = (() => { try { const b = atob(store.get(SEEN, '')); return Uint8Array.from(b, (ch) => ch.charCodeAt(0)); } catch (e) { return new Uint8Array(0); } })();

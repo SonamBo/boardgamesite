@@ -356,7 +356,9 @@ document.querySelectorAll('[data-suits]').forEach((b) => b.addEventListener('cli
   if (b.dataset.suits === level || !(await confirmNewGame())) return;
   level = b.dataset.suits; store.set(SUITS_KEY, level); paintSuits(); newGame();
 }));
-const getDiff = levelSwitch('spider-deal', () => newGame());
+const getDiff = levelSwitch('spider-deal', () => newGame(), {
+  easy: 'Easy: a fairly direct way to win', medium: 'Medium: needs some rearranging', hard: 'Hard: needs a lot of rearranging'
+});
 measure();
 if (!resume()) newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first
