@@ -566,11 +566,11 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .rv button.last::after { content: ""; position: absolute; inset: 3%; border-radius: 5px; box-shadow: inset 0 0 0 3px #E8590C; }
 .rv .disc { width: 86%; aspect-ratio: 1; border-radius: 50%; position: relative; background: none; }
 .rv .disc.you { background: url("/assets/img/go/stone-black.webp") center / 96% no-repeat, radial-gradient(circle at 54% 60%, rgba(42,22,6,.5) 0 42%, transparent 52%); box-shadow: none; }
-.rv .disc.cpu { background: radial-gradient(circle closest-side, transparent 0 87%, rgba(91,70,50,.8) 90% 94%, transparent 97%), url("/assets/img/go/stone-white.webp") center / 96% no-repeat, radial-gradient(circle at 54% 60%, rgba(42,22,6,.5) 0 42%, transparent 52%); box-shadow: none; }
+.rv .disc.cpu { background: radial-gradient(circle closest-side, transparent 0 87%, rgba(91,70,50,.8) 90% 94%, transparent 97%), url("/assets/img/go/stone-white.webp?v=2") center / 96% no-repeat, radial-gradient(circle at 54% 60%, rgba(42,22,6,.5) 0 42%, transparent 52%); box-shadow: none; }
 /* a stone turning over: it starts as the other colour */
 .rv button.turn .disc { animation: rv-to-black .38s ease-in-out both; animation-delay: var(--wait, 0ms); }
 .rv button.turn .disc.cpu { animation-name: rv-to-white; }
-@keyframes rv-to-black { 0%, 49% { background: url("/assets/img/go/stone-white.webp") center / 96% no-repeat; } 0% { transform: rotateY(0); } 49%, 51% { transform: rotateY(90deg); } 100% { transform: rotateY(0); } }
+@keyframes rv-to-black { 0%, 49% { background: url("/assets/img/go/stone-white.webp?v=2") center / 96% no-repeat; } 0% { transform: rotateY(0); } 49%, 51% { transform: rotateY(90deg); } 100% { transform: rotateY(0); } }
 @keyframes rv-to-white { 0%, 49% { background: url("/assets/img/go/stone-black.webp") center / 96% no-repeat; } 0% { transform: rotateY(0); } 49%, 51% { transform: rotateY(90deg); } 100% { transform: rotateY(0); } }
 [data-anim="fast"] .rv button.turn .disc { animation-duration: .2s; animation-delay: calc(var(--wait, 0ms) / 2); }
 /* discs the other side just turned keep a mark for a moment */
@@ -590,10 +590,10 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .rv-score div { flex: 1; height: 12px; border-radius: 8px; overflow: hidden; background: #F6F1E8; box-shadow: 0 0 0 1.5px #7B4A2A; }
 .rv-score i { display: block; height: 100%; background: #1A1A1A; transition: width .4s; }
 .rv-score b { min-width: 1.4em; text-align: center; }
-.rv-dot { width: 20px; height: 20px; border-radius: 50%; flex: none; background: url("/assets/img/go/stone-black.webp") center / 108% no-repeat; box-shadow: 0 0 0 1px #8E7E6C; } .rv-dot.w { background-image: url("/assets/img/go/stone-white.webp"); }
+.rv-dot { width: 20px; height: 20px; border-radius: 50%; flex: none; background: url("/assets/img/go/stone-black.webp") center / 108% no-repeat; box-shadow: 0 0 0 1px #8E7E6C; } .rv-dot.w { background-image: url("/assets/img/go/stone-white.webp?v=2"); }
 .board-wrap:has(> .rv) { position: relative; }
 .rv-note { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 86%; margin: 0; padding: 12px 18px; border-radius: 14px; background: #2A1509; color: #FFF3DC; font-weight: 800; text-align: center; box-shadow: 0 0 0 2px #D9BC8E, 0 10px 26px rgba(0,0,0,.45); pointer-events: none; }
-.rv-players .dot.you { background: url("/assets/img/go/stone-black.webp") center / 108% no-repeat; box-shadow: 0 0 0 2px #E8DCC8; } .rv-players .dot.cpu { background: url("/assets/img/go/stone-white.webp") center / 108% no-repeat; box-shadow: 0 0 0 1px #8E7E6C; }
+.rv-players .dot.you { background: url("/assets/img/go/stone-black.webp") center / 108% no-repeat; box-shadow: 0 0 0 2px #E8DCC8; } .rv-players .dot.cpu { background: url("/assets/img/go/stone-white.webp?v=2") center / 108% no-repeat; box-shadow: 0 0 0 1px #8E7E6C; }
 .rv-players .player.turn-you, .rv-players .player.turn-cpu { border-color: #F0782A; }
 /* phones: the frame reaches the edges of the screen */
 @media (max-width: 600px) { body:not(.maxed) .board-wrap > .rv { width: calc(100% + 8px); max-width: none; margin-inline: -4px; } }
@@ -1796,7 +1796,7 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .gm:is(:nth-child(49), :nth-child(57), :nth-child(113), :nth-child(169), :nth-child(177)) { background: radial-gradient(circle closest-side at calc(50% + .5px) calc(50% + .5px), var(--gm-line) 0 20%, transparent 26%); }
 .gm.p1, .gm.p2 { z-index: 1; }
 .gm.p1 { background: url("/assets/img/go/stone-black.webp") center / 96% no-repeat, radial-gradient(circle at 54% 60%, rgba(42,22,6,.5) 0 42%, transparent 52%); }
-.gm.p2 { background: radial-gradient(circle closest-side, transparent 0 87%, rgba(91,70,50,.8) 90% 94%, transparent 97%), url("/assets/img/go/stone-white.webp") center / 96% no-repeat, radial-gradient(circle at 54% 60%, rgba(42,22,6,.5) 0 42%, transparent 52%); }
+.gm.p2 { background: radial-gradient(circle closest-side, transparent 0 87%, rgba(91,70,50,.8) 90% 94%, transparent 97%), url("/assets/img/go/stone-white.webp?v=2") center / 96% no-repeat, radial-gradient(circle at 54% 60%, rgba(42,22,6,.5) 0 42%, transparent 52%); }
 .gm.p1::before, .gm.p1::after, .gm.p2::before, .gm.p2::after { display: none; }
 .gm:is(.last, .win) { border-radius: 50%; }
 .gm.last { box-shadow: inset 0 0 0 3px #E8590C, 0 0 0 1px #4A2A12; }
@@ -1807,16 +1807,16 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 /* a faint stone in the colour to move: under the pointer, on the first tap (tap to confirm), and for a hint */
 .gm:is(.preview, .hinted):not(.p1, .p2)::before { left: 2%; right: 2%; top: 2%; bottom: 2%; width: auto; height: auto; margin: 0; background: url("/assets/img/go/stone-black.webp") center / 100% no-repeat; opacity: .6; }
 .gm:is(.preview, .hinted):not(.p1, .p2)::after { display: none; }
-.gm-board[data-turn="2"] .gm:is(.preview, .hinted):not(.p1, .p2)::before { background-image: url("/assets/img/go/stone-white.webp"); opacity: .8; }
+.gm-board[data-turn="2"] .gm:is(.preview, .hinted):not(.p1, .p2)::before { background-image: url("/assets/img/go/stone-white.webp?v=2"); opacity: .8; }
 .gm.preview { box-shadow: inset 0 0 0 2px #E8590C, 0 0 0 1px #4A2A12; border-radius: 50%; }
 .gm.hinted { outline: none; border-radius: 50%; box-shadow: inset 0 0 0 3px #0B6B43, 0 0 0 3px #FFF3DC, 0 0 0 4px #0B6B43; }
 @media (hover: hover) {
   .gm-board[data-turn]:not(.wait, [data-turn=""]) .gm:not(.p1, .p2, .preview, .hinted):hover { background: url("/assets/img/go/stone-black.webp") center / 96% no-repeat; opacity: .5; }
-  .gm-board[data-turn="2"]:not(.wait) .gm:not(.p1, .p2, .preview, .hinted):hover { background-image: url("/assets/img/go/stone-white.webp"); opacity: .7; }
+  .gm-board[data-turn="2"]:not(.wait) .gm:not(.p1, .p2, .preview, .hinted):hover { background-image: url("/assets/img/go/stone-white.webp?v=2"); opacity: .7; }
 }
 /* phones: the frame reaches the edges of the screen, so the points are further apart */
 @media (max-width: 600px) { body:not(.maxed) .gm-wrap .gm-board { margin: 8px -6px; padding: 2.4%; } }
-.gm-players .dot.you { background: url("/assets/img/go/stone-black.webp") center / 108% no-repeat; box-shadow: 0 0 0 2px #E8DCC8; } .gm-players .dot.cpu { background: url("/assets/img/go/stone-white.webp") center / 108% no-repeat; box-shadow: 0 0 0 1px #8E7E6C; }
+.gm-players .dot.you { background: url("/assets/img/go/stone-black.webp") center / 108% no-repeat; box-shadow: 0 0 0 2px #E8DCC8; } .gm-players .dot.cpu { background: url("/assets/img/go/stone-white.webp?v=2") center / 108% no-repeat; box-shadow: 0 0 0 1px #8E7E6C; }
 .gm-players .player.turn-you, .gm-players .player.turn-cpu { border-color: #F0782A; }
 
 /* ---------- Dots and Boxes ---------- */
@@ -1896,10 +1896,10 @@ html[data-anim="off"] .hx-rail .rim { animation: none !important; }
 .gp.bk, .gp.wh { z-index: 1; }
 .gp.bk::before, .gp.bk::after, .gp.wh::before, .gp.wh::after { display: none; }
 .gp.bk { background: url("/assets/img/go/stone-black.webp") center / 100% no-repeat; }
-.gp.wh { background: url("/assets/img/go/stone-white.webp") center / 100% no-repeat; }
+.gp.wh { background: url("/assets/img/go/stone-white.webp?v=2") center / 100% no-repeat; }
 .gp.last { box-shadow: inset 0 0 0 calc(var(--x, 1) * 0px) transparent; }
 .gp.last.bk { background: radial-gradient(circle closest-side, var(--brand) 0 18%, transparent 19%), url("/assets/img/go/stone-black.webp") center / 100% no-repeat; }
-.gp.last.wh { background: radial-gradient(circle closest-side, var(--brand) 0 18%, transparent 19%), url("/assets/img/go/stone-white.webp") center / 100% no-repeat; }
+.gp.last.wh { background: radial-gradient(circle closest-side, var(--brand) 0 18%, transparent 19%), url("/assets/img/go/stone-white.webp?v=2") center / 100% no-repeat; }
 .gp.dead { opacity: .35; }
 .gp.tb::after, .gp.tw::after { display: block; }
 .gp.tb { background: radial-gradient(circle closest-side, #1A1416 0 26%, transparent 30%); }
@@ -1907,7 +1907,7 @@ html[data-anim="off"] .hx-rail .rim { animation: none !important; }
 .gp:disabled { cursor: default; opacity: 1; }
 .gp.dead:disabled { opacity: .35; }
 .gp:not(:disabled):hover { background: radial-gradient(circle closest-side, rgba(26,20,22,.25) 0 60%, transparent 65%); }
-.go-dot.bk { background: url("/assets/img/go/stone-black.webp") center / 108% no-repeat; box-shadow: 0 0 0 2px #E8DCC8; } .go-dot.wh { background: url("/assets/img/go/stone-white.webp") center / 108% no-repeat; }
+.go-dot.bk { background: url("/assets/img/go/stone-black.webp") center / 108% no-repeat; box-shadow: 0 0 0 2px #E8DCC8; } .go-dot.wh { background: url("/assets/img/go/stone-white.webp?v=2") center / 108% no-repeat; }
 .go-wrap .dice-btns .btn-outline { background: transparent; }
 .go-wrap .dice-btns { flex-wrap: nowrap; gap: 8px; }
 .go-wrap .dice-btns .btn { min-width: 0; flex: 0 1 120px; padding: 0 12px; }
