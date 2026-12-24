@@ -415,7 +415,11 @@
     "Inaccuracy": "Ungenauigkeit",
     "Mistake": "Fehler",
     "Blunder": "Grober Fehler",
-    "You played": "Du hast gespielt"
+    "You played": "Du hast gespielt",
+    "Start a new game?": "Neues Spiel beginnen?",
+    "Your current game will be lost.": "Dein laufendes Spiel geht verloren.",
+    "Resign this game?": "Dieses Spiel aufgeben?",
+    "Keep playing": "Weiterspielen"
    },
    "patterns": [
     [
@@ -926,12 +930,53 @@
   },
   "reversi": {
    "exact": {
-    "32 discs each.": "32 Steine pro Spieler.",
     "Computer has no move.": "Der Computer kann nicht ziehen.",
     "You have no move.": "Du kannst nicht ziehen.",
-    "Computer plays again": "Der Computer zieht nochmal"
+    "Computer plays again": "Der Computer zieht nochmal",
+    "Tap to confirm": "Zum Bestätigen tippen",
+    "Tap to confirm: tap once to preview, again to place": "Zum Bestätigen tippen: einmal für die Vorschau, noch einmal zum Setzen",
+    "Show moves": "Züge anzeigen",
+    "All the discs are one colour.": "Alle Steine haben dieselbe Farbe.",
+    "Neither side can move.": "Niemand kann mehr ziehen.",
+    "Reversi board. You play white and move second.": "Reversi-Brett. Du spielst Weiß und bist als Zweiter dran.",
+    "Reversi board. You play black and move first.": "Reversi-Brett. Du spielst Schwarz und fängst an.",
+    "Animation speed": "Animationsgeschwindigkeit",
+    "Off": "Aus",
+    "On": "An",
+    "Normal": "Normal",
+    "Fast": "Schnell",
+    "Moves": "Züge",
+    "Moves so far": "Bisherige Züge",
+    "Replay": "Wiederholung",
+    "Forward": "Weiter",
+    "Back": "Zurück",
+    "Start": "Start"
    },
    "patterns": [
+    [
+     "Flips 1 disc: tap again to play",
+     "Dreht 1 Stein um: zum Spielen noch einmal tippen"
+    ],
+    [
+     "Flips (\\d+) discs: tap again to play",
+     "Dreht {1} Steine um: zum Spielen noch einmal tippen"
+    ],
+    [
+     "(\\d+) discs each\\.",
+     "{1} Steine pro Spieler."
+    ],
+    [
+     "Final score (\\d+–\\d+) \\(Black – White\\)\\.",
+     "Endstand {1} (Schwarz – Weiß)."
+    ],
+    [
+     "([a-h]\\d), black",
+     "{1}, schwarzer Stein"
+    ],
+    [
+     "([a-h]\\d), white",
+     "{1}, weißer Stein"
+    ],
     [
      "(\\d+) discs?",
      "{1} Steine"
@@ -951,10 +996,6 @@
     [
      "(.+) wins (\\d+–\\d+)",
      "{1} gewinnt {2}"
-    ],
-    [
-     "Final score (\\d+–\\d+) \\(Gold – Black\\)\\.",
-     "Endstand {1} (Gold – Schwarz)."
     ],
     [
      "Final score (\\d+–\\d+)\\.",
@@ -977,20 +1018,16 @@
      "{1} ist dran"
     ],
     [
-     "([a-h]\\d), (?:gold|you)",
-     "{1}, goldener Stein"
-    ],
-    [
-     "([a-h]\\d), (?:computer|black)",
-     "{1}, schwarzer Stein"
-    ],
-    [
      "([a-h]\\d), you can play here",
      "{1}, hier kannst du setzen"
     ],
     [
      "([a-h]\\d), empty",
      "{1}, leer"
+    ],
+    [
+     "Move (\\d+) of (\\d+)",
+     "Zug {1} von {2}"
     ]
    ]
   },

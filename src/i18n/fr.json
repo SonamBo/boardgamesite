@@ -415,7 +415,11 @@
     "Inaccuracy": "Imprécision",
     "Mistake": "Erreur",
     "Blunder": "Gaffe",
-    "You played": "Vous avez joué"
+    "You played": "Vous avez joué",
+    "Start a new game?": "Commencer une nouvelle partie ?",
+    "Your current game will be lost.": "Votre partie en cours sera perdue.",
+    "Resign this game?": "Abandonner cette partie ?",
+    "Keep playing": "Continuer"
    },
    "patterns": [
     [
@@ -902,12 +906,53 @@
   },
   "reversi": {
    "exact": {
-    "32 discs each.": "32 pions chacun.",
     "Computer has no move.": "L’ordinateur ne peut pas jouer.",
     "You have no move.": "Vous ne pouvez pas jouer.",
-    "Computer plays again": "L’ordinateur rejoue"
+    "Computer plays again": "L’ordinateur rejoue",
+    "Tap to confirm": "Toucher pour confirmer",
+    "Tap to confirm: tap once to preview, again to place": "Toucher pour confirmer : une fois pour voir, une autre pour poser",
+    "Show moves": "Afficher les coups",
+    "All the discs are one colour.": "Tous les pions sont de la même couleur.",
+    "Neither side can move.": "Personne ne peut plus jouer.",
+    "Reversi board. You play white and move second.": "Plateau de reversi. Vous jouez les pions blancs, en second.",
+    "Reversi board. You play black and move first.": "Plateau de reversi. Vous jouez les pions noirs et commencez.",
+    "Animation speed": "Vitesse d’animation",
+    "Off": "Non",
+    "On": "Oui",
+    "Normal": "Normale",
+    "Fast": "Rapide",
+    "Moves": "Coups",
+    "Moves so far": "Coups joués",
+    "Replay": "Revoir la partie",
+    "Forward": "Suivant",
+    "Back": "Précédent",
+    "Start": "Début"
    },
    "patterns": [
+    [
+     "Flips 1 disc: tap again to play",
+     "Retourne 1 pion : touchez encore pour jouer"
+    ],
+    [
+     "Flips (\\d+) discs: tap again to play",
+     "Retourne {1} pions : touchez encore pour jouer"
+    ],
+    [
+     "(\\d+) discs each\\.",
+     "{1} pions chacun."
+    ],
+    [
+     "Final score (\\d+–\\d+) \\(Black – White\\)\\.",
+     "Score final {1} (noirs – blancs)."
+    ],
+    [
+     "([a-h]\\d), black",
+     "{1}, pion noir"
+    ],
+    [
+     "([a-h]\\d), white",
+     "{1}, pion blanc"
+    ],
     [
      "(\\d+) discs?",
      "{1} pions"
@@ -927,10 +972,6 @@
     [
      "(.+) wins (\\d+–\\d+)",
      "{1} gagne {2}"
-    ],
-    [
-     "Final score (\\d+–\\d+) \\(Gold – Black\\)\\.",
-     "Score final {1} (Or – Noirs)."
     ],
     [
      "Final score (\\d+–\\d+)\\.",
@@ -953,20 +994,16 @@
      "Au tour de {1}"
     ],
     [
-     "([a-h]\\d), (?:gold|you)",
-     "{1}, pion doré"
-    ],
-    [
-     "([a-h]\\d), (?:computer|black)",
-     "{1}, pion noir"
-    ],
-    [
      "([a-h]\\d), you can play here",
      "{1}, vous pouvez jouer ici"
     ],
     [
      "([a-h]\\d), empty",
      "{1}, vide"
+    ],
+    [
+     "Move (\\d+) of (\\d+)",
+     "Coup {1} sur {2}"
     ]
    ]
   },

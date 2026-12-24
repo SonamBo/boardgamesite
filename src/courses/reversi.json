@@ -21,7 +21,7 @@
       {
        "type": "info",
        "position": "......../......../......../...bg.../...gb.../......../......../........",
-       "text": "<p>Reversi, also sold as <strong>Othello</strong>, is played on an 8×8 board. You have the <strong>gold</strong> discs and your opponent has <strong>black</strong>. The game starts with two of each in the middle, and gold moves first.</p>"
+       "text": "<p>Reversi, also sold as <strong>Othello</strong>, is played on an 8×8 board. You have the <strong>black</strong> discs and your opponent has <strong>white</strong>. The game starts with two of each in the middle, and black moves first.</p>"
       },
       {
        "type": "info",
@@ -29,7 +29,7 @@
        "demo": [
         "d3"
        ],
-       "text": "<p>On your turn you place one disc so that it <strong>traps</strong> a line of your opponent’s discs between it and another of your discs. Every trapped disc <strong>flips</strong> to your colour.</p><p>Watch gold trap one black disc.</p>"
+       "text": "<p>On your turn you place one disc so that it <strong>traps</strong> a line of your opponent’s discs between it and another of your discs. Every trapped disc <strong>flips</strong> to your colour.</p><p>Watch black trap one white disc.</p>"
       },
       {
        "type": "tap",
@@ -40,10 +40,10 @@
         "f5",
         "e6"
        ],
-       "text": "<p>A move is only allowed if it flips at least one disc. Here, gold has exactly four allowed moves.</p>",
-       "prompt": "Tap every square where gold can play.",
-       "wrong": "That square doesn’t trap a black disc between it and a gold one.",
-       "done": "All four. Each one traps a single black disc."
+       "text": "<p>A move is only allowed if it flips at least one disc. Here, black has exactly four allowed moves.</p>",
+       "prompt": "Tap every square where black can play.",
+       "wrong": "That square doesn’t trap a white disc between it and a black one.",
+       "done": "All four. Each one traps a single white disc."
       },
       {
        "type": "move",
@@ -51,7 +51,7 @@
        "goal": "capture",
        "text": "<p>Your turn for real. The dots show where you can play.</p>",
        "prompt": "Make any move and watch the flip.",
-       "done": "Flipped. That disc is gold now, until black flips it back."
+       "done": "Flipped. That disc is black now, until white flips it back."
       }
      ]
     },
@@ -74,8 +74,8 @@
         "f4": "hint"
        },
        "text": "<p>Every disc in the trapped line flips, however long the line is.</p>",
-       "prompt": "Flip all three black discs in the row at once.",
-       "wrong": "Look along the row of three black discs. Where does a gold disc trap the whole row?",
+       "prompt": "Flip all three white discs in the row at once.",
+       "wrong": "Look along the row of three white discs. Where does a black disc trap the whole row?",
        "done": "Three at once."
       },
       {
@@ -86,7 +86,7 @@
        ],
        "text": "<p>A single move can trap lines in <strong>several directions</strong>: across, up and down, and diagonally. All of them flip.</p>",
        "prompt": "Find the move that flips four discs, in two directions.",
-       "wrong": "Try each empty square next to a black disc and look in every direction, not just along the row.",
+       "wrong": "Try each empty square next to a white disc and look in every direction, not just along the row.",
        "done": "Three across and one on the diagonal."
       },
       {
@@ -129,15 +129,15 @@
       },
       {
        "type": "choice",
-       "text": "<p>The board is full: 37 gold discs and 27 black.</p>",
+       "text": "<p>The board is full: 37 black discs and 27 white.</p>",
        "prompt": "Who wins?",
        "options": [
-        "Gold",
         "Black",
+        "White",
         "It’s a draw"
        ],
        "answer": 0,
-       "explain": "Gold, with more discs. 32 each would be a draw."
+       "explain": "Black, with more discs. 32 each would be a draw."
       }
      ]
     }
@@ -221,9 +221,9 @@
        "type": "move",
        "position": "......../.b....../..b...../..bggb../...gbg../...bg.../......../........",
        "goal": "corner",
-       "text": "<p>Black has left a corner open for you.</p>",
+       "text": "<p>White has left a corner open for you.</p>",
        "prompt": "Take the corner.",
-       "wrong": "Look at the four corners of the board. One of them traps a black diagonal.",
+       "wrong": "Look at the four corners of the board. One of them traps a white diagonal.",
        "done": "Yours for the rest of the game."
       },
       {
@@ -273,7 +273,7 @@
         "b2",
         "a1"
        ],
-       "text": "<p>Watch: gold plays on the X-square, and black jumps straight into the corner.</p>"
+       "text": "<p>Watch: black plays on the X-square, and white jumps straight into the corner.</p>"
       },
       {
        "type": "move",
@@ -292,8 +292,8 @@
        },
        "text": "<p>Same position, your move.</p>",
        "prompt": "Make any move that doesn’t give away a corner.",
-       "wrong": "That’s the X-square: black takes the corner next. Pick another square.",
-       "done": "Good. The corner stays closed to black."
+       "wrong": "That’s the X-square: white takes the corner next. Pick another square.",
+       "done": "Good. The corner stays closed to white."
       }
      ]
     },
@@ -319,7 +319,7 @@
         "Fewer discs means you move twice"
        ],
        "answer": 1,
-       "explain": "Every gold disc on the edge of the group gives black something to trap. Fewer discs means fewer black options."
+       "explain": "Every black disc on the edge of the group gives white something to trap. Fewer discs means fewer white options."
       },
       {
        "type": "move",
@@ -327,10 +327,10 @@
        "accept": [
         "f6"
        ],
-       "text": "<p>Every move here flips one disc, but they leave black very different choices. Most leave black 7 to 9 moves.</p>",
-       "prompt": "Find the quiet move that leaves black only four replies.",
-       "wrong": "That one leaves black lots of options. Look for a move that tucks in next to your own discs.",
-       "done": "Black has just four moves now, and one of them is an X-square black would rather not touch."
+       "text": "<p>Every move here flips one disc, but they leave white very different choices. Most leave white 7 to 9 moves.</p>",
+       "prompt": "Find the quiet move that leaves white only four replies.",
+       "wrong": "That one leaves white lots of options. Look for a move that tucks in next to your own discs.",
+       "done": "White has just four moves now, and one of them is an X-square white would rather not touch."
       }
      ]
     },
@@ -358,8 +358,8 @@
         "c1",
         "a2"
        ],
-       "text": "<p>Gold has the top-left corner and some discs along the two edges beside it.</p>",
-       "prompt": "Tap every gold disc that can never be flipped.",
+       "text": "<p>Black has the top-left corner and some discs along the two edges beside it.</p>",
+       "prompt": "Tap every black disc that can never be flipped.",
        "wrong": "That disc could still be trapped. Stick to the corner and the edge discs joined to it.",
        "done": "All four: the corner and the edge discs joined to it."
       },

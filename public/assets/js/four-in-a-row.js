@@ -2,7 +2,7 @@
 import * as E from './c4-engine.js';
 import { store, dateKey, yesterdayKey } from './site.js';
 import { onProgressLoaded } from './store.js';
-import { levelSwitch, opponentSwitch, record, sideSwitch, movesFirst, hintButton, askResume, modeName, gameInProgress, addHintCount } from './game-ui.js';
+import { levelSwitch, opponentSwitch, record, sideSwitch, movesFirst, hintButton, askResume, modeName, gameInProgress, addHintCount, playAgain } from './game-ui.js';
 import { play } from './sound.js';
 import { track } from './firebase.js';
 import { offerReview, hideReview } from './review.js';
@@ -351,6 +351,7 @@ if (mode === 'daily') {
   });
   undoBtn.classList.add('online-hide');
   $('new-game').classList.add('online-hide');
+  playAgain(() => { if (!onlineOn) newGame(); });
   ol = online('four-in-a-row', {
     reset: () => newGame(),
     apply: (t) => { const c = Number(t); if (E.lowestRow(board, c) >= 0) classicMove(c, true); },

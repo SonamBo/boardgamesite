@@ -1,7 +1,7 @@
 // Checkers page.
 import * as E from './checkers-engine.js';
 import { think, stopThinking } from './think.js';
-import { setStatus, showResult, hideResult, setTurn, levelSwitch, record, opponentSwitch, sideSwitch, animationSwitch, moveQueue, slide, fadeOut, showCaptures, hintButton, moveHistory, askResume, modeName, gameInProgress } from './game-ui.js';
+import { setStatus, showResult, hideResult, setTurn, levelSwitch, record, opponentSwitch, sideSwitch, animationSwitch, moveQueue, slide, fadeOut, showCaptures, hintButton, moveHistory, askResume, modeName, gameInProgress, playAgain } from './game-ui.js';
 import { track } from './firebase.js';
 import { store } from './site.js';
 import { play } from './sound.js';
@@ -340,6 +340,7 @@ undoBtn.addEventListener('click', () => {
 });
 undoBtn.classList.add('online-hide');
 document.getElementById('new-game').classList.add('online-hide');
+playAgain(() => { if (!onlineOn) newGame(); });
 ol = online('checkers', {
   reset: () => newGame(),
   // an online move waits for any move still animating, then is found on the board as it is then

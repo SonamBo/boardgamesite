@@ -9,7 +9,7 @@ import { start } from './server.mjs';
 // what to photograph on each page: the board itself, without the buttons under it
 export const SHOTS = {
   chess: '#chess-board', checkers: '.board-wrap', 'russian-checkers': '.board-wrap',
-  go: '#go-board', reversi: '.board-wrap', 'four-in-a-row': '.board-col > .board-head + *',
+  go: '#go-board', reversi: '#board', 'four-in-a-row': '.board-col > .board-head + *',
   'five-in-a-row': '.board-fit > :first-child', 'nine-mens-morris': '.board-fit > :first-child', hex: '.board-fit > :first-child',
   mancala: '.board-fit > :first-child', backgammon: '.board-fit > :first-child', 'dots-and-boxes': '.board-fit > :first-child',
   'tic-tac-toe': '.board-fit > :first-child', ludo: '.board-fit > :first-child', 'snakes-and-ladders': '.board-fit > :first-child',
@@ -23,6 +23,7 @@ export const SHOTS = {
 // boards that start empty get a few moves first (yours, and the computer's replies), so the picture shows a game
 // under way: the n-th clickable point of the board, as a fraction of how many there are
 const MOVES = {
+  reversi: [0.3, 0.6, 0.2, 0.7, 0.5],
   'tic-tac-toe': [0.5, 0.0], 'four-in-a-row': [0.45, 0.6, 0.45], go: [0.4, 0.62, 0.3], 'five-in-a-row': [0.5, 0.52, 0.47],
   'dots-and-boxes': [0.1, 0.3, 0.5, 0.7], hex: [0.5, 0.45, 0.6]
 };
@@ -65,7 +66,8 @@ for (const slug of slugs) {
   await page.addStyleTag({ content: '*:focus { outline: none !important; } .resume-card { display: none !important; }' });
   const el = page.locator(SHOTS[slug]).first();
   for (const f of MOVES[slug] || []) {
-    const pts = el.locator('button, [role="button"], .hit');
+    // Reversi: only the squares where a move is possible
+    const pts = el.locator(slug === 'reversi' ? '.can' : 'button, [role="button"], .hit');
     const n = await pts.count();
     if (n) await pts.nth(Math.min(n - 1, Math.floor(f * n))).click({ force: true }).catch(() => {});
     await page.waitForTimeout(1800);

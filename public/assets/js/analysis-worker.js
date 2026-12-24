@@ -13,7 +13,7 @@ import * as G from './gomoku-ai.js';
 const FILES = 'abcdefgh';
 const sqName = (i) => FILES[i % 8] + (8 - Math.floor(i / 8));
 const pitName = (i) => (i <= 5 ? String(i + 1) : 't' + (13 - i));
-// Reversi and Four in a Row positions: rows of '.', 'g' (gold) and 'b' (black / ivory), top row first
+// Reversi and Four in a Row positions: rows of '.', 'g' (the first player) and 'b' (the second), top row first
 const cellsOf = (text, gold, black) => text.split(' ')[0].replace(/\//g, '').split('').map((ch) => (ch === 'g' ? gold : ch === 'b' ? black : 0));
 const rvName = (i) => FILES[i & 7] + ((i >> 3) + 1);
 

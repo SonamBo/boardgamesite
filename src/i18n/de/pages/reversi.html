@@ -13,7 +13,7 @@
     Alle Spiele
   </a>
 
-  <div class="game-layout" data-max-root data-fit-height>
+  <div class="game-layout" data-max-root data-fit-height style="--fit-extra: 42px">
     <section class="board-col" aria-labelledby="board-title">
       <div class="board-head">
         <h1 id="board-title">Reversi</h1>
@@ -23,16 +23,16 @@
         <p id="status" class="status" role="status" aria-live="polite">Du bist dran</p>
       </div>
       <div class="board-wrap">
-        <div id="board" class="grid8 rv" role="group" aria-label="Reversi-Brett. Du spielst Gold und fängst an."></div>
+        <div id="board" class="grid8 rv" role="group" aria-label="Reversi-Brett. Du spielst Schwarz und fängst an."></div>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</button></div>
-      <p class="board-hint">Tippe auf ein Feld mit einem goldenen Punkt. Alle dunklen Steine, die in einer Linie zwischen deinen eingeschlossen sind, werden golden.</p>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Aufgeben</button></div>
+      <p class="board-hint">Tippe auf ein Feld mit einem Ring. Alle Steine der anderen Farbe, die in einer Linie zwischen deinen eingeschlossen sind, nehmen deine Farbe an.</p>
     </section>
 
     <aside class="panel">
-      <div class="players card">
+      <div class="players card rv-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Du</b><small id="count-you">2 Steine</small></div>
-        <div id="row-cpu" class="player"><span class="dot" aria-hidden="true" style="background: #262A27; box-shadow: 0 0 0 2px #4C544E"></span><b data-name="p2">Computer</b><small id="count-cpu">2 Steine</small></div>
+        <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computer</b><small id="count-cpu">2 Steine</small></div>
         <p class="muted" style="font-size: 14px" data-cpu-only>Deine Bilanz: <span id="record">Siege: 0 · Niederlagen: 0 · Unentschieden: 0</span></p>
       </div>
 
@@ -72,11 +72,11 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">Wie spielt man Reversi?</h2>
-  <p>Reversi (das Spiel, das als Othello verkauft wird) wird auf einem 8×8-Brett mit Steinen gespielt, die auf jeder Seite eine andere Farbe haben. Am Anfang stehen vier Steine in der Mitte, zwei von jeder Farbe. Du spielst Gold und fängst an.</p>
+  <p>Reversi (das Spiel, das als Othello verkauft wird) wird auf einem 8×8-Brett mit Steinen gespielt, die auf jeder Seite eine andere Farbe haben. Am Anfang stehen vier Steine in der Mitte, zwei von jeder Farbe. Du spielst Schwarz und fängst an.</p>
   <ol>
-    <li><strong>Setz einen Stein</strong> so, dass ein oder mehrere Steine des Computers in gerader Linie zwischen deinem neuen und einem anderen goldenen Stein eingeschlossen sind. Die Linien können waagerecht, senkrecht oder diagonal sein.</li>
-    <li><strong>Dreh die eingeschlossenen Steine um.</strong> Alle eingeschlossenen Steine des Computers werden golden, in allen Richtungen gleichzeitig.</li>
-    <li><strong>Jeder Zug muss etwas umdrehen.</strong> Die Felder, auf die du setzen kannst, sind mit einem goldenen Punkt markiert.</li>
+    <li><strong>Setz einen Stein</strong> so, dass ein oder mehrere Steine des Computers in gerader Linie zwischen deinem neuen und einem anderen schwarzen Stein eingeschlossen sind. Die Linien können waagerecht, senkrecht oder diagonal sein.</li>
+    <li><strong>Dreh die eingeschlossenen Steine um.</strong> Alle eingeschlossenen Steine des Computers werden schwarz, in allen Richtungen gleichzeitig.</li>
+    <li><strong>Jeder Zug muss etwas umdrehen.</strong> Die Felder, auf die du setzen kannst, sind mit einem Ring markiert. Tippe einmal darauf, um zu sehen, welche Steine umgedreht würden.</li>
     <li><strong>Kein Zug? Du passt.</strong> Kannst du nichts umdrehen, setzt du aus und der Computer ist nochmal dran.</li>
     <li><strong>Das Spiel endet,</strong> wenn niemand mehr setzen kann, meist wenn das Brett voll ist. Wer mehr Steine hat, gewinnt.</li>
   </ol>
