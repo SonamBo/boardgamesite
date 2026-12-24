@@ -22,16 +22,16 @@
         <p id="status" class="status" role="status" aria-live="polite">Your turn: place a stone anywhere</p>
       </div>
       <div class="board-fit gm-wrap">
-        <div id="gm-board" class="gm-board" role="grid" aria-label="15 by 15 board. Tap a point to place a stone."></div>
-        <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button></div>
+        <div id="gm-board" class="gm-board" role="group" aria-label="15 by 15 board. Tap a point to place a stone, or use the arrow keys and Enter."></div>
+        <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Resign</button></div>
       </div>
-      <p class="board-hint">Tap any empty point to place a stone. Gold goes first. Your record: <span id="record">0 wins · 0 losses · 0 draws</span></p>
+      <p class="board-hint">Tap any empty point to place a stone. Black goes first. Your record: <span id="record">0 wins · 0 losses · 0 draws</span></p>
     </section>
 
     <aside class="panel">
-      <div class="players card">
-        <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">You</b><small id="score-you">0</small></div>
-        <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computer</b><small id="score-cpu">0</small></div>
+      <div class="players card gm-players">
+        <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">You</b><small>Black, first</small></div>
+        <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computer</b><small>White</small></div>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 16px">
@@ -47,7 +47,7 @@
           <button type="button" data-side="random">Random</button>
         </div>
         <p class="seg-label" data-cpu-only>Computer level</p>
-        <div class="seg" role="group" aria-label="Computer level" data-cpu-only>
+        <div class="seg" role="group" aria-label="Computer level (starts a new game)" data-cpu-only>
           <button type="button" data-level="easy">Easy</button>
           <button type="button" data-level="medium">Medium</button>
           <button type="button" data-level="hard">Hard</button>
@@ -80,7 +80,7 @@
   <h2 id="guide-h">How to play Five in a Row</h2>
   <p>Five in a Row, also known as Gomoku, is a simple and fast strategy game played on a grid. It’s easy to learn and surprisingly deep.</p>
   <ol>
-    <li><strong>Gold goes first.</strong> Take turns placing one stone on any empty point.</li>
+    <li><strong>Black goes first.</strong> Take turns placing one stone on any empty point.</li>
     <li><strong>Stones never move</strong> and are never captured.</li>
     <li><strong>Make five in a row</strong> across, down or diagonally to win. Lines of more than five count too.</li>
     <li>If the board fills up with no five in a row, it’s a draw.</li>
@@ -108,9 +108,11 @@
     <h3>Does six in a row count?</h3>
     <p>Yes. Under freestyle rules, any line of five or more wins.</p>
     <h3>Who goes first?</h3>
-    <p>Gold always goes first. Against the computer, choose <strong>You play: First</strong> to be gold, <strong>Second</strong> to be ivory, or <strong>Random</strong>.</p>
+    <p>Black always goes first. Against the computer, choose <strong>You play: First</strong> to be black, <strong>Second</strong> to be white, or <strong>Random</strong>.</p>
     <h3>How good is the computer?</h3>
-    <p>Easy misses threats. Medium blocks most of them. Hard plays sharp attacking and defensive moves.</p>
+    <p>Easy looks one move ahead and often overlooks an open three, so you can win by building one. Medium blocks and attacks, but sometimes misses a double threat. Hard searches as deep as it can in about a second and is hard to beat, above all when it moves first. On Easy and Medium, <strong>Show hint</strong> suggests a good move.</p>
+    <h3>Can I look back at my game?</h3>
+    <p>Yes. After a game against the computer, tap <strong>Review game</strong> to see how each of your moves rated and try the key moments again.</p>
   </section>
 </section>
 

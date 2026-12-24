@@ -208,7 +208,7 @@ document.querySelectorAll('[data-hsize]').forEach((b) => {
   b.setAttribute('aria-pressed', String(Number(b.dataset.hsize) === n));
   b.addEventListener('click', async () => { if (busy || Number(b.dataset.hsize) === n || !(await confirmNewGame())) return; n = Number(b.dataset.hsize); store.set(SIZE_KEY, n); document.querySelectorAll('[data-hsize]').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.hsize) === n))); newGame(); });
 });
-$('new-game').addEventListener('click', () => { if (!busy && !onlineOn) newGame(); });
+$('new-game').addEventListener('click', async () => { if (!onlineOn && (await confirmNewGame())) newGame(); });
 $('new-game').classList.add('online-hide');
 // works as soon as it shows, even while the first stone is still popping in
 swapBtn.addEventListener('click', () => { if (!busy && canSwap() && (onlineOn ? ol.myTurn() : !cpuTurnNow())) { stopAnimations(); swap(); } });

@@ -71,3 +71,13 @@ test('hint on Medium, and arrow keys to move and place', async ({ page }) => {
   await page.click('#hint');
   await expect(page.locator('#hx-board .hinted')).toHaveCount(1, { timeout: 10000 });
 });
+
+test('New game mid-game asks first', async ({ page }) => {
+  await place(page, 40);
+  await page.click('#new-game');
+  await page.click('.resume-card [data-r="0"]');
+  await expect(played(page)).toHaveCount(2);
+  await page.click('#new-game');
+  await page.click('.resume-card [data-r="1"]');
+  await expect(played(page)).toHaveCount(0);
+});

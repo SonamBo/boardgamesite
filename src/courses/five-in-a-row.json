@@ -30,12 +30,12 @@
        "text": "<p>Quick check.</p>",
        "prompt": "Who places the first stone?",
        "options": [
-        "Gold",
-        "Ivory",
+        "Black",
+        "White",
         "Whoever is behind"
        ],
        "answer": 0,
-       "explain": "Gold moves first. Against the computer you choose whether that’s you."
+       "explain": "Black moves first. Against the computer you choose whether that’s you."
       },
       {
        "type": "move",
@@ -43,7 +43,7 @@
        "goal": "any",
        "text": "<p>The centre point is the classic first move: lines run out from it in every direction.</p>",
        "prompt": "Place your first stone.",
-       "done": "Your first stone is down. Now it’s Ivory’s turn."
+       "done": "Your first stone is down. Now it’s White’s turn."
       }
      ],
      "icon": "★"
@@ -66,7 +66,7 @@
        "type": "move",
        "position": ".............../.............../.............../.............../.............../........b....../......bb......./.....bgggg...../.............../.............../.............../.............../.............../.............../...............",
        "goal": "win",
-       "text": "<p>You have four in a row. Ivory has blocked one end.</p>",
+       "text": "<p>You have four in a row. White has blocked one end.</p>",
        "prompt": "Make five in a row.",
        "wrong": "Find the empty point that completes the line of five.",
        "done": "Five in a row! You win."
@@ -101,10 +101,10 @@
        "type": "move",
        "position": ".............../.............../.............../.............../.............../.............../.............../.....gbbbb...../.............../.............../.............../...g.........../.............../.............../...............",
        "goal": "block",
-       "text": "<p>Ivory has four in a row. You blocked one end earlier.</p>",
-       "prompt": "Stop Ivory making five.",
-       "wrong": "Ivory still makes five next turn. Block the open end of the line.",
-       "done": "Blocked. Ivory can’t make five there now."
+       "text": "<p>White has four in a row. You blocked one end earlier.</p>",
+       "prompt": "Stop White making five.",
+       "wrong": "White still makes five next turn. Block the open end of the line.",
+       "done": "Blocked. White can’t make five there now."
       },
       {
        "type": "info",
@@ -119,9 +119,9 @@
        "type": "move",
        "position": ".............../.............../.............../.............../.............../.............../.............../......bbb....../.............../.............../.............../.............../..g............/.............../...............",
        "goal": "block",
-       "text": "<p>Ivory has an open three.</p>",
+       "text": "<p>White has an open three.</p>",
        "prompt": "Block the open three.",
-       "wrong": "Ivory can still make an open four. Put your stone right at one end of the three.",
+       "wrong": "White can still make an open four. Put your stone right at one end of the three.",
        "done": "Blocked. Now the three can only become a four with one open end, which you can stop."
       }
      ],
@@ -148,11 +148,11 @@
        "text": "<p>Question 1.</p>",
        "prompt": "Who moves first in Five in a Row?",
        "options": [
-        "Ivory",
-        "Gold"
+        "White",
+        "Black"
        ],
        "answer": 1,
-       "explain": "Gold moves first."
+       "explain": "Black moves first."
       },
       {
        "type": "move",
@@ -168,17 +168,17 @@
        "position": ".............../.............../.............../.............../.............../.............../.........b...../........b....../.......b......./......b......../.....g........./.............../..g............/.............../...............",
        "goal": "block",
        "text": "<p>Question 3.</p>",
-       "prompt": "Stop Ivory winning.",
-       "wrong": "Ivory makes five at the other end of the diagonal.",
+       "prompt": "Stop White winning.",
+       "wrong": "White makes five at the other end of the diagonal.",
        "done": "Blocked."
       },
       {
        "type": "choice",
        "text": "<p>Question 4.</p>",
-       "prompt": "Ivory has four in a row with both ends empty. Can you stop it?",
+       "prompt": "White has four in a row with both ends empty. Can you stop it?",
        "options": [
         "Yes, block one end",
-        "No: Ivory wins at the other end"
+        "No: White wins at the other end"
        ],
        "answer": 1,
        "explain": "An open four has two winning points and you can only block one. That’s why open threes must be blocked early."
@@ -189,7 +189,7 @@
        "goal": "block",
        "text": "<p>Question 5.</p>",
        "prompt": "Block the open three.",
-       "wrong": "Block right at one end of Ivory’s three.",
+       "wrong": "Block right at one end of White’s three.",
        "done": "Correct."
       }
      ],
@@ -221,16 +221,16 @@
        "text": "<p>You have two in a row with plenty of space around it.</p>",
        "prompt": "Make an open three.",
        "wrong": "Add a stone to your line so it has three, with space at both ends.",
-       "done": "An open three. Ivory has to answer it."
+       "done": "An open three. White has to answer it."
       },
       {
        "type": "move",
        "position": ".............../.............../.............../.............../.............../.............../........b....../......bggg...../.............../.............../.............../.............../.............../.............../...............",
        "goal": "threat",
-       "text": "<p>Ivory has blocked one end of your three.</p>",
+       "text": "<p>White has blocked one end of your three.</p>",
        "prompt": "Make a four.",
        "wrong": "Extend the line at its open end so you threaten five.",
-       "done": "A four. Ivory must block it now."
+       "done": "A four. White must block it now."
       }
      ],
      "icon": "3"
@@ -248,7 +248,7 @@
         "g8": "hint",
         "k8": "hint"
        },
-       "text": "<p>Ivory didn’t block your open three. Now you can make an <strong>open four</strong>: four in a row with both ends empty.</p><p>Ivory can block one end, but you make five at the other.</p>"
+       "text": "<p>White didn’t block your open three. Now you can make an <strong>open four</strong>: four in a row with both ends empty.</p><p>White can block one end, but you make five at the other.</p>"
       },
       {
        "type": "move",
@@ -257,7 +257,7 @@
        "text": "<p>Your three is open at both ends.</p>",
        "prompt": "Make an open four.",
        "wrong": "Add a stone right next to your three, so the four has an empty point at each end.",
-       "done": "An open four. Whatever Ivory does, you make five next turn."
+       "done": "An open four. Whatever White does, you make five next turn."
       }
      ],
      "icon": "4"
@@ -283,7 +283,7 @@
        "text": "<p>Your row of three is blocked at one end, and you have two stones in a column just above it.</p>",
        "prompt": "Make a four and an open three with one stone.",
        "wrong": "Find the point where your row and your column meet.",
-       "done": "A four-three! Ivory must block the four, and then your three becomes an open four."
+       "done": "A four-three! White must block the four, and then your three becomes an open four."
       },
       {
        "type": "move",
@@ -292,7 +292,7 @@
        "text": "<p>Two open twos that meet at one point.</p>",
        "prompt": "Make two open threes at once.",
        "wrong": "Look for the empty point that extends both of your pairs.",
-       "done": "A three-three. Ivory can block only one; the other becomes an open four."
+       "done": "A three-three. White can block only one; the other becomes an open four."
       }
      ],
      "icon": "×2"
@@ -317,10 +317,10 @@
        "accept": [
         "h8"
        ],
-       "text": "<p>Ivory’s row of three and column of two meet at one point. If Ivory plays there, it’s a four-three.</p>",
+       "text": "<p>White’s row of three and column of two meet at one point. If White plays there, it’s a four-three.</p>",
        "prompt": "Stop the double threat before it happens.",
-       "wrong": "Ivory still has the crossing point. Take the point where both of Ivory’s lines meet.",
-       "done": "Taken. Both of Ivory’s lines are now weaker."
+       "wrong": "White still has the crossing point. Take the point where both of White’s lines meet.",
+       "done": "Taken. Both of White’s lines are now weaker."
       }
      ],
      "icon": "🧱"
@@ -348,7 +348,7 @@
        "type": "move",
        "position": ".............../.............../.............../.............../.............../....bgggg....../.............../.............../......bbb....../.............../.............../.............../..g............/.............../...............",
        "goal": "win",
-       "text": "<p>Ivory has an open three, but look at your own stones first.</p>",
+       "text": "<p>White has an open three, but look at your own stones first.</p>",
        "prompt": "Find the best move.",
        "wrong": "Blocking can wait: you can win right now.",
        "done": "Five in a row. Winning beats blocking."
@@ -374,10 +374,10 @@
        "prompt": "Which is usually better early in the game?",
        "options": [
         "A stone next to your group, near the centre",
-        "A stone in a far corner, away from Ivory"
+        "A stone in a far corner, away from White"
        ],
        "answer": 0,
-       "explain": "Next to your group: it joins several of your possible lines at once and gets in Ivory’s way. A distant stone builds nothing."
+       "explain": "Next to your group: it joins several of your possible lines at once and gets in White’s way. A distant stone builds nothing."
       }
      ],
      "icon": "◎"
