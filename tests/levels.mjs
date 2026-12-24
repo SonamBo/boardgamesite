@@ -242,7 +242,7 @@ checks.morris = async () => {
     }
     return 'd';
   };
-  return [await spacing("Nine Men's Morris", 'easy', 'medium', 30, play), await spacing("Nine Men's Morris", 'medium', 'hard', 10, play)];
+  return [await spacing("Nine Men's Morris", 'easy', 'medium', 30, play), await spacing("Nine Men's Morris", 'medium', 'hard', 24, play)];
 };
 
 // Five in a Row
