@@ -810,10 +810,10 @@ h1.long {{ font-size: 84px; }}
 .mcb i {{ width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F0DEB4, #B5926A); }}
 .mcb b:nth-child(2n) i {{ background: radial-gradient(circle at 35% 30%, #D8E8E0, #7FA598); }}
 .gmb {{ display: grid; grid-template-columns: repeat(7, 48px); padding: 24px; border-radius: 8px; transform: rotate(-3deg); margin-left: 40px; box-shadow: 0 0 0 6px #17110F, 0 30px 60px rgba(0,0,0,.55);
-  background-image: linear-gradient(rgba(60,40,20,.55) 1px, transparent 1px), linear-gradient(90deg, rgba(60,40,20,.55) 1px, transparent 1px), linear-gradient(135deg, #D8B47E, #C9A06A); background-size: 48px 48px, 48px 48px, auto; background-position: 48px 48px, 48px 48px, 0 0; }}
+  background-image: linear-gradient(rgba(60,40,20,.55) 1px, transparent 1px), linear-gradient(90deg, rgba(60,40,20,.55) 1px, transparent 1px), linear-gradient(135deg, #E0B071, #D09A58); background-size: 48px 48px, 48px 48px, auto; background-position: 48px 48px, 48px 48px, 0 0; }}
 .gmb b {{ height: 48px; border-radius: 50%; transform: scale(.88); }}
-.gmb b.g {{ background: radial-gradient(circle at 40% 35%, #E6C88A, {GOLD} 60%, #97793A); box-shadow: 0 0 0 4px {MERLOT}; }}
-.gmb b.w {{ background: radial-gradient(circle at 40% 35%, #FFFFFF, #CFC6B6 85%); }}
+.gmb b.g {{ background: radial-gradient(circle at 38% 32%, #6A6A6A, #1C1C1C 55%, #050505); box-shadow: 0 3px 4px rgba(42,22,6,.5); }}
+.gmb b.w {{ background: radial-gradient(circle at 40% 35%, #FFFFFF, #E3DBCE 85%); box-shadow: 0 0 0 1.5px #5B4632, 0 3px 4px rgba(42,22,6,.5); }}
 .nmb {{ width: 360px; height: 360px; margin-left: 40px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }}
 .dbb {{ width: 330px; height: 330px; margin-left: 40px; transform: rotate(-3deg); filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }}
 .hxb {{ width: 480px; height: 300px; margin-left: 20px; filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); }}

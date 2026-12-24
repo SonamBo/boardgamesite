@@ -392,12 +392,13 @@ export const gomoku = {
   cells: Array.from({ length: GMN * GMN }, (_, i) => gmName(i)),
   name: gmName,
   index: gmIndex,
+  // ' b' at the end: white (the second player) is to move
   load(p) {
-    const rows = String(p).split('/');
+    const rows = String(p).split(' ')[0].split('/');
     if (rows.length !== GMN || rows.some((r) => r.length !== GMN || /[^.gb]/.test(r))) fail('Five in a Row position needs 15 rows of 15 from . g b: ' + p);
     const b = rows.join('').split('').map((ch) => (ch === 'g' ? 1 : ch === 'b' ? 2 : 0));
     for (let i = 0; i < b.length; i++) if (b[i] && gFive(b, i, b[i])) fail('the position already has five in a row at ' + gmName(i));
-    return { b, side: 1 };
+    return { b, side: / b$/.test(p) ? 2 : 1 };
   },
   list(s) { return s.b.map((v, i) => (v ? null : { name: gmName(i), i })).filter(Boolean); },
   find(s, name) { const i = gmIndex(name); return s.b[i] === 0 && /^[a-o](1[0-5]|[1-9])$/.test(name) ? { name, i } : undefined; },

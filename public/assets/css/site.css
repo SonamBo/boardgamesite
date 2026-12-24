@@ -1703,9 +1703,6 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .hx-board .hx.preview { stroke: #F0782A; stroke-width: .16; stroke-dasharray: .25 .15; }
 .hx-board .hx.preview.pv1 { fill: rgba(20,20,20,.6); }
 .hx-board .hx.preview.pv2 { fill: rgba(255,255,255,.75); }
-.gm.preview { background: radial-gradient(circle closest-side, color-mix(in srgb, var(--you) 60%, transparent) 0 70%, transparent 74%); box-shadow: inset 0 0 0 2px var(--brand); border-radius: 50%; }
-.gm.preview.pv2 { background: radial-gradient(circle closest-side, rgba(255,255,255,.75) 0 70%, transparent 74%); }
-.gm.preview::before, .gm.preview::after { display: none; }
 .db-board .hit.preview { stroke: color-mix(in srgb, var(--brand) 70%, transparent); stroke-dasharray: 2 1.5; }
 /* move list and replay (game-ui.js moveHistory) */
 .mh { display: flex; flex-direction: column; gap: 10px; }
@@ -1752,22 +1749,43 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .mc-pit.shake { animation: shake .3s; }
 
 /* ---------- Five in a Row ---------- */
-.gm-board { display: grid; grid-template-columns: repeat(15, 1fr); aspect-ratio: 1; padding: 3.3%; border-radius: 8px;
-  background: linear-gradient(135deg, #D8B47E, #C9A06A); box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.45); }
+/* pine like the Hex board, with the Go game's stones; the lessons and the game review use it too */
+.gm-board { --gm-line: #4A2A12; display: grid; grid-template-columns: repeat(15, 1fr); aspect-ratio: 1; padding: 3.3%; border-radius: 8px;
+  background: url("/assets/img/hex/pine.webp") center / 100% 100% #D9A15E; box-shadow: 0 0 0 2px #4F2C17, 0 0 0 9px #7B4A2A, 0 0 0 10px #4F2C17, 0 18px 40px rgba(0,0,0,.45); }
+.gm-wrap .gm-board { margin: 6px; }
 .gm { position: relative; border: 0; padding: 0; margin: 0; aspect-ratio: 1; background: transparent; cursor: pointer; }
-.gm::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(60,40,20,.55); }
-.gm::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(60,40,20,.55); }
+.gm::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--gm-line); opacity: .8; }
+.gm::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--gm-line); opacity: .8; }
 .gm:nth-child(15n+1)::before { left: 50%; } .gm:nth-child(15n)::before { right: 50%; }
 .gm:nth-child(-n+15)::after { top: 50%; } .gm:nth-last-child(-n+15)::after { bottom: 50%; }
+/* the edge lines are heavier, and the five star points help you count */
+.gm:nth-child(-n+15)::before, .gm:nth-last-child(-n+15)::before { height: 2px; margin-top: -.5px; opacity: 1; }
+.gm:nth-child(15n+1)::after, .gm:nth-child(15n)::after { width: 2px; margin-left: -.5px; opacity: 1; }
+.gm:is(:nth-child(49), :nth-child(57), :nth-child(113), :nth-child(169), :nth-child(177)) { background: radial-gradient(circle closest-side at calc(50% + .5px) calc(50% + .5px), var(--gm-line) 0 20%, transparent 26%); }
 .gm.p1, .gm.p2 { z-index: 1; }
-.gm.p1 { background: radial-gradient(circle closest-side, var(--you-hi) 0%, var(--you) 55%, var(--you-lo) 88%, transparent 92%); }
-.gm.p2 { background: radial-gradient(circle closest-side, #FFFFFF 0%, #EFE6D8 55%, #BFB3A2 88%, transparent 92%); }
+.gm.p1 { background: url("/assets/img/go/stone-black.webp") center / 96% no-repeat, radial-gradient(circle at 54% 60%, rgba(42,22,6,.5) 0 42%, transparent 52%); }
+.gm.p2 { background: radial-gradient(circle closest-side, transparent 0 87%, rgba(91,70,50,.8) 90% 94%, transparent 97%), url("/assets/img/go/stone-white.webp") center / 96% no-repeat, radial-gradient(circle at 54% 60%, rgba(42,22,6,.5) 0 42%, transparent 52%); }
 .gm.p1::before, .gm.p1::after, .gm.p2::before, .gm.p2::after { display: none; }
-.gm.last { box-shadow: inset 0 0 0 2px var(--brand); border-radius: 50%; }
-.gm.last.p1, .gm.last.p2 { box-shadow: inset 0 0 0 3px var(--brand); }
-.gm.win { box-shadow: 0 0 0 3px var(--brand); border-radius: 50%; }
-.gm:disabled { cursor: default; opacity: 1; }
-.gm:not(:disabled):hover { background: radial-gradient(circle, rgba(42,29,32,.18) 35%, transparent 38%); }
+.gm:is(.last, .win) { border-radius: 50%; }
+.gm.last { box-shadow: inset 0 0 0 3px #E8590C, 0 0 0 1px #4A2A12; }
+.gm.win { box-shadow: inset 0 0 0 3px #FFCC33, 0 0 0 1.5px #3A2010; }
+.gm-board.won .gm:is(.p1, .p2):not(.win) { opacity: .55; }
+.gm[aria-disabled="true"], .gm:disabled, .gm-board.wait .gm { cursor: default; opacity: 1; }
+.gm:focus-visible { outline: 3px solid #1E6FE0; outline-offset: -1px; border-radius: 50%; z-index: 2; }
+/* a faint stone in the colour to move: under the pointer, on the first tap (tap to confirm), and for a hint */
+.gm:is(.preview, .hinted):not(.p1, .p2)::before { left: 2%; right: 2%; top: 2%; bottom: 2%; width: auto; height: auto; margin: 0; background: url("/assets/img/go/stone-black.webp") center / 100% no-repeat; opacity: .6; }
+.gm:is(.preview, .hinted):not(.p1, .p2)::after { display: none; }
+.gm-board[data-turn="2"] .gm:is(.preview, .hinted):not(.p1, .p2)::before { background-image: url("/assets/img/go/stone-white.webp"); opacity: .8; }
+.gm.preview { box-shadow: inset 0 0 0 2px #E8590C, 0 0 0 1px #4A2A12; border-radius: 50%; }
+.gm.hinted { outline: none; border-radius: 50%; box-shadow: inset 0 0 0 3px #0B6B43, 0 0 0 3px #FFF3DC, 0 0 0 4px #0B6B43; }
+@media (hover: hover) {
+  .gm-board[data-turn]:not(.wait, [data-turn=""]) .gm:not(.p1, .p2, .preview, .hinted):hover { background: url("/assets/img/go/stone-black.webp") center / 96% no-repeat; opacity: .5; }
+  .gm-board[data-turn="2"]:not(.wait) .gm:not(.p1, .p2, .preview, .hinted):hover { background-image: url("/assets/img/go/stone-white.webp"); opacity: .7; }
+}
+/* phones: the frame reaches the edges of the screen, so the points are further apart */
+@media (max-width: 600px) { body:not(.maxed) .gm-wrap .gm-board { margin: 8px -6px; padding: 2.4%; } }
+.gm-players .dot.you { background: url("/assets/img/go/stone-black.webp") center / 108% no-repeat; box-shadow: 0 0 0 2px #E8DCC8; } .gm-players .dot.cpu { background: url("/assets/img/go/stone-white.webp") center / 108% no-repeat; box-shadow: 0 0 0 1px #8E7E6C; }
+.gm-players .player.turn-you, .gm-players .player.turn-cpu { border-color: #F0782A; }
 
 /* ---------- Dots and Boxes ---------- */
 .db-board { width: 100%; aspect-ratio: 1; display: block; background: var(--ck-light); border-radius: 14px; box-shadow: 0 0 0 6px var(--brand), 0 18px 40px rgba(0,0,0,.4); }

@@ -314,11 +314,12 @@ export function askCard({ title, text, detail = '', yes, no, focusNo = false, cl
   });
 }
 let resuming = false;
-export function askResume(what) {
+// level: changing the level starts a new game here, so it answers "New game" too
+export function askResume(what, { level = false } = {}) {
   resuming = true;
   // choosing another opponent, side or board, or New game, answers "New game"
   return askCard({ title: 'Welcome back', text: 'Resume your game?', detail: what, yes: 'Resume game', no: 'New game',
-    closeOn: '[data-opponent], [data-side], [data-hsize], [data-dsize], [data-hswap], #new-game' })
+    closeOn: '[data-opponent], [data-side], [data-hsize], [data-dsize], [data-hswap], #new-game' + (level ? ', [data-level]' : '') })
     .then((ok) => { resuming = false; return ok; });
 }
 

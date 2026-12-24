@@ -42,7 +42,7 @@ for (const [slug, side] of GAMES) {
 
 // whole games against Hard, the human playing random moves, end with a result and no errors
 const FULL = {
-  'five-in-a-row': () => { const c = [...document.querySelectorAll('#gm-board .gm:not([disabled])')]; if (c.length) c[Math.floor(Math.random() * c.length)].click(); },
+  'five-in-a-row': () => { const c = [...document.querySelectorAll('#gm-board .gm:not(.p1, .p2)')]; if (c.length) c[Math.floor(Math.random() * c.length)].click(); },
   hex: () => { const c = [...document.querySelectorAll('#hx-board .hx')].filter((e) => !/\bp[12]\b/.test(e.getAttribute('class'))); if (c.length) c[Math.floor(Math.random() * c.length)].dispatchEvent(new MouseEvent('click', { bubbles: true })); },
   'dots-and-boxes': () => { const l = [...document.querySelectorAll('#db-board .hit')]; if (l.length) l[Math.floor(Math.random() * l.length)].dispatchEvent(new MouseEvent('click', { bubbles: true })); },
 };

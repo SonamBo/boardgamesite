@@ -1,5 +1,5 @@
 // Post-game analysis. Chess uses Stockfish 10 (GPL-3.0, /assets/engine/, run as a separate Web Worker);
-// Checkers, Russian Checkers, Mancala, Reversi, Four in a Row and Hex use the site's own engines searching deeper in a Web
+// Checkers, Russian Checkers, Mancala, Reversi, Four in a Row, Five in a Row and Hex use the site's own engines searching deeper in a Web
 // Worker (analysis-worker.js).
 //
 // analyseGame({ game, plies, me }, onProgress) → [{ ...ply, best, bestScore, playedScore, drop, cls, accuracy }]
@@ -17,6 +17,7 @@ const CHANCES = {
   mancala: (s) => 2 / (1 + Math.exp(-s / 8)) - 1,
   reversi: (s) => 2 / (1 + Math.exp(-s / 40)) - 1,   // position units; 1000 a disc once the end is solved
   hex: (s) => s,   // already winning chances: how often the play-outs win
+  gomoku: (s) => 2 / (1 + Math.exp(-s / 350)) - 1,   // an open three is about 300; a forced win 10,000,000
   c4: (s) => 2 / (1 + Math.exp(-s / 8)) - 1          // threat units; a forced win is about 1,000,000
 };
 // The size of the drop in winning chances that makes a move an inaccuracy, mistake or blunder (lichess's scale).

@@ -202,13 +202,31 @@ checks.gomoku = async () => {
     const b = new Array(225).fill(0);
     const lvl = { 1: aFirst ? la : lb, 2: aFirst ? lb : la }, who = { 1: aFirst ? 'a' : 'b', 2: aFirst ? 'b' : 'a' };
     for (let n = 0, p = 1; n < 225; n++, p = 3 - p) {
-      const i = G.pickSpot(b, p, lvl[p]);
+      const i = G.pickSpot(b, p, lvl[p], Math.random, 150);   // Hard gets 0.15 s a move here, 1 s on the site
+      if (b[i]) return 'illegal move';
       b[i] = p;
       if (G.lineAt(b, i, p)) return who[p];
     }
     return 'd';
   };
-  return [await spacing('Five in a Row', 'easy', 'medium', 30, play), await spacing('Five in a Row', 'medium', 'hard', 12, play)];
+  // every level completes a five and stops one, in every direction, with or without a gap; and copes with a
+  // board that is nearly full
+  let missed = 0;
+  for (const lvl of ['easy', 'medium', 'hard']) for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]) for (let gap = 0; gap < 5; gap++) for (const mover of [1, 2]) {
+    const b = new Array(225).fill(0), at = (k) => (5 + dr * k) * 15 + (dc < 0 ? 9 : 5) + dc * k;
+    for (let k = 0; k < 5; k++) if (k !== gap) b[at(k)] = 1;
+    // the points just beyond the line are taken, so only the gap makes five
+    b[at(-1)] = 2; b[at(5)] = 2;
+    if (G.pickSpot(b, mover, lvl, Math.random, 100) !== at(gap)) missed++;
+  }
+  let illegal = 0;
+  for (const lvl of ['easy', 'medium', 'hard']) {
+    // columns of two and two, shifted each row pair: no five anywhere
+    const b = Array.from({ length: 225 }, (_, i) => ((Math.floor(i / 15) + 2 * (Math.floor((i % 15) / 1) % 2)) % 4 < 2 ? 1 : 2));
+    for (const free of [[0], [224, 112], [7, 8, 9]]) { const c = b.slice(); free.forEach((i) => { c[i] = 0; }); if (!free.includes(G.pickSpot(c, 1, lvl, Math.random, 100))) illegal++; }
+  }
+  return [[`Five in a Row: wins and blocks in one move (${missed} missed)`, !missed], [`Five in a Row: a nearly full board (${illegal} wrong)`, !illegal],
+    await spacing('Five in a Row', 'easy', 'medium', 30, play), await spacing('Five in a Row', 'medium', 'hard', 12, play)];
 };
 
 // Hex (9×9; Hard gets 0.3 s a move here, 0.8 to 2 s on the site)

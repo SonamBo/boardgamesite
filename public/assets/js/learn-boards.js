@@ -305,7 +305,7 @@ function ruleBoard(kind, el) {
       } else if (kind === 'gomoku') {
         c.className = 'gm' + (v === 1 ? ' p1' : v === 2 ? ' p2' : '') + (i === last ? ' last' : '') + (extra.has(i) ? ' win' : '');
         c.disabled = !!v && !b.tapFn;
-        c.setAttribute('aria-label', nm + (v === 1 ? ', gold' : v === 2 ? ', ivory' : ''));
+        c.setAttribute('aria-label', nm + (v === 1 ? ', black' : v === 2 ? ', white' : ''));
       } else if (kind === 'reversi') {
         c.firstChild.className = v === 1 ? 'disc you' : v === -1 ? 'disc cpu' : can.has(i) ? 'move-dot' : '';
         c.classList.toggle('last', i === last);
