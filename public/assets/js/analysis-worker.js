@@ -1,12 +1,13 @@
-// Background analysis for Checkers, Russian and Brazilian Checkers, Mancala, Reversi and Four in a Row game reviews, so the page
+// Background analysis for Checkers, Russian and Brazilian Checkers, Mancala, Reversi, Four in a Row and Hex game reviews, so the page
 // stays responsive.
-// Message in: { id, game, position, side, timeMs }. Message out: { id, scores: [{ name, score }], depth }.
+// Message in: { id, game, position, side, timeMs, move } (move: the one played, which Hex needs). Message out: { id, scores: [{ name, score }], depth }.
 import * as K from './checkers-engine.js';
 import * as RK from './russian-checkers-engine.js';
 import * as BK from './brazilian-checkers-engine.js';
 import * as M from './mancala-rules.js';
 import * as R from './reversi-engine.js';
 import * as F from './c4-engine.js';
+import * as H from './hex-ai.js';
 
 const FILES = 'abcdefgh';
 const sqName = (i) => FILES[i % 8] + (8 - Math.floor(i / 8));
@@ -16,7 +17,7 @@ const cellsOf = (text, gold, black) => text.split(' ')[0].replace(/\//g, '').spl
 const rvName = (i) => FILES[i & 7] + ((i >> 3) + 1);
 
 self.onmessage = (e) => {
-  const { id, game, position, side, timeMs } = e.data;
+  const { id, game, position, side, timeMs, move } = e.data;
   let out;
   if (game === 'checkers' || game === 'russian-checkers' || game === 'brazilian-checkers') {
     const r = (game === 'checkers' ? K : game === 'brazilian-checkers' ? BK : RK).analysePosition(position, side, timeMs);
@@ -27,6 +28,10 @@ self.onmessage = (e) => {
   } else if (game === 'c4') {
     const r = F.analysePosition(cellsOf(position, F.YOU, F.CPU), F.YOU, timeMs);
     out = { scores: r.scores.map((x) => ({ name: String(x.col + 1), score: x.score })), depth: r.depth };
+  } else if (game === 'hex') {
+    const n = position.split(' ')[0].split('/').length, name = (i) => 'abcdefghijk'[i % n] + (Math.floor(i / n) + 1);
+    const played = (Number(move.slice(1)) - 1) * n + 'abcdefghijk'.indexOf(move[0]);
+    out = { scores: H.analyseMove(cellsOf(position, 1, 2), n, side, played, timeMs).map((x) => ({ name: name(x.i), score: x.score })), depth: 0 };
   } else {
     const r = M.analysePosition(position, side, timeMs);
     out = { scores: r.scores.map((x) => ({ name: pitName(x.pit), score: x.score })), depth: r.depth };

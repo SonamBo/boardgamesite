@@ -1,5 +1,5 @@
 // Post-game analysis. Chess uses Stockfish 10 (GPL-3.0, /assets/engine/, run as a separate Web Worker);
-// Checkers, Russian Checkers, Mancala, Reversi and Four in a Row use the site's own engines searching deeper in a Web
+// Checkers, Russian Checkers, Mancala, Reversi, Four in a Row and Hex use the site's own engines searching deeper in a Web
 // Worker (analysis-worker.js).
 //
 // analyseGame({ game, plies, me }, onProgress) → [{ ...ply, best, bestScore, playedScore, drop, cls, accuracy }]
@@ -16,6 +16,7 @@ const CHANCES = {
   'brazilian-checkers': (s) => 2 / (1 + Math.exp(-s / 140)) - 1,
   mancala: (s) => 2 / (1 + Math.exp(-s / 8)) - 1,
   reversi: (s) => 2 / (1 + Math.exp(-s / 40)) - 1,   // position units; 1000 a disc once the end is solved
+  hex: (s) => s,   // already winning chances: how often the play-outs win
   c4: (s) => 2 / (1 + Math.exp(-s / 8)) - 1          // threat units; a forced win is about 1,000,000
 };
 // The size of the drop in winning chances that makes a move an inaccuracy, mistake or blunder (lichess's scale).
@@ -95,11 +96,11 @@ function ourEngine() {
   }
   return worker;
 }
-function analyse(game, position, side, timeMs) {
+function analyse(game, position, side, timeMs, move) {
   return new Promise((resolve) => {
     const id = nextId++;
     waiting.set(id, resolve);
-    ourEngine().postMessage({ id, game, position, side, timeMs });
+    ourEngine().postMessage({ id, game, position, side, timeMs, move });
   });
 }
 
@@ -112,7 +113,7 @@ export async function analyseGame({ game, plies, me }, onProgress = () => {}) {
     if (game === 'chess') {
       ({ best, bestScore, playedScore } = await chessScores(p.position, p.move, 450));
     } else {
-      const r = await analyse(game, p.position, p.side, 900);
+      const r = await analyse(game, p.position, p.side, 900, p.move);
       best = r.scores[0] ? r.scores[0].name : p.move;
       bestScore = r.scores[0] ? r.scores[0].score : 0;
       const mineScore = r.scores.find((x) => x.name === p.move);

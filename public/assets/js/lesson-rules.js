@@ -33,8 +33,8 @@
 //               line), threat (this move made a new point where you'd make five next turn: a four), three (this move
 //               made a new open three: a move that would make an open four), double (the opponent can't stop you: whatever they play, you win or make two
 //               threats next), block (the opponent had a five or an open four to make next turn, and now hasn't).
-//   Hex         n rows of n (7×7 in the lessons), top row first: '.' empty, 'g' gold (you, joins top to bottom,
-//               moves first), 'b' ivory (joins left to right). Cells are named column a… then row 1… from the top ('d4').
+//   Hex         n rows of n (7×7 in the lessons), top row first: '.' empty, 'g' black (you, joins top to bottom,
+//               moves first), 'b' white (joins left to right); ' b' at the end: white to move. Cells are named column a… then row 1… from the top ('d4').
 //               Facts: win (a chain joins your two edges), block (the opponent could have won next turn and now can't),
 //               bridge (the stone forms a bridge with one of yours: not touching, with two shared empty neighbours),
 //               connect (it joins two of your groups that weren't touching), shorter (it cuts how many more stones you
@@ -457,13 +457,14 @@ function hexGeo(n) {
 }
 export const hex = {
   kind: 'hex',
+  // ' b' at the end: white (the second player) is to move
   load(p) {
-    const rows = String(p).split('/'), n = rows.length;
+    const rows = String(p).split(' ')[0].split('/'), n = rows.length;
     if (n < 3 || n > 11 || rows.some((r) => r.length !== n || /[^.gb]/.test(r))) fail('Hex position needs n rows of n (3–11) from . g b: ' + p);
     const b = rows.join('').split('').map((ch) => (ch === 'g' ? 1 : ch === 'b' ? 2 : 0));
     const G = hexGeo(n);
     if (G.chain(b, 1) || G.chain(b, 2)) fail('the position already has a winning chain');
-    return { b, n, side: 1 };
+    return { b, n, side: / b$/.test(p) ? 2 : 1 };
   },
   name: (i, n = 7) => HXF[i % n] + (Math.floor(i / n) + 1),
   index: (name, n = 7) => (Number(name.slice(1)) - 1) * n + HXF.indexOf(name[0]),

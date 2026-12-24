@@ -48,8 +48,12 @@
 <link rel="modulepreload" href="/assets/js/dice-ui.js">
 <link rel="modulepreload" href="/assets/js/online.js">
 <link rel="modulepreload" href="/assets/js/hex-ai.js">
+<link rel="modulepreload" href="/assets/js/hex-board.js">
 <link rel="modulepreload" href="/assets/js/think.js">
 <link rel="modulepreload" href="/assets/js/think-engines.js">
+<link rel="modulepreload" href="/assets/js/review.js">
+<link rel="modulepreload" href="/assets/js/analysis.js">
+<link rel="modulepreload" href="/assets/js/chess-engine.js">
 
 <script type="module" src="/assets/js/hex.js"></script>
 <script type="application/ld+json">
@@ -147,6 +151,22 @@
     },
     {
      "@type": "Question",
+     "name": "Can I look back at my game?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. After a game against the computer, tap Review game to see how each of your moves rated and try the key moments again."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How strong is the computer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Easy looks one move ahead and makes beginner mistakes. Medium plays solidly but can miss a trick. Hard plays thousands of games in its head before each move, and it knows how to use bridges. On Easy and Medium, Show hint suggests a good move."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Can Hex end in a draw?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -158,7 +178,7 @@
      "name": "Doesn’t the first player have an advantage?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, a big one. Serious players use the swap rule to balance it: after the first stone, the second player may take it over instead of placing their own. Turn on Swap rule to play with it. Against the computer, choose You play: First (gold, top to bottom), Second (ivory, left to right) or Random. With the swap rule on, whoever goes second may swap: the computer swaps if your first stone is too strong."
+      "text": "Yes, a big one. Serious players use the swap rule to balance it: after the first stone, the second player may take it over instead of placing their own. Turn on Swap rule to play with it. Against the computer, choose You play: First (black, top to bottom), Second (white, left to right) or Random. With the swap rule on, whoever goes second may swap: the computer swaps if your first stone is too strong."
      }
     },
     {
@@ -254,7 +274,7 @@
     All games
   </a>
 
-  <div class="game-layout" data-max-root data-fit-height style="--board-ratio: 1.35; --fit-ratio: 1.62">
+  <div class="game-layout" data-max-root data-fit-height style="--board-ratio: 1.45; --fit-ratio: 1.457">
     <section class="board-col" aria-labelledby="board-title">
       <div class="board-head">
         <h1 id="board-title">Hex</h1>
@@ -266,15 +286,15 @@
       <div class="board-fit hxw">
         <svg id="hx-board" class="hx-board" role="group" aria-label="Hex board. Tap an empty cell to place a stone."></svg>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button id="swap" type="button" class="tool-btn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/></svg>Swap</button></div>
-      <p class="board-hint">Tap any empty cell. Gold edges are top and bottom; ivory edges are left and right. Your record: <span id="record">0 wins · 0 losses</span></p>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button id="swap" type="button" class="tool-btn swap-now" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/></svg>Swap</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Resign</button></div>
+      <p class="board-hint">Tap any empty cell. Black joins the top and bottom edges; White joins the left and right. Your record: <span id="record">0 wins · 0 losses</span></p>
     </section>
 
     <aside class="panel">
-      <div class="players card">
+      <div class="players card hx-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">You</b><small>Top ↔ bottom</small></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computer</b><small>Left ↔ right</small></div>
-        <p class="muted" style="font-size: 14px">Gold joins top to bottom. Ivory joins left to right.</p>
+        <p class="muted" style="font-size: 14px">Black joins top to bottom. White joins left to right.</p>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 16px">
@@ -301,7 +321,7 @@
           <button type="button" data-side="random">Random</button>
         </div>
         <p class="seg-label" data-cpu-only>Computer level</p>
-        <div class="seg" role="group" aria-label="Computer level" data-cpu-only>
+        <div class="seg" role="group" aria-label="Computer level (starts a new game)" data-cpu-only>
           <button type="button" data-level="easy">Easy</button>
           <button type="button" data-level="medium">Medium</button>
           <button type="button" data-level="hard">Hard</button>
@@ -319,7 +339,7 @@
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>
-        <p>Take turns placing a stone on any empty cell. Gold wins by linking the top and bottom edges with an unbroken chain; Ivory wins by linking left and right. Someone always wins.</p>
+        <p>Take turns placing a stone on any empty cell. Black wins by linking the top and bottom edges with an unbroken chain; White wins by linking left and right. Someone always wins.</p>
       </div>
 
       <div class="panel-box card-dark">
@@ -335,10 +355,10 @@
   <p>Hex is a connection game invented by the mathematician Piet Hein in 1942, and independently by John Nash a few years later. The rules take a minute; mastering it takes a lifetime.</p>
   <ol>
     <li><strong>Take turns placing one stone</strong> on any empty cell. Stones never move or get captured.</li>
-    <li><strong>Gold links top to bottom.</strong> Build an unbroken chain of gold cells joining the two gold edges.</li>
-    <li><strong>Ivory links left to right.</strong> The same, between the two ivory edges.</li>
+    <li><strong>Black links top to bottom.</strong> Build an unbroken chain of black cells joining the two black edges.</li>
+    <li><strong>White links left to right.</strong> The same, between the two white edges.</li>
     <li><strong>There are no draws.</strong> A full board always has exactly one winning chain.</li>
-    <li><strong>Optional swap rule.</strong> With <strong>Swap rule</strong> on, after Gold’s first stone Ivory may tap <strong>Swap</strong> to take that stone over (it becomes an ivory stone on the mirror-image cell) instead of placing one.</li>
+    <li><strong>Optional swap rule.</strong> With <strong>Swap rule</strong> on, after Black’s first stone White may tap <strong>Swap</strong> to take that stone over (it becomes a white stone on the mirror-image cell) instead of placing one.</li>
   </ol>
 
   <h2>Quick tips for winning</h2>
@@ -360,10 +380,14 @@
     <p>Yes. Play the computer or a friend as often as you like, free in your browser.</p>
     <h3>Can I take back a move?</h3>
     <p>Yes. Undo takes back your last move, and against the computer its reply too. Undo isn’t available in online games.</p>
+    <h3>Can I look back at my game?</h3>
+    <p>Yes. After a game against the computer, tap <strong>Review game</strong> to see how each of your moves rated and try the key moments again.</p>
+    <h3>How strong is the computer?</h3>
+    <p>Easy looks one move ahead and makes beginner mistakes. Medium plays solidly but can miss a trick. Hard plays thousands of games in its head before each move, and it knows how to use bridges. On Easy and Medium, <strong>Show hint</strong> suggests a good move.</p>
     <h3>Can Hex end in a draw?</h3>
     <p>No. It’s mathematically impossible: when the board is full, exactly one player has a connecting chain.</p>
     <h3>Doesn’t the first player have an advantage?</h3>
-    <p>Yes, a big one. Serious players use the swap rule to balance it: after the first stone, the second player may take it over instead of placing their own. Turn on <strong>Swap rule</strong> to play with it. Against the computer, choose <strong>You play: First</strong> (gold, top to bottom), <strong>Second</strong> (ivory, left to right) or <strong>Random</strong>. With the swap rule on, whoever goes second may swap: the computer swaps if your first stone is too strong.</p>
+    <p>Yes, a big one. Serious players use the swap rule to balance it: after the first stone, the second player may take it over instead of placing their own. Turn on <strong>Swap rule</strong> to play with it. Against the computer, choose <strong>You play: First</strong> (black, top to bottom), <strong>Second</strong> (white, left to right) or <strong>Random</strong>. With the swap rule on, whoever goes second may swap: the computer swaps if your first stone is too strong.</p>
     <h3>What board sizes can I play?</h3>
     <p>7×7 for a quick game, 9×9, or 11×11, the classic size.</p>
     <h3>Who invented Hex?</h3>

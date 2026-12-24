@@ -1700,9 +1700,9 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .resume-card .text-2 { margin: 0; }
 .resume-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
 /* Tap to confirm (game-ui.js tapConfirm): where the stone or line would go */
-.hx-board .hx.preview { stroke: var(--brand); stroke-width: .16; stroke-dasharray: .25 .15; }
-.hx-board .hx.preview.pv1 { fill: color-mix(in srgb, var(--you) 55%, #E8DCC8); }
-.hx-board .hx.preview.pv2 { fill: #FBF8F2; }
+.hx-board .hx.preview { stroke: #F0782A; stroke-width: .16; stroke-dasharray: .25 .15; }
+.hx-board .hx.preview.pv1 { fill: rgba(20,20,20,.6); }
+.hx-board .hx.preview.pv2 { fill: rgba(255,255,255,.75); }
 .gm.preview { background: radial-gradient(circle closest-side, color-mix(in srgb, var(--you) 60%, transparent) 0 70%, transparent 74%); box-shadow: inset 0 0 0 2px var(--brand); border-radius: 50%; }
 .gm.preview.pv2 { background: radial-gradient(circle closest-side, rgba(255,255,255,.75) 0 70%, transparent 74%); }
 .gm.preview::before, .gm.preview::after { display: none; }
@@ -1798,17 +1798,37 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .nm-board .pt:focus-visible .hitc { fill: rgba(207,170,98,.4); }
 
 /* ---------- Hex ---------- */
-.hxw { max-width: 760px; padding: 10px; border-radius: 16px; background: radial-gradient(ellipse at 50% 30%, var(--felt-light), var(--felt-dark) 85%); box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.4); }
-.hx-board { width: 100%; display: block; }
-.hx-board .hx { fill: #E8DCC8; stroke: #8E7E6C; stroke-width: .06; cursor: pointer; outline: none; }
-.hx-board .hx:hover, .hx-board .hx:focus-visible { fill: #F4ECDE; }
-.hx-board .hx.p1 { fill: var(--you); stroke: var(--you-lo); }
-.hx-board .hx.p2 { fill: #FFFFFF; stroke: #BFB3A2; }
-.hx-board .hx.last { stroke: var(--brand); stroke-width: .16; }
-.hx-board .hx.win { stroke: #2A1D20; stroke-width: .14; }
+/* hex-board.js draws the wood; these are the played cells, the rails and the marks */
+.hxw { max-width: 760px; border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.4); overflow: hidden; overflow-anchor: none; background: #3F2414; }
+.hx-board { width: 100%; display: block; touch-action: manipulation; }
+.hx-board .hx { stroke: none; stroke-linejoin: round; cursor: pointer; outline: none; }
+.hx-board .hx:not(.p1, .p2) { fill: transparent; }
+@media (hover: hover) { .hx-board:not(.wait) .hx:not(.p1, .p2):hover { fill: rgba(255,247,230,.45); } }
+.hx-board .hx:focus-visible { stroke: #1E6FE0; stroke-width: .18; }
+.hx-board .hx.p1 { stroke: #000; stroke-width: .05; }
+.hx-board .hx.p2 { stroke: #5B4632; stroke-width: .07; }
+.hx-board .hx.p1, .hx-board .hx.p2 { cursor: default; }
+.hx-board .hx.last { stroke: #F0782A; stroke-width: .12; }
+.hx-board .hx.win { stroke: #FFCC33; stroke-width: .16; }
+.hx-board.won .hx:is(.p1, .p2):not(.win) { opacity: .55; }
+.hx-board .hx-edge { fill: none; stroke: #FFF; stroke-width: .05; stroke-linejoin: round; pointer-events: none; }
+.hx-board .hx-edge.e1 { stroke-opacity: .14; } .hx-board .hx-edge.e2 { stroke-opacity: .8; } .hx-board .hx-edge.dim { opacity: .3; }
 .hx-board.wait .hx { pointer-events: none; }
-.hx-board .edge { stroke-width: .5; stroke-linecap: round; }
-.hx-board .edge.e1 { stroke: var(--you); } .hx-board .edge.e2 { stroke: #FFFFFF; }
+.hx-rail line { stroke-linecap: round; }
+.hx-rail.r1 .bar { stroke: #141414; } .hx-rail.r1 .rim { stroke: #D9BC8E; }
+.hx-rail.r2 .bar { stroke: #FBF8F2; } .hx-rail.r2 .rim { stroke: #3A2010; }
+.hx-board[data-turn="1"] .hx-rail.r1 .rim, .hx-board[data-turn="2"] .hx-rail.r2 .rim { stroke: #FFD27A; animation: hx-glow 1.8s ease-in-out infinite; }
+@keyframes hx-glow { 50% { stroke: #FFF0C4; stroke-width: .8; } }
+html[data-anim="off"] .hx-rail .rim { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .hx-rail .rim { animation: none !important; } }
+.hx-labels text { font: 700 .56px var(--body); fill: #F3DFC4; text-anchor: middle; }
+.hx-players .dot.you { background: #141414; box-shadow: 0 0 0 2px #D9BC8E; } .hx-players .dot.cpu { background: #FFF; box-shadow: 0 0 0 1.5px #5B4632; }
+.hx-players .player.turn-you, .hx-players .player.turn-cpu { border-color: #F0782A; }
+.hx-tools { flex-wrap: wrap; gap: 4px; min-height: 48px; }
+.tool-btn.swap-now { background: var(--brand); color: #FFF; font-weight: 800; }
+.tool-btn.swap-now:hover:not(:disabled) { background: var(--brand); color: #FFF; }
+/* phones: the board reaches the edges of the screen, so the cells are larger */
+@media (max-width: 600px) { body:not(.maxed) .game-page .hxw { width: calc(100% + 32px) !important; max-width: none; margin-inline: -16px !important; border-radius: 0; } }
 
 /* ---------- Go ---------- */
 .go-wrap { max-width: 580px; display: flex; flex-direction: column; gap: 10px; }
@@ -2513,10 +2533,10 @@ body.returning #daily { display: none; }
   /* lesson boards for Hex: marks are outlines and dots on the cells */
 .lp-board.hx-lesson { width: 100%; max-width: 640px; margin: 0 auto; }
 .hx-lesson .hx { cursor: default; }
-.hx-lesson .hx.can { cursor: pointer; }
-.hx-lesson .hx[data-mark="good"] { stroke: #5FA36B; stroke-width: .18; }
-.hx-lesson .hx[data-mark="bad"] { stroke: #D2564B; stroke-width: .18; }
-.hx-lesson .hx[data-mark="target"] { stroke: var(--accent-text); stroke-width: .18; }
+.hx-lesson .hx[data-can] { cursor: pointer; }
+.hx-lesson .hx:not([data-can], .p1, .p2):hover { fill: transparent; }
+.hx-mark { fill: none; stroke-width: .2; pointer-events: none; }
+.hx-mark.mk-good { stroke: #1F9D57; } .hx-mark.mk-bad { stroke: #E0412F; } .hx-mark.mk-target { stroke: #1E6FE0; }
 /* lesson boards for Five in a Row: marks are rings and dots, so the grid lines (::before/::after) stay */
 .lp-board.gm-board { width: 100%; max-width: 560px; margin: 0 auto; }
 .gm-board .gm[data-mark="good"], .gm-board .gm[data-mark="bad"], .gm-board .gm[data-mark="target"] { border-radius: 50%; }

@@ -284,7 +284,7 @@ export function moveHistory({ show }) {
 // play black" with Resume game / New game. Resolves true to resume.
 export const modeName = (friend, level, extra = '') => (friend ? '2 players' : 'Computer, ' + level[0].toUpperCase() + level.slice(1) + (extra ? ', ' + extra : ''));
 // A question in a card over the board (the style of the Resume card). Resolves true for the first button.
-function askCard({ title, text, detail = '', yes, no, focusNo = false, closeOn = null }) {
+export function askCard({ title, text, detail = '', yes, no, focusNo = false, closeOn = null }) {
   return new Promise((done) => {
     // over the board (Solitaire has no board column: over its whole table)
     const col = document.querySelector('[data-max-root] .board-col') || document.querySelector('[data-max-root]');
