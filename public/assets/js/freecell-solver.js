@@ -1,6 +1,7 @@
 // A FreeCell solver: best-first search over positions, used to grade the numbered deals, for hints, and to tell
 // when a game can no longer be won. Cards are 0-51: suit = floor(c / 13) (spades, hearts, diamonds, clubs),
 // rank = c % 13 + 1. A position is { cols: [8 arrays, bottom card last], cells: [4, null when empty], found: [4] }.
+import { keyFor } from './position-key.js';
 const suitOf = (c) => Math.floor(c / 13), rankOf = (c) => (c % 13) + 1;
 const red = (c) => { const s = suitOf(c); return s === 1 || s === 2; };
 const fits = (c, onto) => onto == null || (rankOf(onto) === rankOf(c) + 1 && red(onto) !== red(c));
@@ -140,6 +141,23 @@ export function solve(start, { cap = 200000, cells = 4, ms = 0 } = {}) {
     }
   }
   return { win: false, nodes, path: [] };
+}
+
+// The winning line in the game's own moves, one per position on the way: steps of [position key, move].
+// The game sends safe cards up by itself after every move, but not on a new deal: there the first is a step.
+export function line(state, opts = {}) {
+  const r = solve(state, opts), steps = [];
+  if (!r.win) return { win: r.win, steps };
+  let P = copy(state);
+  const safe = [];
+  autoPlay(P, safe);
+  if (safe.length) steps.push([keyFor.freecell(state), safe[0]]);
+  for (const m of r.path) {
+    steps.push([keyFor.freecell(P), m]);
+    P = apply(P, m);
+    autoPlay(P);
+  }
+  return { win: true, steps };
 }
 
 // The classic numbered deals, 1 to 32000 (the same shuffle as the game).

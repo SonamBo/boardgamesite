@@ -4,7 +4,7 @@ import { faceHTML, faceClass, stackUp, stackDown, stackMin, roomBelow, fitWidth,
 import { store } from './site.js';
 import { onProgressLoaded } from './store.js';
 import { setStatus, confirmNewGame, gameInProgress, levelSwitch, hintButton, stuckBar } from './game-ui.js';
-import { askSolver, askDeal } from './solver-client.js';
+import { askDeal, winningLine, lostSight } from './solver-client.js';
 import { anyMoveLeft } from './klondike-solver.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
@@ -191,23 +191,25 @@ function checkStuck() {
   if (anyMoveLeft(state)) bar.hide(); else bar.show('No more moves, even after turning the deck. Undo some moves, or start a new game.');
 }
 // Hint: the solver's next move (in a worker). A card from the deck lights the deck until it's on top.
+const line = winningLine('klondike');
 const hint = hintButton({
   label: 'Hint',
   shown: () => true,
   find: () => {
     if (won || finishing || !state) return 'The game is over';
+    cycle = null;   // a tap after a hint is a new move, not another place for the card just moved
     const at = JSON.stringify(state);
-    return askSolver('klondike', state, { cap: 600000, ms: 2000 }).then((r) => {
+    return line.next(state, { cap: 600000, ms: 2000 }).then((r) => {
       if (JSON.stringify(state) !== at) return 'Try Hint again';
       if (r.win && r.move) {
         const m = r.move;
-        if (m.fromDeck && !m.onTop) return { els: [stockSlot], say: 'Hint: turn the deck: the card you need is in it' };
+        if (m.draw) return { els: [stockSlot], say: 'Hint: turn the deck: the card you need is in it' };
         const dest = m.to === 'found' ? (state.found[Math.floor(m.card / 13)].length ? cardEls[state.found[Math.floor(m.card / 13)].slice(-1)[0]] : foundSlots[Math.floor(m.card / 13)])
           : state.tab[m.col].length ? cardEls[state.tab[m.col][state.tab[m.col].length - 1].c] : tabSlots[m.col];
         return { els: [cardEls[m.card], dest], say: 'Hint: move the highlighted card to the highlighted place' };
       }
       if (r.win === false) { bar.show('This deal can’t be won from here any more. Undo some moves, or start a new game.'); return 'No way to win from here'; }
-      return 'The solver couldn’t see a way through from here. Try turning the deck';
+      return lostSight(line.back(history), 'Try turning the deck');
     });
   }
 });
@@ -266,6 +268,8 @@ function tapCard(c) {
   if (loc.from === 'stock') return draw();
   const src = srcFor(loc);
   if (!src || !S.cardsAt(state, src)) return;
+  const lit = line.hinted(state);
+  if (lit && lit.card === c) { commit(S.move(state, src, lit.to === 'found' ? { to: 'found' } : { to: 'tab', col: lit.col }), lit.to === 'found' ? 'found' : 'card'); return; }
   const opts = destsFor(src);
   if (!opts.length) { shake(cardEls[c]); setStatus('That card can’t move anywhere right now', 'neutral'); return; }
   const next = { c, src, opts, n: 0, hist: history.length + 1 };
@@ -398,7 +402,7 @@ async function newGame() {
   seed = pick;
   state = S.deal(rng(seed), drawMode);
   area.dataset.dealt = '1';
-  hint.reset(); bar.hide();
+  hint.reset(); line.reset(); bar.hide();
   history = []; moves = 0; started = false; won = false; finishing = false;
   store.set(SAVE, null);
   $('time').textContent = '0:00';

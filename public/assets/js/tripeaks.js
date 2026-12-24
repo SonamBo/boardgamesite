@@ -36,9 +36,10 @@ cardGame({
     const r = triSolve(S);
     if (r.win && r.move) return r.move.draw ? { draw: true } : { ids: [S.peaks[r.move.peak]] };
     const any = S.peaks.filter((id, i) => id != null && free(S, i) && near(id, S.waste[S.waste.length - 1], g.rank));
-    const note = r.win === false ? 'This deal can’t be cleared from here any more. Undo to try another way' : '';
-    return any.length ? { ids: any.slice(0, 1), note } : S.stock.length ? { draw: true, note } : { note: note || 'No moves left' };
+    const lost = r.win === false ? 'This deal can’t be cleared from here any more' : '';
+    return any.length ? { ids: any.slice(0, 1), lost } : S.stock.length ? { draw: true, lost } : { lost };
   },
+  canWin: (S) => triSolve(S).win,
   afterRender(g) { document.getElementById('chain').textContent = String(g.S.chain); },
   tap(id, g) {
     const S = g.S, i = S.peaks.indexOf(id);

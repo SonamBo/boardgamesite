@@ -320,7 +320,9 @@
     "The solver couldn’t see a way through from here. Try turning the deck": "Отсюда путь к победе не виден. Попробуйте открыть колоду",
     "No way to win from here": "Отсюда уже не выиграть",
     "This deal can’t be won from here any more. Undo some moves, or start a new game.": "Этот расклад отсюда уже не выиграть. Отмените несколько ходов или начните новую игру.",
-    "No more moves, even after turning the deck. Undo some moves, or start a new game.": "Ходов больше нет, даже с колодой. Отмените несколько ходов или начните новую игру."
+    "No more moves, even after turning the deck. Undo some moves, or start a new game.": "Ходов больше нет, даже с колодой. Отмените несколько ходов или начните новую игру.",
+    "The solver couldn’t see a way through from here.": "Решатель не видит пути отсюда.",
+    "Undo 1 move to get back to a way that wins": "Отмените 1 ход, чтобы вернуться на выигрышный путь"
    },
    "patterns": [
     [
@@ -338,6 +340,10 @@
     [
      "best time (\\d+:\\d\\d)",
      "лучшее время {1}"
+    ],
+    [
+     "Undo (\\d+) moves to get back to a way that wins",
+     "Отмените ходы ({1}), чтобы вернуться на выигрышный путь"
     ]
    ]
   },

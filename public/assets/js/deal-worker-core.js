@@ -11,7 +11,8 @@ function shuffled() {
 // TriPeaks levels by how forgiving the deal is: the share of random players that would clear it
 const TRI_BAND = { easy: [0.5, 1.01], medium: [0.15, 0.5], hard: [0, 0.15] };
 export function findDeal(game, level) {
-  for (let tries = 0; tries < 400; tries++) {
+  let other = null;   // a TriPeaks deal of another level that can be won, in case none of this one turns up
+  for (let tries = 0; tries < 400 || !other; tries++) {
     const d = shuffled();
     if (game === 'tripeaks') {
       const S = { peaks: d.slice(0, 28), waste: [d[28]], stock: d.slice(29) };
@@ -19,10 +20,11 @@ export function findDeal(game, level) {
       const e = triEase(S);
       const [lo, hi] = TRI_BAND[level] || TRI_BAND.medium;
       if (e >= lo && e < hi) return d;
+      other = d;
     } else {
       const S = { pyr: d.slice(0, 28), waste: [], stock: d.slice(28), pass: 1 };
       if (pyrSolve(S, PASSES[level] ?? 3).win) return d;
     }
   }
-  return shuffled();   // very unlikely: fall back to a plain shuffle
+  return other;
 }
