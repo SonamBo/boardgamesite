@@ -211,7 +211,7 @@ checks.gomoku = async () => {
   return [await spacing('Five in a Row', 'easy', 'medium', 30, play), await spacing('Five in a Row', 'medium', 'hard', 12, play)];
 };
 
-// Hex (9×9; Hard gets 0.3 s a move here, 1.2 s on the site)
+// Hex (9×9; Hard gets 0.3 s a move here, 0.8 to 2 s on the site)
 checks.hex = async () => {
   const H = await load('hex-ai.js');
   const n = 9;
@@ -224,7 +224,26 @@ checks.hex = async () => {
     }
     return 'd';
   };
-  return [await spacing('Hex', 'easy', 'medium', 20, play), await spacing('Hex', 'medium', 'hard', 8, play)];
+  // every level takes a win in one move, and stops yours: fill a line across the board but for one cell
+  reseed(77);
+  let missed = 0;
+  for (const lvl of ['easy', 'medium', 'hard']) for (const size of [7, 9, 11]) for (const p of [1, 2]) for (const mover of [1, 2]) {
+    const b = new Array(size * size).fill(0), gap = Math.floor(Math.random() * size), line = Math.floor(Math.random() * size);
+    for (let k = 0; k < size; k++) if (k !== gap) b[p === 1 ? k * size + line : line * size + k] = p;
+    // the cells either side of the gap are taken, so only the gap itself joins the line
+    const want = p === 1 ? gap * size + line : line * size + gap;
+    for (let i = 0; i < size * size; i++) if (!b[i] && i !== want) { b[i] = p; if (H.distance(b, size, p) === 0) b[i] = 3 - p; else b[i] = 0; }
+    if (H.distance(b, size, 3 - p) === 0) continue;
+    if (H.pickCell(b, size, mover, lvl, Math.random, 100) !== want) missed++;
+  }
+  // with the swap rule on, the computer opens on a fair cell, not the centre, and takes over a centre stone
+  let unfair = 0;
+  for (const size of [7, 9, 11]) for (let k = 0; k < 40; k++) {
+    if (H.wantsSwap(size, H.openingCell(size, true, 'easy'), 'easy')) unfair++;
+    if (!H.wantsSwap(size, (size * size - 1) / 2, 'easy')) unfair++;
+  }
+  return [[`Hex: wins and blocks in one move (${missed} missed)`, !missed], ['Hex: fair first stones with the swap rule', !unfair],
+    await spacing('Hex', 'easy', 'medium', 20, play), await spacing('Hex', 'medium', 'hard', 8, play)];
 };
 
 // the stronger level (b) must win at least `need` of the decided games

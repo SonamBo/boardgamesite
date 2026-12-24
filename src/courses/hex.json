@@ -14,13 +14,13 @@
     {
      "slug": "hex-board-and-edges",
      "title": "The Hex board and your two edges",
-     "summary": "Hex is played on a board of hexagons. Gold joins the top and bottom edges, Ivory joins left and right. Learn the board in two minutes.",
+     "summary": "Hex is played on a board of hexagons. Black joins the top and bottom edges, White joins left and right. Learn the board in two minutes.",
      "wrap": "Those are the edges. Next: how to win.",
      "steps": [
       {
        "type": "info",
        "position": "......./......./......./......./......./......./.......",
-       "text": "<p>Hex is played on a rhombus of hexagons that starts empty. The lessons use a small 7×7 board.</p><p><strong>Gold</strong> owns the top and bottom edges. <strong>Ivory</strong> owns the left and right edges. Gold moves first.</p>"
+       "text": "<p>Hex is played on a rhombus of hexagons that starts empty. The lessons use a small 7×7 board.</p><p><strong>Black</strong> owns the top and bottom edges. <strong>White</strong> owns the left and right edges. Black moves first.</p>"
       },
       {
        "type": "info",
@@ -38,14 +38,14 @@
       {
        "type": "choice",
        "text": "<p>Quick check.</p>",
-       "prompt": "Which two edges is Gold trying to join?",
+       "prompt": "Which two edges is Black trying to join?",
        "options": [
         "Left and right",
         "Top and bottom",
         "Any two edges"
        ],
        "answer": 1,
-       "explain": "Top and bottom, the gold edges. Ivory joins left and right."
+       "explain": "Top and bottom, the black edges. White joins left and right."
       },
       {
        "type": "move",
@@ -53,7 +53,7 @@
        "goal": "any",
        "text": "<p>Your turn. Tap any empty cell to place a stone.</p>",
        "prompt": "Place your first stone.",
-       "done": "Your first stone. Now it’s Ivory’s turn."
+       "done": "Your first stone. Now it’s White’s turn."
       }
      ],
      "icon": "★"
@@ -97,15 +97,15 @@
        "marks": {
         "d4": "bad"
        },
-       "text": "<p>Ivory needs just one more stone to join left and right. If you don’t take that cell, Ivory wins.</p><p>Notice that in Hex, the stone that blocks Ivory is also a step across the board for you.</p>"
+       "text": "<p>White needs just one more stone to join left and right. If you don’t take that cell, White wins.</p><p>Notice that in Hex, the stone that blocks White is also a step across the board for you.</p>"
       },
       {
        "type": "move",
        "position": "g....../......./......./bbb.bbb/......./......./......g",
        "goal": "block",
-       "text": "<p>Ivory’s row has one gap.</p>",
-       "prompt": "Stop Ivory winning.",
-       "wrong": "Ivory still wins next turn. Take the gap in Ivory’s chain.",
+       "text": "<p>White’s row has one gap.</p>",
+       "prompt": "Stop White winning.",
+       "wrong": "White still wins next turn. Take the gap in White’s chain.",
        "done": "Blocked."
       },
       {
@@ -141,7 +141,7 @@
        "type": "choice",
        "position": "......./......./......./......./......./......./.......",
        "text": "<p>Question 1.</p>",
-       "prompt": "Which edges does Ivory join?",
+       "prompt": "Which edges does White join?",
        "options": [
         "Top and bottom",
         "Left and right"
@@ -161,7 +161,7 @@
         "d5"
        ],
        "text": "<p>Question 2.</p>",
-       "prompt": "Tap every cell that touches the gold stone.",
+       "prompt": "Tap every cell that touches the black stone.",
        "wrong": "That cell doesn’t share a side with the stone.",
        "done": "All six."
       },
@@ -179,8 +179,8 @@
        "position": "g....../bbbbb.b/......./......./......./......./......g",
        "goal": "block",
        "text": "<p>Question 4.</p>",
-       "prompt": "Stop Ivory winning.",
-       "wrong": "Find the one cell Ivory still needs.",
+       "prompt": "Stop White winning.",
+       "wrong": "Find the one cell White still needs.",
        "done": "Blocked."
       },
       {
@@ -218,7 +218,7 @@
         "c4": "hint",
         "d4": "hint"
        },
-       "text": "<p>These two gold stones don’t touch, but they share two empty neighbours. That’s a <strong>bridge</strong>.</p><p>If Ivory plays in one of the two cells, you play in the other, and your stones stay connected. A bridge is safe, and it covers ground twice as fast as stones side by side.</p>"
+       "text": "<p>These two black stones don’t touch, but they share two empty neighbours. That’s a <strong>bridge</strong>.</p><p>If White plays in one of the two cells, you play in the other, and your stones stay connected. A bridge is safe, and it covers ground twice as fast as stones side by side.</p>"
       },
       {
        "type": "move",
@@ -231,13 +231,13 @@
        "text": "<p>Your stone is in the middle. Build towards your bottom edge.</p>",
        "prompt": "Make a bridge towards the bottom.",
        "wrong": "A bridge stone doesn’t touch yours: it’s two steps away, with two empty cells between you. Go downwards.",
-       "done": "A bridge. Ivory can’t cut it."
+       "done": "A bridge. White can’t cut it."
       },
       {
        "type": "move",
        "position": "......./......./...g.../..b..../..g..../......./b......",
        "goal": "connect",
-       "text": "<p>Ivory has pushed into your bridge.</p>",
+       "text": "<p>White has pushed into your bridge.</p>",
        "prompt": "Keep your stones connected.",
        "wrong": "Your two stones aren’t joined yet. Take the other cell of the bridge.",
        "done": "Connected. That’s why a bridge can’t be cut."
@@ -266,9 +266,9 @@
        "accept": [
         "c7"
        ],
-       "text": "<p>Ivory has played into your edge template.</p>",
+       "text": "<p>White has played into your edge template.</p>",
        "prompt": "Keep your stone connected to the bottom edge.",
-       "wrong": "Your stone needs one of the two cells below it. Take the one Ivory left.",
+       "wrong": "Your stone needs one of the two cells below it. Take the one White left.",
        "done": "Still connected to the edge."
       },
       {
@@ -303,14 +303,14 @@
         "c4": "bad",
         "e4": "good"
        },
-       "text": "<p>Ivory’s stone wants to head right, towards Ivory’s right edge.</p>",
+       "text": "<p>White’s stone wants to head right, towards White’s right edge.</p>",
        "prompt": "Which block is usually stronger?",
        "options": [
-        "The cell right next to Ivory’s stone",
+        "The cell right next to White’s stone",
         "A cell a couple of steps ahead of it"
        ],
        "answer": 1,
-       "explain": "A couple of steps ahead. Right next to the stone, Ivory simply bridges around you."
+       "explain": "A couple of steps ahead. Right next to the stone, White simply bridges around you."
       }
      ],
      "icon": "🧱"
@@ -337,7 +337,7 @@
       {
        "type": "choice",
        "position": "......./......./......./......./......./......./.......",
-       "text": "<p>You’re Gold and it’s the first move.</p>",
+       "text": "<p>You’re Black and it’s the first move.</p>",
        "prompt": "Where is usually the strongest place to start?",
        "options": [
         "In a corner",
@@ -345,7 +345,7 @@
         "On your own edge"
        ],
        "answer": 1,
-       "explain": "Near the centre: it’s close to both of your edges and gets in Ivory’s way."
+       "explain": "Near the centre: it’s close to both of your edges and gets in White’s way."
       }
      ],
      "icon": "◎"
@@ -359,7 +359,7 @@
       {
        "type": "info",
        "position": "......./......./......./...g.../......./......./.......",
-       "text": "<p>Moving first in Hex is a big advantage. With the <strong>swap rule</strong>, after Gold’s first stone, Ivory may take it over instead of placing a stone.</p><p>So Gold wants a first move that’s neither too strong (Ivory would take it) nor too weak (Ivory would leave it).</p>"
+       "text": "<p>Moving first in Hex is a big advantage. With the <strong>swap rule</strong>, after Black’s first stone, White may take it over instead of placing a stone.</p><p>So Black wants a first move that’s neither too strong (White would take it) nor too weak (White would leave it).</p>"
       },
       {
        "type": "choice",

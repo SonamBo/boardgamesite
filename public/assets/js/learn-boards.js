@@ -21,6 +21,7 @@ import * as BGE from './backgammon-engine.js';
 import { makeDie, paintDie } from './dice-ui.js';   // Go, Reversi, Four in a Row (positions and move names documented there)
 import { play as sound } from './sound.js';
 import { slideIn, popIn } from './game-ui.js';
+import { hexBoardSvg } from './hex-board.js';
 import { faceHTML, faceClass } from './cards.js';   // the same card faces as the card games   // moves slide and stones pop in, as in the games
 
 const FILES = 'abcdefgh';
@@ -649,36 +650,30 @@ function hexBoard(el) {
   const b = base(el);
   const A = RULES.hex;
   let S, last = null, line = new Set();
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(svgNS, 'svg');
-  svg.setAttribute('class', 'hx-board');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('role', 'group');
   el.className = 'hxw lp-board hx-lesson';
   el.textContent = '';
   el.appendChild(svg);
-  const R = 1, W = Math.sqrt(3) * R;
+  const board = hexBoardSvg(svg);
   svg.addEventListener('click', (e) => { const h = e.target.closest('.hx'); if (h) tap(Number(h.dataset.i)); });
   svg.addEventListener('keydown', (e) => { const h = e.target.closest('.hx'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(Number(h.dataset.i)); } });
   function render() {
-    const n = S.n;
-    const center = (i) => { const r = Math.floor(i / n), c = i % n; return [W * (c + r / 2) + W, 1.5 * R * r + 2 * R]; };
-    const w = W * (n + (n - 1) / 2) + 2 * W, h = 1.5 * R * (n - 1) + 4 * R;
-    svg.setAttribute('viewBox', '0 0 ' + w.toFixed(2) + ' ' + h.toFixed(2));
-    const [ax, ay] = center(0), [bx, by] = center(n - 1), [cx, cy] = center(n * n - n), [dx, dy] = center(n * n - 1), pad = 1.25;
-    let out = '<path d="M' + (ax - W * 0.6) + ' ' + (ay - pad) + 'L' + (bx + W * 0.6) + ' ' + (by - pad) + '" class="edge e1"/>' +
-      '<path d="M' + (cx - W * 0.6) + ' ' + (cy + pad) + 'L' + (dx + W * 0.6) + ' ' + (dy + pad) + '" class="edge e1"/>' +
-      '<path d="M' + (ax - pad) + ' ' + (ay - 0.6) + 'L' + (cx - pad) + ' ' + (cy + 0.6) + '" class="edge e2"/>' +
-      '<path d="M' + (bx + pad) + ' ' + (by - 0.6) + 'L' + (dx + pad) + ' ' + (dy + 0.6) + '" class="edge e2"/>';
-    const can = new Set(b.live ? A.list(S).map((x) => x.i) : []);
-    for (let i = 0; i < n * n; i++) {
-      const [x, y] = center(i), v = S.b[i], nm = A.name(i, n);
-      const pts = [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 6 + k * Math.PI / 3; return (x + R * 0.98 * Math.cos(a)).toFixed(3) + ',' + (y + R * 0.98 * Math.sin(a)).toFixed(3); }).join(' ');
-      const mark = b.marks[nm] || '';
-      out += '<polygon points="' + pts + '" class="hx' + (v ? ' p' + v : '') + (i === last ? ' last' : '') + (line.has(i) ? ' win' : '') + (can.has(i) || b.tapFn ? ' can' : '') +
-        '" data-i="' + i + '" data-mark="' + mark + '" tabindex="' + (can.has(i) || b.tapFn ? 0 : -1) + '" role="button" aria-label="' + nm + (v === 1 ? ', gold' : v === 2 ? ', ivory' : ', empty') + (mark ? ', ' + mark : '') + '"/>';
-      if (mark === 'hint' && !v) out += '<circle cx="' + x.toFixed(3) + '" cy="' + y.toFixed(3) + '" r=".28" class="hx-hint"/>';
-    }
-    svg.innerHTML = out;
+    const n = S.n, can = new Set(b.live ? A.list(S).map((x) => x.i) : []);
+    const markOf = (i) => b.marks[A.name(i, n)] || '';
+    board.draw({
+      n, b: S.b, last: last == null ? -1 : last, win: line.size ? [...line] : null, turn: 0,
+      cell: (i, v) => {
+        const mark = markOf(i), open = can.has(i) || b.tapFn;
+        return (open ? 'data-can ' : '') + 'data-mark="' + mark + '" tabindex="' + (open ? 0 : -1) + '" role="button" aria-label="' + A.name(i, n) + (v === 1 ? ', black' : v === 2 ? ', white' : ', empty') + (mark ? ', ' + mark : '') + '"';
+      },
+      after: (i, v, x, y) => {
+        const mark = markOf(i);
+        if (mark === 'hint') return v ? '' : '<circle cx="' + x.toFixed(3) + '" cy="' + y.toFixed(3) + '" r=".3" class="hx-hint"/>';
+        // drawn above the cells, so a mark isn't hidden by its neighbours
+        return mark ? '<circle cx="' + x.toFixed(3) + '" cy="' + y.toFixed(3) + '" r=".62" class="hx-mark mk-' + mark + '"/>' : '';
+      }
+    });
   }
   function doMove(x, fromPerson) {
     const prev = { S, last, line };

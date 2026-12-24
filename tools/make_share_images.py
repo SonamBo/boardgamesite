@@ -524,15 +524,15 @@ def hex():
     import math
     n = 5
     out = ""
-    gold = {(0, 2), (1, 2), (2, 1), (3, 1), (4, 0)}
-    ivory = {(2, 0), (1, 3), (2, 3), (3, 2), (2, 4)}
+    black = {(0, 2), (1, 2), (2, 1), (3, 1), (4, 0)}
+    white = {(2, 0), (1, 3), (2, 3), (3, 2), (2, 4)}
     for r in range(n):
         for c in range(n):
             x = 40 + (c + r / 2) * 52
             y = 40 + r * 45
             pts = " ".join(f"{x + 29 * math.cos(math.pi / 6 + k * math.pi / 3):.1f},{y + 29 * math.sin(math.pi / 6 + k * math.pi / 3):.1f}" for k in range(6))
-            fill = "#CFAA62" if (r, c) in gold else "#FFFFFF" if (r, c) in ivory else "#E8DCC8"
-            out += f'<polygon points="{pts}" fill="{fill}" stroke="#8E7E6C" stroke-width="2"/>'
+            fill = "#1A1A1A" if (r, c) in black else "#FFFFFF" if (r, c) in white else "#D9A15E"
+            out += f'<polygon points="{pts}" fill="{fill}" stroke="#4A2A12" stroke-width="2"/>'
     return f'<svg class="hxb" viewBox="0 0 420 260">{out}</svg>'
 
 
