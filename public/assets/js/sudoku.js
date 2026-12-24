@@ -318,7 +318,11 @@ if (mode === 'daily') {
   $('daily-streak').textContent = streak + (streak === 1 ? ' day' : ' days');
   $('daily-title').textContent = 'Daily puzzle #' + dayNumber(DATE);
 }
-const getLevel = levelSwitch('sdk', (l) => { level = l; newGame(); });
+const getLevel = levelSwitch('sdk', (l) => { level = l; newGame(); }, {
+  easy: 'Easy: about 40 numbers filled in',
+  medium: 'Medium: about 32 numbers filled in',
+  hard: 'Hard: about 26 numbers filled in'
+});
 level = getLevel();
 
 if (mode === 'daily' && store.get(DAILY, {}).lastSolved === DATE) {

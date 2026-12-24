@@ -38,14 +38,23 @@ test('five losses in a row on Hard suggest Medium, and the button switches to it
   expect(errors).toEqual([]);
 });
 
-// A solitaire has no computer opponent: the note says what the level changes about the deal or the rules
+// A solitaire or a puzzle has no computer opponent: the note says what the level changes about the deal or the rules
 for (const [slug, notes] of Object.entries({
   solitaire: { easy: /direct way to win/, medium: /planning/, hard: /dead ends/ },
   freecell: { easy: /2 free cells/, medium: /3 free cells/, hard: /all 4 free cells/ },
   spider: { easy: /direct way to win/, medium: /some rearranging/, hard: /a lot of rearranging/ },
   tripeaks: { easy: /forgives/, medium: /plan your chains/, hard: /few ways to win/ },
   pyramid: { easy: /as often as you like/, medium: /3 times/, hard: /once/ },
-  golf: { easy: /Kings and Aces connect/, classic: /nothing goes on a King/ }
+  golf: { easy: /Kings and Aces connect/, classic: /nothing goes on a King/ },
+  sudoku: { easy: /about 40/, medium: /about 32/, hard: /about 26/ },
+  mines: { easy: /10 mines/, medium: /40 mines/, hard: /99 mines/ },
+  cryptogram: { easy: /3 letters/, medium: /1 letter/, hard: /no letters/ },
+  'light-switch': { easy: /9 lights/, medium: /25 lights/, hard: /49 lights/ },
+  'picture-logic': { easy: /small/, medium: /medium/, hard: /big/ },
+  'sliding-tiles': { easy: /8 tiles/, medium: /15 tiles/, hard: /24 tiles/ },
+  unscramble: { easy: /4 or 5/, medium: /5 or 6/, hard: /7 or 8/ },
+  'word-search': { easy: /across or down/, medium: /diagonals/, hard: /backwards/ },
+  'word-ladder': { easy: /3 or 4 steps/, medium: /4 to 6 steps/, hard: /5 to 7 steps/ }
 })) {
   test(slug + ': each level says what it changes, in every language', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('bgs-consent', '"no"'));

@@ -188,7 +188,11 @@ $('hint').addEventListener('click', () => {
 });
 $('new-game').addEventListener('click', async () => { if (!(await confirmNewGame())) return; play('shuffle'); newGame(true); });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(true); });
-const getLevel = levelSwitch('ladder', (l) => { level = l; newGame(true); });
+const getLevel = levelSwitch('ladder', (l) => { level = l; newGame(true); }, {
+  easy: '3 letters: short words, 3 or 4 steps',
+  medium: '4 letters: 4 to 6 steps',
+  hard: '5 letters: long words, 5 to 7 steps'
+});
 level = getLevel();
 // the word graph takes a moment on slow phones: let the page paint first
 setStatus('Setting up a ladder…', 'neutral');

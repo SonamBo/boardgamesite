@@ -299,7 +299,11 @@ $('hint').addEventListener('click', () => {
 $('cg-keys').addEventListener('pointerdown', () => { if (sel) begin(); });
 $('new-game').addEventListener('click', async () => { if (!(await confirmNewGame())) return; play('shuffle'); newGame(); });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
-const getLevel = levelSwitch('crypto', (l) => { level = l; newGame(); });
+const getLevel = levelSwitch('crypto', (l) => { level = l; newGame(); }, {
+  easy: 'Easy: 3 letters filled in to start',
+  medium: 'Medium: 1 letter filled in to start',
+  hard: 'Hard: no letters filled in'
+});
 level = getLevel();
 if (!resume()) newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first

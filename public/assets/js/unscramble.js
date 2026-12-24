@@ -192,7 +192,11 @@ document.addEventListener('keydown', (e) => {
 });
 $('new-game').addEventListener('click', async () => { if (!(await confirmNewGame())) return; play('shuffle'); newGame(true); });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(true); });
-const getLevel = levelSwitch('unscr', (l) => { level = l; newGame(true); });
+const getLevel = levelSwitch('unscr', (l) => { level = l; newGame(true); }, {
+  easy: '4–5: words of 4 or 5 letters',
+  medium: '5–6: words of 5 or 6 letters',
+  hard: '7–8: words of 7 or 8 letters'
+});
 level = getLevel();
 newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first

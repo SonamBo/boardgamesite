@@ -355,7 +355,10 @@
     "Boom! You hit a mine": "Бум! Вы подорвались на мине",
     "You hit a mine": "Вы подорвались на мине",
     "Field cleared!": "Поле разминировано!",
-    "A new best time!": "Новый рекорд!"
+    "A new best time!": "Новый рекорд!",
+    "Easy: 9×9 field with 10 mines": "Лёгкий: поле 9×9, 10 мин",
+    "Medium: 16×16 field with 40 mines": "Средний: поле 16×16, 40 мин",
+    "Hard: 30×16 field with 99 mines": "Сложный: поле 30×16, 99 мин"
    },
    "patterns": [
     [
