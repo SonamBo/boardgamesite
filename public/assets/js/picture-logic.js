@@ -204,7 +204,11 @@ $('undo').addEventListener('click', () => { if (!history.length || done) return;
 $('clear').addEventListener('click', () => { if (done || !state.some(Boolean)) return; history.push(state.slice()); state = state.map(() => 0); play('shuffle'); render(); save(); });
 $('new-game').addEventListener('click', () => { play('shuffle'); newGame(); });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
-const getLevel = levelSwitch('pic', (l) => { level = l; newGame(); });
+const getLevel = levelSwitch('pic', (l) => { level = l; newGame(); }, {
+  easy: '5×5: a small picture, good for learning',
+  medium: '10×10: a medium picture',
+  hard: '15×15: a big picture, with the most to work out'
+});
 level = getLevel();
 paintTool();
 if (!resume()) newGame();

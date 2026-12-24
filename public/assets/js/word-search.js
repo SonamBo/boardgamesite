@@ -257,7 +257,11 @@ gridEl.addEventListener('keydown', (e) => {
   setStatus('Start: ' + grid[cur].toUpperCase() + '. Move to the last letter and press Enter', 'neutral');
 });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
-const getLevel = levelSwitch('ws', (l) => { level = l; newGame(); });
+const getLevel = levelSwitch('ws', (l) => { level = l; newGame(); }, {
+  easy: 'Easy: 6 words, across or down',
+  medium: 'Medium: 8 words, diagonals too',
+  hard: 'Hard: 10 words in any direction, even backwards'
+});
 level = getLevel();
 if (!resume()) newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first
