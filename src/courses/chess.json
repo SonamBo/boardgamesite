@@ -1093,7 +1093,7 @@
        "type": "move",
        "position": "k7/8/1K6/8/8/8/8/6Q1 w - - 0 1",
        "goal": "mate",
-       "text": "<p>The king is in the corner and your king guards a7, b7 and b8… almost.</p>",
+       "text": "<p>The king is in the corner and your king guards a7 and b7, so only b8 is left to cover.</p>",
        "prompt": "Checkmate in one move.",
        "done": "Mate."
       },

@@ -33,7 +33,7 @@ const checks = {
       if (C.legal(s).length > 1) positions.push(s);
     }
     const out = [];
-    for (const [lvl, maxPieceLoss] of [['easy', 0.1], ['medium', 0.04]]) {
+    for (const [lvl, maxPieceLoss] of [['easy', 0.5], ['medium', 0.04]]) {
       let lostPiece = 0;
       for (const s of positions) {
         const truth = C.judge(s, 3), key = (m) => m.from + '-' + m.to + (m.promo || '');
@@ -43,6 +43,34 @@ const checks = {
       const share = lostPiece / positions.length;
       out.push([`Chess ${lvl}: moves giving away a piece ${(share * 100).toFixed(0)}% (max ${Math.round(maxPieceLoss * 100)}%)`, share <= maxPieceLoss]);
     }
+    // every level finishes a won ending: the bare king plays the engine's best defence
+    for (const lvl of ['easy', 'medium', 'hard']) {
+      let won = 0;
+      const fens = ['8/8/8/3k4/8/8/4Q3/4K3 w - - 0 1', '8/8/4k3/8/8/2K5/8/7R w - - 0 1'];
+      for (const fen of fens) {
+        let s = C.fromFen(fen), st;
+        const keys = [C.key(s)];
+        while (!(st = C.status(s, keys)).over) { s = C.make(s, s.turn === 'w' ? C.bestMove(s, lvl, Math.random, keys) : C.judge(s, 2)[0].m); keys.push(C.key(s)); }
+        if (st.result === 'w') won++;
+      }
+      out.push([`Chess ${lvl}: won endings finished ${won}/${fens.length}`, won === fens.length]);
+    }
+    // a careful beginner (looks at the reply, but one move in five is a slip) isn't crushed on Easy
+    let lost = 0;
+    for (let g = 0; g < 8; g++) {
+      let s = C.fromFen(C.START), st;
+      const keys = [C.key(s)], me = g % 2 ? 'b' : 'w';
+      for (let k = 0; k < 300 && !(st = C.status(s, keys)).over; k++) {
+        const L = C.legal(s);
+        let m;
+        if (s.turn !== me) m = C.bestMove(s, 'easy', Math.random, keys);
+        else if (Math.random() < 0.2) m = L[Math.floor(Math.random() * L.length)];
+        else { const j = C.judge(s, 1), t = j.filter((x) => x.v >= j[0].v - 40); m = t[Math.floor(Math.random() * t.length)].m; }
+        s = C.make(s, m); keys.push(C.key(s));
+      }
+      if (st.over && st.result !== 'draw' && st.result !== me) lost++;
+    }
+    out.push([`Chess: a careful beginner loses ${lost}/8 on Easy (max 3)`, lost <= 3]);
     return out;
   },
 

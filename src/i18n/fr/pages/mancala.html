@@ -46,6 +46,12 @@
           <button type="button" data-opponent="cpu">Ordinateur</button>
           <button type="button" data-opponent="friend">2 joueurs</button>
         </div>
+        <p class="seg-label" data-cpu-only>Vous jouez</p>
+        <div class="seg" role="group" aria-label="Votre ordre de jeu (lance une nouvelle partie)" data-cpu-only>
+          <button type="button" data-side="first">En premier</button>
+          <button type="button" data-side="second">En second</button>
+          <button type="button" data-side="random">Au hasard</button>
+        </div>
         <p class="seg-label" data-cpu-only>Niveau de l’ordinateur</p>
         <div class="seg" role="group" aria-label="Niveau de l’ordinateur" data-cpu-only>
           <button type="button" data-level="easy">Facile</button>
@@ -89,7 +95,7 @@
 
   <h2>Conseils pour gagner</h2>
   <ul>
-    <li><strong>Comptez pour obtenir des tours bonus.</strong> Un trou contenant juste assez de graines pour atteindre votre grenier vous donne un coup de plus. Le trou voisin du grenier avec une seule graine est une ouverture classique.</li>
+    <li><strong>Comptez pour obtenir des tours bonus.</strong> Un trou contenant juste assez de graines pour atteindre votre grenier vous donne un coup de plus. Une ouverture classique : si vous commencez, semez le troisième trou en partant de la gauche. Ses quatre graines finissent dans votre grenier et vous rejouez.</li>
     <li><strong>Enchaînez les tours bonus</strong> avant de jouer un coup qui termine votre tour.</li>
     <li><strong>Surveillez vos trous vides.</strong> Un trou vide face à un trou plein, c’est une capture en préparation, pour vous ou contre vous.</li>
     <li><strong>Accumulez sur votre droite.</strong> Les graines proches de votre grenier sont faciles à y ranger plus tard.</li>

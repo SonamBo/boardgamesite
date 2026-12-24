@@ -48,7 +48,7 @@
   "chess": {
    "name": "Échecs",
    "full": "Échecs",
-   "card": "Le grand jeu de stratégie, avec toutes les règles. Affrontez l’ordinateur sur trois niveaux ou un ami.",
+   "card": "Le grand jeu de stratégie, avec toutes les règles. Affrontez l’ordinateur sur quatre niveaux ou un ami.",
    "blurb": "Le classique. Faites échec et mat pour gagner."
   },
   "checkers": {
@@ -655,6 +655,11 @@
     "Checkmate!": "Échec et mat !",
     "Checkmate! You won": "Échec et mat ! Vous avez gagné",
     "Checkmate. You lost": "Échec et mat. Vous avez perdu",
+    "You’re in check: save your king": "Vous êtes en échec : sauvez votre roi",
+    "You’re in check: that piece can’t help": "Vous êtes en échec : cette pièce n’aide pas",
+    "1 move played.": "1 coup joué.",
+    "White wins!": "Les Blancs gagnent !",
+    "Black wins!": "Les Noirs gagnent !",
     "That piece can’t move": "Cette pièce ne peut pas bouger",
     "White to move": "Aux Blancs de jouer",
     "Black to move": "Aux Noirs de jouer",
@@ -915,6 +920,7 @@
     "All the discs are one colour.": "Tous les pions sont de la même couleur.",
     "Neither side can move.": "Personne ne peut plus jouer.",
     "Reversi board. You play white and move second.": "Plateau de reversi. Vous jouez les pions blancs, en second.",
+    "Your turn: you move first this time": "À vous : cette fois, vous commencez",
     "Reversi board. You play black and move first.": "Plateau de reversi. Vous jouez les pions noirs et commencez.",
     "Animation speed": "Vitesse d’animation",
     "Off": "Non",
@@ -1068,6 +1074,7 @@
   },
   "mancala": {
    "exact": {
+    "Your turn: pick a pit (you go first this time)": "À vous : choisissez un trou (cette fois, vous commencez)",
     "Your turn: pick a pit": "À vous : choisissez un trou",
     "Computer’s turn": "Au tour de l’ordinateur"
    },

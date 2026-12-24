@@ -48,7 +48,7 @@
   "chess": {
    "name": "Ajedrez",
    "full": "Ajedrez",
-   "card": "El gran juego de estrategia, con todas sus reglas. Juega contra la máquina en tres niveles o contra un amigo.",
+   "card": "El gran juego de estrategia, con todas sus reglas. Juega contra la máquina en cuatro niveles o contra un amigo.",
    "blurb": "El clásico. Da jaque mate al rey para ganar."
   },
   "checkers": {
@@ -655,6 +655,11 @@
     "Checkmate!": "¡Jaque mate!",
     "Checkmate! You won": "¡Jaque mate! Has ganado",
     "Checkmate. You lost": "Jaque mate. Has perdido",
+    "You’re in check: save your king": "Estás en jaque: salva a tu rey",
+    "You’re in check: that piece can’t help": "Estás en jaque: esa pieza no ayuda",
+    "1 move played.": "1 jugada.",
+    "White wins!": "¡Ganan las blancas!",
+    "Black wins!": "¡Ganan las negras!",
     "That piece can’t move": "Esa pieza no se puede mover",
     "White to move": "Juegan blancas",
     "Black to move": "Juegan negras",
@@ -686,7 +691,7 @@
     ],
     [
      "(\\d+) moves played\\.",
-     "{1} movimientos jugados."
+     "{1} jugadas."
     ],
     [
      "Checkmate\\. (.+) won",
@@ -915,6 +920,7 @@
     "All the discs are one colour.": "Todas las fichas son del mismo color.",
     "Neither side can move.": "Nadie puede mover.",
     "Reversi board. You play white and move second.": "Tablero de reversi. Juegas con las blancas y mueves después.",
+    "Your turn: you move first this time": "Tu turno: esta vez empiezas tú",
     "Reversi board. You play black and move first.": "Tablero de reversi. Juegas con las negras y empiezas tú.",
     "Animation speed": "Velocidad de animación",
     "Off": "No",
@@ -1068,6 +1074,7 @@
   },
   "mancala": {
    "exact": {
+    "Your turn: pick a pit (you go first this time)": "Tu turno: elige un hoyo (esta vez empiezas tú)",
     "Your turn: pick a pit": "Tu turno: elige un hoyo",
     "Computer’s turn": "Turno de la máquina"
    },

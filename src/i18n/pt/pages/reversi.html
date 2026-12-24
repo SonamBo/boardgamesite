@@ -23,7 +23,7 @@
         <p id="status" class="status" role="status" aria-live="polite">Sua vez</p>
       </div>
       <div class="board-wrap">
-        <div id="board" class="grid8 rv" role="group" aria-label="Tabuleiro de reversi. Você joga com as pretas e começa."></div>
+        <div id="board" class="grid8 rv" role="group" aria-label="Tabuleiro de reversi. As pretas começam."></div>
       </div>
       <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Desistir</button></div>
       <p class="board-hint">Toque em uma casa com um anel. Todas as peças da outra cor presas em linha entre as suas passam para a sua cor.</p>
@@ -40,6 +40,13 @@
       <div class="seg" role="group" aria-label="Adversário (começa uma nova partida)">
         <button type="button" data-opponent="cpu">Computador</button>
         <button type="button" data-opponent="friend">2 jogadores</button>
+      </div>
+
+      <p class="seg-label" data-cpu-only>Você joga</p>
+      <div class="seg" role="group" aria-label="Sua ordem de jogo (começa uma nova partida)" data-cpu-only>
+        <button type="button" data-side="first">Primeiro</button>
+        <button type="button" data-side="second">Segundo</button>
+        <button type="button" data-side="random">Aleatório</button>
       </div>
 
       <p class="seg-label" data-cpu-only>Nível do computador</p>
@@ -72,10 +79,10 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">Como jogar reversi</h2>
-  <p>O reversi (o jogo vendido como Othello) é jogado em um tabuleiro 8×8 com peças que têm uma cor diferente em cada lado. A partida começa com quatro peças no centro, duas de cada cor. Você joga com as pretas e começa.</p>
+  <p>O reversi (o jogo vendido como Othello) é jogado em um tabuleiro 8×8 com peças que têm uma cor diferente em cada lado. A partida começa com quatro peças no centro, duas de cada cor. As pretas começam. Contra o computador você escolhe: Primeiro (pretas), Segundo (brancas) ou Aleatório.</p>
   <ol>
-    <li><strong>Coloque uma peça</strong> de forma que uma ou mais peças do computador fiquem presas em linha reta entre sua peça nova e outra preta. As linhas podem ser horizontais, verticais ou diagonais.</li>
-    <li><strong>Vire as peças presas.</strong> Todas as peças do computador presas em uma linha ficam pretas, em todas as direções ao mesmo tempo.</li>
+    <li><strong>Coloque uma peça</strong> de forma que uma ou mais peças do computador fiquem presas em linha reta entre sua peça nova e outra das suas. As linhas podem ser horizontais, verticais ou diagonais.</li>
+    <li><strong>Vire as peças presas.</strong> Todas as peças do computador presas em uma linha passam para a sua cor, em todas as direções ao mesmo tempo.</li>
     <li><strong>Todo lance precisa virar alguma peça.</strong> As casas onde você pode jogar são marcadas com um anel. Toque uma vez para ver quais peças virariam.</li>
     <li><strong>Sem lance? Passe a vez.</strong> Se não puder virar nada, você perde a vez e o computador joga de novo.</li>
     <li><strong>A partida termina</strong> quando ninguém pode jogar, normalmente quando o tabuleiro enche. Vence quem tiver mais peças.</li>

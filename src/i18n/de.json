@@ -48,7 +48,7 @@
   "chess": {
    "name": "Schach",
    "full": "Schach",
-   "card": "Das große Strategiespiel mit allen Regeln. Spiel gegen den Computer in drei Stufen oder gegen einen Freund.",
+   "card": "Das große Strategiespiel mit allen Regeln. Spiel gegen den Computer in vier Stufen oder gegen einen Freund.",
    "blurb": "Der Klassiker. Setz den König matt, um zu gewinnen."
   },
   "checkers": {
@@ -659,6 +659,11 @@
     "Checkmate!": "Schachmatt!",
     "Checkmate! You won": "Schachmatt! Du hast gewonnen",
     "Checkmate. You lost": "Schachmatt. Du hast verloren",
+    "You’re in check: save your king": "Du stehst im Schach: rette deinen König",
+    "You’re in check: that piece can’t help": "Du stehst im Schach: Diese Figur hilft nicht",
+    "1 move played.": "1 Zug gespielt.",
+    "White wins!": "Weiß gewinnt!",
+    "Black wins!": "Schwarz gewinnt!",
     "That piece can’t move": "Diese Figur kann nicht ziehen",
     "White to move": "Weiß am Zug",
     "Black to move": "Schwarz am Zug",
@@ -939,6 +944,7 @@
     "All the discs are one colour.": "Alle Steine haben dieselbe Farbe.",
     "Neither side can move.": "Niemand kann mehr ziehen.",
     "Reversi board. You play white and move second.": "Reversi-Brett. Du spielst Weiß und bist als Zweiter dran.",
+    "Your turn: you move first this time": "Du bist dran: diesmal fängst du an",
     "Reversi board. You play black and move first.": "Reversi-Brett. Du spielst Schwarz und fängst an.",
     "Animation speed": "Animationsgeschwindigkeit",
     "Off": "Aus",
@@ -1092,6 +1098,7 @@
   },
   "mancala": {
    "exact": {
+    "Your turn: pick a pit (you go first this time)": "Du bist dran: wähl eine Mulde (diesmal fängst du an)",
     "Your turn: pick a pit": "Du bist dran: wähl eine Mulde",
     "Computer’s turn": "Der Computer ist dran"
    },

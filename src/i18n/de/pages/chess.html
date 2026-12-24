@@ -1,5 +1,5 @@
 <!-- title: Schach online kostenlos gegen den Computer | BoardGameSite -->
-<!-- description: Spiel kostenlos Schach im Browser: gegen den Computer in drei Stufen oder gegen einen Freund am selben Gerät. Alle Regeln, Rückgängig und ohne Anmeldung. -->
+<!-- description: Spiel kostenlos Schach im Browser: gegen den Computer in vier Stufen oder gegen einen Freund, am selben Gerät oder online. Alle Regeln, ohne Anmeldung. -->
 <!-- path: /de/spielen/schach -->
 <!-- out: de/spielen/schach.html -->
 <!-- alt: /play/chess -->
@@ -31,7 +31,7 @@
           <button type="button" class="btn btn-outline" data-promo="b">Läufer</button>
           <button type="button" class="btn btn-outline" data-promo="n">Springer</button>
         </div>
-        <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</button></div>
+        <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Aufgeben</button></div>
       </div>
       <p class="board-hint">Tippe auf eine Figur, um ihre Züge zu sehen, und dann auf ein Feld. Rückgängig nimmt deinen letzten Zug zurück. Deine Bilanz: <span id="record">Siege: 0 · Niederlagen: 0 · Unentschieden: 0</span></p>
     </section>
@@ -119,13 +119,17 @@
     <h3>Ist Schach hier kostenlos?</h3>
     <p>Ja. Spiel gegen den Computer oder einen Freund, so oft du willst, kostenlos im Browser. Ohne Download und ohne Konto.</p>
     <h3>Wie stark ist der Computer?</h3>
-    <p>Auf Leicht schaut er nur einen Zug voraus und macht einige Fehler. Auf Mittel spielt er solides Vereinsschach. Auf Schwer rechnet er weiter voraus und ist für die meisten Spieler eine echte Herausforderung.</p>
+    <p>Es gibt vier Stufen. Auf Leicht vergisst er oft, deine Antwort zu prüfen, also können auch Anfänger gewinnen. Auf Mittel spielt er solide, übersieht aber manchmal etwas. Auf Schwer rechnet er mehrere Züge voraus und ist für die meisten Spieler eine echte Herausforderung. Experte ist die Stockfish-Engine und sehr stark. Auf Leicht und Mittel schlägt dir „Tipp zeigen“ einen guten Zug vor.</p>
     <h3>Kann ich mit Schwarz spielen?</h3>
     <p>Ja. Wähl gegen den Computer Schwarz, dann dreht sich das Brett, damit deine Figuren unten stehen.</p>
     <h3>Gibt es Rochade, en passant und Umwandlung?</h3>
     <p>Ja. Es gelten alle Schachregeln, auch Remis durch Patt, Wiederholung, die 50-Züge-Regel und zu wenig Material.</p>
     <h3>Kann ich einen Zug zurücknehmen?</h3>
-    <p>Ja. Rückgängig nimmt deinen letzten Zug zurück (und die Antwort des Computers).</p>
+    <p>Ja. Rückgängig nimmt deinen letzten Zug zurück, gegen den Computer auch seine Antwort. In Online-Partien gibt es kein Rückgängig.</p>
+    <h3>Kann ich online gegen einen Freund spielen?</h3>
+    <p>Ja. Tipp neben dem Brett auf „Spiel-Link erstellen“ und schick den Link deinem Freund. Er öffnet ihn auf seinem eigenen Gerät, und ihr spielt dieselbe Partie.</p>
+    <h3>Kann ich mir meine Partie noch einmal ansehen?</h3>
+    <p>Ja. Nach einer Partie gegen den Computer zeigt dir „Partie analysieren“, wie gut deine Züge waren, und du kannst die wichtigsten Stellungen noch einmal spielen.</p>
   </section>
 </section>
 
