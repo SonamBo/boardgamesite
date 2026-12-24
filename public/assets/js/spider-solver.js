@@ -1,6 +1,7 @@
 // A Spider solver that sees every card (face down and in the deck), used to deal only winnable games, to grade
 // them, and for hints. Game state (spider.js): { cols: [[{ id, up }] x10], stock: [ids, dealt from the end], done }.
 // With fewer suits, card id i shows rank i % 13 + 1 in suit floor(i / 13) % suits (spades, then hearts...).
+import { keyFor } from './position-key.js';
 const RANK = (f) => (f % 13) + 1, SUIT = (f) => Math.floor(f / 13);
 
 function fromGame(s, suits) {
@@ -114,6 +115,26 @@ export function solve(state, { cap = 30000, suits = 1, ms = 0 } = {}) {
   }
   return { win: false, nodes, path: [] };
 }
+// The winning line in the game's own moves, one per position on the way: steps of [position key, move]
+export function line(state, opts = {}) {
+  const r = solve(state, opts), steps = [];
+  if (!r.win) return { win: r.win, steps };
+  const suits = opts.suits || 1;
+  const s = JSON.parse(JSON.stringify(state));
+  const f = (x) => (Math.floor(x.id / 13) % suits) * 13 + (x.id % 13);
+  for (const m of r.path) {
+    steps.push([keyFor.spider(s), m]);
+    if (m.deal) s.cols.forEach((c) => c.push({ id: s.stock.pop(), up: true }));
+    else s.cols[m.to].push(...s.cols[m.from].splice(m.k));
+    // finished King-to-Ace runs leave the table, and new top cards turn over, as in the game
+    for (const c of s.cols) {
+      const run = c.slice(-13);
+      if (run.length === 13 && RANK(f(run[0])) === 13 && run.every((x, i) => x.up && f(x) === f(run[0]) - i)) { c.splice(-13); s.done = (s.done | 0) + 1; }
+      if (c.length) c[c.length - 1].up = true;
+    }
+  }
+  return { win: true, steps };
+}
 // Is there any move left at all (a run that can go somewhere, or a row to deal)?
 export function anyMoveLeft(state, suits) {
   const P = fromGame(state, suits);
@@ -126,14 +147,17 @@ export function anyMoveLeft(state, suits) {
 export const SPIDER_BANDS = { 1: [400, 2000], 2: [700, 5000], 4: [4000, 8000] };
 export const gradeOf = (nodes, suits) => { const [e, m] = SPIDER_BANDS[suits] || SPIDER_BANDS[1]; return nodes <= e ? 'easy' : nodes <= m ? 'medium' : 'hard'; };
 // The order of the 104 cards for a deal the solver can win at this level (the game deals from this order).
+// Should no deal of that level turn up, one of another level that can be won is better than an unchecked one.
 export function findDeal(level, suits) {
-  for (let tries = 0; tries < 400; tries++) {
+  let other = null;
+  for (let tries = 0; tries < 400 || !other; tries++) {
     const ids = [...Array(104).keys()];
     for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
     const r = solve(dealFrom(ids), { suits, cap: 15000 });
     if (r.win && gradeOf(r.nodes, suits) === level) return ids;
+    if (r.win) other = ids;
   }
-  return null;
+  return other;
 }
 // The same deal as spider.js: 54 cards in ten columns (the last of each face up), 50 in the deck
 export function dealFrom(ids) {

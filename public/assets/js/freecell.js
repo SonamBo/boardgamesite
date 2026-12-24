@@ -2,7 +2,7 @@
 // and build each suit up from Ace to King on the foundations. Deals are numbered like the classic game.
 import { store } from './site.js';
 import { setStatus, confirmNewGame, gameInProgress, levelSwitch, hintButton, stuckBar } from './game-ui.js';
-import { askSolver } from './solver-client.js';
+import { winningLine, lostSight } from './solver-client.js';
 import { GRADES } from './freecell-grades.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
@@ -263,6 +263,11 @@ area.addEventListener('click', (e) => {
   if (id == null) { if (sel) setStatus(STATUS(), 'neutral'); sel = null; render(); return; }
   const at = locate(id);
   if (!at) return;
+  const lit = line.hinted(S);
+  if (lit && lit.from[0] === at.type && lit.from[1] === at.i && (at.type === 'cell' || at.k === (lit.from[2] ?? S.cols[at.i].length - 1))) {
+    sel = null;
+    if (tryMove(at.type === 'col' ? { type: 'col', i: at.i, k: at.k } : { type: 'cell', i: at.i }, { type: lit.to[0], i: lit.to[1] })) return;
+  }
   if (at.type === 'col' && !runFrom(S.cols[at.i], at.k)) { shake(T.els.get(id), play); setStatus('Only an ordered run can move together', 'neutral'); return; }
   const src = at.type === 'col' ? { type: 'col', i: at.i, k: at.k } : { type: 'cell', i: at.i };
   const opts = bestDest(src);
@@ -311,7 +316,7 @@ function newGame(n) {
   const d = takeSeed(n || pick).seed;
   dealNo = d >= 1 && d <= 32000 ? d : 1 + Math.floor(Math.random() * 32000);
   S = dealCards(dealNo); history = []; moves = 0; sel = null; started = false; done = false;
-  markSeen(dealNo); hint.reset(); bar.hide();
+  markSeen(dealNo); hint.reset(); line.reset(); bar.hide();
   timer.reset();
   $('result').hidden = true;
   T.hideAll();
@@ -355,17 +360,20 @@ function elOf(place) {
   if (k != null) return T.els.get(col[k]);
   return col.length ? T.els.get(col[col.length - 1]) : colSlots[i];
 }
+const line = winningLine('freecell');
 const hint = hintButton({
   label: 'Hint',
   shown: () => true,
   find: () => {
     if (done) return 'The game is over';
     const at = JSON.stringify(S);
-    return askSolver('freecell', S, { cap: 600000, ms: 2000 }).then((r) => {
+    return line.next(S, { cap: 600000, ms: 2000 }).then((r) => {
       if (JSON.stringify(S) !== at) return 'Try Hint again';   // the position changed while it was thinking
       if (r.win && r.move) return { els: [elOf(r.move.from), elOf(r.move.to)], say: 'Hint: move the highlighted card' + (r.move.n > 1 ? 's (' + r.move.n + ')' : '') + ' to the highlighted place' };
       if (r.win === false) { bar.show('This deal can’t be won from here any more. Undo some moves, or start a new game.'); return 'No way to win from here'; }
-      // too far ahead to see: any sensible move
+      // too far ahead to see: back to a position on the winning line, or any sensible move
+      const back = line.back(history);
+      if (back) return lostSight(back);
       for (let i = 0; i < 8; i++) { const col = S.cols[i]; if (col.length) { const o = bestDest({ type: 'col', i, k: col.length - 1 }); if (o.length && o[0].type !== 'cell') return { els: [T.els.get(col[col.length - 1])], say: 'Hint: this card can move. The solver couldn’t see all the way to a win from here' }; } }
       return 'No clear move. Undo may help';
     });

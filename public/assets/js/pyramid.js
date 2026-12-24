@@ -50,10 +50,11 @@ cardGame({
   hint(S, g) {
     const r = pyrSolve(S, passesOf(S));
     if (r.win && r.move) return r.move.draw ? { draw: true } : { ids: r.move.remove };
-    const note = r.win === false ? 'This pyramid can’t be cleared from here any more. Undo to try another way' : '';
+    const lost = r.win === false ? 'This pyramid can’t be cleared from here any more' : '';
     const ids = simplePair(S, g);
-    return ids.length ? { ids, note } : this.canDraw(S) ? { draw: true, note } : { note: note || 'No moves left' };
+    return ids.length ? { ids, lost } : this.canDraw(S) ? { draw: true, lost } : { lost };
   },
+  canWin: (S) => pyrSolve(S, passesOf(S)).win,
   afterRender(g) { const n = passesOf(g.S); document.getElementById('passes').textContent = g.S.pass + ' / ' + (n === Infinity ? '∞' : n); },
   tap(id, g) {
     const S = g.S, k = S.pyr.indexOf(id);

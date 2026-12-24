@@ -304,7 +304,8 @@ function endRound() {
   const bits = [];
   if (d.bid) bits.push((d.made ? 'made' : 'missed') + ' its bid');
   d.nils.forEach((n) => bits.push((n.seat === 0 ? 'your' : 'North’s') + ' nil ' + (n.took ? 'failed' : 'worked')));
-  setStatus('Your team ' + bits.join(' and ') + ': ' + signed(add[0]) + '. Them: ' + signed(add[1]) + (d.penalty ? '. You hit 10 bags: −100' : ''), add[0] >= 0 ? '' : 'cpu');
+  // both partners bid nil: there is no team bid to speak of, so the line starts with yours
+  setStatus((d.bid ? 'Your team ' + bits.join(' and ') : bits.join(' and ').replace(/^y/, 'Y')) + ': ' + signed(add[0]) + '. Them: ' + signed(add[1]) + (d.penalty ? '. You hit 10 bags: −100' : ''), add[0] >= 0 ? '' : 'cpu');
   play(add[0] >= add[1] ? 'found' : 'lose');
   dealer = (dealer + 1) % 4;
   paintRound(r);

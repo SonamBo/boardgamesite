@@ -1,6 +1,7 @@
 // A Klondike solver that sees every card, face down too (as solvers do when they say a deal "can be won").
 // Used to deal only winnable games, to grade them, and for hints. Unlimited passes through the deck, as on the site.
-import { deal as klDeal } from './solitaire-engine.js';
+import { deal as klDeal, move, canMove, drawCards } from './solitaire-engine.js';
+import { keyFor } from './position-key.js';
 // Game state (solitaire-engine.js): { stock: [ids, top last], waste: [ids], found: [[ids] x4], tab: [[{c, up}] x7], draw }
 const suitOf = (c) => Math.floor(c / 13), rankOf = (c) => (c % 13) + 1;
 const red = (c) => { const s = suitOf(c); return s === 1 || s === 2; };
@@ -36,19 +37,19 @@ function reachable(P) {
   return out;
 }
 // Cards that are safe to send up: no card of the other colour still needs them to build on
-function autoPlay(P, moves) {
-  const safe = (c) => {
-    if (!canFound(P, c)) return false;
-    const r = rankOf(c);
-    if (r <= 2) return true;
-    const opp = red(c) ? [0, 3] : [1, 2];
-    return opp.every((s) => P.found[s] >= r - 1);
-  };
+function isSafe(P, c) {
+  if (!canFound(P, c)) return false;
+  const r = rankOf(c);
+  if (r <= 2) return true;
+  const opp = red(c) ? [0, 3] : [1, 2];
+  return opp.every((s) => P.found[s] >= r - 1);
+}
+function autoPlay(P) {
   for (let again = true; again;) {
     again = false;
     for (let i = 0; i < 7; i++) {
       const col = P.tab[i], c = col.up[col.up.length - 1];
-      if (c != null && safe(c)) { col.up.pop(); P.found[suitOf(c)]++; flip(col); again = true; if (moves) moves.push({ auto: true }); }
+      if (c != null && isSafe(P, c)) { col.up.pop(); P.found[suitOf(c)]++; flip(col); again = true; }
     }
   }
 }
@@ -168,6 +169,49 @@ function describe(P, m) {
   return { card: m.s * 13 + P.found[m.s] - 1, to: 'tab', col: m.j, fromFound: true };
 }
 
+// The winning line in the game's own moves, one per position on the way: steps of [position key, move], where a
+// move is { draw } or { card, to: 'found' | 'tab', col }. The solver sends safe cards up without counting them as
+// moves; the game leaves that to the player, so they are steps here too. Every step is checked against the rules.
+export function line(state, opts = {}) {
+  const r = solve(state, opts), steps = [];
+  if (!r.win) return { win: r.win, steps };
+  let s = state;
+  const step = (m) => { steps.push([keyFor.klondike(s), m]); };
+  const find = (card) => {
+    if (s.waste[s.waste.length - 1] === card) return { from: 'waste' };
+    if (s.found[suitOf(card)].includes(card)) return { from: 'found', suit: suitOf(card) };
+    for (let col = 0; col < 7; col++) { const idx = s.tab[col].findIndex((x) => x.c === card); if (idx >= 0) return { from: 'tab', col, idx }; }
+    return null;
+  };
+  const go = (card, dest) => {
+    const src = find(card);
+    if (!src || !canMove(s, src, dest)) return false;
+    step({ card, ...dest });
+    s = move(s, src, dest);
+    return true;
+  };
+  const sendSafe = () => {
+    for (let again = true; again;) {
+      again = false;
+      const P = fromGame(s);
+      for (let col = 0; col < 7 && !again; col++) {
+        const up = P.tab[col].up, c = up[up.length - 1];
+        if (c != null && isSafe(P, c)) again = go(c, { to: 'found' });
+      }
+    }
+  };
+  sendSafe();
+  for (const m of r.path) {
+    if (m.fromDeck) {
+      // turn the deck until the card is on top (two times through at most)
+      for (let n = 0; s.waste[s.waste.length - 1] !== m.card && n < 60; n++) { step({ draw: true }); s = drawCards(s); }
+    }
+    if (!go(m.card, m.to === 'found' ? { to: 'found' } : { to: 'tab', col: m.col })) break;
+    sendSafe();
+  }
+  return { win: true, steps };
+}
+
 // How a simple player does who sees only the face-up cards and never looks ahead: always the first useful
 // move in a fixed order. Deals this player wins are Easy.
 export function greedyWins(state) {
@@ -218,11 +262,14 @@ export function anyMoveLeft(state) {
 }
 
 // A seed whose deal the solver can win, at the level asked for (draw 1 or 3). Deals it gives up on are skipped.
+// Should no deal of that level turn up, one of another level that can be won is better than an unchecked one.
 export function findDeal(level, draw) {
-  for (let tries = 0; tries < 300; tries++) {
+  let other = null;
+  for (let tries = 0; tries < 300 || other == null; tries++) {
     const seed = Math.floor(Math.random() * 4294967296);
     const r = solve(klDeal(seededRandom(seed), draw), { cap: 15000 });
     if (r.win && gradeOf(r.nodes, draw) === level) return seed;
+    if (r.win) other = seed;
   }
-  return Math.floor(Math.random() * 4294967296);
+  return other;
 }

@@ -134,12 +134,14 @@ export function cardGame(cfg) {
       if (g.done) return 'The game is over';
       if (!g.S) return null;
       const h = cfg.hint ? cfg.hint(g.S, g) : [];
-      // a solver's hint: { remove: [ids] } or { draw }, with a note when the deal can no longer be won
+      // a solver's hint: { remove: [ids] } or { draw }, with `lost` when the deal can no longer be won
       if (!Array.isArray(h)) {
-        if (h.note) setTimeout(() => setStatus(h.note, 'neutral'), 0);
+        // Undo goes back only to the last card drawn, so it's worth suggesting only if the deal could still be won there
+        const lost = h.lost && h.lost + (g.history.length && cfg.canWin(g.history[0]) !== false ? '. Undo to try another way' : '. Start a new game, or play on');
+        if (lost) setTimeout(() => setStatus(lost, 'neutral'), 0);
         if (h.draw) return [stockSlot];
         if (h.ids && h.ids.length) return h.ids.map((id) => T.els.get(id));
-        return h.note || 'No moves left';
+        return lost || 'No moves left';
       }
       if (h.length) return h.map((id) => T.els.get(id));
       return cfg.canDraw(g.S) ? 'Nothing to play: draw from the deck' : 'No moves left';

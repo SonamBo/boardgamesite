@@ -229,7 +229,7 @@ function finish() {
   score.add(won ? 'win' : tied ? 'draw' : 'lose');
   save();
   const order = [0, 1, 2, 3].sort((a, b) => totals[a] - totals[b]);
-  showResult(won ? 'win' : tied ? 'draw' : 'lose', won ? 'You won!' : tied ? 'A shared win' : SEAT_NAMES[order[0]] + ' won', 'Final scores: ' + order.map((s) => SEAT_NAMES[s] + ' ' + totals[s]).join(', ') + '.');
+  showResult(won ? 'win' : tied ? 'draw' : 'lose', won ? 'You won!' : tied ? 'It’s a draw' : SEAT_NAMES[order[0]] + ' won', 'Final scores: ' + order.map((s) => SEAT_NAMES[s] + ' ' + totals[s]).join(', ') + '.');
   $('round-sum').hidden = $('next-round').hidden = true;
   setStatus(won ? 'You won with ' + totals[0] + '!' : tied ? 'You share the lowest score' : 'Game over', won || tied ? '' : 'cpu');
   play(won ? 'win' : tied ? 'found' : 'lose', 0.1);

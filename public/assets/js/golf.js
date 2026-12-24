@@ -63,8 +63,9 @@ cardGame({
       try { localStorage.setItem(SCORES, JSON.stringify(sc)); } catch (e) { /* ignore */ }
       if (!left) g.finish(true, 'Every column cleared!', 'A perfect round of Golf.');
       else {
-        const good = best || left <= 10;
-        g.finish(false, (best && low != null ? 'New best score: ' : good ? 'Good round: ' : 'Score: ') + left,
+        // a trophy for a low score or for beating your best; a first round has no best to beat
+        const record = best && low != null, good = record || left <= 10;
+        g.finish(false, (record ? 'New best score: ' : good ? 'Good round: ' : 'Score: ') + left,
           left + (left === 1 ? ' card' : ' cards') + ' left. Like golf, lower is better.' + (low != null && !best ? ' Your best is ' + low + '.' : ''), good ? 'win' : 'draw');
       }
       return true;

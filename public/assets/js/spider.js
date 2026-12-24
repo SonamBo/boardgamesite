@@ -1,12 +1,12 @@
 // Spider Solitaire: build runs from King down to Ace in the same suit to clear them away. Two decks, ten columns.
 import { store } from './site.js';
 import { setStatus, levelSwitch, gameInProgress, confirmNewGame, hintButton, stuckBar } from './game-ui.js';
-import { askSolver, askDeal } from './solver-client.js';
+import { askDeal, winningLine, lostSight } from './solver-client.js';
 import { anyMoveLeft, dealFrom } from './spider-solver.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
-import { Table, slotEl, placeSlot, suit, rank, name, shuffle, faceHTML, faceClass, stackUp, stackDown, stackMin, roomBelow, fitWidth, fitColumns } from './cards.js';
+import { Table, slotEl, placeSlot, suit, rank, name, faceHTML, faceClass, stackUp, stackDown, stackMin, roomBelow, fitWidth, fitColumns } from './cards.js';
 
 const $ = (id) => document.getElementById(id);
 const SAVE = 'bgs-spider-game';
@@ -20,7 +20,7 @@ const rec = soloRecord('bgs-spider-stats', { onPaint: paintRecord });
 
 // level: the number of suits ('easy' 1, 'medium' 2, 'hard' 4, as saved before levels came in);
 // diff: the deal's level within that, Easy / Medium / Hard, from how hard a solver had to look to win it
-let S, history, moves, sel, started, done, level, diff, L = {};
+let S, dealt = null, history, moves, sel, started, done, level, diff, L = {};
 const SUITS_N = { easy: 1, medium: 2, hard: 4 };
 const DIFF_NAME = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 // the last tap-to-move: tapping the same card again straight away sends it to the next place instead
@@ -33,14 +33,6 @@ const face = (id) => {
   return s * 13 + r;
 };
 
-function deal() {
-  const ids = shuffle(Array.from({ length: 104 }, (_, i) => i));
-  const cols = Array.from({ length: 10 }, () => []);
-  let k = 0;
-  for (let i = 0; i < 54; i++) cols[i % 10].push({ id: ids[k++], up: false });
-  cols.forEach((c) => { c[c.length - 1].up = true; });
-  return { cols, stock: ids.slice(54), done: 0 };
-}
 const clone = (s) => ({ cols: s.cols.map((c) => c.map((x) => ({ ...x }))), stock: s.stock.slice(), done: s.done });
 // A movable run: face up, descending, same suit, from index k to the end.
 function movable(col, k) {
@@ -193,6 +185,8 @@ area.addEventListener('click', (e) => {
     }
   }
   if (id == null) { sel = null; return render(); }
+  const lit = line.hinted(S);
+  if (lit && !lit.deal && S.cols[lit.from][lit.k].id === id) { sel = null; move(lit.from, lit.k, lit.to); return after(); }
   // tapped again right after it moved: try the next place for it
   if (cycle && cycle.id === id && cycle.hist === history.length && cycle.opts.length > 1) {
     S = history.pop(); moves = Math.max(0, moves - 1);
@@ -284,9 +278,10 @@ async function newGame() {
   const ids = await p;
   if (ticket !== dealing) return;
   diff = getDiff();
-  S = ids ? dealFrom(ids) : deal(); history = []; moves = 0; sel = null; started = false; done = false;
+  S = dealFrom(ids); dealt = ids; history = []; moves = 0; sel = null; started = false; done = false;
   area.dataset.dealt = '1';
   hint.reset(); bar.hide();
+  line.reset(); openLine(ids);
   timer.reset();
   $('result').hidden = true;
   store.set(SAVE, null);
@@ -295,19 +290,22 @@ async function newGame() {
   prefetch();
 }
 // the last 60 positions are kept for Undo, so Undo still works after a reload
-function save() { if (S && started && !done) store.set(SAVE, { level, diff, S, moves, elapsed: timer.elapsed(), history: history.slice(-60) }); }
+function save() { if (S && started && !done) store.set(SAVE, { level, diff, S, dealt, moves, elapsed: timer.elapsed(), history: history.slice(-60) }); }
 const validState = (s) => s && Array.isArray(s.cols) && s.cols.length === 10 && Array.isArray(s.stock)
   && s.cols.flat().length + s.stock.length + (s.done | 0) * 13 === 104;
+// the order the cards were dealt in, saved so that Hint still knows the way to win after a reload
+const validDeal = (d) => Array.isArray(d) && d.length === 104 && new Set(d).size === 104 && d.every((x) => Number.isInteger(x) && x >= 0 && x < 104);
 function resume() {
   const g = store.get(SAVE, null);
   if (!g || g.level !== level || !validState(g.S)) return false;
   area.dataset.dealt = '1';
-  S = g.S; diff = g.diff || getDiff(); moves = g.moves | 0; history = Array.isArray(g.history) ? g.history.filter(validState) : []; sel = null; cycle = null; started = true; done = false;
+  S = g.S; dealt = validDeal(g.dealt) ? g.dealt : null; diff = g.diff || getDiff(); moves = g.moves | 0; history = Array.isArray(g.history) ? g.history.filter(validState) : []; sel = null; cycle = null; started = true; done = false;
   // the clock shows the saved time and waits for the next move
   timer.start(Number(g.elapsed) || 0); timer.stop();
   render();
   setStatus('Your game is where you left it', 'neutral');
   checkStuck();
+  if (dealt) openLine(dealt);
   prefetch();
   return true;
 }
@@ -316,13 +314,17 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 // Undo takes the move back, so it takes it off the move count too
 $('undo').addEventListener('click', () => { if (!history.length || done) return; S = history.pop(); moves = Math.max(0, moves - 1); sel = null; cycle = null; bar.hide(); play('card'); render(); save(); });
 // Hint: the solver's next move (in a worker): a run and where it goes, or deal a new row
+const line = winningLine('spider');
+// The way to win found when the cards were dealt (the same search, so it finds it again): Hint starts from there
+const openLine = (ids) => line.open(dealFrom(ids), { suits: SUITS_N[level], cap: 15000 });
 const hint = hintButton({
   label: 'Hint',
   shown: () => true,
   find: () => {
     if (done || !S) return 'The game is over';
+    cycle = null;   // a tap after a hint is a new move, not another place for the card just moved
     const at = JSON.stringify(S);
-    return askSolver('spider', S, { suits: SUITS_N[level], cap: 600000, ms: 2000 }).then((r) => {
+    return line.next(S, { suits: SUITS_N[level], cap: 600000, ms: 2000 }).then((r) => {
       if (JSON.stringify(S) !== at) return 'Try Hint again';
       if (r.win && r.move) {
         const m = r.move;
@@ -331,7 +333,7 @@ const hint = hintButton({
         return { els: [T.els.get(S.cols[m.from][m.k].id), to.length ? T.els.get(to[to.length - 1].id) : colSlots[m.to]], say: 'Hint: move the highlighted cards to the highlighted place' };
       }
       if (r.win === false) { bar.show('This game can’t be won from here any more. Undo some moves, or start a new game.'); return 'No way to win from here'; }
-      return 'The solver couldn’t see a way through from here. Keep building same-suit runs';
+      return lostSight(line.back(history), 'Keep building same-suit runs');
     });
   }
 });

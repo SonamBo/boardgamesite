@@ -1363,7 +1363,9 @@
     "The solver couldn’t see a way through from here. Try turning the deck": "Aucun chemin clair d’ici. Essayez de tirer dans la pioche",
     "No way to win from here": "Plus moyen de gagner d’ici",
     "This deal can’t be won from here any more. Undo some moves, or start a new game.": "Cette donne ne peut plus être gagnée d’ici. Annulez quelques coups ou commencez une nouvelle partie.",
-    "No more moves, even after turning the deck. Undo some moves, or start a new game.": "Plus aucun coup, même en tirant toute la pioche. Annulez quelques coups ou commencez une nouvelle partie."
+    "No more moves, even after turning the deck. Undo some moves, or start a new game.": "Plus aucun coup, même en tirant toute la pioche. Annulez quelques coups ou commencez une nouvelle partie.",
+    "The solver couldn’t see a way through from here.": "Aucun chemin clair d’ici.",
+    "Undo 1 move to get back to a way that wins": "Annulez 1 coup pour revenir à un chemin gagnant"
    },
    "patterns": [
     [
@@ -1381,6 +1383,10 @@
     [
      "best time (\\d+:\\d\\d)",
      "meilleur temps {1}"
+    ],
+    [
+     "Undo (\\d+) moves to get back to a way that wins",
+     "Annulez {1} coups pour revenir à un chemin gagnant"
     ]
    ]
   },
@@ -1543,7 +1549,8 @@
     "spades": "pique",
     "hearts": "cœur",
     "diamonds": "carreau",
-    "clubs": "trèfle"
+    "clubs": "trèfle",
+    "Undo 1 move to get back to a way that wins": "Annulez 1 coup pour revenir à un chemin gagnant"
    },
    "patterns": [
     [
@@ -1581,6 +1588,10 @@
     [
      "(West|North|East) plays the (Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs)",
      "{1} joue : {2} de {3}"
+    ],
+    [
+     "Undo (\\d+) moves to get back to a way that wins",
+     "Annulez {1} coups pour revenir à un chemin gagnant"
     ]
    ]
   },
@@ -1605,7 +1616,9 @@
     "spades": "pique",
     "hearts": "cœur",
     "diamonds": "carreau",
-    "clubs": "trèfle"
+    "clubs": "trèfle",
+    "The solver couldn’t see a way through from here.": "Le solveur ne voit pas de chemin d’ici.",
+    "Undo 1 move to get back to a way that wins": "Annulez 1 coup pour revenir à un chemin gagnant"
    },
    "patterns": [
     [
@@ -1667,6 +1680,10 @@
     [
      "(West|North|East) plays the (Ace|Jack|Queen|King|\\d+) of (spades|hearts|diamonds|clubs)",
      "{1} joue : {2} de {3}"
+    ],
+    [
+     "Undo (\\d+) moves to get back to a way that wins",
+     "Annulez {1} coups pour revenir à un chemin gagnant"
     ]
    ]
   },
@@ -1694,7 +1711,6 @@
     "You’ve picked 3.": "Vous en avez choisi 3.",
     "Tap one of them to put it back": "Touchez-en une pour la reprendre",
     "Round over.": "Fin de la manche.",
-    "A shared win": "Victoire partagée",
     "Game over": "Partie terminée",
     "You share the lowest score": "Vous partagez le plus bas score",
     "This round": "Cette manche",
@@ -1940,36 +1956,20 @@
      "Indice : annoncez {1}."
     ],
     [
-     "Your team your nil worked: ([−+]?\\d+)\\.?",
-     "Votre équipe votre nil a réussi : {1}."
+     "Your nil worked and North’s nil worked: ([−+]?\\d+)\\.?",
+     "Votre nil a réussi et le nil de Nord a réussi : {1}."
     ],
     [
-     "Your team your nil failed: ([−+]?\\d+)\\.?",
-     "Votre équipe votre nil a échoué : {1}."
+     "Your nil worked and North’s nil failed: ([−+]?\\d+)\\.?",
+     "Votre nil a réussi et le nil de Nord a échoué : {1}."
     ],
     [
-     "Your team North’s nil worked: ([−+]?\\d+)\\.?",
-     "Votre équipe le nil de Nord a réussi : {1}."
+     "Your nil failed and North’s nil worked: ([−+]?\\d+)\\.?",
+     "Votre nil a échoué et le nil de Nord a réussi : {1}."
     ],
     [
-     "Your team North’s nil failed: ([−+]?\\d+)\\.?",
-     "Votre équipe le nil de Nord a échoué : {1}."
-    ],
-    [
-     "Your team your nil worked and North’s nil worked: ([−+]?\\d+)\\.?",
-     "Votre équipe votre nil a réussi et le nil de Nord a réussi : {1}."
-    ],
-    [
-     "Your team your nil worked and North’s nil failed: ([−+]?\\d+)\\.?",
-     "Votre équipe votre nil a réussi et le nil de Nord a échoué : {1}."
-    ],
-    [
-     "Your team your nil failed and North’s nil worked: ([−+]?\\d+)\\.?",
-     "Votre équipe votre nil a échoué et le nil de Nord a réussi : {1}."
-    ],
-    [
-     "Your team your nil failed and North’s nil failed: ([−+]?\\d+)\\.?",
-     "Votre équipe votre nil a échoué et le nil de Nord a échoué : {1}."
+     "Your nil failed and North’s nil failed: ([−+]?\\d+)\\.?",
+     "Votre nil a échoué et le nil de Nord a échoué : {1}."
     ],
     [
      "Your team made its bid: ([−+]?\\d+)\\.?",
@@ -2311,7 +2311,8 @@
     "A perfect round of Golf.": "Une manche de Golf parfaite.",
     "No more moves and the deck is empty.": "Plus de coups et le talon est vide.",
     "Like golf, lower is better.": "Comme au golf, moins c’est mieux.",
-    "0 rounds played on Easy": "0 manche jouée en Facile"
+    "0 rounds played on Easy": "0 manche jouée en Facile",
+    "Start a new game, or play on": "Commencez une nouvelle partie, ou continuez à jouer"
    },
    "patterns": [
     [
