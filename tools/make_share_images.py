@@ -617,8 +617,10 @@ h1.long {{ font-size: 84px; }}
   background: #17110F; box-shadow: 0 30px 60px rgba(0,0,0,.55), 0 0 0 1px #2E2528; transform: rotate(-4deg); margin-left: 40px; }}
 .grid8 b {{ display: grid; place-items: center; }}
 .ck b.l {{ background: #EFE6D8; }} .ck b.d {{ background: #5E1A31; }}
-.rv {{ gap: 3px; background: #2C0A16; grid-template-columns: repeat(8, 51px); grid-template-rows: repeat(8, 51px); }}
-.rv b {{ background: #4F1428; border-radius: 4px; }}
+.rv {{ gap: 2px; background: #4A2A12; grid-template-columns: repeat(8, 51px); grid-template-rows: repeat(8, 51px); }}
+.rv b {{ background: #D9A15E; }}
+.rv .pc.g {{ background: radial-gradient(circle at 36% 28%, #565656, #1D1D1D 52%, #0B0B0B); box-shadow: 0 3px 0 #E9E2D6, 0 6px 5px rgba(28,13,5,.5); }}
+.rv .pc.d {{ background: radial-gradient(circle at 36% 28%, #FFFFFF, #F8F4EC 55%, #E2D9CA); box-shadow: 0 0 0 1px #5B4632, 0 3px 0 #1A1A1A, 0 6px 5px rgba(28,13,5,.5); }}
 .pc {{ width: 76%; height: 76%; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 22px; color: #2A1D0A; }}
 .pc.g {{ background: radial-gradient(circle at 35% 30%, #E6C88A, {GOLD} 55%, #97793A); box-shadow: 0 3px 0 #6E5626, 0 6px 10px rgba(0,0,0,.4); }}
 .pc.d {{ background: radial-gradient(circle at 35% 30%, #4C544E, #262A27 60%, #141614); box-shadow: 0 0 0 2px #4C544E inset, 0 3px 0 #0B0C0B, 0 6px 10px rgba(0,0,0,.5); }}

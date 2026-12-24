@@ -37,6 +37,18 @@ export function addHintCount(el) {
   s.textContent = (el.textContent ? ' ' : '') + (hintsUsed === 1 ? '1 hint used.' : hintsUsed + ' hints used.');
   el.appendChild(s);
 }
+// "Play again" in the result, for pages whose result box has no such button of its own.
+export function playAgain(fn) {
+  const box = $('result');
+  if (!box || $('again')) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'again';
+  btn.className = 'btn btn-gold raised online-hide';
+  btn.textContent = 'Play again';
+  btn.addEventListener('click', () => fn());
+  $('result-sub').after(btn);
+}
 export function hideResult() { $('result').hidden = true; }
 
 export function setTurn(who) {

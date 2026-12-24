@@ -13,7 +13,7 @@
     Todos os jogos
   </a>
 
-  <div class="game-layout" data-max-root data-fit-height>
+  <div class="game-layout" data-max-root data-fit-height style="--fit-extra: 42px">
     <section class="board-col" aria-labelledby="board-title">
       <div class="board-head">
         <h1 id="board-title">Reversi</h1>
@@ -23,16 +23,16 @@
         <p id="status" class="status" role="status" aria-live="polite">Sua vez</p>
       </div>
       <div class="board-wrap">
-        <div id="board" class="grid8 rv" role="group" aria-label="Tabuleiro de reversi. Você joga com as douradas e começa."></div>
+        <div id="board" class="grid8 rv" role="group" aria-label="Tabuleiro de reversi. Você joga com as pretas e começa."></div>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer</button></div>
-      <p class="board-hint">Toque em uma casa com um ponto dourado. Todas as peças escuras presas em linha entre as suas viram douradas.</p>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Desistir</button></div>
+      <p class="board-hint">Toque em uma casa com um anel. Todas as peças da outra cor presas em linha entre as suas passam para a sua cor.</p>
     </section>
 
     <aside class="panel">
-      <div class="players card">
+      <div class="players card rv-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Você</b><small id="count-you">2 peças</small></div>
-        <div id="row-cpu" class="player"><span class="dot" aria-hidden="true" style="background: #262A27; box-shadow: 0 0 0 2px #4C544E"></span><b data-name="p2">Computador</b><small id="count-cpu">2 peças</small></div>
+        <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computador</b><small id="count-cpu">2 peças</small></div>
         <p class="muted" style="font-size: 14px" data-cpu-only>Seu histórico: <span id="record">Vitórias: 0 · Derrotas: 0 · Empates: 0</span></p>
       </div>
 
@@ -72,11 +72,11 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">Como jogar reversi</h2>
-  <p>O reversi (o jogo vendido como Othello) é jogado em um tabuleiro 8×8 com peças que têm uma cor diferente em cada lado. A partida começa com quatro peças no centro, duas de cada cor. Você joga com as douradas e começa.</p>
+  <p>O reversi (o jogo vendido como Othello) é jogado em um tabuleiro 8×8 com peças que têm uma cor diferente em cada lado. A partida começa com quatro peças no centro, duas de cada cor. Você joga com as pretas e começa.</p>
   <ol>
-    <li><strong>Coloque uma peça</strong> de forma que uma ou mais peças do computador fiquem presas em linha reta entre sua peça nova e outra dourada. As linhas podem ser horizontais, verticais ou diagonais.</li>
-    <li><strong>Vire as peças presas.</strong> Todas as peças do computador presas em uma linha ficam douradas, em todas as direções ao mesmo tempo.</li>
-    <li><strong>Todo lance precisa virar alguma peça.</strong> As casas onde você pode jogar são marcadas com um ponto dourado.</li>
+    <li><strong>Coloque uma peça</strong> de forma que uma ou mais peças do computador fiquem presas em linha reta entre sua peça nova e outra preta. As linhas podem ser horizontais, verticais ou diagonais.</li>
+    <li><strong>Vire as peças presas.</strong> Todas as peças do computador presas em uma linha ficam pretas, em todas as direções ao mesmo tempo.</li>
+    <li><strong>Todo lance precisa virar alguma peça.</strong> As casas onde você pode jogar são marcadas com um anel. Toque uma vez para ver quais peças virariam.</li>
     <li><strong>Sem lance? Passe a vez.</strong> Se não puder virar nada, você perde a vez e o computador joga de novo.</li>
     <li><strong>A partida termina</strong> quando ninguém pode jogar, normalmente quando o tabuleiro enche. Vence quem tiver mais peças.</li>
   </ol>

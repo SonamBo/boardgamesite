@@ -415,7 +415,11 @@
     "Inaccuracy": "Imprecisión",
     "Mistake": "Error",
     "Blunder": "Error grave",
-    "You played": "Jugaste"
+    "You played": "Jugaste",
+    "Start a new game?": "¿Empezar otra partida?",
+    "Your current game will be lost.": "Perderás la partida actual.",
+    "Resign this game?": "¿Abandonar esta partida?",
+    "Keep playing": "Seguir jugando"
    },
    "patterns": [
     [
@@ -902,12 +906,53 @@
   },
   "reversi": {
    "exact": {
-    "32 discs each.": "32 fichas cada uno.",
     "Computer has no move.": "La máquina no puede mover.",
     "You have no move.": "No puedes mover.",
-    "Computer plays again": "La máquina vuelve a jugar"
+    "Computer plays again": "La máquina vuelve a jugar",
+    "Tap to confirm": "Tocar para confirmar",
+    "Tap to confirm: tap once to preview, again to place": "Tocar para confirmar: una vez para ver, otra para colocar",
+    "Show moves": "Mostrar jugadas",
+    "All the discs are one colour.": "Todas las fichas son del mismo color.",
+    "Neither side can move.": "Nadie puede mover.",
+    "Reversi board. You play white and move second.": "Tablero de reversi. Juegas con las blancas y mueves después.",
+    "Reversi board. You play black and move first.": "Tablero de reversi. Juegas con las negras y empiezas tú.",
+    "Animation speed": "Velocidad de animación",
+    "Off": "No",
+    "On": "Sí",
+    "Normal": "Normal",
+    "Fast": "Rápida",
+    "Moves": "Jugadas",
+    "Moves so far": "Jugadas hasta ahora",
+    "Replay": "Repetición",
+    "Forward": "Adelante",
+    "Back": "Atrás",
+    "Start": "Inicio"
    },
    "patterns": [
+    [
+     "Flips 1 disc: tap again to play",
+     "Voltea 1 ficha: toca otra vez para jugar"
+    ],
+    [
+     "Flips (\\d+) discs: tap again to play",
+     "Voltea {1} fichas: toca otra vez para jugar"
+    ],
+    [
+     "(\\d+) discs each\\.",
+     "{1} fichas cada uno."
+    ],
+    [
+     "Final score (\\d+–\\d+) \\(Black – White\\)\\.",
+     "Resultado final {1} (negras – blancas)."
+    ],
+    [
+     "([a-h]\\d), black",
+     "{1}, ficha negra"
+    ],
+    [
+     "([a-h]\\d), white",
+     "{1}, ficha blanca"
+    ],
     [
      "(\\d+) discs?",
      "{1} fichas"
@@ -927,10 +972,6 @@
     [
      "(.+) wins (\\d+–\\d+)",
      "Gana {1} {2}"
-    ],
-    [
-     "Final score (\\d+–\\d+) \\(Gold – Black\\)\\.",
-     "Resultado final {1} (oro – negras)."
     ],
     [
      "Final score (\\d+–\\d+)\\.",
@@ -953,20 +994,16 @@
      "Turno de {1}"
     ],
     [
-     "([a-h]\\d), (?:gold|you)",
-     "{1}, ficha dorada"
-    ],
-    [
-     "([a-h]\\d), (?:computer|black)",
-     "{1}, ficha negra"
-    ],
-    [
      "([a-h]\\d), you can play here",
      "{1}, puedes jugar aquí"
     ],
     [
      "([a-h]\\d), empty",
      "{1}, vacía"
+    ],
+    [
+     "Move (\\d+) of (\\d+)",
+     "Jugada {1} de {2}"
     ]
    ]
   },

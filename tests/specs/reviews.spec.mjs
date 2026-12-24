@@ -3,8 +3,8 @@
 import { test, expect } from '@playwright/test';
 
 const GAMES = {
-  // tap a random square; Reversi ignores squares where no move is possible
-  reversi: () => { const c = [...document.querySelectorAll('#board button[data-i]')]; c[Math.floor(Math.random() * c.length)].click(); },
+  // tap a random square where a move is possible
+  reversi: () => { const c = [...document.querySelectorAll('#board .can')]; if (c.length) c[Math.floor(Math.random() * c.length)].click(); },
   'four-in-a-row': () => { const c = [...document.querySelectorAll('#board button[data-col]')]; c[Math.floor(Math.random() * c.length)].click(); },
   'five-in-a-row': () => { const c = [...document.querySelectorAll('#gm-board .gm:not(.p1, .p2)')]; if (c.length) c[Math.floor(Math.random() * c.length)].click(); },
   hex: () => { const c = [...document.querySelectorAll('#hx-board .hx:not(.p1, .p2)')]; if (c.length) c[Math.floor(Math.random() * c.length)].dispatchEvent(new MouseEvent('click', { bubbles: true })); },

@@ -81,13 +81,35 @@ const checks = {
       const lvl = { [E.YOU]: aFirst ? la : lb, [E.CPU]: aFirst ? lb : la };
       const who = { [E.YOU]: aFirst ? 'a' : 'b', [E.CPU]: aFirst ? 'b' : 'a' };
       while (!E.isOver(b)) {
-        if (E.legalMoves(b, side).length) b = E.play(b, E.pickComputerMove(b, lvl[side], Math.random, side), side).board;
+        if (E.legalMoves(b, side).length) b = E.play(b, E.pickComputerMove(b, lvl[side], Math.random, side, 100), side).board;
         side = -side;
       }
       const c = E.count(b);
       return c.you === c.cpu ? 'd' : c.you > c.cpu ? who[E.YOU] : who[E.CPU];
     };
-    return [await spacing('Reversi', 'easy', 'medium', 16, play), await spacing('Reversi', 'medium', 'hard', 8, play)];
+    // Hard plays the ending perfectly: from 7 empty squares it never does worse than a full search says it can
+    const solve = (b, s, passed = false) => {
+      const m = E.legalMoves(b, s);
+      if (!m.length) { const c = E.count(b); return passed ? (c.you - c.cpu) * s : -solve(b, -s, true); }
+      return Math.max(...m.map((i) => -solve(E.play(b, i, s).board, -s)));
+    };
+    reseed(41);
+    let slips = 0, tested = 0, stuck = 0;
+    for (let g = 0; g < 10; g++) {
+      let b = E.startBoard(), side = E.YOU;
+      while (!E.isOver(b)) {
+        const m = E.legalMoves(b, side);
+        if (m.length > 1 && E.count(b).empty === 7) {
+          tested++;
+          const pick = E.pickComputerMove(b, 'hard', Math.random, side, 2000);
+          if (-solve(E.play(b, pick, side).board, -side) < solve(b, side)) slips++;
+        }
+        if (m.length) { const i = E.pickComputerMove(b, g % 2 ? 'easy' : 'medium', Math.random, side); if (!m.includes(i)) { stuck++; break; } b = E.play(b, i, side).board; }
+        side = -side;
+      }
+    }
+    return [[`Reversi: Hard plays the ending perfectly (${tested} endings, ${slips} slips)`, tested > 3 && !slips], ['Reversi: every move is legal', !stuck],
+      await spacing('Reversi', 'easy', 'medium', 16, play), await spacing('Reversi', 'medium', 'hard', 8, play)];
   },
 
   async checkers() {

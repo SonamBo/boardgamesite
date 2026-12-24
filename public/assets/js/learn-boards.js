@@ -311,7 +311,7 @@ function ruleBoard(kind, el) {
         c.classList.toggle('last', i === last);
         c.classList.toggle('flip', extra.has(i));
         c.classList.toggle('can', !!b.tapFn || can.has(i));
-        c.setAttribute('aria-label', nm + (v === 1 ? ', gold' : v === -1 ? ', black' : can.has(i) ? ', you can play here' : ''));
+        c.setAttribute('aria-label', nm + (v === 1 ? ', black' : v === -1 ? ', white' : can.has(i) ? ', you can play here' : ''));
       } else {
         c.firstChild.className = 'disc' + (v === 1 ? ' p1' : v === 2 ? ' p2' : '') + (extra.has(i) ? ' win' : '') + (i === last ? ' drop' : '');
         c.disabled = !S.b[i % 7] ? false : !b.tapFn;   // full columns can't take a disc

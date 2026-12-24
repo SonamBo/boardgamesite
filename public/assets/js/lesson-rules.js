@@ -10,7 +10,7 @@
 //               Points are named like the game page: columns a–j without i, rows 1–9 from the bottom ('e5').
 //               Facts: capture, captured, atari (a touching enemy group left with one liberty), saved (the group
 //               of the stone you played has 2+ liberties).
-//   Reversi     8 rows of 8, top row first: '.' empty, 'g' gold (you, moves first), 'b' black.
+//   Reversi     8 rows of 8, top row first: '.' empty, 'g' black (you, moves first), 'b' white.
 //               Squares use Othello notation like the game page: a1 is the top-left corner. Facts: capture (discs
 //               flipped), flipped, corner. A side with no move passes automatically.
 //   Four in a Row  6 rows of 7, top row first: '.' empty, 'g' gold (you, moves first), 'b' ivory.
@@ -133,7 +133,7 @@ export const reversi = {
   name: rvName,
   index: rvIndex,
   load(p) {
-    // 8 rows of 8 from . g b; ' b' after them: black is to move (gold otherwise)
+    // 8 rows of 8 from . g b; ' b' after them: white is to move (black otherwise)
     const [pos, who] = String(p).split(' ');
     const rows = pos.split('/');
     if (rows.length !== 8 || rows.some((r) => r.length !== 8 || /[^.gb]/.test(r))) fail('Reversi position needs 8 rows of 8 from . g b: ' + p);

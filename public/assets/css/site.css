@@ -555,14 +555,46 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .must .piece.you { box-shadow: inset 0 -5px 0 var(--you-lo), 0 0 0 2px var(--ck-gold-rim), 0 0 0 5px var(--ck-ring); }
 .must .piece.cpu { box-shadow: inset 0 -5px 0 #0A0A0A, 0 0 0 2px var(--ck-black-rim), 0 0 0 5px var(--ck-gold-rim); }
 
-.rv { --rv-line: color-mix(in srgb, var(--felt) 55%, #E8C9A0); background: var(--rv-line); gap: 2px; padding: 2px; box-shadow: 0 0 0 10px var(--felt-dark), 0 18px 40px rgba(0,0,0,.45); }
-.rv button, .rv button:disabled { background: var(--felt); opacity: 1; }
-.rv button.last::after { content: ""; position: absolute; width: 14%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.85); box-shadow: 0 0 0 2px rgba(0,0,0,.35); }
-.rv .disc { width: 80%; aspect-ratio: 1; border-radius: 50%; transition: background .25s, box-shadow .25s; }
-.rv .disc.you { background: var(--you); box-shadow: inset 0 -5px 0 var(--you-lo); }
-.rv .disc.cpu { background: #262A27; box-shadow: inset 0 -5px 0 #141714, 0 0 0 2px #4C544E; }
-.rv .move-dot { width: 26%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--you) 55%, transparent); }
-.rv .move-dot.p2 { background: rgba(10, 12, 11, .55); box-shadow: 0 0 0 2px #4C544E; }
+/* Reversi: pine and walnut like Hex and Five in a Row. Each disc is black on one side and white on the other:
+   the other side shows along its lower edge. The lessons and the game review use the same board. */
+.rv { --rv-line: #4A2A12; box-shadow: 0 0 0 2px #4F2C17, 0 0 0 11px #7B4A2A, 0 0 0 12px #4F2C17, 0 18px 40px rgba(0,0,0,.45); border-radius: 6px;
+  background: radial-gradient(circle at 25% 25%, var(--rv-line) 0 4px, transparent 5px), radial-gradient(circle at 75% 25%, var(--rv-line) 0 4px, transparent 5px),
+    radial-gradient(circle at 25% 75%, var(--rv-line) 0 4px, transparent 5px), radial-gradient(circle at 75% 75%, var(--rv-line) 0 4px, transparent 5px),
+    url("/assets/img/hex/pine.webp") center / 100% 100% #D9A15E; }
+.rv button, .rv button:disabled { background: transparent; opacity: 1; box-shadow: inset 0 0 0 .75px var(--rv-line); }
+.rv button:focus-visible { outline: 3px solid #1E6FE0; outline-offset: -3px; }
+.rv button.last::after { content: ""; position: absolute; inset: 3%; border-radius: 5px; box-shadow: inset 0 0 0 3px #E8590C; }
+.rv .disc { width: 80%; aspect-ratio: 1; border-radius: 50%; position: relative; background: none; transform: translateY(-3%); }
+.rv .disc.you { background: radial-gradient(circle at 36% 28%, #565656, #1D1D1D 52%, #0B0B0B); box-shadow: 0 0 0 1px #000, 0 3px 0 0 #E9E2D6, 0 3px 0 1px #5B4632, 0 6px 5px rgba(28,13,5,.5); }
+.rv .disc.cpu { background: radial-gradient(circle at 36% 28%, #FFFFFF, #F8F4EC 55%, #E2D9CA); box-shadow: 0 0 0 1px #5B4632, 0 3px 0 0 #1A1A1A, 0 3px 0 1px #000, 0 6px 5px rgba(28,13,5,.5); }
+/* a disc turning over: it starts as its other side */
+.rv button.turn .disc { animation: rv-turn .38s ease-in-out both; animation-delay: var(--wait, 0ms); }
+@keyframes rv-turn { 0% { transform: translateY(-3%) rotateY(0); filter: invert(.93); } 49% { transform: translateY(-12%) rotateY(90deg); filter: invert(.93); } 51% { transform: translateY(-12%) rotateY(90deg); filter: none; } 100% { transform: translateY(-3%) rotateY(0); } }
+[data-anim="fast"] .rv button.turn .disc { animation-duration: .2s; animation-delay: calc(var(--wait, 0ms) / 2); }
+/* discs the other side just turned keep a mark for a moment */
+.rv button.just::before { content: ""; position: absolute; z-index: 1; width: 22%; aspect-ratio: 1; border-radius: 50%; background: #E8590C; box-shadow: 0 0 0 2px #FFF3DC; opacity: 0; animation: rv-just 1.9s ease-out .45s; }
+@keyframes rv-just { 0%, 65% { opacity: 1; } 100% { opacity: 0; } }
+/* where you can play: a ring in the colour to move */
+.rv .move-dot { width: 32%; aspect-ratio: 1; border-radius: 50%; border: 3px solid #1A1A1A; opacity: .7; }
+.rv .move-dot.p2 { border-color: #FFFFFF; opacity: 1; box-shadow: 0 0 0 1px #5B4632, inset 0 0 0 1px #5B4632; }
+.rv.no-moves .move-dot { visibility: hidden; }
+/* what a move would do: a faint disc where it goes, and a ring on each disc it flips */
+.rv button.peek .move-dot { visibility: visible; width: 80%; border: 0; background: #1A1A1A; opacity: .5; box-shadow: none; }
+.rv button.peek .move-dot.p2 { background: #FFFFFF; opacity: .8; }
+.rv button.will .disc::after { content: ""; position: absolute; inset: 24%; border-radius: 50%; border: 3px solid #E8590C; }
+.rv.no-moves button.can:not(.peek) { cursor: default; }
+.rv button.hinted { outline: none; box-shadow: inset 0 0 0 3px #0B6B43, inset 0 0 0 5px #FFF3DC; border-radius: 5px; }
+.rv-score { display: flex; align-items: center; gap: 8px; height: 24px; margin-bottom: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rv-score div { flex: 1; height: 12px; border-radius: 8px; overflow: hidden; background: #F6F1E8; box-shadow: 0 0 0 1.5px #7B4A2A; }
+.rv-score i { display: block; height: 100%; background: #1A1A1A; transition: width .4s; }
+.rv-score b { min-width: 1.4em; text-align: center; }
+.rv-dot { width: 18px; height: 18px; border-radius: 50%; flex: none; background: #1A1A1A; box-shadow: 0 0 0 1.5px #8E7E6C; } .rv-dot.w { background: #FFFFFF; }
+.board-wrap:has(> .rv) { position: relative; }
+.rv-note { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 86%; margin: 0; padding: 12px 18px; border-radius: 14px; background: #2A1509; color: #FFF3DC; font-weight: 800; text-align: center; box-shadow: 0 0 0 2px #D9BC8E, 0 10px 26px rgba(0,0,0,.45); pointer-events: none; }
+.rv-players .dot.you { background: #1A1A1A; box-shadow: 0 0 0 2px #D9BC8E; } .rv-players .dot.cpu { background: #FFFFFF; box-shadow: 0 0 0 1.5px #5B4632; }
+.rv-players .player.turn-you, .rv-players .player.turn-cpu { border-color: #F0782A; }
+/* phones: the frame reaches the edges of the screen */
+@media (max-width: 600px) { body:not(.maxed) .board-wrap > .rv { width: calc(100% + 8px); max-width: none; margin-inline: -4px; } }
 .board-wrap { width: 100%; max-width: 660px; padding: 10px; }
 /* cards keep their stacking inside the table, so they never draw over the sticky header on phones */
 .sol-table, .card-table { isolation: isolate; }
@@ -635,8 +667,6 @@ button.slot:focus-visible { outline: 3px solid var(--brand); outline-offset: 8px
 .mini8.ck i:nth-child(16n+1), .mini8.ck i:nth-child(16n+3), .mini8.ck i:nth-child(16n+5), .mini8.ck i:nth-child(16n+7),
 .mini8.ck i:nth-child(16n+10), .mini8.ck i:nth-child(16n+12), .mini8.ck i:nth-child(16n+14), .mini8.ck i:nth-child(16n+16) { background: var(--ck-light); }
 .mini8.ck i { background: var(--ck-dark); }
-.mini8.rv { background: var(--felt-dark); gap: 1px; padding: 1px; box-shadow: 0 0 0 6px var(--felt-dark), 0 10px 24px rgba(0,0,0,.35); }
-.mini8.rv i { background: var(--felt); }
 .mini8 i.y::after { background: var(--you); box-shadow: inset 0 -2px 0 var(--you-lo); }
 .mini8 i.c::after { background: #262A27; box-shadow: inset 0 -2px 0 #141714, 0 0 0 1px #4C544E; }
 .mini-cards { position: relative; width: 180px; height: 150px; }
@@ -2564,8 +2594,7 @@ body.returning #daily { display: none; }
 .lp-board.board.c4-lesson { max-width: 560px; margin: 0 auto; }
 .lp-board.go-board { width: 100%; max-width: 520px; margin: 0 auto; }
 .go-board .gp[data-mark="good"], .go-board .gp[data-mark="bad"], .go-board .gp[data-mark="target"], .c4-lesson button[data-mark] { border-radius: 50%; }
-.rv button.flip .disc { animation: rv-flip .3s ease-out; }
-@keyframes rv-flip { from { transform: rotateY(90deg); } }
+.rv button.flip .disc { animation: rv-turn .38s ease-in-out; }
 @media (prefers-reduced-motion: reduce) { .rv button.flip .disc { animation: none; } }
 /* six learning paths: the game switcher scrolls rather than squeezing the stats */
 .lpath-games { flex: 1 1 0; min-width: 0; overflow-x: auto; scrollbar-width: none; }
