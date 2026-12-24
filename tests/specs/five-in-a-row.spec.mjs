@@ -34,7 +34,7 @@ test('resign counts as a loss, even while the computer thinks', async ({ page })
   await page.click('[data-level="hard"]');
   await expect(page.locator('#resign')).toBeDisabled();
   await place(page, 112);
-  await place(page, 98);
+  await place(page, 14);   // a corner: next to 112, the computer may have taken the square
   await cell(page, 0).click();
   await page.click('#resign');
   await card(page, 1);
