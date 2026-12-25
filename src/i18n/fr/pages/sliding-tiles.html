@@ -1,0 +1,100 @@
+<!-- title: Taquin en ligne gratuit | BoardGameSite -->
+<!-- description: Jouez gratuitement au taquin, le puzzle coulissant classique : remettez les tuiles dans l’ordre en 3×3, 4×4 ou 5×5, et battez vos records. Sans téléchargement. -->
+<!-- path: /fr/jouer/taquin -->
+<!-- out: fr/jouer/taquin.html -->
+<!-- alt: /play/sliding-tiles -->
+<!-- nav: play -->
+<!-- script: /assets/js/sliding-tiles.js -->
+<!-- kind: game -->
+<!-- game: sliding-tiles -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Tous les jeux
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 0.95">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Taquin</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Son" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Remettez les tuiles dans l’ordre</p>
+      </div>
+      <div class="board-fit st-wrap">
+        <div id="slide-board" class="st-board" role="group" aria-label="Taquin. Touchez une tuile alignée avec le vide pour la faire glisser, ou utilisez les flèches."></div>
+      </div>
+      <p class="board-hint">Touchez une tuile sur la ligne ou la colonne du vide pour la faire glisser. Les flèches marchent aussi. Votre historique : <span id="record">0 taquin résolu</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card solo-stats">
+        <p><span>Coups</span><b id="moves">0</b></p>
+        <p><span>Temps</span><b id="time">0:00</b></p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Taille du plateau</p>
+        <div class="seg" role="group" aria-label="Taille du plateau (lance une nouvelle partie)">
+          <button type="button" data-level="easy">3×3</button>
+          <button type="button" data-level="medium">4×4</button>
+          <button type="button" data-level="hard">5×5</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Rejouer</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Nouvelle partie</button>
+
+      <div class="panel-box card-dark">
+        <h2>Comment jouer</h2>
+        <p>Faites glisser les tuiles dans le vide pour les remettre dans l’ordre : le 1 en haut à gauche, le vide en bas à droite.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Créez un compte gratuit pour retrouver votre historique sur tous vos appareils.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Inscription gratuite</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Comment résoudre un taquin</h2>
+  <p>Au taquin, des tuiles numérotées sont mélangées dans un cadre avec un espace vide. Faites-les glisser jusqu’à ce qu’elles soient de nouveau dans l’ordre.</p>
+  <ol>
+    <li><strong>Faites glisser une tuile dans le vide.</strong> Touchez une tuile à côté du vide : elle s’y déplace.</li>
+    <li><strong>Déplacez-en plusieurs à la fois.</strong> Touchez une tuile plus loin sur la même ligne ou colonne : toutes celles du milieu glissent avec elle. Chaque tuile compte pour un coup.</li>
+    <li><strong>Remettez-les dans l’ordre.</strong> Le 1 va en haut à gauche, puis ligne après ligne, avec le vide en bas à droite.</li>
+  </ol>
+  <p>Choisissez <strong>3×3</strong> (8 tuiles) pour une partie rapide, <strong>4×4</strong> (15 tuiles) pour le classique ou <strong>5×5</strong> (24 tuiles) pour un long défi. Les tuiles bien placées deviennent dorées.</p>
+
+  <h2>Astuces pour y arriver</h2>
+  <ul>
+    <li><strong>Faites d’abord la ligne du haut, puis la suivante.</strong> Une ligne terminée ne bouge plus jamais.</li>
+    <li><strong>Placez ensemble les deux dernières tuiles d’une ligne.</strong> En 4×4 : mettez le 4 à la place du 3, le 3 juste en dessous et le vide dans le coin. En deux coups, la ligne est finie.</li>
+    <li><strong>Gardez les deux dernières lignes pour la fin.</strong> Faites-les colonne par colonne, en partant de la gauche.</li>
+    <li><strong>Au début, ne comptez pas vos coups.</strong> Apprenez la méthode, puis gagnez en vitesse.</li>
+  </ul>
+
+  <h2>Questions fréquentes sur le taquin</h2>
+  <section class="faq">
+    <h3>Chaque taquin a-t-il une solution ?</h3>
+    <p>Oui. Chacun part d’un plateau résolu, mélangé avec de vrais coups.</p>
+    <h3>D’où vient le taquin ?</h3>
+    <p>La version 4×4, avec 15 tuiles et un vide, a fait fureur dans le monde entier vers 1880.</p>
+    <h3>Combien de coups faut-il ?</h3>
+    <p>Tout taquin 3×3 se résout en 31 coups au plus, et tout 4×4 en 80 au plus. Ligne par ligne, il en faut souvent davantage, mais cela marche toujours.</p>
+    <h3>Mon taquin est-il enregistré ?</h3>
+    <p>Oui. Le plateau, les coups et le temps sont enregistrés dans votre navigateur.</p>
+    <h3>Est-ce gratuit ?</h3>
+    <p>Oui. Jouez autant que vous voulez sur tous vos appareils, sans téléchargement ni compte.</p>
+  </section>
+</section>
+
+{{related:sliding-tiles}}

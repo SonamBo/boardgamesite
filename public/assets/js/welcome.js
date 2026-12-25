@@ -26,6 +26,7 @@ const GAMES = [
   { id: 'freecell', name: 'FreeCell', blurb: 'Free cells, empty columns and planning.' },
   { id: 'mines', name: 'Mines', blurb: 'Read the numbers and clear fields with patterns.' },
   { id: 'picture-logic', name: 'Picture Logic', blurb: 'Solve nonograms with the overlap and edge methods.' },
+  { id: 'slide-merge', name: 'Slide & Merge', blurb: 'The corner strategy that gets you to 2048.' },
   { id: 'liars-dice', name: 'Liar’s Dice', blurb: 'Judge bids with the one-in-three rule.' },
   { id: 'spider', name: 'Spider Solitaire', blurb: 'Build in suit and win empty columns.' },
   { id: 'hot-dice', name: 'Hot Dice', blurb: 'Score every combo and know when to stop.' },

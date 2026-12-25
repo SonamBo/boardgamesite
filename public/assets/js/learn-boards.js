@@ -1110,8 +1110,68 @@ function spiderBoard(el) {
   });
 }
 
+// ---------- Slide & Merge ----------
+// Slide with the arrow buttons, the arrow keys or a swipe, as in the game.
+const MG_ARROW = { left: 'M15 5l-7 7 7 7', up: 'M5 15l7-7 7 7', down: 'M5 9l7 7 7-7', right: 'M9 5l7 7-7 7' };
+function mergeBoard(el) {
+  const b = base(el);
+  const A = RULES.merge;
+  let S, last = null, touch = null;
+  el.className = 'lp-board merge-lesson';
+  function render() {
+    const legal = b.live ? A.list(S).map((x) => x.name) : [];
+    let h = '<div class="mgl-board">';
+    S.g.forEach((row, r) => row.forEach((v, c) => {
+      const at = 'r' + (r + 1) + 'c' + (c + 1);
+      h += '<button type="button" class="mgl-cell' + (v ? ' mg-tile' + (last && last[r][c] !== v ? ' pop' : '') : '') + '"' + (v ? ' data-v="' + Math.min(v, 4096) + '"' : '') + ' data-at="' + at + '" data-mark="' + (b.marks[at] || '') + '"' + (b.tapFn ? '' : ' tabindex="-1"') + ' aria-label="Row ' + (r + 1) + ', column ' + (c + 1) + (v ? ', ' + v : ', empty') + '">' + (v || '') + '</button>';
+    }));
+    h += '</div><div class="mgl-pad">';
+    for (const d in MG_ARROW) h += '<button type="button" class="btn btn-outline" data-at="' + d + '" data-mark="' + (b.marks[d] || '') + '" aria-label="Slide ' + d + '"' + (b.live && !legal.includes(d) ? ' aria-disabled="true"' : b.live ? '' : ' disabled') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + MG_ARROW[d] + '"/></svg></button>';
+    el.innerHTML = h + '</div>';
+  }
+  function doMove(x, fromPerson) {
+    const prev = S, r = A.apply(S, x);
+    last = S.g; S = r.s;
+    sound(r.f.merged ? 'capture' : 'move');
+    render();
+    last = null;
+    if (fromPerson && b.moveFn && b.moveFn(x.name, r.f) === false) setTimeout(() => { S = prev; render(); }, 650);
+    return r.f;
+  }
+  function go(dir) {
+    if (!b.live) return;
+    const x = A.find(S, dir);
+    if (x) doMove(x, true);
+  }
+  el.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-at]');
+    if (!t) return;
+    if (MG_ARROW[t.dataset.at]) { const d = t.dataset.at; go(d); el.querySelector('[data-at="' + d + '"]')?.focus({ preventScroll: true }); } else if (b.tapFn) b.tapFn(t.dataset.at);
+  });
+  el.addEventListener('pointerdown', (e) => { touch = { x: e.clientX, y: e.clientY }; });
+  el.addEventListener('pointerup', (e) => {
+    if (!touch) return;
+    const dx = e.clientX - touch.x, dy = e.clientY - touch.y;
+    touch = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) >= 24) go(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!el.isConnected || !b.live || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea')) return;
+    const d = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }[e.key];
+    if (d) { e.preventDefault(); go(d); }
+  });
+  return Object.assign(b, {
+    set(p) { S = A.load(p); last = null; render(); },
+    play(name) { const x = A.find(S, name); return x ? doMove(x, false) : null; },
+    moves: () => A.list(S).map((x) => x.name),
+    mark(map) { b.marks = map || {}; render(); },
+    interactive(on) { b.live = on; render(); },
+    side: () => 0
+  });
+}
+
 export function makeBoard(kind, el) {
-  const board = kind === 'chess' ? chessBoard(el) : kind === 'checkers' ? checkersBoard(el) : kind === 'russian-checkers' ? checkersBoard(el, RK) : kind === 'brazilian-checkers' ? checkersBoard(el, BK) : kind === 'hex' ? hexBoard(el) : kind === 'morris' ? morrisBoard(el) : kind === 'dots' ? dotsBoard(el) : kind === 'tricks' ? tricksBoard(el) : kind === 'gin' ? ginBoard(el) : kind === 'freecell' ? freecellBoard(el) : kind === 'spider' ? spiderBoard(el) : kind === 'dice' ? diceBoard(el) : kind === 'mines' ? minesBoard(el) : kind === 'nonogram' ? nonogramBoard(el) : kind === 'cryptogram' ? cryptogramBoard(el) : kind === 'mancala' ? mancalaBoard(el) : kind === 'sudoku' ? sudokuBoard(el) : kind === 'backgammon' ? backgammonBoard(el) : kind === 'solitaire' ? solitaireBoard(el) : ruleBoard(kind, el);
+  const board = kind === 'chess' ? chessBoard(el) : kind === 'checkers' ? checkersBoard(el) : kind === 'russian-checkers' ? checkersBoard(el, RK) : kind === 'brazilian-checkers' ? checkersBoard(el, BK) : kind === 'hex' ? hexBoard(el) : kind === 'morris' ? morrisBoard(el) : kind === 'dots' ? dotsBoard(el) : kind === 'tricks' ? tricksBoard(el) : kind === 'gin' ? ginBoard(el) : kind === 'freecell' ? freecellBoard(el) : kind === 'spider' ? spiderBoard(el) : kind === 'dice' ? diceBoard(el) : kind === 'mines' ? minesBoard(el) : kind === 'nonogram' ? nonogramBoard(el) : kind === 'merge' ? mergeBoard(el) : kind === 'cryptogram' ? cryptogramBoard(el) : kind === 'mancala' ? mancalaBoard(el) : kind === 'sudoku' ? sudokuBoard(el) : kind === 'backgammon' ? backgammonBoard(el) : kind === 'solitaire' ? solitaireBoard(el) : ruleBoard(kind, el);
   board.onMove = (fn) => { board.moveFn = fn; };
   // boards that disable squares outside tap mode need a repaint when tap mode starts or ends
   board.onTap = (fn) => { const was = !!board.tapFn; board.tapFn = fn; if (was !== !!fn) board.mark(board.marks); };

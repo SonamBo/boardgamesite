@@ -1,0 +1,115 @@
+<!-- title: Nonogramas online grátis | BoardGameSite -->
+<!-- description: Resolva nonogramas grátis no navegador: 77 desenhos em 5×5, 10×10 e 15×15, sempre com lógica, com dicas, desfazer e melhores tempos. Sem download. -->
+<!-- path: /pt/jogar/nonograma -->
+<!-- out: pt/jogar/nonograma.html -->
+<!-- alt: /play/picture-logic -->
+<!-- nav: play -->
+<!-- script: /assets/js/picture-logic.js -->
+<!-- kind: game -->
+<!-- game: picture-logic -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos os jogos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 0.95">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Nonograma</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Som" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Descubra o desenho escondido</p>
+      </div>
+      <div class="pic-bar">
+        <div class="seg" role="group" aria-label="O que um toque faz">
+          <button type="button" data-tool="fill"><span class="pic-swatch" aria-hidden="true"></span>Preencher</button>
+          <button type="button" data-tool="cross"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Riscar</button>
+        </div>
+        <button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer</button>
+        <button id="clear" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Limpar</button>
+        <button id="check" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Conferir</button>
+        <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Dica</button>
+      </div>
+      <div class="board-fit pic-wrap">
+        <div id="pic-grid" class="pic" role="group" aria-label="Grade. Mova-se com as setas, preencha com Enter e risque com X."></div>
+      </div>
+      <p class="board-hint">Toque para preencher ou arraste por uma linha ou coluna. Clique com o botão direito ou use Riscar para marcar casas vazias. Seu histórico: <span id="record">0 desenhos resolvidos</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card solo-stats">
+        <p><span>Tempo</span><b id="time">0:00</b></p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Tamanho da grade</p>
+        <div class="seg" role="group" aria-label="Tamanho da grade (começa uma nova partida)">
+          <button type="button" data-level="easy">5×5</button>
+          <button type="button" data-level="medium">10×10</button>
+          <button type="button" data-level="hard">15×15</button>
+        </div>
+        <p class="seg-label">Desafios</p>
+        <div class="seg" role="group" aria-label="Tipo de desafio (começa uma nova partida)">
+          <button type="button" data-kind="pictures">Desenhos</button>
+          <button type="button" data-kind="random">Aleatórios</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jogar de novo</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Nova partida</button>
+
+      <div class="panel-box card-dark">
+        <h2>Como se joga</h2>
+        <p>Os números de cada linha e coluna dão, em ordem, o tamanho dos grupos de casas preenchidas. Preencha as casas para cumprir todos eles.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crie uma conta grátis para salvar seu histórico em qualquer aparelho.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Cadastre-se grátis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Como resolver um nonograma</h2>
+  <p>Um nonograma esconde um desenho em uma grade. Os números ao lado de cada linha e acima de cada coluna mostram como encontrá-lo.</p>
+  <ol>
+    <li><strong>Leia os números.</strong> Cada um é um grupo de casas preenchidas naquela linha ou coluna, em ordem. <strong>3 1</strong> quer dizer três seguidas, pelo menos um espaço e depois uma sozinha.</li>
+    <li><strong>Preencha as casas certas.</strong> Toque em uma casa ou arraste para preencher várias.</li>
+    <li><strong>Risque as que ficam vazias.</strong> Mude para <strong>Riscar</strong> ou clique com o botão direito. Os X são só anotações suas.</li>
+    <li><strong>Termine o desenho.</strong> Quando todas as linhas e colunas batem com os números, está resolvido. Um número fica cinza quando os grupos têm o tamanho certo, mas isso não prova que estão no lugar certo.</li>
+  </ol>
+  <p>São 77 desenhos: 23 pequenos, 34 médios e 20 grandes. Quer mais? Escolha <strong>Aleatórios</strong>, que nunca acabam. Travou? <strong>Dica</strong> preenche uma casa e diz qual linha ou coluna prova isso. <strong>Conferir</strong> marca os erros em vermelho.</p>
+
+  <h2>Dicas para resolver</h2>
+  <ul>
+    <li><strong>Comece pelos números grandes.</strong> Em uma linha de 10, um 8 obriga a preencher as 6 casas do meio.</li>
+    <li><strong>Some os números.</strong> Se, com um espaço entre cada um, eles ocupam a linha toda, ela já está definida.</li>
+    <li><strong>Alterne linhas e colunas.</strong> Cada casa que você decide em uma linha traz informação para a coluna.</li>
+    <li><strong>Use as bordas.</strong> Uma casa preenchida na borda é sempre o começo de um grupo.</li>
+  </ul>
+
+  <h2>Perguntas frequentes sobre nonogramas</h2>
+  <section class="faq">
+    <h3>Preciso chutar alguma vez?</h3>
+    <p>Não. Todos são conferidos e se resolvem com lógica, linha por linha.</p>
+    <h3>Para que servem os X?</h3>
+    <p>Lembram quais casas ficam vazias. Não contam no resultado.</p>
+    <h3>As dicas afetam meu melhor tempo?</h3>
+    <p>Com Dica ou Conferir o nonograma conta como resolvido, mas os melhores tempos valem só sem ajuda.</p>
+    <h3>Meu nonograma fica salvo?</h3>
+    <p>Sim. A grade, os passos e o tempo ficam salvos no navegador.</p>
+    <h3>É grátis?</h3>
+    <p>Sim. Jogue quanto quiser em qualquer aparelho, sem download e sem conta.</p>
+  </section>
+</section>
+
+{{related:picture-logic}}

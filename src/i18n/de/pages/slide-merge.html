@@ -1,0 +1,103 @@
+<!-- title: 2048 online kostenlos spielen | BoardGameSite -->
+<!-- description: Spiel 2048 kostenlos im Browser: Kacheln schieben, gleiche Zahlen verbinden, mit Wischen, Pfeiltasten, Rückgängig und gespeicherter Bestpunktzahl. Ohne Download. -->
+<!-- path: /de/spielen/2048 -->
+<!-- out: de/spielen/2048.html -->
+<!-- alt: /play/slide-merge -->
+<!-- nav: play -->
+<!-- script: /assets/js/slide-merge.js -->
+<!-- kind: game -->
+<!-- game: slide-merge -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Alle Spiele
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 0.8">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">2048</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Ton" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Verbinde die Zahlen bis 2048</p>
+      </div>
+      <div class="board-fit mg-wrap">
+        <div id="merge-board" class="mg-board" role="img" aria-label="Spielfeld">
+          <div id="merge-tiles" class="mg-tiles"></div>
+        </div>
+        <div class="mg-pad" aria-label="Kacheln schieben">
+          <button type="button" class="tool-btn" data-dir="left" aria-label="Nach links schieben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="tool-btn" data-dir="up" aria-label="Nach oben schieben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+          <button type="button" class="tool-btn" data-dir="down" aria-label="Nach unten schieben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+          <button type="button" class="tool-btn" data-dir="right" aria-label="Nach rechts schieben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</button>
+        </div>
+      </div>
+      <p class="board-hint">Wisch über das Spielfeld oder nimm die Pfeiltasten. Deine Bilanz: <span id="record">0-mal 2048 erreicht</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card solo-stats">
+        <p><span>Punkte</span><b id="score">0</b></p>
+        <p><span>Rekord</span><b id="best">0</b></p>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Nochmal spielen</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Neues Spiel</button>
+
+      <div class="panel-box card-dark">
+        <h2>So wird gespielt</h2>
+        <p>Schieb alle Kacheln in eine Richtung. Zwei Kacheln mit derselben Zahl werden zu einer mit der Summe. Mit einer 2048er-Kachel gewinnst du.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Erstelle ein kostenloses Konto, um deine Bilanz auf jedem Gerät zu speichern.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Kostenlos registrieren</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Wie spielt man 2048?</h2>
+  <p>2048 ist ein Zahlenspiel auf einem 4×4-Feld. Jeder Zug schiebt alle Kacheln so weit wie möglich in eine Richtung, und gleiche Zahlen verbinden sich.</p>
+  <ol>
+    <li><strong>Schieb die Kacheln.</strong> Wisch über das Feld, nimm die Pfeiltasten oder tippe auf die Pfeile darunter. Jede Kachel rutscht so weit, wie sie kann.</li>
+    <li><strong>Verbinde gleiche Zahlen.</strong> Treffen zwei Kacheln mit derselben Zahl aufeinander, wird daraus eine mit der Summe: aus zwei Achten wird eine 16. Jede Kachel verbindet sich nur einmal pro Zug.</li>
+    <li><strong>Eine neue Kachel kommt dazu.</strong> Nach jedem Zug erscheint auf einem freien Feld eine 2, manchmal eine 4.</li>
+    <li><strong>Erreich 2048, um zu gewinnen.</strong> Danach kannst du weiterspielen und eine noch größere Kachel bauen.</li>
+    <li><strong>Das Spiel endet,</strong> wenn das Feld voll ist und sich nichts mehr verbinden lässt.</li>
+  </ol>
+  <p>Jede Verbindung bringt so viele Punkte, wie die neue Kachel wert ist. Verschoben? <strong>Rückgängig</strong> nimmt den letzten Zug zurück, auch den, der das Spiel beendet hat.</p>
+
+  <h2>Tricks für 2048</h2>
+  <ul>
+    <li><strong>Halt die größte Kachel in einer Ecke.</strong> Am besten unten links oder unten rechts, das ganze Spiel lang.</li>
+    <li><strong>Nimm vor allem zwei Richtungen.</strong> Liegt deine Ecke unten links, schieb meist nach unten und links und meide oben.</li>
+    <li><strong>Halt die untere Reihe voll.</strong> Eine volle Reihe kann seitlich nicht verrutschen, also bleibt die große Kachel in der Ecke.</li>
+    <li><strong>Bau eine Kette.</strong> Ordne die untere Reihe von groß nach klein, etwa 256, 128, 64, 32. Dann löst eine kleine Verbindung alle anderen aus.</li>
+  </ul>
+
+  <h2>Häufige Fragen zu 2048</h2>
+  <section class="faq">
+    <h3>Ist das das bekannte 2048?</h3>
+    <p>Ja. Es gelten dieselben Regeln: Kacheln schieben, gleiche Zahlen verbinden und eine 2048er-Kachel bauen.</p>
+    <h3>Kann ich nach 2048 weiterspielen?</h3>
+    <p>Ja. Tippe auf „Weiterspielen“ und versuch dich an 4096 und mehr, solange noch Züge möglich sind.</p>
+    <h3>Kann ich einen Zug zurücknehmen?</h3>
+    <p>Ja, den jeweils letzten Zug, einmal, bevor du den nächsten machst.</p>
+    <h3>Wird mein Spiel gespeichert?</h3>
+    <p>Ja. Spielfeld und Punkte werden im Browser gespeichert, du kannst also später weiterspielen.</p>
+    <h3>Ist es kostenlos?</h3>
+    <p>Ja. Spiel, so oft du willst, am Handy, Tablet oder Computer, ohne Download und ohne Konto.</p>
+  </section>
+</section>
+
+{{related:slide-merge}}

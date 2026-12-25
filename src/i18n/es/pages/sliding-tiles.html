@@ -1,0 +1,100 @@
+<!-- title: Puzle deslizante online gratis (juego del 15) | BoardGameSite -->
+<!-- description: Juega gratis al clásico puzle deslizante: ordena las fichas numeradas en tableros de 3×3, 4×4 o 5×5, con mejores tiempos y menos movimientos. Sin descargas. -->
+<!-- path: /es/jugar/puzle-deslizante -->
+<!-- out: es/jugar/puzle-deslizante.html -->
+<!-- alt: /play/sliding-tiles -->
+<!-- nav: play -->
+<!-- script: /assets/js/sliding-tiles.js -->
+<!-- kind: game -->
+<!-- game: sliding-tiles -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos los juegos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 0.95">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Puzle deslizante</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Sonido" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Pon las fichas en orden</p>
+      </div>
+      <div class="board-fit st-wrap">
+        <div id="slide-board" class="st-board" role="group" aria-label="Puzle deslizante. Toca una ficha en línea con el hueco para moverla, o usa las flechas."></div>
+      </div>
+      <p class="board-hint">Toca una ficha de la misma fila o columna que el hueco para moverla. También sirven las flechas. Tu historial: <span id="record">0 puzles resueltos</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card solo-stats">
+        <p><span>Movimientos</span><b id="moves">0</b></p>
+        <p><span>Tiempo</span><b id="time">0:00</b></p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Tamaño del tablero</p>
+        <div class="seg" role="group" aria-label="Tamaño del tablero (empieza una partida nueva)">
+          <button type="button" data-level="easy">3×3</button>
+          <button type="button" data-level="medium">4×4</button>
+          <button type="button" data-level="hard">5×5</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jugar otra vez</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Nueva partida</button>
+
+      <div class="panel-box card-dark">
+        <h2>Cómo se juega</h2>
+        <p>Desliza las fichas hacia el hueco hasta ponerlas en orden: el 1 arriba a la izquierda y el hueco abajo a la derecha.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crea una cuenta gratis para guardar tu historial en cualquier dispositivo.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Regístrate gratis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Cómo resolver un puzle deslizante</h2>
+  <p>En el puzle deslizante, también llamado juego del 15, hay fichas numeradas revueltas en un marco con un hueco. Muévelas hasta que vuelvan a estar en orden.</p>
+  <ol>
+    <li><strong>Desliza una ficha al hueco.</strong> Toca una ficha junto al hueco y se moverá a él.</li>
+    <li><strong>Mueve varias a la vez.</strong> Si tocas una ficha más lejana de la misma fila o columna, se deslizan todas las que hay en medio. Cada ficha cuenta como un movimiento.</li>
+    <li><strong>Ponlas en orden.</strong> El 1 va arriba a la izquierda y se sigue fila a fila, con el hueco abajo a la derecha.</li>
+  </ol>
+  <p>Elige <strong>3×3</strong> (8 fichas) para algo rápido, <strong>4×4</strong> (15 fichas) para el clásico o <strong>5×5</strong> (24 fichas) para un reto largo. Las fichas bien colocadas se vuelven doradas.</p>
+
+  <h2>Trucos para resolverlo</h2>
+  <ul>
+    <li><strong>Resuelve primero la fila de arriba y luego la siguiente.</strong> Una fila terminada ya no se toca.</li>
+    <li><strong>Coloca juntas las dos últimas fichas de una fila.</strong> En 4×4: pon el 4 donde va el 3, el 3 justo debajo y el hueco en la esquina. Con dos movimientos, la fila queda lista.</li>
+    <li><strong>Deja las dos últimas filas para el final.</strong> Resuélvelas columna a columna, desde la izquierda.</li>
+    <li><strong>Al principio no cuentes los movimientos.</strong> Aprende el método y luego gana velocidad.</li>
+  </ul>
+
+  <h2>Preguntas frecuentes sobre el puzle deslizante</h2>
+  <section class="faq">
+    <h3>¿Todos los puzles tienen solución?</h3>
+    <p>Sí. Cada uno sale de un tablero resuelto que se mezcla con movimientos reales.</p>
+    <h3>¿Qué es el juego del 15?</h3>
+    <p>La versión de 4×4, con 15 fichas y un hueco. Causó furor en todo el mundo hacia 1880.</p>
+    <h3>¿Cuántos movimientos hacen falta?</h3>
+    <p>Cualquier puzle de 3×3 se resuelve en 31 movimientos o menos, y cualquiera de 4×4 en 80 o menos. Yendo fila a fila suelen ser más, pero siempre funciona.</p>
+    <h3>¿Se guarda mi puzle?</h3>
+    <p>Sí. El tablero, los movimientos y el tiempo se guardan en tu navegador.</p>
+    <h3>¿Es gratis?</h3>
+    <p>Sí. Juega todo lo que quieras en cualquier dispositivo, sin descargas y sin cuenta.</p>
+  </section>
+</section>
+
+{{related:sliding-tiles}}

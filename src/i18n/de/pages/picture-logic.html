@@ -1,0 +1,115 @@
+<!-- title: Nonogramme online kostenlos lösen | BoardGameSite -->
+<!-- description: Löse kostenlos Nonogramme im Browser: 77 Bilder in 5×5, 10×10 und 15×15, alle allein mit Logik lösbar, mit Tipps, Prüfen, Rückgängig und Bestzeiten. -->
+<!-- path: /de/spielen/nonogramm -->
+<!-- out: de/spielen/nonogramm.html -->
+<!-- alt: /play/picture-logic -->
+<!-- nav: play -->
+<!-- script: /assets/js/picture-logic.js -->
+<!-- kind: game -->
+<!-- game: picture-logic -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Alle Spiele
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 0.95">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Nonogramm</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Ton" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Mal das versteckte Bild aus</p>
+      </div>
+      <div class="pic-bar">
+        <div class="seg" role="group" aria-label="Was ein Tippen bewirkt">
+          <button type="button" data-tool="fill"><span class="pic-swatch" aria-hidden="true"></span>Ausmalen</button>
+          <button type="button" data-tool="cross"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Ankreuzen</button>
+        </div>
+        <button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</button>
+        <button id="clear" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Leeren</button>
+        <button id="check" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Prüfen</button>
+        <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Tipp</button>
+      </div>
+      <div class="board-fit pic-wrap">
+        <div id="pic-grid" class="pic" role="group" aria-label="Bildgitter. Mit den Pfeiltasten bewegen, mit Enter ausmalen, mit X ankreuzen."></div>
+      </div>
+      <p class="board-hint">Tippe zum Ausmalen oder zieh über eine Zeile oder Spalte. Leere Felder markierst du mit Rechtsklick oder Ankreuzen. Deine Bilanz: <span id="record">0 Bilder gelöst</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card solo-stats">
+        <p><span>Zeit</span><b id="time">0:00</b></p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Gittergröße</p>
+        <div class="seg" role="group" aria-label="Gittergröße (startet ein neues Spiel)">
+          <button type="button" data-level="easy">5×5</button>
+          <button type="button" data-level="medium">10×10</button>
+          <button type="button" data-level="hard">15×15</button>
+        </div>
+        <p class="seg-label">Rätsel</p>
+        <div class="seg" role="group" aria-label="Art der Rätsel (startet ein neues Spiel)">
+          <button type="button" data-kind="pictures">Bilder</button>
+          <button type="button" data-kind="random">Zufallsmuster</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Nochmal spielen</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Neues Spiel</button>
+
+      <div class="panel-box card-dark">
+        <h2>So wird gespielt</h2>
+        <p>Die Zahlen an jeder Zeile und Spalte sagen dir, wie lang die Blöcke ausgemalter Felder dort sind, der Reihe nach. Mal die Felder so aus, dass alle Zahlen stimmen.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Erstelle ein kostenloses Konto, um deine Bilanz auf jedem Gerät zu speichern.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Kostenlos registrieren</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Wie löst man ein Nonogramm?</h2>
+  <p>In einem Nonogramm, auch Logikbild oder Malen nach Zahlen genannt, versteckt sich ein Bild. Die Zahlen neben jeder Zeile und über jeder Spalte zeigen dir, wo es ist.</p>
+  <ol>
+    <li><strong>Lies die Zahlen.</strong> Jede Zahl ist ein Block ausgemalter Felder in dieser Zeile oder Spalte, der Reihe nach. <strong>3 1</strong> heißt: drei Felder, mindestens eine Lücke, dann ein einzelnes Feld.</li>
+    <li><strong>Mal sichere Felder aus.</strong> Tippe auf ein Feld oder zieh über mehrere.</li>
+    <li><strong>Kreuz leere Felder an.</strong> Wechsle zu <strong>Ankreuzen</strong> oder klick rechts. Die Kreuze sind nur Notizen für dich.</li>
+    <li><strong>Mach das Bild fertig.</strong> Stimmen alle Zeilen und Spalten, ist das Rätsel gelöst. Eine Zahl wird grau, wenn die Blocklängen passen. Das heißt aber noch nicht, dass sie an der richtigen Stelle liegen.</li>
+  </ol>
+  <p>Du findest 77 Bilder: 23 kleine, 34 mittlere und 20 große. Danach gibt es mit <strong>Zufallsmuster</strong> endlos Nachschub. Kommst du nicht weiter? <strong>Tipp</strong> füllt ein Feld und nennt die Zeile oder Spalte, die es beweist. <strong>Prüfen</strong> markiert Fehler rot.</p>
+
+  <h2>Tricks zum Lösen</h2>
+  <ul>
+    <li><strong>Fang mit den großen Zahlen an.</strong> In einer Zeile mit 10 Feldern sind bei einer 8 die mittleren 6 Felder auf jeden Fall ausgemalt.</li>
+    <li><strong>Zähl zusammen.</strong> Füllen die Zahlen mit je einer Lücke dazwischen die ganze Zeile, steht sie komplett fest.</li>
+    <li><strong>Wechsle zwischen Zeilen und Spalten.</strong> Jedes Feld in einer Zeile verrät dir etwas über seine Spalte.</li>
+    <li><strong>Nutz den Rand.</strong> Ein ausgemaltes Feld am Rand ist immer der Anfang eines Blocks.</li>
+  </ul>
+
+  <h2>Häufige Fragen zu Nonogrammen</h2>
+  <section class="faq">
+    <h3>Muss ich jemals raten?</h3>
+    <p>Nein. Jedes Rätsel ist geprüft und lässt sich Zeile für Zeile mit Logik lösen.</p>
+    <h3>Wofür sind die Kreuze?</h3>
+    <p>Sie erinnern dich daran, welche Felder leer bleiben. Für die Wertung zählen sie nicht.</p>
+    <h3>Zählen Tipps für meine Bestzeit?</h3>
+    <p>Mit Tipp oder Prüfen gilt das Rätsel als gelöst, aber Bestzeiten gibt es nur ohne Hilfe.</p>
+    <h3>Wird mein Rätsel gespeichert?</h3>
+    <p>Ja. Gitter, Züge und Zeit werden im Browser gespeichert.</p>
+    <h3>Ist es kostenlos?</h3>
+    <p>Ja. Spiel, so viel du willst, auf jedem Gerät, ohne Download und ohne Konto.</p>
+  </section>
+</section>
+
+{{related:picture-logic}}

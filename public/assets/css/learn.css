@@ -99,3 +99,18 @@
 .lpath-games .ni-bgm { transform: scale(.75); }
 .lpath-games .ni-card { width: 18px; height: 24px; font-size: 12px; }
 .lpath-games, .lpath-games a { position: relative; }
+
+/* Slide & Merge lessons: the game's tiles on a plain grid, with the four arrows under it */
+.lp-board.merge-lesson { width: 100%; max-width: min(380px, max(230px, calc(100dvh - 300px))); margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mgl-board { container-type: inline-size; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px; border-radius: 14px; background: var(--felt-dark); box-shadow: 0 0 0 5px var(--wood), 0 12px 28px rgba(0,0,0,.3); }
+.merge-lesson .mgl-cell { position: relative; left: auto; top: auto; aspect-ratio: 1; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 9px; background: var(--felt-deep); font: 700 11cqi/1 var(--body); cursor: default; }
+.merge-lesson .mgl-cell.mg-tile { background: var(--ck-light); }
+.merge-lesson .mgl-cell[data-v="4"] { background: #E6D3B3; } .merge-lesson .mgl-cell[data-v="8"] { background: #D9A273; } .merge-lesson .mgl-cell[data-v="16"] { background: #D08A63; }
+.merge-lesson .mgl-cell[data-v="32"] { background: #B85C4F; } .merge-lesson .mgl-cell[data-v="64"] { background: #A33A45; }
+.merge-lesson .mgl-cell[data-v="128"] { background: var(--you); font-size: 9cqi; } .merge-lesson .mgl-cell[data-v="256"] { background: var(--you-hi); font-size: 9cqi; }
+.merge-lesson .mgl-cell[data-mark="hint"]::before { display: none; }
+.merge-lesson .mgl-cell[data-mark="hint"] { outline: 4px solid var(--brand); outline-offset: -1px; }
+.mgl-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.mgl-pad .btn { min-height: 48px; padding: 0; display: grid; place-items: center; }
+.mgl-pad .btn[aria-disabled="true"] { opacity: .45; }
+.mgl-pad svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
