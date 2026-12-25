@@ -1,5 +1,5 @@
-<!-- title: Checkers Online – Play Free vs the Computer | BoardGameSite -->
-<!-- description: Play Checkers free against the computer at three difficulty levels. Forced captures, double jumps and kings, in your browser with no download. -->
+<!-- title: Checkers Online – Play Free vs Computer or a Friend | BoardGameSite -->
+<!-- description: Play Checkers free against the computer at three levels, or a friend on one device or online. Hints and game review, in your browser with no download. -->
 <!-- path: /play/checkers -->
 <!-- out: play/checkers.html -->
 <!-- nav: play -->
@@ -24,7 +24,7 @@
       <div class="board-wrap">
         <div id="board" class="grid8 ck" role="group" aria-label="Checkers board. You play gold from the bottom."></div>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Resign</button></div>
       <p class="board-hint">Tap one of your pieces, then tap where to move it.</p>
     </section>
 
@@ -65,7 +65,7 @@
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>
-        <p>Move one piece diagonally forward onto an empty dark square. Jump over an opponent’s piece to capture it. If you can capture, you must, and you keep jumping while more captures are available. Reach the far side to crown a king, which can move backwards too. Capture or block all of the computer’s pieces to win.</p>
+        <p>Move one piece diagonally forward onto an empty dark square. Jump over an opponent’s piece to capture it. If you can capture, you must, and you keep jumping while more captures are available. Reach the far side to crown a king, which can move backwards too. Capture or block all of your opponent’s pieces to win.</p>
       </div>
 
       <div class="panel-box card-dark">
@@ -84,13 +84,13 @@
     <li><strong>Capture by jumping.</strong> If an opponent’s piece is diagonally next to yours with an empty square behind it, jump over it to remove it.</li>
     <li><strong>Captures are compulsory.</strong> If you can jump, you must. If, after a jump, you can jump again with the same piece, you keep going in the same turn.</li>
     <li><strong>Crown a king</strong> by reaching the far row. Kings move one square diagonally in any direction, forwards or backwards.</li>
-    <li><strong>Win</strong> by capturing all of the computer’s pieces, or by leaving it with no legal move.</li>
+    <li><strong>Win</strong> by capturing all of your opponent’s pieces, or by leaving them with no legal move.</li>
   </ol>
-  <p>To move, tap one of your pieces and then tap the square you want it to go to. Legal squares are highlighted, so you can’t make an illegal move by accident.</p>
+  <p>To move, tap one of your pieces and then tap the square you want it to go to. Legal squares are highlighted, so you can’t make an illegal move by accident. For a double jump, tap each landing square in turn. To change your mind in the middle of a capture, tap your piece again.</p>
 
   <h2>Quick tips to beat the computer</h2>
   <ul>
-    <li><strong>Guard your back row.</strong> Pieces on your home row stop the computer from crowning kings. Move them last.</li>
+    <li><strong>Guard your back row.</strong> Pieces on your home row stop the computer from crowning kings. Move them last, and keep c1 and g1 the longest: between them they guard every crowning square.</li>
     <li><strong>Take the centre.</strong> Pieces in the middle of the board have more moves and are harder to trap than pieces on the edge.</li>
     <li><strong>Look for forced jumps.</strong> Because capturing is compulsory, you can offer one piece to drag the computer into a position where you jump two back.</li>
     <li><strong>Trade when you’re ahead.</strong> Swapping one piece for one piece makes a lead bigger in relative terms.</li>
@@ -112,9 +112,13 @@
     <h3>Can a king move backwards?</h3>
     <p>Yes. A king moves and captures one square diagonally in any direction. Ordinary pieces can only move and capture forwards.</p>
     <h3>How does a game of Checkers end in a draw?</h3>
-    <p>Here, if both sides make 40 moves in a row with only kings moving and nothing captured, the game is declared a draw.</p>
+    <p>Here a game is drawn if the same position comes up three times with the same player to move, or if both sides make 40 moves in a row with only kings moving and nothing captured.</p>
+    <h3>Can I play Checkers with a friend?</h3>
+    <p>Yes. Choose “2 players” to take turns on one device, or use “Play a friend online” to send a link and play on separate devices.</p>
     <h3>Which level should I start on?</h3>
-    <p>Start on Easy to learn how jumps and kings work. Medium looks a few moves ahead and punishes loose pieces. Hard looks much further ahead and rarely blunders, so beating it takes real planning.</p>
+    <p>Easy plays like a beginner: it sees its own jumps but often misses yours. Medium looks a few moves ahead and overlooks something now and then. Hard searches as deep as it can in about half a second and finishes a won ending. On Easy and Medium, <strong>Show hint</strong> suggests a good move.</p>
+    <h3>Can I look back at my game?</h3>
+    <p>Yes. After a game against the computer, tap <strong>Review game</strong> to see how each of your moves rated and try the key moments again.</p>
   </section>
 </section>
 

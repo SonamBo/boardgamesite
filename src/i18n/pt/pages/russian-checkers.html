@@ -4,7 +4,7 @@
 <!-- out: pt/jogar/damas-russas.html -->
 <!-- alt: /play/russian-checkers -->
 <!-- nav: play -->
-<!-- script: /assets/js/russian-checkers.js -->
+<!-- script: /assets/js/checkers.js -->
 <!-- kind: game -->
 <!-- game: russian-checkers -->
 <div class="game-page">
@@ -23,16 +23,18 @@
         <p id="status" class="status" role="status" aria-live="polite">Sua vez</p>
       </div>
       <div class="board-wrap">
-        <div id="board" class="grid8 ck" role="group" aria-label="Tabuleiro de damas russas. Você joga com as peças douradas, de baixo."></div>
+        <div id="board" class="grid8 ck" data-rules="russian" role="group" aria-label="Tabuleiro de damas russas. Você joga com as peças douradas, de baixo."></div>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer</button></div>
-      <p class="board-hint">Toque em uma das suas peças douradas e depois na casa para onde quer movê-la.</p>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Desistir</button></div>
+      <p class="board-hint">Toque em uma das suas peças e depois na casa para onde quer movê-la.</p>
     </section>
 
     <aside class="panel">
       <div class="players card">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Você</b><small id="count-you">12 peças</small></div>
-        <div id="row-cpu" class="player"><span class="dot" aria-hidden="true" style="background: #262A27; box-shadow: 0 0 0 2px #4C544E"></span><b data-name="p2">Computador</b><small id="count-cpu">12 peças</small></div>
+        <div id="cap-you" class="pc-cap" aria-label="Peças capturadas pelas douradas: 0"></div>
+        <div id="row-cpu" class="player"><span class="dot" aria-hidden="true" style="background: #1E1E1E; box-shadow: 0 0 0 2px #EFE6D8"></span><b data-name="p2">Computador</b><small id="count-cpu">12 peças</small></div>
+        <div id="cap-cpu" class="pc-cap" aria-label="Peças capturadas pelas pretas: 0"></div>
         <p class="muted" style="font-size: 14px" data-cpu-only>Seu histórico: <span id="record">Vitórias: 0 · Derrotas: 0 · Empates: 0</span></p>
       </div>
 
@@ -40,6 +42,11 @@
       <div class="seg" role="group" aria-label="Adversário (começa uma nova partida)">
         <button type="button" data-opponent="cpu">Computador</button>
         <button type="button" data-opponent="friend">2 jogadores</button>
+      </div>
+      <p class="seg-label" data-cpu-only>Você joga com</p>
+      <div class="seg" role="group" aria-label="Sua cor (começa uma nova partida)" data-cpu-only>
+        <button type="button" data-side="white">Douradas</button>
+        <button type="button" data-side="black">Pretas</button>
       </div>
 
       <p class="seg-label" data-cpu-only>Nível do computador</p>
@@ -72,7 +79,7 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">Como jogar damas russas</h2>
-  <p>As damas russas, ou <em>shashki</em>, são o jogo de damas da Rússia e de boa parte do Leste Europeu. Usam o mesmo tabuleiro 8×8 e as mesmas 12 peças por jogador das nossas <a href="/pt/jogar/damas">damas</a>, mas as peças capturam para trás e a dama voa pela diagonal inteira, quase como na dama brasileira. Você joga com as douradas, de baixo, e começa.</p>
+  <p>As damas russas, ou <em>shashki</em>, são o jogo de damas da Rússia e de boa parte do Leste Europeu. Usam o mesmo tabuleiro 8×8 e as mesmas 12 peças por jogador das nossas <a href="/pt/jogar/damas">damas</a>, mas as peças capturam para trás e a dama voa pela diagonal inteira, quase como na dama brasileira. As douradas fazem o papel das brancas e começam. Contra o computador, escolha <strong>Você joga com: Douradas</strong> ou <strong>Pretas</strong>; as suas peças ficam sempre embaixo.</p>
   <ol>
     <li><strong>Mova na diagonal para a frente,</strong> uma casa, para uma casa escura livre.</li>
     <li><strong>Capture para a frente ou para trás.</strong> Se uma peça adversária estiver na diagonal ao lado da sua e a casa de trás estiver livre, pule por cima dela. As peças capturam nas quatro direções, mas só andam para a frente.</li>
@@ -103,6 +110,10 @@
     <p>Aqui a partida empata se a mesma posição se repetir três vezes com o mesmo jogador na vez, ou se os dois jogadores fizerem 15 lances seguidos só com damas, sem capturar nada.</p>
     <h3>Posso jogar com um amigo?</h3>
     <p>Sim. Escolha “2 jogadores” para jogar no mesmo aparelho, um de cada vez, ou “Jogar online com um amigo” para mandar um link e jogar cada um no seu aparelho.</p>
+    <h3>Em que nível eu começo?</h3>
+    <p>O Fácil joga como um iniciante: vê as próprias capturas, mas muitas vezes não vê as suas. O Médio olha alguns lances à frente e de vez em quando deixa passar algo. O Difícil calcula o mais longe que consegue em meio segundo. No Fácil e no Médio, <strong>Ver dica</strong> sugere um bom lance.</p>
+    <h3>Posso rever a minha partida?</h3>
+    <p>Sim. Depois de uma partida contra o computador, toque em <strong>Rever partida</strong> para ver a nota de cada lance seu e tentar de novo os momentos decisivos.</p>
   </section>
 </section>
 

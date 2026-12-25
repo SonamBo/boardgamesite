@@ -761,10 +761,32 @@
   },
   "checkers": {
    "exact": {
-    "Keep jumping": "Sigue saltando",
-    "No captures for a long while.": "Hace mucho que nadie come.",
     "Nicely played. New game?": "Bien jugado. ¿Otra partida?",
-    ", move here": ", mover aquí"
+    ", move here": ", mover aquí",
+    "Keep capturing, or tap your piece to start again": "Sigue comiendo, o toca tu ficha para empezar de nuevo",
+    "You must capture: use a ringed piece": "Tienes que comer: usa una ficha con anillo",
+    "That piece can’t move": "Esa ficha no se puede mover",
+    "40 moves each with only kings moving and nothing captured.": "40 jugadas por bando moviendo solo damas y sin comer.",
+    "20 moves each with only kings moving and nothing captured.": "20 jugadas por bando moviendo solo damas y sin comer.",
+    "The same position came up three times.": "La misma posición se ha repetido tres veces.",
+    "Gold resigned.": "Las doradas abandonan.",
+    "Black resigned.": "Las negras abandonan.",
+    "Gold": "Doradas",
+    "Black": "Negras",
+    "Gold’s turn": "Turno de las doradas",
+    "Black’s turn": "Turno de las negras",
+    "Gold’s turn: you must capture": "Turno de las doradas: tienes que comer",
+    "Black’s turn: you must capture": "Turno de las negras: tienes que comer",
+    "Gold wins!": "¡Ganan las doradas!",
+    "Black wins!": "¡Ganan las negras!",
+    "Gold (moves first)": "Doradas (empiezan)",
+    "Black (moves first)": "Negras (empiezan)",
+    "Computer, Easy, you play gold": "Máquina, Fácil, juegas con las doradas",
+    "Computer, Easy, you play black": "Máquina, Fácil, juegas con las negras",
+    "Computer, Medium, you play gold": "Máquina, Medio, juegas con las doradas",
+    "Computer, Medium, you play black": "Máquina, Medio, juegas con las negras",
+    "Computer, Hard, you play gold": "Máquina, Difícil, juegas con las doradas",
+    "Computer, Hard, you play black": "Máquina, Difícil, juegas con las negras"
    },
    "patterns": [
     [
@@ -811,14 +833,33 @@
   },
   "russian-checkers": {
    "exact": {
-    "Keep jumping": "Sigue saltando",
-    "No captures for a long while.": "Hace mucho que nadie come.",
     "Nicely played. New game?": "Bien jugado. ¿Otra partida?",
     ", move here": ", mover aquí",
-    "Keep capturing": "Sigue comiendo",
     "The same position came up three times.": "La misma posición se ha repetido tres veces.",
     "15 moves each with only kings moving and nothing captured.": "15 jugadas por bando moviendo solo damas y sin comer.",
-    "Neither side can make progress.": "Ningún bando puede avanzar."
+    "Keep capturing, or tap your piece to start again": "Sigue comiendo, o toca tu ficha para empezar de nuevo",
+    "You must capture: use a ringed piece": "Tienes que comer: usa una ficha con anillo",
+    "That piece can’t move": "Esa ficha no se puede mover",
+    "40 moves each with only kings moving and nothing captured.": "40 jugadas por bando moviendo solo damas y sin comer.",
+    "20 moves each with only kings moving and nothing captured.": "20 jugadas por bando moviendo solo damas y sin comer.",
+    "Gold resigned.": "Las doradas abandonan.",
+    "Black resigned.": "Las negras abandonan.",
+    "Gold": "Doradas",
+    "Black": "Negras",
+    "Gold’s turn": "Turno de las doradas",
+    "Black’s turn": "Turno de las negras",
+    "Gold’s turn: you must capture": "Turno de las doradas: tienes que comer",
+    "Black’s turn: you must capture": "Turno de las negras: tienes que comer",
+    "Gold wins!": "¡Ganan las doradas!",
+    "Black wins!": "¡Ganan las negras!",
+    "Gold (moves first)": "Doradas (empiezan)",
+    "Black (moves first)": "Negras (empiezan)",
+    "Computer, Easy, you play gold": "Máquina, Fácil, juegas con las doradas",
+    "Computer, Easy, you play black": "Máquina, Fácil, juegas con las negras",
+    "Computer, Medium, you play gold": "Máquina, Medio, juegas con las doradas",
+    "Computer, Medium, you play black": "Máquina, Medio, juegas con las negras",
+    "Computer, Hard, you play gold": "Máquina, Difícil, juegas con las doradas",
+    "Computer, Hard, you play black": "Máquina, Difícil, juegas con las negras"
    },
    "patterns": [
     [

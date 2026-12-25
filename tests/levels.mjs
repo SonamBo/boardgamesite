@@ -140,23 +140,47 @@ const checks = {
       await spacing('Reversi', 'easy', 'medium', 16, play), await spacing('Reversi', 'medium', 'hard', 8, play)];
   },
 
+  // Checkers, Russian and Brazilian: each level beats the one below, a beginner has a chance on Easy, and won
+  // endings get finished
   async checkers() {
-    const E = await load('checkers-engine.js');
-    const play = (la, lb) => (aFirst) => {
-      let b = E.startBoard(), side = E.YOU, quiet = 0, last = 24;
-      const lvl = { [E.YOU]: aFirst ? la : lb, [E.CPU]: aFirst ? lb : la };
-      const who = { [E.YOU]: aFirst ? 'a' : 'b', [E.CPU]: aFirst ? 'b' : 'a' };
-      for (let ply = 0; ply < 200; ply++) {
-        if (!E.legalMoves(b, side).length) return who[-side];
-        b = E.applyMove(b, E.pickComputerMove(b, lvl[side], Math.random, side));
-        const c = E.countPieces(b), n = c.you + c.cpu;
-        quiet = n === last ? quiet + 1 : 0; last = n;
-        if (quiet >= 80) return 'd';
-        side = -side;
+    const out = [];
+    for (const [name, file, first, quietMax] of [['Checkers', 'checkers-engine.js', -1, 80], ['Russian Checkers', 'russian-checkers-engine.js', 1, 30], ['Brazilian Checkers', 'brazilian-checkers-engine.js', 1, 40]]) {
+      const E = await load(file);
+      const level = (l) => (b, side, past) => E.pickComputerMove(b, l, Math.random, side, past);
+      // a careful beginner: looks at the reply, but one move in five is a slip
+      const worth = (b, side) => b.reduce((t, p) => t + Math.sign(p) * side * (Math.abs(p) === 2 ? 2.5 : p ? 1 : 0), 0);
+      const beginner = (b, side) => {
+        const moves = E.legalMoves(b, side), any = (l) => l[Math.floor(Math.random() * l.length)];
+        if (Math.random() < 0.2) return any(moves);
+        const v = moves.map((m) => { const n = E.applyMove(b, m), r = E.legalMoves(n, -side); return r.length ? Math.min(...r.map((x) => worth(E.applyMove(n, x), side))) : 99; });
+        return any(moves.filter((_, k) => v[k] === Math.max(...v)));
+      };
+      const game = (gold, black, b = E.startBoard(), side = first) => {
+        let quiet = 0, past = [], seen = {};
+        for (;;) {
+          if (!E.legalMoves(b, side).length) return -side;
+          const m = (side === 1 ? gold : black)(b, side, past);
+          quiet = m.caps.length || Math.abs(b[m.path[0]]) !== 2 ? 0 : quiet + 1;
+          if (quiet) past.push({ board: b, side }); else { past = []; seen = {}; }
+          b = E.applyMove(b, m); side = -side;
+          const k = b.join() + side; seen[k] = (seen[k] || 0) + 1;
+          if ((seen[k] > 2 || quiet >= quietMax) && E.legalMoves(b, side).length) return 0;
+        }
+      };
+      const play = (x, y) => (aFirst) => { const w = aFirst ? game(x, y) : -game(y, x); return w > 0 ? 'a' : w < 0 ? 'b' : 'd'; };
+      reseed(11);
+      out.push(await spacing(name, 'easy', 'medium', 16, (x, y) => play(level(x), level(y))));
+      const r = await match(16, play(beginner, level('easy')));
+      out.push([`${name} easy: a careful beginner wins ${r.a}/16 (at least 3)`, r.a >= 3]);
+      if (name === 'Checkers') {
+        for (const l of ['medium', 'hard']) {
+          let won = 0;
+          for (const [a, z, d] of [[56, 58, 7], [62, 40, 1], [35, 49, 17]]) { const b = Array(64).fill(0); b[a] = 2; b[z] = 2; b[d] = -2; if (game(level(l), level('hard'), b, 1) === 1) won++; }
+          out.push([`Checkers ${l}: two kings against one won ${won}/3`, won === 3]);
+        }
       }
-      return 'd';
-    };
-    return [await spacing('Checkers', 'easy', 'medium', 16, play)];
+    }
+    return out;
   },
 
   async backgammon() {

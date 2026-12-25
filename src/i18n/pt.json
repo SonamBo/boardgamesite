@@ -771,10 +771,32 @@
   },
   "checkers": {
    "exact": {
-    "Keep jumping": "Continue pulando",
-    "No captures for a long while.": "Faz tempo que ninguém captura.",
     "Nicely played. New game?": "Bem jogado. Outra partida?",
-    ", move here": ", mover para cá"
+    ", move here": ", mover para cá",
+    "Keep capturing, or tap your piece to start again": "Continue capturando, ou toque na sua peça para recomeçar",
+    "You must capture: use a ringed piece": "Captura obrigatória: use uma peça com anel",
+    "That piece can’t move": "Essa peça não pode se mover",
+    "40 moves each with only kings moving and nothing captured.": "40 lances de cada lado só com damas e sem capturas.",
+    "20 moves each with only kings moving and nothing captured.": "20 lances de cada lado só com damas e sem capturas.",
+    "The same position came up three times.": "A mesma posição se repetiu três vezes.",
+    "Gold resigned.": "As douradas desistiram.",
+    "Black resigned.": "As pretas desistiram.",
+    "Gold": "Douradas",
+    "Black": "Pretas",
+    "Gold’s turn": "Vez das douradas",
+    "Black’s turn": "Vez das pretas",
+    "Gold’s turn: you must capture": "Vez das douradas: captura obrigatória",
+    "Black’s turn: you must capture": "Vez das pretas: captura obrigatória",
+    "Gold wins!": "As douradas venceram!",
+    "Black wins!": "As pretas venceram!",
+    "Gold (moves first)": "Douradas (começam)",
+    "Black (moves first)": "Pretas (começam)",
+    "Computer, Easy, you play gold": "Computador, Fácil, você joga com as douradas",
+    "Computer, Easy, you play black": "Computador, Fácil, você joga com as pretas",
+    "Computer, Medium, you play gold": "Computador, Médio, você joga com as douradas",
+    "Computer, Medium, you play black": "Computador, Médio, você joga com as pretas",
+    "Computer, Hard, you play gold": "Computador, Difícil, você joga com as douradas",
+    "Computer, Hard, you play black": "Computador, Difícil, você joga com as pretas"
    },
    "patterns": [
     [
@@ -825,14 +847,33 @@
   },
   "russian-checkers": {
    "exact": {
-    "Keep jumping": "Continue pulando",
-    "No captures for a long while.": "Faz tempo que ninguém captura.",
     "Nicely played. New game?": "Bem jogado. Outra partida?",
     ", move here": ", mover para cá",
-    "Keep capturing": "Continue capturando",
     "The same position came up three times.": "A mesma posição se repetiu três vezes.",
     "15 moves each with only kings moving and nothing captured.": "15 lances de cada lado só com damas e sem capturas.",
-    "Neither side can make progress.": "Nenhum lado consegue avançar."
+    "Keep capturing, or tap your piece to start again": "Continue capturando, ou toque na sua peça para recomeçar",
+    "You must capture: use a ringed piece": "Captura obrigatória: use uma peça com anel",
+    "That piece can’t move": "Essa peça não pode se mover",
+    "40 moves each with only kings moving and nothing captured.": "40 lances de cada lado só com damas e sem capturas.",
+    "20 moves each with only kings moving and nothing captured.": "20 lances de cada lado só com damas e sem capturas.",
+    "Gold resigned.": "As douradas desistiram.",
+    "Black resigned.": "As pretas desistiram.",
+    "Gold": "Douradas",
+    "Black": "Pretas",
+    "Gold’s turn": "Vez das douradas",
+    "Black’s turn": "Vez das pretas",
+    "Gold’s turn: you must capture": "Vez das douradas: captura obrigatória",
+    "Black’s turn: you must capture": "Vez das pretas: captura obrigatória",
+    "Gold wins!": "As douradas venceram!",
+    "Black wins!": "As pretas venceram!",
+    "Gold (moves first)": "Douradas (começam)",
+    "Black (moves first)": "Pretas (começam)",
+    "Computer, Easy, you play gold": "Computador, Fácil, você joga com as douradas",
+    "Computer, Easy, you play black": "Computador, Fácil, você joga com as pretas",
+    "Computer, Medium, you play gold": "Computador, Médio, você joga com as douradas",
+    "Computer, Medium, you play black": "Computador, Médio, você joga com as pretas",
+    "Computer, Hard, you play gold": "Computador, Difícil, você joga com as douradas",
+    "Computer, Hard, you play black": "Computador, Difícil, você joga com as pretas"
    },
    "patterns": [
     [

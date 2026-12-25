@@ -761,10 +761,32 @@
   },
   "checkers": {
    "exact": {
-    "Keep jumping": "Continuez à sauter",
-    "No captures for a long while.": "Aucune prise depuis longtemps.",
     "Nicely played. New game?": "Bien joué. Une autre partie ?",
-    ", move here": ", jouer ici"
+    ", move here": ", jouer ici",
+    "Keep capturing, or tap your piece to start again": "Continuez la rafle, ou touchez votre pion pour recommencer",
+    "You must capture: use a ringed piece": "Prise obligatoire : prenez un pion entouré",
+    "That piece can’t move": "Ce pion ne peut pas bouger",
+    "40 moves each with only kings moving and nothing captured.": "40 coups chacun avec seulement des dames et aucune prise.",
+    "20 moves each with only kings moving and nothing captured.": "20 coups chacun avec seulement des dames et aucune prise.",
+    "The same position came up three times.": "La même position est revenue trois fois.",
+    "Gold resigned.": "Les dorés abandonnent.",
+    "Black resigned.": "Les noirs abandonnent.",
+    "Gold": "Dorés",
+    "Black": "Noirs",
+    "Gold’s turn": "Aux dorés de jouer",
+    "Black’s turn": "Aux noirs de jouer",
+    "Gold’s turn: you must capture": "Aux dorés : prise obligatoire",
+    "Black’s turn: you must capture": "Aux noirs : prise obligatoire",
+    "Gold wins!": "Les dorés gagnent !",
+    "Black wins!": "Les noirs gagnent !",
+    "Gold (moves first)": "Dorés (commencent)",
+    "Black (moves first)": "Noirs (commencent)",
+    "Computer, Easy, you play gold": "Ordinateur, Facile, vous jouez les dorés",
+    "Computer, Easy, you play black": "Ordinateur, Facile, vous jouez les noirs",
+    "Computer, Medium, you play gold": "Ordinateur, Moyen, vous jouez les dorés",
+    "Computer, Medium, you play black": "Ordinateur, Moyen, vous jouez les noirs",
+    "Computer, Hard, you play gold": "Ordinateur, Difficile, vous jouez les dorés",
+    "Computer, Hard, you play black": "Ordinateur, Difficile, vous jouez les noirs"
    },
    "patterns": [
     [
@@ -811,14 +833,33 @@
   },
   "russian-checkers": {
    "exact": {
-    "Keep jumping": "Continuez à sauter",
-    "No captures for a long while.": "Aucune prise depuis longtemps.",
     "Nicely played. New game?": "Bien joué. Une autre partie ?",
     ", move here": ", jouer ici",
-    "Keep capturing": "Continuez la rafle",
     "The same position came up three times.": "La même position est revenue trois fois.",
     "15 moves each with only kings moving and nothing captured.": "15 coups chacun avec seulement des dames et aucune prise.",
-    "Neither side can make progress.": "Aucun camp ne peut progresser."
+    "Keep capturing, or tap your piece to start again": "Continuez la rafle, ou touchez votre pion pour recommencer",
+    "You must capture: use a ringed piece": "Prise obligatoire : prenez un pion entouré",
+    "That piece can’t move": "Ce pion ne peut pas bouger",
+    "40 moves each with only kings moving and nothing captured.": "40 coups chacun avec seulement des dames et aucune prise.",
+    "20 moves each with only kings moving and nothing captured.": "20 coups chacun avec seulement des dames et aucune prise.",
+    "Gold resigned.": "Les dorés abandonnent.",
+    "Black resigned.": "Les noirs abandonnent.",
+    "Gold": "Dorés",
+    "Black": "Noirs",
+    "Gold’s turn": "Aux dorés de jouer",
+    "Black’s turn": "Aux noirs de jouer",
+    "Gold’s turn: you must capture": "Aux dorés : prise obligatoire",
+    "Black’s turn: you must capture": "Aux noirs : prise obligatoire",
+    "Gold wins!": "Les dorés gagnent !",
+    "Black wins!": "Les noirs gagnent !",
+    "Gold (moves first)": "Dorés (commencent)",
+    "Black (moves first)": "Noirs (commencent)",
+    "Computer, Easy, you play gold": "Ordinateur, Facile, vous jouez les dorés",
+    "Computer, Easy, you play black": "Ordinateur, Facile, vous jouez les noirs",
+    "Computer, Medium, you play gold": "Ordinateur, Moyen, vous jouez les dorés",
+    "Computer, Medium, you play black": "Ordinateur, Moyen, vous jouez les noirs",
+    "Computer, Hard, you play gold": "Ordinateur, Difficile, vous jouez les dorés",
+    "Computer, Hard, you play black": "Ordinateur, Difficile, vous jouez les noirs"
    },
    "patterns": [
     [

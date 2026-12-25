@@ -28,7 +28,7 @@ NUM = {w: n for ws, n in (("two zwei dos deux dois", 2), ("three drei tres trois
 
 # Known gaps in games that haven't had their audit yet: listed on every run, but they don't stop the build.
 # Take a game off the list when it's fixed.
-TODO = {"checkers", "russian-checkers", "brazilian-checkers", "four-in-a-row", "dots-and-boxes", "ludo", "go", "word-chain", "backgammon", "liars-dice"}
+TODO = {"four-in-a-row", "dots-and-boxes", "ludo", "go", "word-chain", "backgammon", "liars-dice"}
 
 
 def choices(html):

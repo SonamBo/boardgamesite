@@ -55,8 +55,10 @@
 <link rel="modulepreload" href="/assets/js/review.js">
 <link rel="modulepreload" href="/assets/js/analysis.js">
 <link rel="modulepreload" href="/assets/js/chess-engine.js">
+<link rel="modulepreload" href="/assets/js/board-labels.js">
+<link rel="modulepreload" href="/assets/js/solo.js">
 
-<script type="module" src="/assets/js/russian-checkers.js"></script>
+<script type="module" src="/assets/js/checkers.js"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -173,6 +175,30 @@
       "@type": "Answer",
       "text": "Yes. Choose “2 players” to take turns on one device, or play online by sending a friend a link."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I take back a move?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Undo takes back your last move, and against the computer its reply too. Undo isn’t available in online games."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which level should I start on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Easy plays like a beginner: it sees its own captures but often misses yours. Medium looks a few moves ahead and overlooks something now and then. Hard searches as deep as it can in about half a second. On Easy and Medium, Show hint suggests a good move."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I look back at my game?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. After a game against the computer, tap Review game to see how each of your moves rated and try the key moments again."
+     }
     }
    ]
   }
@@ -263,7 +289,7 @@
       <div class="board-wrap">
         <div id="board" class="grid8 ck" data-rules="brazilian" role="group" aria-label="Brazilian Checkers board. You play gold from the bottom."></div>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Resign</button></div>
       <p class="board-hint">Tap one of your pieces, then tap where to move it.</p>
     </section>
 
@@ -283,7 +309,7 @@
       </div>
       <p class="seg-label" data-cpu-only>You play</p>
       <div class="seg" role="group" aria-label="Your colour (starts a new game)" data-cpu-only>
-        <button type="button" data-side="white">Gold (white)</button>
+        <button type="button" data-side="white">Gold</button>
         <button type="button" data-side="black">Black</button>
       </div>
 
@@ -317,7 +343,7 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">How to play Brazilian Checkers</h2>
-  <p>Brazilian Checkers (<em>damas brasileiras</em>) is the draughts game played across Brazil, under the rules of the Brazilian Checkers Confederation. It uses the 8×8 board and 12 men each of ordinary <a href="/play/checkers">Checkers</a>, with the rules of International Draughts: men capture backwards, kings fly, and you must take the biggest capture. Gold plays the part of White and moves first.</p>
+  <p>Brazilian Checkers (<em>damas brasileiras</em>) is the draughts game played across Brazil, under the rules of the Brazilian Checkers Confederation. It uses the 8×8 board and 12 men each of ordinary <a href="/play/checkers">Checkers</a>, with the rules of International Draughts: men capture backwards, kings fly, and you must take the biggest capture. Gold plays the part of White and moves first. Against the computer, choose <strong>You play: Gold</strong> or <strong>Black</strong>; your pieces always start at the bottom of the screen.</p>
   <ol>
     <li><strong>Men move diagonally forward</strong> one square at a time onto an empty dark square.</li>
     <li><strong>Men capture forwards and backwards.</strong> Jump over an opponent’s piece that is diagonally next to yours, onto the empty square beyond.</li>
@@ -327,7 +353,7 @@
     <li><strong>No crowning on the way through.</strong> A man that only passes through the far row in the middle of a capture stays a man.</li>
     <li><strong>Win</strong> by capturing all of your opponent’s pieces, or by leaving them with no legal move.</li>
   </ol>
-  <p>To move, tap one of your pieces and then tap where you want it to go. For a capture of several pieces, tap each landing square in turn. Only legal moves are highlighted, the law of the majority included.</p>
+  <p>To move, tap one of your pieces and then tap where you want it to go. For a capture of several pieces, tap each landing square in turn. Only legal moves are highlighted, the law of the majority included. To change your mind in the middle of a capture, tap your piece again.</p>
 
   <h2>How it differs from other checkers</h2>
   <ul>
@@ -348,6 +374,12 @@
     <p>Here a game is drawn after 20 moves by each player with only kings moving and nothing captured, or when the same position comes up three times with the same player to move.</p>
     <h3>Can I play with a friend?</h3>
     <p>Yes. Choose “2 players” to take turns on one device, or play online by sending a friend a link.</p>
+    <h3>Can I take back a move?</h3>
+    <p>Yes. Undo takes back your last move, and against the computer its reply too. Undo isn’t available in online games.</p>
+    <h3>Which level should I start on?</h3>
+    <p>Easy plays like a beginner: it sees its own captures but often misses yours. Medium looks a few moves ahead and overlooks something now and then. Hard searches as deep as it can in about half a second. On Easy and Medium, <strong>Show hint</strong> suggests a good move.</p>
+    <h3>Can I look back at my game?</h3>
+    <p>Yes. After a game against the computer, tap <strong>Review game</strong> to see how each of your moves rated and try the key moments again.</p>
   </section>
 </section>
 

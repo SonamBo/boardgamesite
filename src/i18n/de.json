@@ -769,10 +769,24 @@
   },
   "checkers": {
    "exact": {
-    "Keep jumping": "Weiter springen",
-    "No captures for a long while.": "Schon lange wurde nichts geschlagen.",
     "Nicely played. New game?": "Gut gespielt. Neues Spiel?",
-    ", move here": ", hierher ziehen"
+    ", move here": ", hierher ziehen",
+    "Keep capturing, or tap your piece to start again": "Weiter schlagen, oder tippe auf deinen Stein, um neu zu beginnen",
+    "You must capture: use a ringed piece": "Schlagen ist Pflicht: Nimm einen umrandeten Stein",
+    "That piece can’t move": "Dieser Stein kann nicht ziehen",
+    "40 moves each with only kings moving and nothing captured.": "40 Züge pro Seite nur mit Damen und ohne Schlagen.",
+    "20 moves each with only kings moving and nothing captured.": "20 Züge pro Seite nur mit Damen und ohne Schlagen.",
+    "The same position came up three times.": "Dieselbe Stellung kam dreimal vor.",
+    "Gold resigned.": "Gold hat aufgegeben.",
+    "Black resigned.": "Schwarz hat aufgegeben.",
+    "Gold (moves first)": "Gold (fängt an)",
+    "Black (moves first)": "Schwarz (fängt an)",
+    "Computer, Easy, you play gold": "Computer, Leicht, du spielst Gold",
+    "Computer, Easy, you play black": "Computer, Leicht, du spielst Schwarz",
+    "Computer, Medium, you play gold": "Computer, Mittel, du spielst Gold",
+    "Computer, Medium, you play black": "Computer, Mittel, du spielst Schwarz",
+    "Computer, Hard, you play gold": "Computer, Schwer, du spielst Gold",
+    "Computer, Hard, you play black": "Computer, Schwer, du spielst Schwarz"
    },
    "patterns": [
     [
@@ -823,14 +837,25 @@
   },
   "russian-checkers": {
    "exact": {
-    "Keep jumping": "Weiter springen",
-    "No captures for a long while.": "Schon lange wurde nichts geschlagen.",
     "Nicely played. New game?": "Gut gespielt. Neues Spiel?",
     ", move here": ", hierher ziehen",
-    "Keep capturing": "Weiter schlagen",
     "The same position came up three times.": "Dieselbe Stellung kam dreimal vor.",
     "15 moves each with only kings moving and nothing captured.": "15 Züge pro Seite nur mit Damen und ohne Schlagen.",
-    "Neither side can make progress.": "Keine Seite kommt weiter."
+    "Keep capturing, or tap your piece to start again": "Weiter schlagen, oder tippe auf deinen Stein, um neu zu beginnen",
+    "You must capture: use a ringed piece": "Schlagen ist Pflicht: Nimm einen umrandeten Stein",
+    "That piece can’t move": "Dieser Stein kann nicht ziehen",
+    "40 moves each with only kings moving and nothing captured.": "40 Züge pro Seite nur mit Damen und ohne Schlagen.",
+    "20 moves each with only kings moving and nothing captured.": "20 Züge pro Seite nur mit Damen und ohne Schlagen.",
+    "Gold resigned.": "Gold hat aufgegeben.",
+    "Black resigned.": "Schwarz hat aufgegeben.",
+    "Gold (moves first)": "Gold (fängt an)",
+    "Black (moves first)": "Schwarz (fängt an)",
+    "Computer, Easy, you play gold": "Computer, Leicht, du spielst Gold",
+    "Computer, Easy, you play black": "Computer, Leicht, du spielst Schwarz",
+    "Computer, Medium, you play gold": "Computer, Mittel, du spielst Gold",
+    "Computer, Medium, you play black": "Computer, Mittel, du spielst Schwarz",
+    "Computer, Hard, you play gold": "Computer, Schwer, du spielst Gold",
+    "Computer, Hard, you play black": "Computer, Schwer, du spielst Schwarz"
    },
    "patterns": [
     [
