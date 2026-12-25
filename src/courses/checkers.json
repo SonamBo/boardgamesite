@@ -450,9 +450,9 @@
        "position": ".b.b.b.b/b.b.b.b./.b.b.b.b/......../......../g.g.g.g./.g.g.g.g/g.g.g.g.",
        "marks": {
         "c1": "target",
-        "e1": "target"
+        "g1": "target"
        },
-       "text": "<p>Your opponent gets a king by reaching your <strong>back row</strong>. Pieces on it act as guards.</p><p>A strong habit: keep the pieces on <strong>c1 and e1</strong> at home for as long as you can. Together they cover every square a black piece could land on.</p>"
+       "text": "<p>Your opponent gets a king by reaching your <strong>back row</strong>. Pieces on it act as guards.</p><p>A strong habit: keep the pieces on <strong>c1 and g1</strong> at home for as long as you can. With e1 between them, they guard every square where a black piece could be crowned. Strong players call this pair the bridge.</p>"
       },
       {
        "type": "choice",

@@ -30,52 +30,32 @@ GO_IMG = (PUB / "assets" / "img" / "go").as_uri()   # Go board and stone picture
 GOLD, IVORY, MERLOT = "#CFAA62", "#EFE6D8", "#8A2443"
 
 
-def checkers():
-    # A mid-game position: a few pieces each and one gold king.
-    gold = {40, 42, 46, 49, 51, 53, 56, 58, 62, 35, 37}
-    ivory = {1, 3, 5, 10, 12, 14, 17, 21, 24, 26}
+CROWN = '<svg viewBox="0 0 24 24"><path d="M3 18h18l-1.6-10.5-4.6 4.2L12 4.5 9.2 11.7 4.6 7.5z"/></svg>'
+
+
+def ck_board(gold, black, kings=()):
+    """The Checkers board as on the site; squares 0-63 from the top left. The same positions as tests/thumbs.mjs."""
     cells = []
     for i in range(64):
-        dark = ((i >> 3) + (i & 7)) % 2 == 1
-        piece = ""
-        if dark and i in gold:
-            piece = '<i class="pc g"></i>' if i != 35 else '<i class="pc g k"></i>'
-        elif dark and i in ivory:
-            piece = '<i class="pc d"></i>'
-        cells.append(f'<b class="{"d" if dark else "l"}">{piece}</b>')
+        side = "g" if i in gold else "d" if i in black else ""
+        piece = f'<i class="pc {side}">{CROWN if i in kings else ""}</i>' if side else ""
+        cells.append(f'<b class="{"d" if ((i >> 3) + (i & 7)) % 2 else "l"}">{piece}</b>')
     return f'<div class="grid8 ck">{"".join(cells)}</div>'
+
+
+def checkers():
+    # A mid-game position: a gold king, and a jump coming up.
+    return ck_board({3, 40, 42, 46, 49, 51, 53, 58, 62}, {1, 7, 8, 12, 14, 17, 21, 26, 33}, {3})
 
 
 def russian_checkers():
-    # A flying gold king on the long diagonal, about to sweep through the black pieces.
-    gold = {56, 58, 60, 51, 53, 46, 44, 62, 35}
-    ivory = {1, 3, 5, 7, 10, 12, 19, 21, 26, 14}
-    cells = []
-    for i in range(64):
-        dark = ((i >> 3) + (i & 7)) % 2 == 1
-        piece = ""
-        if dark and i in gold:
-            piece = '<i class="pc g k"></i>' if i in (35, 56) else '<i class="pc g"></i>'
-        elif dark and i in ivory:
-            piece = '<i class="pc d"></i>'
-        cells.append(f'<b class="{"d" if dark else "l"}">{piece}</b>')
-    return f'<div class="grid8 ck">{"".join(cells)}</div>'
+    # A flying gold king on the long diagonal.
+    return ck_board({35, 44, 46, 51, 53, 56, 58, 60, 62}, {1, 3, 5, 7, 10, 12, 14, 19, 23, 24}, {35})
 
 
 def brazilian_checkers():
     # The law of the majority: a gold man about to take three black pieces in one capture.
-    gold = {42, 56, 58, 60, 62, 51, 53, 47}
-    ivory = {33, 17, 19, 1, 3, 5, 7, 12, 14}
-    cells = []
-    for i in range(64):
-        dark = ((i >> 3) + (i & 7)) % 2 == 1
-        piece = ""
-        if dark and i in gold:
-            piece = '<i class="pc g"></i>'
-        elif dark and i in ivory:
-            piece = '<i class="pc d"></i>' if i != 1 else '<i class="pc d k"></i>'
-        cells.append(f'<b class="{"d" if dark else "l"}">{piece}</b>')
-    return f'<div class="grid8 ck">{"".join(cells)}</div>'
+    return ck_board({42, 46, 51, 53, 56, 58, 60, 62}, {1, 3, 5, 7, 12, 14, 17, 19, 33})
 
 
 def reversi():
@@ -629,7 +609,11 @@ h1.long {{ font-size: 84px; }}
 .grid8 {{ display: grid; grid-template-columns: repeat(8, 52px); grid-template-rows: repeat(8, 52px); padding: 14px; border-radius: 14px;
   background: #17110F; box-shadow: 0 30px 60px rgba(0,0,0,.55), 0 0 0 1px #2E2528; transform: rotate(-4deg); margin-left: 40px; }}
 .grid8 b {{ display: grid; place-items: center; }}
-.ck b.l {{ background: #EFE6D8; }} .ck b.d {{ background: #5E1A31; }}
+.ck b.l {{ background: #EFE6D8; }} .ck b.d {{ background: #946642; }}
+/* the pieces and crowns of the Checkers board on the site */
+.ck .pc.g {{ background: radial-gradient(circle at 50% 42%, #E6C88A 0 46%, #CFAA62 47% 100%); box-shadow: inset 0 -4px 0 #97793A, 0 0 0 2px #2B1C0E, 0 4px 6px rgba(0,0,0,.35); }}
+.ck .pc.d {{ background: radial-gradient(circle at 50% 42%, #343434 0 46%, #1E1E1E 47% 100%); box-shadow: inset 0 -4px 0 #0A0A0A, 0 0 0 2px #EFE6D8, 0 4px 6px rgba(0,0,0,.35); }}
+.ck .pc svg {{ width: 56%; height: 56%; fill: #3A2406; }} .ck .pc.d svg {{ fill: #E6C88A; }}
 .rv {{ gap: 2px; background: #4A2A12; grid-template-columns: repeat(8, 51px); grid-template-rows: repeat(8, 51px); }}
 .rv b {{ background: #D9A15E; }}
 .rv .pc.g {{ background: radial-gradient(circle at 38% 32%, #6A6A6A, #1C1C1C 55%, #050505); box-shadow: 0 3px 4px rgba(42,22,6,.5); }}

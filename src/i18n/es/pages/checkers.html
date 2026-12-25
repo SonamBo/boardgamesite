@@ -25,14 +25,16 @@
       <div class="board-wrap">
         <div id="board" class="grid8 ck" role="group" aria-label="Tablero de damas. Juegas con las fichas doradas desde abajo."></div>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Deshacer</button></div>
-      <p class="board-hint">Toca una de tus fichas doradas y luego la casilla adonde quieres moverla.</p>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Deshacer</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Abandonar</button></div>
+      <p class="board-hint">Toca una de tus fichas y luego la casilla adonde quieres moverla.</p>
     </section>
 
     <aside class="panel">
       <div class="players card">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Tú</b><small id="count-you">12 fichas</small></div>
-        <div id="row-cpu" class="player"><span class="dot" aria-hidden="true" style="background: #262A27; box-shadow: 0 0 0 2px #4C544E"></span><b data-name="p2">Máquina</b><small id="count-cpu">12 fichas</small></div>
+        <div id="cap-you" class="pc-cap" aria-label="Fichas comidas por las doradas: 0"></div>
+        <div id="row-cpu" class="player"><span class="dot" aria-hidden="true" style="background: #1E1E1E; box-shadow: 0 0 0 2px #EFE6D8"></span><b data-name="p2">Máquina</b><small id="count-cpu">12 fichas</small></div>
+        <div id="cap-cpu" class="pc-cap" aria-label="Fichas comidas por las negras: 0"></div>
         <p class="muted" style="font-size: 14px" data-cpu-only>Tu historial: <span id="record">Victorias: 0 · Derrotas: 0 · Empates: 0</span></p>
       </div>
 
@@ -40,6 +42,11 @@
       <div class="seg" role="group" aria-label="Rival (empieza una partida nueva)">
         <button type="button" data-opponent="cpu">Máquina</button>
         <button type="button" data-opponent="friend">2 jugadores</button>
+      </div>
+      <p class="seg-label" data-cpu-only>Juegas con</p>
+      <div class="seg" role="group" aria-label="Tu color (empieza una partida nueva)" data-cpu-only>
+        <button type="button" data-side="gold">Doradas</button>
+        <button type="button" data-side="black">Negras</button>
       </div>
 
       <p class="seg-label" data-cpu-only>Nivel de la máquina</p>
@@ -72,7 +79,7 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">Cómo jugar a las damas</h2>
-  <p>Las damas se juegan en las casillas oscuras de un tablero de 8×8. Tú tienes 12 fichas doradas abajo y la máquina 12 arriba. Empiezas tú. Esta versión usa las reglas americanas (checkers): la dama avanza de casilla en casilla, no recorre toda la diagonal como en las damas españolas.</p>
+  <p>Las damas se juegan en las casillas oscuras de un tablero de 8×8. Cada bando tiene 12 fichas, doradas y negras. Empiezan las negras, el bando más oscuro. Contra la máquina, elige <strong>Juegas con: Doradas</strong> o <strong>Negras</strong>; tus fichas siempre salen desde abajo. Esta versión usa las reglas americanas (checkers): la dama avanza de casilla en casilla, no recorre toda la diagonal como en las damas españolas.</p>
   <ol>
     <li><strong>Mueve en diagonal hacia delante</strong>, de una en una casilla, a una casilla oscura vacía.</li>
     <li><strong>Come saltando.</strong> Si una ficha rival está en diagonal junto a la tuya y detrás hay una casilla vacía, salta por encima para comértela.</li>
@@ -101,9 +108,13 @@
     <h3>¿En qué se diferencian de las damas españolas?</h3>
     <p>En las damas españolas, la dama puede recorrer varias casillas por la diagonal (dama voladora) y hay reglas propias sobre qué captura elegir. Aquí se juega con las reglas americanas, en las que la dama avanza una sola casilla. Si prefieres damas voladoras, prueba las <a href="/es/jugar/damas-rusas">damas rusas</a>.</p>
     <h3>¿Cómo se empata una partida de damas?</h3>
-    <p>Aquí, si los dos jugadores hacen 40 movimientos seguidos moviendo solo damas y sin comer nada, la partida termina en empate.</p>
+    <p>Aquí, la partida termina en empate si la misma posición se repite tres veces con el mismo jugador al turno, o si los dos jugadores hacen 40 movimientos seguidos moviendo solo damas y sin comer nada.</p>
+    <h3>¿Puedo jugar con un amigo?</h3>
+    <p>Sí. Elige «2 jugadores» para turnaros en el mismo dispositivo, o «Juega online con un amigo» para enviar un enlace y jugar cada uno en su dispositivo.</p>
     <h3>¿Con qué nivel empiezo?</h3>
-    <p>Empieza en Fácil para aprender cómo funcionan los saltos y las damas. Medio mira unas cuantas jugadas por delante y castiga las fichas sueltas. Difícil calcula mucho más lejos y casi nunca se equivoca, así que para ganarle hay que planificar de verdad.</p>
+    <p>Fácil juega como un principiante: ve sus propias capturas, pero a menudo no ve las tuyas. Medio mira unas cuantas jugadas por delante y de vez en cuando se le escapa algo. Difícil calcula todo lo que puede en medio segundo. En Fácil y Medio, <strong>Ver pista</strong> te sugiere una buena jugada.</p>
+    <h3>¿Puedo repasar mi partida?</h3>
+    <p>Sí. Después de una partida contra la máquina, toca <strong>Revisar partida</strong> para ver cómo de buena fue cada una de tus jugadas y volver a intentar los momentos clave.</p>
   </section>
 </section>
 

@@ -551,9 +551,9 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .ck .dark { background: var(--ck-dark); }
 /* squares you can't use right now look a little dimmer, but only the square: never fade the piece on it */
 .ck button:disabled { opacity: 1; }
-.ck .dark:disabled { background: var(--ck-dim); }
-.ck .dark.last, .ck .dark.last:disabled { background: var(--ck-last); }
-.ck .dark.sel { background: var(--ck-sel); box-shadow: inset 0 0 0 4px var(--ck-ring); }
+.ck .dark:disabled, .ck .dark.off { background: var(--ck-dim); }
+.ck .dark.last, .ck .dark.last:disabled, .ck .dark.last.off { background: var(--ck-last); }
+.ck .dark.sel, .ck .dark.sel.off { background: var(--ck-sel); box-shadow: inset 0 0 0 4px var(--ck-ring); }
 .piece {
   width: 78%; aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   transition: transform .15s;

@@ -25,14 +25,16 @@
       <div class="board-wrap">
         <div id="board" class="grid8 ck" role="group" aria-label="Dame-Brett. Du spielst die goldenen Steine von unten."></div>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</button></div>
-      <p class="board-hint">Tippe auf einen deiner goldenen Steine und dann auf das Feld, auf das er ziehen soll.</p>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Aufgeben</button></div>
+      <p class="board-hint">Tippe auf einen deiner Steine und dann auf das Feld, auf das er ziehen soll.</p>
     </section>
 
     <aside class="panel">
       <div class="players card">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Du</b><small id="count-you">12 Steine</small></div>
-        <div id="row-cpu" class="player"><span class="dot" aria-hidden="true" style="background: #262A27; box-shadow: 0 0 0 2px #4C544E"></span><b data-name="p2">Computer</b><small id="count-cpu">12 Steine</small></div>
+        <div id="cap-you" class="pc-cap" aria-label="Von Gold geschlagene Steine: 0"></div>
+        <div id="row-cpu" class="player"><span class="dot" aria-hidden="true" style="background: #1E1E1E; box-shadow: 0 0 0 2px #EFE6D8"></span><b data-name="p2">Computer</b><small id="count-cpu">12 Steine</small></div>
+        <div id="cap-cpu" class="pc-cap" aria-label="Von Schwarz geschlagene Steine: 0"></div>
         <p class="muted" style="font-size: 14px" data-cpu-only>Deine Bilanz: <span id="record">Siege: 0 · Niederlagen: 0 · Unentschieden: 0</span></p>
       </div>
 
@@ -40,6 +42,11 @@
       <div class="seg" role="group" aria-label="Gegner (startet ein neues Spiel)">
         <button type="button" data-opponent="cpu">Computer</button>
         <button type="button" data-opponent="friend">2 Spieler</button>
+      </div>
+      <p class="seg-label" data-cpu-only>Du spielst</p>
+      <div class="seg" role="group" aria-label="Deine Farbe (startet ein neues Spiel)" data-cpu-only>
+        <button type="button" data-side="gold">Gold</button>
+        <button type="button" data-side="black">Schwarz</button>
       </div>
 
       <p class="seg-label" data-cpu-only>Spielstärke des Computers</p>
@@ -72,7 +79,7 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">Wie spielt man Dame?</h2>
-  <p>Dame wird auf den dunklen Feldern eines 8×8-Bretts gespielt. Du hast 12 goldene Steine unten, der Computer 12 oben. Du fängst an. Diese Version folgt den amerikanischen Regeln (Checkers): Die Dame zieht nur ein Feld weit und fliegt nicht über die ganze Diagonale, wie es bei vielen deutschen Hausregeln üblich ist.</p>
+  <p>Dame wird auf den dunklen Feldern eines 8×8-Bretts gespielt. Jede Seite hat 12 Steine, Gold und Schwarz. Schwarz, die dunklere Seite, fängt an. Gegen den Computer wählst du <strong>Du spielst: Gold</strong> oder <strong>Schwarz</strong>; deine Steine stehen immer unten. Diese Version folgt den amerikanischen Regeln (Checkers): Die Dame zieht nur ein Feld weit und fliegt nicht über die ganze Diagonale, wie es bei vielen deutschen Hausregeln üblich ist.</p>
   <ol>
     <li><strong>Zieh diagonal nach vorn,</strong> ein Feld weit, auf ein freies dunkles Feld.</li>
     <li><strong>Schlag durch Springen.</strong> Steht ein gegnerischer Stein schräg neben deinem und ist das Feld dahinter frei, spring darüber und schlag ihn.</li>
@@ -101,9 +108,13 @@
     <h3>Worin unterscheidet sich das von der Dame, die ich kenne?</h3>
     <p>In Deutschland wird oft mit „fliegenden“ Damen gespielt, die beliebig weit über die Diagonale ziehen, und normale Steine dürfen manchmal auch rückwärts schlagen. Hier gelten die amerikanischen Regeln: Die Dame zieht nur ein Feld, und Steine schlagen nur vorwärts. Mit fliegenden Damen spielst du bei <a href="/de/spielen/russische-dame">Russischer Dame</a>.</p>
     <h3>Wie endet eine Partie unentschieden?</h3>
-    <p>Hier endet die Partie unentschieden, wenn beide Spieler 40 Züge hintereinander nur mit Damen ziehen, ohne etwas zu schlagen.</p>
+    <p>Hier endet die Partie unentschieden, wenn dieselbe Stellung dreimal mit demselben Spieler am Zug vorkommt oder wenn beide Seiten 40 Züge hintereinander nur mit Damen ziehen, ohne etwas zu schlagen.</p>
+    <h3>Kann ich gegen einen Freund spielen?</h3>
+    <p>Ja. Wähl „2 Spieler“, um abwechselnd am selben Gerät zu spielen, oder „Online gegen einen Freund“, um einen Link zu schicken und auf getrennten Geräten zu spielen.</p>
     <h3>Mit welcher Stufe soll ich anfangen?</h3>
-    <p>Fang mit Leicht an, um Sprünge und Damen kennenzulernen. Mittel schaut ein paar Züge voraus und bestraft ungedeckte Steine. Schwer rechnet viel weiter und macht kaum Fehler, also musst du wirklich planen, um zu gewinnen.</p>
+    <p>Leicht spielt wie ein Anfänger: Es sieht seine eigenen Schläge, übersieht aber oft deine. Mittel schaut ein paar Züge voraus und übersieht ab und zu etwas. Schwer rechnet so weit, wie es in etwa einer halben Sekunde kann. Auf Leicht und Mittel schlägt dir <strong>Tipp zeigen</strong> einen guten Zug vor.</p>
+    <h3>Kann ich mir meine Partie noch einmal ansehen?</h3>
+    <p>Ja. Tippe nach einer Partie gegen den Computer auf <strong>Partie analysieren</strong>: Du siehst, wie gut jeder deiner Züge war, und kannst die wichtigen Momente noch einmal spielen.</p>
   </section>
 </section>
 

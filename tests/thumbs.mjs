@@ -8,7 +8,7 @@ import { start } from './server.mjs';
 
 // what to photograph on each page: the board itself, without the buttons under it
 export const SHOTS = {
-  chess: '#chess-board', checkers: '.board-wrap', 'russian-checkers': '.board-wrap',
+  chess: '#chess-board', checkers: '.board-wrap', 'russian-checkers': '.board-wrap', 'brazilian-checkers': '.board-wrap',
   go: '#go-board', reversi: '#board', 'four-in-a-row': '.board-col > .board-head + *',
   'five-in-a-row': '.board-fit > :first-child', 'nine-mens-morris': '.board-fit > :first-child', hex: '.board-fit > :first-child',
   mancala: '.board-fit > :first-child', backgammon: '.board-fit > :first-child', 'dots-and-boxes': '.board-fit > :first-child',
@@ -35,12 +35,20 @@ const ROLLS = {
 // boards much taller than the thumbnail's 4:3: only their top, this many times as tall as wide
 const CLIP = { 'five-dice': 0.72 };
 // boards whose picture isn't a plain rectangle (rounded corners): photographed on a transparent page
-const CUTOUT = new Set(['tic-tac-toe', 'mancala', 'hex']);
+const CUTOUT = new Set(['tic-tac-toe', 'mancala', 'hex', 'checkers', 'russian-checkers', 'brazilian-checkers']);
 // a roll that shows the game well: rolled again on a new page until this is true (Pig: not a 1, which ends the
 // turn; Ship, Captain and Crew: the ship, captain and crew found, so no die is greyed out)
 const READY = {
   pig: () => document.getElementById('pot').textContent.trim() !== '0',
   'ship-captain-crew': () => !document.querySelector('.die.dim')
+};
+// the three Checkers games start alike, so each picture shows a moment of its own game (squares 0–63 from the top):
+// a gold king and a jump coming up; a flying king on the long diagonal; three black pieces in one capture
+const at = (gold, black, kings) => { const b = Array(64).fill(0); gold.forEach((i) => { b[i] = 1; }); black.forEach((i) => { b[i] = -1; }); kings.forEach((i) => { b[i] *= 2; }); return b; };
+const SAVED = {
+  checkers: ['bgs-ck-game', at([3, 40, 42, 46, 49, 51, 53, 58, 62], [1, 7, 8, 12, 14, 17, 21, 26, 33], [3])],
+  'russian-checkers': ['bgs-rck-game', at([35, 44, 46, 51, 53, 56, 58, 60, 62], [1, 3, 5, 7, 10, 12, 14, 19, 23, 24], [35])],
+  'brazilian-checkers': ['bgs-bck-game', at([42, 46, 51, 53, 56, 58, 60, 62], [1, 3, 5, 7, 12, 14, 17, 19, 33], [])]
 };
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SHOTS);
 const server = await start(8791);
@@ -52,8 +60,10 @@ for (const slug of slugs) {
   let page;
   for (let tries = 0; tries < 20; tries++) {
     page = await ctx.newPage();
+    if (SAVED[slug]) await page.addInitScript(([k, board]) => localStorage.setItem(k, JSON.stringify({ board, quiet: 0, seen: {}, toMove: 1, lastPath: null, mode: 'cpu', me: 1 })), SAVED[slug]);
     await page.goto('http://localhost:8791/play/' + slug, { waitUntil: 'load' });
     await page.waitForTimeout(1500);
+    if (SAVED[slug]) await page.click('.resume-card [data-r="1"]');
     for (const sel of ROLLS[slug] || []) {
       await page.locator(sel).click().catch(() => {});
       await page.waitForTimeout(2200);

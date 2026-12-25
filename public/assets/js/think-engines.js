@@ -20,6 +20,6 @@ export async function choose(game, args) {
     case 'gomoku': { const [board, player, level] = args; return E.pickSpot(board, player, level); }
     case 'morris': { const [state, player, level] = args; return E.pickMove(state, player, level); }
     case 'go': { const [board, colour, prev, level] = args; return E.bestMove(board, colour, prev, level); }
-    default: { const [board, level, side] = args; return E.pickComputerMove(board, level, Math.random, side); }
+    default: { const [board, level, side, past] = args; return E.pickComputerMove(board, level, Math.random, side, past); }
   }
 }

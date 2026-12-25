@@ -3,7 +3,7 @@
 <!-- path: /play/russian-checkers -->
 <!-- out: play/russian-checkers.html -->
 <!-- nav: play -->
-<!-- script: /assets/js/russian-checkers.js -->
+<!-- script: /assets/js/checkers.js -->
 <!-- kind: game -->
 <!-- game: russian-checkers -->
 <div class="game-page">
@@ -22,9 +22,9 @@
         <p id="status" class="status" role="status" aria-live="polite">Your turn</p>
       </div>
       <div class="board-wrap">
-        <div id="board" class="grid8 ck" role="group" aria-label="Russian Checkers board. You play gold from the bottom."></div>
+        <div id="board" class="grid8 ck" data-rules="russian" role="group" aria-label="Russian Checkers board. You play gold from the bottom."></div>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Resign</button></div>
       <p class="board-hint">Tap one of your pieces, then tap where to move it.</p>
     </section>
 
@@ -44,7 +44,7 @@
       </div>
       <p class="seg-label" data-cpu-only>You play</p>
       <div class="seg" role="group" aria-label="Your colour (starts a new game)" data-cpu-only>
-        <button type="button" data-side="white">Gold (white)</button>
+        <button type="button" data-side="white">Gold</button>
         <button type="button" data-side="black">Black</button>
       </div>
 
@@ -65,7 +65,7 @@
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>
-        <p>Move one piece diagonally forward onto an empty dark square. Capture by jumping over an opponent’s piece, forwards or backwards. If you can capture, you must, and you keep jumping while more captures are available. Reach the far side to crown a king, which flies any distance along a diagonal. Capture or block all of the computer’s pieces to win.</p>
+        <p>Move one piece diagonally forward onto an empty dark square. Capture by jumping over an opponent’s piece, forwards or backwards. If you can capture, you must, and you keep jumping while more captures are available. Reach the far side to crown a king, which flies any distance along a diagonal. Capture or block all of your opponent’s pieces to win.</p>
       </div>
 
       <div class="panel-box card-dark">
@@ -78,7 +78,7 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">How to play Russian Checkers</h2>
-  <p>Russian Checkers, or <em>shashki</em>, is the draughts game played across Russia and much of Eastern Europe. It uses the same 8×8 board and 12 pieces each as ordinary <a href="/play/checkers">Checkers</a>, but men can capture backwards and kings can fly across the board, so games are faster and full of long combinations. Gold plays the part of White and moves first. Against the computer, choose <strong>You play: Gold (white)</strong> or <strong>Black</strong>; your pieces always start at the bottom of the screen.</p>
+  <p>Russian Checkers, or <em>shashki</em>, is the draughts game played across Russia and much of Eastern Europe. It uses the same 8×8 board and 12 pieces each as ordinary <a href="/play/checkers">Checkers</a>, but men can capture backwards and kings can fly across the board, so games are faster and full of long combinations. Gold plays the part of White and moves first. Against the computer, choose <strong>You play: Gold</strong> or <strong>Black</strong>; your pieces always start at the bottom of the screen.</p>
   <ol>
     <li><strong>Move diagonally forward</strong> one square at a time onto an empty dark square.</li>
     <li><strong>Capture forwards or backwards.</strong> If an opponent’s piece is diagonally next to yours with an empty square behind it, jump over it to remove it. Men can capture in all four diagonal directions, even though they only move forwards.</li>
@@ -87,7 +87,7 @@
     <li><strong>Crowned mid-capture.</strong> If a man reaches the far row during a capture and can capture again, it carries on straight away as a king.</li>
     <li><strong>Win</strong> by capturing all of your opponent’s pieces, or by leaving them with no legal move.</li>
   </ol>
-  <p>To move, tap one of your pieces and then tap where you want it to go. For a capture of several pieces, tap each landing square in turn. Legal squares are highlighted, so you can’t make an illegal move by accident.</p>
+  <p>To move, tap one of your pieces and then tap where you want it to go. For a capture of several pieces, tap each landing square in turn. Legal squares are highlighted, so you can’t make an illegal move by accident. To change your mind in the middle of a capture, tap your piece again.</p>
 
   <h2>How it differs from Checkers</h2>
   <ul>
@@ -125,6 +125,10 @@
     <p>Here a game is drawn if the same position comes up three times with the same player to move, or if both sides make 15 moves in a row with only kings moving and nothing captured.</p>
     <h3>Can I play Russian Checkers with a friend?</h3>
     <p>Yes. Choose “2 players” to take turns on one device, or use “Play a friend online” to send a link and play on separate devices.</p>
+    <h3>Which level should I start on?</h3>
+    <p>Easy plays like a beginner: it sees its own captures but often misses yours. Medium looks a few moves ahead and overlooks something now and then. Hard searches as deep as it can in about half a second. On Easy and Medium, <strong>Show hint</strong> suggests a good move.</p>
+    <h3>Can I look back at my game?</h3>
+    <p>Yes. After a game against the computer, tap <strong>Review game</strong> to see how each of your moves rated and try the key moments again.</p>
   </section>
 </section>
 
