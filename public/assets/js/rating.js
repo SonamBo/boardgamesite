@@ -24,10 +24,11 @@ export const BOT_RATINGS = {
   chess: { penny: 600, mira: 1000, monocle: 1350 },
   checkers: { penny: 600, mira: 950, monocle: 1200 },
   'russian-checkers': { penny: 600, mira: 1000, monocle: 1275 },
+  'brazilian-checkers': { penny: 600, mira: 1000, monocle: 1275 },
   mancala: { penny: 600, mira: 1000, monocle: 1300 },
 };
 export const botRating = (bot, game) => BOT_RATINGS[game]?.[bot.id] ?? bot.rating;
-export const RATED_GAMES = ['chess', 'checkers', 'russian-checkers', 'mancala'];
+export const RATED_GAMES = ['chess', 'checkers', 'russian-checkers', 'brazilian-checkers', 'mancala'];
 
 const KEY = (game) => 'bgs-rating-' + game;
 const PENDING = 'bgs-rated-pending';

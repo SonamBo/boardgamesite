@@ -261,7 +261,7 @@ const clearGame = () => store.set(SAVE, null);
 
 function finish(result, resigned = false) {
   over = true;
-  if (!friend() && !onlineOn) offerReview(() => ({ game: GAME, board: US ? 'checkers' : 'russian-checkers', plies: gameLog, me, final: board.slice() }));
+  if (!friend() && !onlineOn) offerReview(() => ({ game: GAME, board: GAME, plies: gameLog, me, final: board.slice() }));
   clearGame();
   setTurn(null);
   const drawSub = drawWhy;
