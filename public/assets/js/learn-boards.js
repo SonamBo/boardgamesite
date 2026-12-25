@@ -1170,8 +1170,78 @@ function mergeBoard(el) {
   });
 }
 
+// ---------- Sliding Tiles ----------
+// Tap a tile in line with the gap, or use the arrow keys, as in the game. Tiles keep their element, so they slide.
+function tilesBoard(el) {
+  const b = base(el);
+  const A = RULES.tiles;
+  let S, els = [], gap;
+  el.className = 'lp-board tiles-lesson';
+  function build() {
+    el.innerHTML = '<div class="stl-board" style="--n:' + S.n + '"></div>';
+    const box = el.firstChild;
+    els = [];
+    for (let v = 0; v < S.n * S.n; v++) {
+      const t = document.createElement('button');
+      t.type = 'button';
+      t.className = v ? 'st-tile' : 'st-tile stl-gap';
+      t.dataset.at = v ? 't' + v : 'gap';
+      t.textContent = v || '';
+      box.appendChild(t);
+      els[v] = t;
+    }
+    gap = els[0];
+  }
+  function render() {
+    const can = b.live ? A.list(S).map((x) => x.name) : [];
+    S.t.forEach((v, i) => {
+      const t = els[v], r = Math.floor(i / S.n), c = i % S.n, name = t.dataset.at;
+      t.style.transform = 'translate(' + c * 100 + '%,' + r * 100 + '%)';
+      t.classList.toggle('home', v === i + 1);
+      t.classList.toggle('can', can.includes(name));
+      t.dataset.mark = b.marks[name] || '';
+      t.tabIndex = can.includes(name) || b.tapFn ? 0 : -1;
+      t.setAttribute('aria-label', (v ? 'Tile ' + v : 'Gap') + ', row ' + (r + 1) + ', column ' + (c + 1) + (can.includes(name) ? ', can slide' : ''));
+    });
+    gap.disabled = !b.tapFn;
+  }
+  function doMove(x, fromPerson) {
+    const prev = S, r = A.apply(S, x);
+    S = r.s;
+    if (fromPerson) b.marks = {};
+    sound('move');
+    render();
+    if (fromPerson && b.moveFn && b.moveFn(x.name, r.f) === false) setTimeout(() => { S = prev; render(); }, 650);
+    return r.f;
+  }
+  const go = (name) => { const x = b.live && A.find(S, name); if (x) doMove(x, true); return !!x; };
+  el.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-at]');
+    if (!t) return;
+    if (b.tapFn) return b.tapFn(t.dataset.at);
+    if (b.live && !go(t.dataset.at)) { t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); sound('error'); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!el.isConnected || !b.live || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea')) return;
+    const n = S.n, i = S.t.indexOf(0), r = Math.floor(i / n), c = i % n;
+    const from = { ArrowLeft: c < n - 1 ? i + 1 : -1, ArrowRight: c ? i - 1 : -1, ArrowUp: r < n - 1 ? i + n : -1, ArrowDown: r ? i - n : -1 }[e.key];
+    if (from === undefined) return;
+    e.preventDefault();
+    if (from >= 0) go('t' + S.t[from]);
+  });
+  return Object.assign(b, {
+    set(p) { const was = S && S.n; S = A.load(p); if (was !== S.n) build(); render(); },
+    play(name) { const x = A.find(S, name); return x ? doMove(x, false) : null; },
+    moves: () => A.list(S).map((x) => x.name),
+    hint() { const way = A.solve(S, 200000); return way && way[0]; },
+    mark(map) { b.marks = map || {}; render(); },
+    interactive(on) { b.live = on; render(); },
+    side: () => 0
+  });
+}
+
 export function makeBoard(kind, el) {
-  const board = kind === 'chess' ? chessBoard(el) : kind === 'checkers' ? checkersBoard(el) : kind === 'russian-checkers' ? checkersBoard(el, RK) : kind === 'brazilian-checkers' ? checkersBoard(el, BK) : kind === 'hex' ? hexBoard(el) : kind === 'morris' ? morrisBoard(el) : kind === 'dots' ? dotsBoard(el) : kind === 'tricks' ? tricksBoard(el) : kind === 'gin' ? ginBoard(el) : kind === 'freecell' ? freecellBoard(el) : kind === 'spider' ? spiderBoard(el) : kind === 'dice' ? diceBoard(el) : kind === 'mines' ? minesBoard(el) : kind === 'nonogram' ? nonogramBoard(el) : kind === 'merge' ? mergeBoard(el) : kind === 'cryptogram' ? cryptogramBoard(el) : kind === 'mancala' ? mancalaBoard(el) : kind === 'sudoku' ? sudokuBoard(el) : kind === 'backgammon' ? backgammonBoard(el) : kind === 'solitaire' ? solitaireBoard(el) : ruleBoard(kind, el);
+  const board = kind === 'chess' ? chessBoard(el) : kind === 'checkers' ? checkersBoard(el) : kind === 'russian-checkers' ? checkersBoard(el, RK) : kind === 'brazilian-checkers' ? checkersBoard(el, BK) : kind === 'hex' ? hexBoard(el) : kind === 'morris' ? morrisBoard(el) : kind === 'dots' ? dotsBoard(el) : kind === 'tricks' ? tricksBoard(el) : kind === 'gin' ? ginBoard(el) : kind === 'freecell' ? freecellBoard(el) : kind === 'spider' ? spiderBoard(el) : kind === 'dice' ? diceBoard(el) : kind === 'mines' ? minesBoard(el) : kind === 'nonogram' ? nonogramBoard(el) : kind === 'merge' ? mergeBoard(el) : kind === 'tiles' ? tilesBoard(el) : kind === 'cryptogram' ? cryptogramBoard(el) : kind === 'mancala' ? mancalaBoard(el) : kind === 'sudoku' ? sudokuBoard(el) : kind === 'backgammon' ? backgammonBoard(el) : kind === 'solitaire' ? solitaireBoard(el) : ruleBoard(kind, el);
   board.onMove = (fn) => { board.moveFn = fn; };
   // boards that disable squares outside tap mode need a repaint when tap mode starts or ends
   board.onTap = (fn) => { const was = !!board.tapFn; board.tapFn = fn; if (was !== !!fn) board.mark(board.marks); };

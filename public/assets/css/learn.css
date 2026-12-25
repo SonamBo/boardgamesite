@@ -114,3 +114,20 @@
 .mgl-pad .btn { min-height: 48px; padding: 0; display: grid; place-items: center; }
 .mgl-pad .btn[aria-disabled="true"] { opacity: .45; }
 .mgl-pad svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Sliding Tiles lessons: the game's frame and tiles, sized to the lesson */
+.lp-board.tiles-lesson { width: 100%; max-width: min(380px, max(230px, calc(100dvh - 300px))); margin: 0 auto; }
+.stl-board { container-type: inline-size; position: relative; aspect-ratio: 1; margin: 6px; border-radius: 14px; background: var(--felt-deep); box-shadow: 0 0 0 6px var(--wood), inset 0 3px 8px rgba(0,0,0,.4), 0 12px 28px rgba(0,0,0,.3); }
+.tiles-lesson .st-tile { min-width: 0; margin: 0; aspect-ratio: auto; font-size: calc(46cqi / var(--n)); }
+.tiles-lesson .st-tile.stl-gap { z-index: 0; }
+.tiles-lesson .st-tile.stl-gap::before { background: transparent; box-shadow: none; }
+.tiles-lesson .st-tile[data-mark] { box-shadow: none !important; }
+.tiles-lesson .st-tile[data-mark]:not([data-mark=""])::before { inset: 3px; border-radius: 10px; z-index: -1; opacity: 1; outline: 4px solid var(--brand); outline-offset: -1px; }
+.tiles-lesson .st-tile[data-mark="hint"]::before { background: linear-gradient(180deg, #F7F0E4, var(--ck-light)); }
+.tiles-lesson .st-tile.home[data-mark="hint"]::before { background: linear-gradient(180deg, #EDC67E, #E2B565); }
+.tiles-lesson .st-tile.stl-gap[data-mark="hint"]::before { background: transparent; }
+.tiles-lesson .st-tile[data-mark="good"]::before { outline-color: #5FA36B !important; }
+.tiles-lesson .st-tile[data-mark="bad"]::before { outline-color: #D2564B !important; }
+@media (prefers-reduced-motion: reduce) { .tiles-lesson .st-tile { transition: none; } }
+/* free play until the goal is met: Start over and Hint take the place of Continue */
+.lp-sheet.free .lp-next { display: none; }

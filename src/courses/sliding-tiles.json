@@ -1,0 +1,578 @@
+{
+ "game": "sliding-tiles",
+ "name": "Sliding Tiles",
+ "board": "tiles",
+ "play": "/play/sliding-tiles",
+ "intro": "A short path to solving any sliding puzzle: how tiles move, then the row-by-row method, the pair trick, the way out when you’re stuck, and the finish.",
+ "units": [
+  {
+   "id": "basics",
+   "stage": "rules",
+   "name": "How Sliding Tiles works",
+   "blurb": "The gap, sliding several tiles, and what solved looks like.",
+   "lessons": [
+    {
+     "slug": "sliding-tiles-how-to-move",
+     "title": "Sliding the tiles",
+     "icon": "→",
+     "summary": "Learn how a sliding puzzle works: slide a tile into the gap, move two at once, and put your first 8 puzzle back in order on a real board.",
+     "wrap": "Tiles slide into the gap, one or several at a time, until they read in order. Next: a quick rules check.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "rows": [
+         "1 2 3",
+         "4 5 6",
+         "7 . 8"
+        ]
+       },
+       "text": "<p>The tiles are numbered, and one square is empty: the <strong>gap</strong>. A tile next to the gap can slide into it. Nothing else moves.</p><p>Tiles that are already in the right place turn <strong>gold</strong>.</p>"
+      },
+      {
+       "type": "move",
+       "accept": [
+        "t8"
+       ],
+       "text": "<p>Tap a tile to slide it, or use your arrow keys.</p>",
+       "prompt": "Slide the 8 into the gap.",
+       "wrong": "The 8 is the tile to the right of the gap.",
+       "done": "Solved! The tiles read 1 to 8 across the rows, with the gap in the bottom-right corner. That’s how every puzzle ends."
+      },
+      {
+       "type": "move",
+       "position": {
+        "rows": [
+         "1 2 3",
+         "4 5 6",
+         ". 7 8"
+        ]
+       },
+       "accept": [
+        "t8"
+       ],
+       "text": "<p>You can move <strong>several</strong> tiles at once. Tap one further along the same row or column as the gap, and the tiles between slide too.</p>",
+       "prompt": "Tap the 8 to slide the 7 and the 8 together.",
+       "wrong": "That slides only part of the row. Tap the 8, at the far end.",
+       "done": "Two tiles, one tap. It counts as 2 moves, one for each tile."
+      },
+      {
+       "type": "move",
+       "free": true,
+       "goal": "met",
+       "position": {
+        "rows": [
+         "1 2 3",
+         ". 5 6",
+         "4 7 8"
+        ]
+       },
+       "text": "<p>Now finish one yourself. Any tile next to the gap may move, so look at what turns gold.</p>",
+       "prompt": "Put the tiles in order.",
+       "done": "In order. You’ve solved your first sliding puzzle."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "stage": "check",
+   "name": "Rules check",
+   "blurb": "Four quick questions.",
+   "lessons": [
+    {
+     "slug": "sliding-tiles-rules-check",
+     "title": "Sliding Tiles rules check",
+     "icon": "★",
+     "summary": "Four quick questions on the sliding puzzle rules: which tiles can move, how moves are counted, and which puzzles can never be solved.",
+     "wrap": "You know the rules. Next: how to bring a tile exactly where you want it.",
+     "steps": [
+      {
+       "type": "tap",
+       "position": {
+        "rows": [
+         "1 2 3",
+         "4 . 5",
+         "7 8 6"
+        ]
+       },
+       "targets": [
+        "t2",
+        "t4",
+        "t5",
+        "t8"
+       ],
+       "text": "<p>Look at the gap in the middle.</p>",
+       "prompt": "Tap every tile that can slide into the gap.",
+       "wrong": "That tile doesn’t touch the gap along a row or column. Tiles never move diagonally.",
+       "done": "The four tiles beside the gap can move. The corners can’t."
+      },
+      {
+       "type": "choice",
+       "position": {
+        "rows": [
+         "1 2 .",
+         "4 5 3",
+         "7 8 6"
+        ]
+       },
+       "text": "<p>The gap is at the right end of the top row, and you tap the 1.</p>",
+       "prompt": "How many moves does that count as?",
+       "options": [
+        "1",
+        "2",
+        "3"
+       ],
+       "answer": 1,
+       "explain": "Two tiles slide, the 2 and the 1, so it counts as 2 moves.",
+       "wrong": "Count the tiles that slide, not the taps."
+      },
+      {
+       "type": "choice",
+       "position": {
+        "rows": [
+         "1 2 3 4",
+         "5 6 7 8",
+         "9 10 11 12",
+         "13 15 14 ."
+        ],
+        "impossible": true
+       },
+       "marks": {
+        "t14": "hint",
+        "t15": "hint"
+       },
+       "text": "<p>This is a solved 15 puzzle, except that the 14 and 15 are swapped.</p>",
+       "prompt": "Can it be solved?",
+       "options": [
+        "Yes, with enough moves",
+        "No, never"
+       ],
+       "answer": 1,
+       "explain": "Swapping just two tiles makes a puzzle nobody can solve. Every puzzle on this site is mixed up with real slides, so yours can always be solved.",
+       "wrong": "Sliding tiles can never swap just two of them."
+      },
+      {
+       "type": "choice",
+       "position": {
+        "rows": [
+         "1 2 3",
+         "4 5 6",
+         "7 8 ."
+        ]
+       },
+       "text": "<p>All the tiles are in order.</p>",
+       "prompt": "Where does the gap finish?",
+       "options": [
+        "Top left",
+        "In the middle",
+        "Bottom right"
+       ],
+       "answer": 2,
+       "explain": "The gap finishes in the bottom-right corner, after the last number."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strategy",
+   "stage": "strategy",
+   "name": "Solving any puzzle",
+   "blurb": "Moving a tile, finishing a row, getting unstuck and the last tiles.",
+   "lessons": [
+    {
+     "slug": "sliding-tiles-move-the-gap",
+     "title": "Walk the gap around a tile",
+     "icon": "↻",
+     "summary": "To move a tile in a sliding puzzle, bring the gap to the side you want it to go. Practise walking the gap around a tile the short way.",
+     "wrap": "Gap in front of the tile, slide, walk round, repeat. Next: the tricky end of a row.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "rows": [
+         "2 1 .",
+         "4 5 3",
+         "8 7 6"
+        ]
+       },
+       "marks": {
+        "t1": "hint"
+       },
+       "text": "<p>A tile only moves into the gap. So to push a tile <strong>left</strong>, the gap has to be on its <strong>left</strong>.</p><p>Here the 1 needs to go one step left, but the gap is on its right.</p>"
+      },
+      {
+       "type": "move",
+       "free": true,
+       "goal": "met",
+       "position": {
+        "rows": [
+         "2 1 .",
+         "4 5 3",
+         "8 7 6"
+        ],
+        "goal": "r1c1=1"
+       },
+       "max": 5,
+       "text": "<p>Walk the gap <strong>around</strong> the 1: down, along the row below, and up the other side. Don’t push the 1 the wrong way.</p>",
+       "prompt": "Bring the 1 into the top-left corner in 5 slides.",
+       "done": "Four slides to walk the gap round, one to push the tile. You’ll use this walk again and again.",
+       "wrong": "That’s 5 slides, and the 1 isn’t in the corner yet. Go under it: slide the 3 up first."
+      },
+      {
+       "type": "choice",
+       "position": {
+        "rows": [
+         "4 2 3",
+         "1 6 5",
+         ". 7 8"
+        ]
+       },
+       "marks": {
+        "t1": "hint"
+       },
+       "text": "<p>The 1 is one step below its corner, with the gap under it. The gap has to get <strong>above</strong> the 1.</p>",
+       "prompt": "Which way round is shorter?",
+       "options": [
+        "Up the right side of the 1",
+        "All along the outside edge"
+       ],
+       "answer": 0,
+       "explain": "Right, up, up, left: four slides, and then the 1 moves up. The outside edge takes six. In a hurry, always take the short way round.",
+       "wrong": "Count the slides. The outside edge goes past two more tiles."
+      },
+      {
+       "type": "move",
+       "free": true,
+       "goal": "met",
+       "position": {
+        "rows": [
+         "4 2 3",
+         "1 6 5",
+         ". 7 8"
+        ],
+        "goal": "r1c1=1"
+       },
+       "text": "<p>Try it.</p>",
+       "prompt": "Bring the 1 into the top-left corner.",
+       "done": "The 1 is home. Tiles in the corner are the ones you never need to touch again."
+      }
+     ]
+    },
+    {
+     "slug": "sliding-tiles-last-two-in-a-row",
+     "title": "The last two tiles of a row",
+     "icon": "3 4",
+     "summary": "The trick that solves every row of the 15 puzzle: put the last two tiles in as a pair. Learn it on the 3 and the 4, then set it up yourself.",
+     "wrap": "Last tile in its neighbour’s place, neighbour right below it, gap in the corner, two slides. Next: what to do when the last tile gets stuck.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "rows": [
+         "1 2 4 .",
+         "5 6 3 7",
+         "9 10 11 8",
+         "13 14 15 12"
+        ],
+        "goal": "r1c1=1 r1c2=2 r1c3=3 r1c4=4"
+       },
+       "marks": {
+        "t4": "hint",
+        "t3": "hint"
+       },
+       "text": "<p>Solve the puzzle <strong>row by row</strong>, from the top. The first tiles of a row are easy. The last two are not: put the 3 in its place first, and there’s often no way left to bring in the 4.</p><p>So put them in <strong>together</strong>. The 4 waits where the 3 belongs, the 3 waits right under it, and the gap is in the corner.</p>"
+      },
+      {
+       "type": "move",
+       "accept": [
+        "t4"
+       ],
+       "text": "<p>Now it takes just two slides.</p>",
+       "prompt": "Slide the 4 into the corner.",
+       "wrong": "The 4 goes first. It’s next to the gap.",
+       "done": "The 4 is home, and it left the gap exactly where the 3 needs it."
+      },
+      {
+       "type": "move",
+       "accept": [
+        "t3"
+       ],
+       "text": "<p>The 3 is right under the gap.</p>",
+       "prompt": "Slide the 3 up.",
+       "wrong": "The 3 is waiting under the gap.",
+       "done": "1, 2, 3, 4: the top row is done, and you never need to touch it again."
+      },
+      {
+       "type": "move",
+       "free": true,
+       "goal": "met",
+       "position": {
+        "rows": [
+         "1 2 4 8",
+         "5 6 3 .",
+         "9 10 7 11",
+         "13 14 15 12"
+        ],
+        "goal": "r1c1=1 r1c2=2 r1c3=3 r1c4=4"
+       },
+       "text": "<p>This time an 8 sits in the corner. The 4 and the 3 are ready.</p>",
+       "prompt": "Finish the top row.",
+       "done": "Gap into the corner, then the pair. That works for the last two tiles of any row."
+      },
+      {
+       "type": "move",
+       "free": true,
+       "goal": "met",
+       "position": {
+        "rows": [
+         "1 2 4 7",
+         "5 6 11 3",
+         "9 10 15 .",
+         "13 14 12 8"
+        ],
+        "goal": "r1c1=1 r1c2=2 r1c3=3 r1c4=4"
+       },
+       "text": "<p>Now set the pair up yourself. The 4 is already waiting in the third square, but the 3 is one square too far right. Tap <strong>Hint</strong> whenever you’re stuck.</p>",
+       "prompt": "Bring the 3 under the 4, then finish the top row.",
+       "done": "You built the pair on your own. That’s the hardest part of the puzzle."
+      }
+     ]
+    },
+    {
+     "slug": "sliding-tiles-stuck-corner",
+     "title": "When the last tile gets stuck",
+     "icon": "!",
+     "summary": "In the 15 puzzle the 4 often ends up right below its corner with no way in. Learn the way out: open the row for a moment, then close it again.",
+     "wrap": "Stuck under the corner? Open the row, let the tile up, and close it again. Next: the last two rows.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "rows": [
+         "1 2 3 8",
+         "5 6 . 4",
+         "9 10 7 11",
+         "13 15 14 12"
+        ],
+        "goal": "r1c1=1 r1c2=2 r1c3=3 r1c4=4"
+       },
+       "marks": {
+        "t4": "bad",
+        "t8": "hint"
+       },
+       "text": "<p>Sooner or later you’ll see this: 1, 2 and 3 are home, and the 4 sits <strong>right below</strong> its corner. It’s one step away, but another tile is in the corner and the gap can’t get past.</p>"
+      },
+      {
+       "type": "info",
+       "position": {
+        "rows": [
+         "1 2 3 8",
+         "5 6 . 4",
+         "9 10 7 11",
+         "13 15 14 12"
+        ],
+        "goal": "r1c1=1 r1c2=2 r1c3=3 r1c4=4"
+       },
+       "demo": [
+        "t6",
+        "t2",
+        "t3",
+        "t8",
+        "t4"
+       ],
+       "text": "<p>The way out is to <strong>open the row</strong> for a moment. Watch: the 2 steps down, the 3 and the 8 move over, and the corner is free for the 4.</p>"
+      },
+      {
+       "type": "move",
+       "free": true,
+       "goal": "met",
+       "position": {
+        "rows": [
+         "1 3 8 4",
+         "5 2 6 .",
+         "9 10 7 11",
+         "13 15 14 12"
+        ],
+        "goal": "r1c1=1 r1c2=2 r1c3=3 r1c4=4"
+       },
+       "max": 4,
+       "text": "<p>The 4 is in. Now close the row again: drop the 8 out of it, then put the 3 and the 2 back.</p>",
+       "prompt": "Finish the top row in 4 slides.",
+       "done": "The row is whole again, and the 4 is in it.",
+       "wrong": "That’s 4 slides and the row isn’t finished. Slide the 6 right first, so the 8 can drop."
+      },
+      {
+       "type": "move",
+       "free": true,
+       "goal": "met",
+       "position": {
+        "rows": [
+         "1 2 3 8",
+         "5 6 . 4",
+         "9 10 7 11",
+         "13 15 14 12"
+        ],
+        "goal": "r1c1=1 r1c2=2 r1c3=3 r1c4=4"
+       },
+       "text": "<p>Now the whole thing from the start. It takes 9 slides, but there’s no limit. <strong>Hint</strong> shows the next tile.</p>",
+       "prompt": "Finish the top row.",
+       "done": "Nothing can get stuck for good any more. You always have a way out."
+      }
+     ]
+    },
+    {
+     "slug": "sliding-tiles-last-two-rows",
+     "title": "The last two rows",
+     "icon": "▥",
+     "summary": "With two rows of a sliding puzzle left, change direction: solve them column by column from the left, using the same pair trick on its side.",
+     "wrap": "Two rows left? Go column by column, with the pair on its side. Last lesson: the final three tiles.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "rows": [
+         "1 2 3 4",
+         "5 6 7 8",
+         "13 9 11 12",
+         ". 10 14 15"
+        ],
+        "goal": "r1c1=1 r1c2=2 r1c3=3 r1c4=4 r2c1=5 r2c2=6 r2c3=7 r2c4=8 r3c1=9 r4c1=13"
+       },
+       "marks": {
+        "t9": "hint",
+        "t13": "hint"
+       },
+       "text": "<p>With only two rows left there’s no room to finish the third row on its own. So <strong>turn the method on its side</strong>: solve these two rows column by column, from the left.</p><p>The first column needs the 9 with the 13 below it.</p>"
+      },
+      {
+       "type": "move",
+       "accept": [
+        "t13"
+       ],
+       "text": "<p>It’s the same pair. The 13 waits where the 9 belongs, the 9 waits beside it, and the gap is in the corner.</p>",
+       "prompt": "Slide the 13 into the corner.",
+       "wrong": "The 13 goes first. It’s right above the gap.",
+       "done": "The 13 is home. The gap is now where the 9 belongs."
+      },
+      {
+       "type": "move",
+       "accept": [
+        "t9"
+       ],
+       "text": "<p>And its partner.</p>",
+       "prompt": "Slide the 9 into place.",
+       "wrong": "The 9 is just to the right of the gap.",
+       "done": "One column done. Three columns left to go."
+      },
+      {
+       "type": "move",
+       "free": true,
+       "goal": "met",
+       "position": {
+        "rows": [
+         "1 2 3 4",
+         "5 6 7 8",
+         "9 14 10 12",
+         "13 . 11 15"
+        ],
+        "goal": "r1c1=1 r1c2=2 r1c3=3 r1c4=4 r2c1=5 r2c2=6 r2c3=7 r2c4=8 r3c1=9 r4c1=13 r3c2=10 r4c2=14"
+       },
+       "text": "<p>The next column needs the 10 with the 14 below it. The pair is ready.</p>",
+       "prompt": "Finish the second column.",
+       "done": "Two columns done, and only three tiles are left."
+      },
+      {
+       "type": "move",
+       "free": true,
+       "goal": "met",
+       "position": {
+        "rows": [
+         "1 2 3 4",
+         "5 6 7 8",
+         "9 14 15 10",
+         "13 11 . 12"
+        ],
+        "goal": "r1c1=1 r1c2=2 r1c3=3 r1c4=4 r2c1=5 r2c2=6 r2c3=7 r2c4=8 r3c1=9 r4c1=13 r3c2=10 r4c2=14"
+       },
+       "text": "<p>Here the 14 is ready where the 10 belongs, but the 10 is one square too far right. Bring it beside the 14, then finish the pair. Tap <strong>Hint</strong> if you need it.</p>",
+       "prompt": "Finish the second column.",
+       "done": "That’s the whole method: rows from the top, then columns from the left."
+      }
+     ]
+    },
+    {
+     "slug": "sliding-tiles-finish",
+     "title": "Finish the puzzle",
+     "icon": "15",
+     "summary": "The last three tiles of a sliding puzzle just go round in a circle. Finish a 15 puzzle, then solve a whole 8 puzzle and try it in fewer moves.",
+     "wrap": "You can solve any sliding puzzle now. Start on 3×3, then take the same method to 4×4 and 5×5.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "rows": [
+         "1 2 3 4",
+         "5 6 7 8",
+         "9 10 12 15",
+         "13 14 11 ."
+        ]
+       },
+       "text": "<p>The last three tiles share four squares, so there’s only one thing they can do: go <strong>round in a circle</strong>. Keep turning them the same way and they fall into place.</p>"
+      },
+      {
+       "type": "move",
+       "free": true,
+       "goal": "met",
+       "position": {
+        "rows": [
+         "1 2 3 4",
+         "5 6 7 8",
+         "9 10 12 15",
+         "13 14 11 ."
+        ]
+       },
+       "text": "<p>Turn the last three.</p>",
+       "prompt": "Finish the puzzle.",
+       "done": "Done! That’s a whole 15 puzzle finished."
+      },
+      {
+       "type": "move",
+       "free": true,
+       "goal": "met",
+       "position": {
+        "rows": [
+         "4 1 2",
+         "7 5 3",
+         "8 6 ."
+        ]
+       },
+       "text": "<p>Now a whole 3×3, from the first tile to the last: the top row first, then the two rows below it, column by column. There’s no limit, and <strong>Hint</strong> is there if you want it.</p>",
+       "prompt": "Solve the puzzle.",
+       "done": "Solved, from start to finish."
+      },
+      {
+       "type": "move",
+       "free": true,
+       "goal": "met",
+       "position": {
+        "rows": [
+         "4 1 3",
+         "7 2 5",
+         ". 8 6"
+        ]
+       },
+       "max": 6,
+       "text": "<p>To use <strong>fewer moves</strong>, look before you slide. Here each slide can put a tile straight into its place. Start by following the gap up the left side.</p>",
+       "prompt": "Solve it in 6 slides.",
+       "done": "Six slides, and not one wasted. Look for runs like this once the method feels easy.",
+       "wrong": "That’s 6 slides, and it isn’t solved. Every slide should bring a tile home: start with the 7."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

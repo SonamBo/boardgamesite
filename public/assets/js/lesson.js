@@ -7,6 +7,8 @@
 //   tap     tap every target square (or, with "pick": true, the one right answer)
 //   move    make the right move: "accept" (move names), "goal" (check, mate, capture, castle, promote, king, again)
 //           or "line" (a sequence: your move, the reply, your move…)
+//           "free": true lets the person make any moves until the goal is met, with Hint and Start over;
+//           "max" is the most slides it may take (Sliding Tiles)
 //   choice  a multiple-choice question
 import { makeBoard } from './learn-boards.js';
 import { complete, isDone } from './learn-progress.js';
@@ -56,7 +58,8 @@ export function runLesson(el, course, lesson, next, index, opts = {}) {
         <div class="lp-sheet">
           <div class="lp-sheet-msg"><span class="lp-mark" aria-hidden="true"></span><div><b class="lp-verdict"></b><p class="lp-feedback" role="status" aria-live="polite"></p></div></div>
           <div class="lp-actions">
-            <button type="button" class="btn btn-outline lp-retry" hidden>Try again</button>
+            <button type="button" class="btn btn-outline lp-retry" hidden>Start over</button>
+            <button type="button" class="btn btn-outline lp-hint" hidden>Hint</button>
             <button type="button" class="btn btn-gold lp-next" disabled>Continue</button>
           </div>
         </div>
@@ -106,6 +109,7 @@ export function runLesson(el, course, lesson, next, index, opts = {}) {
     feedback(text || 'Well done.', 'good');
     board.interactive(false);
     board.onTap(null);
+    freeTools(false);
     const n = $('.lp-next');
     n.disabled = false;
     n.textContent = k === steps.length - 1 ? 'Finish lesson' : 'Continue';
@@ -135,6 +139,40 @@ export function runLesson(el, course, lesson, next, index, opts = {}) {
     window.scrollBy({ top: by, behavior: smooth ? 'smooth' : 'auto' });
   }
 
+  // Hint and Start over, on a step where any moves are allowed until the goal is met
+  function freeTools(on) {
+    $('.lp-retry').hidden = $('.lp-hint').hidden = !on;
+    $('.lp-sheet').classList.toggle('free', on);
+  }
+
+  function freeMove(s) {
+    let used = 0;
+    // on a wide screen the task line carries the message, on phones the bottom sheet does
+    const note = (text) => { feedback(text); $('.lp-task').textContent = text; };
+    const again = () => { used = 0; board.set(s.position); board.mark(s.marks || {}); };
+    freeTools(true);
+    $('.lp-retry').onclick = () => { again(); note(s.prompt); };
+    $('.lp-hint').onclick = () => {
+      const name = board.hint && board.hint();
+      if (name) { board.mark({ [name]: 'hint' }); note('Slide the marked tile.'); } else note('You’re a long way from the goal now. Start over and try a shorter way.');
+    };
+    board.interactive(true);
+    board.onMove((name, facts) => {
+      used += facts.slides || 1;
+      if (facts[s.goal] && !(s.max && used > s.max)) { ready(s.done); return true; }
+      if (s.max && used >= s.max) {
+        tries++; mistakes++;
+        play('error');
+        feedback(s.wrong || 'That’s ' + s.max + ' slides, and it isn’t done yet. Try again from the start.', 'bad');
+        board.interactive(false);
+        later(() => { again(); $('.lp-task').textContent = s.prompt; board.interactive(true); }, 900);
+        return true;
+      }
+      note(s.max ? used + ' of ' + s.max + ' slides used.' : s.prompt);
+      return true;
+    });
+  }
+
   function show() {
     const s = steps[k];
     timers.forEach(clearTimeout);
@@ -144,7 +182,7 @@ export function runLesson(el, course, lesson, next, index, opts = {}) {
     $('.lp-text').innerHTML = s.text;
     $('.lp-choices').innerHTML = '';
     $('.lp-pips').innerHTML = '';
-    $('.lp-retry').hidden = true;
+    freeTools(false);
     $('.lp-next').disabled = s.type !== 'info';
     $('.lp-next').textContent = k === steps.length - 1 ? 'Finish lesson' : 'Continue';
     feedback(s.type === 'info' ? '' : s.prompt || '');
@@ -195,6 +233,8 @@ export function runLesson(el, course, lesson, next, index, opts = {}) {
       });
       return;
     }
+
+    if (s.type === 'move' && s.free) return freeMove(s);
 
     if (s.type === 'move') {
       const line = s.line || null;
