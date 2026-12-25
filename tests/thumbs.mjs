@@ -14,6 +14,7 @@ export const SHOTS = {
   mancala: '.board-fit > :first-child', backgammon: '.board-fit > :first-child', 'dots-and-boxes': '.board-fit > :first-child',
   'tic-tac-toe': '.board-fit > :first-child', ludo: '.board-fit > :first-child', 'snakes-and-ladders': '.board-fit > :first-child',
   sudoku: '#grid', mines: '#field', 'slide-merge': '#merge-board', 'sliding-tiles': '#slide-board', 'picture-logic': '#pic-grid',
+  'box-pusher': '#box-board', 'peg-solitaire': '#peg-board', 'light-switch': '#ls-grid', 'tower-of-hanoi': '.hn-board', 'tile-match': '.tm-wrap',
   'five-dice': '.dice-tray', 'hot-dice': '.dice-felt.hd-play', 'liars-dice': '.dice-felt.ld-wrap', 'dice-poker': '.dice-felt.dp-wrap',
   'shut-the-box': '.dice-felt.sb-wrap', pig: '.dice-felt.pig-board', 'ship-captain-crew': '.dice-felt.scc-board',
   solitaire: '#table', freecell: '.card-table', spider: '.card-table', hearts: '.card-table', spades: '.card-table',
@@ -35,7 +36,9 @@ const ROLLS = {
 // boards much taller than the thumbnail's 4:3: only their top, this many times as tall as wide
 const CLIP = { 'five-dice': 0.72 };
 // boards whose picture isn't a plain rectangle (rounded corners): photographed on a transparent page
-const CUTOUT = new Set(['sudoku', 'mines', 'slide-merge', 'sliding-tiles', 'picture-logic', 'go', 'four-in-a-row', 'nine-mens-morris', 'dots-and-boxes', 'tic-tac-toe', 'mancala', 'hex', 'checkers', 'russian-checkers', 'brazilian-checkers']);
+const CUTOUT = new Set(['sudoku', 'mines', 'slide-merge', 'sliding-tiles', 'picture-logic', 'go', 'four-in-a-row', 'nine-mens-morris', 'dots-and-boxes', 'tic-tac-toe', 'mancala', 'hex', 'checkers', 'russian-checkers', 'brazilian-checkers', 'box-pusher', 'peg-solitaire', 'light-switch', 'tower-of-hanoi', 'tile-match']);
+// boards whose frame is drawn around them (a shadow, not a border): photographed with this much room on each side
+const ROOM = { 'peg-solitaire': 13, 'light-switch': 8, 'tower-of-hanoi': 7, 'tile-match': 7 };
 // a roll that shows the game well: rolled again on a new page until this is true (Pig: not a 1, which ends the
 // turn; Ship, Captain and Crew: the ship, captain and crew found, so no die is greyed out)
 const READY = {
@@ -65,6 +68,10 @@ const PUZZLES = {
     open: [13, 14, 15, 20, 21, 22, 23, 24, 29, 30, 31, 32, 33, 38, 39, 40, 41, 42, 48, 49, 50, 51, 57, 58, 59] }],
   'slide-merge': ['bgs-merge-game', { grid: [[2, 4, 0, 2], [8, 16, 4, 0], [128, 64, 32, 8], [256, 512, 1024, 2048]], score: 20480, won: true, keepGoing: true }],
   'sliding-tiles': ['bgs-slide-game', { level: 'medium', tiles: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0, 12, 13, 14, 11, 15], moves: 40, elapsed: 60000 }],
+  'box-pusher': ['bgs-box-game', { id: '24', player: 30, boxes: [22, 31, 47, 59], moves: 3, pushes: 1 }],
+  'peg-solitaire': ['bgs-peg-game', { pegs: [...'0011100000100011000111101111111110100111000011100'].map((v, i) => v === '1' && (Math.floor(i / 7) > 1 && Math.floor(i / 7) < 5 || i % 7 > 1 && i % 7 < 5)), elapsed: 60000 }],
+  'light-switch': ['bgs-lights-game', { level: 'medium', lights: [...'0100111100010100011110010'].map((v) => v === '1'), moves: 2, par: 7, elapsed: 20000 }],
+  'tower-of-hanoi': ['bgs-hanoi-game', { n: 4, pegs: [[4, 3], [2], [1]], moves: 2, elapsed: 20000 }],
   'picture-logic': ['bgs-pic-game', { level: 'medium', elapsed: 60000, P: { n: 10, pic, rowClues: pic.map(runs), colClues: pic[0].map((_, c) => runs(pic.map((row) => row[c]))) }, state: pic.flat().map((v, i) => (i < 70 || i > 90 ? (v ? 1 : 0) : 0)) }]
 };
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SHOTS);
@@ -108,7 +115,10 @@ for (const slug of slugs) {
   } else if (CUTOUT.has(slug)) {
     // clear the page behind the board (its parents only, never the board or its pieces)
     await el.evaluate((node) => { for (let n = node.parentElement; n; n = n.parentElement) n.style.setProperty('background', 'transparent', 'important'); });
-    await el.screenshot({ path: `thumbs-raw/${slug}.png`, animations: 'disabled', omitBackground: true });
+    const room = ROOM[slug] || 0, r = await el.boundingBox();
+    if (room) await page.addStyleTag({ content: '.board-head, .tm-bar, .peg-tools, .board-hint { visibility: hidden !important; } .board-fit { overflow: visible !important; }' });
+    if (room) await page.screenshot({ path: `thumbs-raw/${slug}.png`, animations: 'disabled', omitBackground: true, clip: { x: r.x - room, y: r.y - room, width: r.width + 2 * room, height: r.height + 2 * room } });
+    else await el.screenshot({ path: `thumbs-raw/${slug}.png`, animations: 'disabled', omitBackground: true });
   } else await el.screenshot({ path: `thumbs-raw/${slug}.png`, animations: 'disabled' });
   console.log('shot', slug);
   await page.close();

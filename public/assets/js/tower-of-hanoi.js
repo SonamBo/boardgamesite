@@ -1,6 +1,6 @@
 // Tower of Hanoi: move the whole tower to the right-hand peg, one disc at a time, never a bigger disc on a smaller one.
 import { store } from './site.js';
-import { setStatus } from './game-ui.js';
+import { setStatus, gameInProgress, confirmNewGame } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
 import { clock, fmt, soloRecord, shake } from './solo.js';
@@ -22,7 +22,7 @@ function render() {
     stack.textContent = '';
     pegs[p].forEach((d, k) => {
       const disc = document.createElement('i');
-      disc.className = 'hn-disc d' + d + (held && held.from === p && k === pegs[p].length - 1 ? ' up' : '');
+      disc.className = 'hn-disc d' + d + ((n - d) % 2 ? ' alt' : '') + (held && held.from === p && k === pegs[p].length - 1 ? ' up' : '');
       disc.style.setProperty('--w', String(30 + (d / n) * 70));
       stack.appendChild(disc);
     });
@@ -62,6 +62,7 @@ function tapPeg(p) {
   play('place');
   render();
   if (pegs[2].length === n) win();
+  else if (pegs[1].length === n) { setStatus('Nearly: the tower belongs on the right-hand peg', 'neutral'); save(); }
   else { setStatus(moves === 1 ? '1 move' : moves + ' moves', 'neutral'); save(); }
 }
 
@@ -99,11 +100,12 @@ function newGame() {
   setStatus('Move the tower to the right-hand peg', 'neutral');
   render();
 }
-function save() { if (started && !done) store.set(SAVE, { n, pegs, moves, elapsed: timer.elapsed() }); }
+function save() { if (started && !done) store.set(SAVE, { n, pegs, moves, elapsed: timer.elapsed(), history: history.slice(-300) }); }
 function resume() {
   const g = store.get(SAVE, null);
   if (!g || g.n !== n || !Array.isArray(g.pegs) || g.pegs.length !== 3 || g.pegs.flat().length !== n) return false;
-  pegs = g.pegs; moves = g.moves | 0; held = null; started = true; done = false; history = [];
+  pegs = g.pegs; moves = g.moves | 0; held = null; started = true; done = false;
+  history = (Array.isArray(g.history) ? g.history : []).filter((h) => Array.isArray(h) && h.length === 3 && h.flat().length === n);
   timer.start(Number(g.elapsed) || 0);
   setStatus('Your tower is where you left it', 'neutral');
   render();
@@ -111,18 +113,51 @@ function resume() {
 }
 window.addEventListener('pagehide', save);
 
-pegsEl.forEach((el, p) => el.addEventListener('click', () => tapPeg(p)));
+// Tap a peg to lift and another to drop, or drag the top disc across.
+let drag = null, dragged = false;
+pegsEl.forEach((el, p) => {
+  el.addEventListener('click', () => { if (dragged) { dragged = false; return; } tapPeg(p); });
+  el.addEventListener('pointerdown', (e) => { dragged = false; if (!done && e.button === 0 && pegs[p].length) drag = { p, x: e.clientX, y: e.clientY, el: null }; });
+});
+document.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.el) {
+    if (Math.hypot(dx, dy) < 8) return;
+    held = { from: drag.p, disc: pegs[drag.p][pegs[drag.p].length - 1] };
+    render();
+    drag.el = pegsEl[drag.p].querySelector('.hn-disc.up');
+    drag.el.classList.add('drag');
+    play('select');
+  }
+  drag.el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+});
+function dropDisc(e) {
+  const d = drag;
+  drag = null;
+  if (!d || !d.el) return;
+  dragged = true;
+  setTimeout(() => { dragged = false; }, 50);   // the click that ends a drag isn't a tap
+  const to = e.type === 'pointerup' ? pegsEl.findIndex((el) => { const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top - 60 && e.clientY <= r.bottom + 60; }) : -1;
+  if (to >= 0 && to !== d.p) tapPeg(to);
+  if (held) { held = null; render(); }   // let go elsewhere, or on a smaller disc: it goes back
+}
+document.addEventListener('pointerup', dropDisc);
+document.addEventListener('pointercancel', dropDisc);
 document.addEventListener('keydown', (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea')) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea') || document.querySelector('.resume-card')) return;
   if (/^[1-3]$/.test(e.key)) { e.preventDefault(); tapPeg(Number(e.key) - 1); }
 });
 $('undo').addEventListener('click', () => { if (!history.length || done) return; pegs = history.pop(); held = null; moves++; play('card'); render(); save(); });
+const askN = async (k) => { if (await confirmNewGame()) setN(k); };
 const setN = (k) => { n = Math.min(8, Math.max(3, k)); store.set(KEY, n); newGame(); };
-$('fewer').addEventListener('click', () => setN(n - 1));
-$('more').addEventListener('click', () => setN(n + 1));
-$('new-game').addEventListener('click', () => { play('shuffle'); newGame(); });
+$('fewer').addEventListener('click', () => askN(n - 1));
+$('more').addEventListener('click', () => askN(n + 1));
+$('new-game').addEventListener('click', async () => { if (await confirmNewGame()) { play('shuffle'); newGame(); } });
 $('again').addEventListener('click', () => {
   if (done && moves === least() && n < 8) setN(n + 1); else newGame();
 });
 
 if (!resume()) newGame();
+// a game under way (a disc moved, not finished): New game and the disc buttons ask first
+gameInProgress(() => started && !done);

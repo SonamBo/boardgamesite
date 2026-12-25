@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="yandex-verification" content="91f80b62fa92c0fb">
 <title>Box Pusher – Free Warehouse Puzzle Game | BoardGameSite</title>
-<meta name="description" content="Push every box onto a target in 30 warehouse puzzles. You can push but never pull. Free in your browser with swipe and arrow keys, undo and restart.">
+<meta name="description" content="Push every box onto a target in 35 warehouse puzzles. You can push but never pull. Free in your browser with swipe, taps or arrow keys, hints and undo.">
 <link rel="canonical" href="https://boardgamesite.com/play/box-pusher">
 
 <meta name="theme-color" content="#FFF7EC">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="BoardGameSite">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Box Pusher – Free Warehouse Puzzle Game | BoardGameSite">
-<meta property="og:description" content="Push every box onto a target in 30 warehouse puzzles. You can push but never pull. Free in your browser with swipe and arrow keys, undo and restart.">
+<meta property="og:description" content="Push every box onto a target in 35 warehouse puzzles. You can push but never pull. Free in your browser with swipe, taps or arrow keys, hints and undo.">
 <meta property="og:url" content="https://boardgamesite.com/play/box-pusher">
 <meta property="og:image" content="https://boardgamesite.com/assets/img/og/box-pusher.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Box Pusher on BoardGameSite">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Box Pusher – Free Warehouse Puzzle Game | BoardGameSite">
-<meta name="twitter:description" content="Push every box onto a target in 30 warehouse puzzles. You can push but never pull. Free in your browser with swipe and arrow keys, undo and restart.">
+<meta name="twitter:description" content="Push every box onto a target in 35 warehouse puzzles. You can push but never pull. Free in your browser with swipe, taps or arrow keys, hints and undo.">
 <meta name="twitter:image" content="https://boardgamesite.com/assets/img/og/box-pusher.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -45,6 +45,9 @@
 <link rel="modulepreload" href="/assets/js/accounts.js">
 <link rel="modulepreload" href="/assets/js/games-data.js">
 <link rel="modulepreload" href="/assets/js/box-levels.js">
+<link rel="modulepreload" href="/assets/js/box-engine.js">
+<link rel="modulepreload" href="/assets/js/puzzle-solver.js">
+<link rel="modulepreload" href="/assets/js/peg-engine.js">
 <link rel="modulepreload" href="/assets/js/game-ui.js">
 <link rel="modulepreload" href="/assets/js/sound.js">
 <link rel="modulepreload" href="/assets/js/solo.js">
@@ -62,7 +65,7 @@
    "@id": "https://boardgamesite.com/play/box-pusher#game",
    "name": "Box Pusher",
    "url": "https://boardgamesite.com/play/box-pusher",
-   "description": "Push every box onto a target in 30 warehouse puzzles. You can push but never pull. Free in your browser with swipe and arrow keys, undo and restart.",
+   "description": "Push every box onto a target in 35 warehouse puzzles. You can push but never pull. Free in your browser with swipe, taps or arrow keys, hints and undo.",
    "image": "https://boardgamesite.com/assets/img/og/box-pusher.jpg",
    "genre": [
     "Puzzle",
@@ -129,7 +132,7 @@
      "name": "Is Box Pusher the same as Sokoban?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It follows the same classic rules as Sokoban-style puzzles: push the boxes onto the targets, never pull. The 30 levels here were made for BoardGameSite."
+      "text": "It follows the same classic rules as Sokoban-style puzzles: push the boxes onto the targets, never pull. The 35 levels here were made for BoardGameSite."
      }
     },
     {
@@ -145,7 +148,7 @@
      "name": "What if I get stuck?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Use Undo to step back, or Restart to put the level back to the start. A box in a corner or against the wrong wall usually means it’s time to undo."
+      "text": "Use Undo to step back, or Restart to put the level back to the start. Hint shows the next push, or tells you when the level can’t be solved from where you are. A box in a corner or against the wrong wall usually means it’s time to undo."
      }
     },
     {
@@ -153,7 +156,7 @@
      "name": "Is my progress saved?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. The levels you’ve solved and the one you’re playing are saved in your browser."
+      "text": "Yes. The levels you’ve solved and the one you’re playing are saved in your browser. With a free account, your solved levels follow you to any device."
      }
     },
     {
@@ -161,7 +164,7 @@
      "name": "Is Box Pusher free?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Play all 30 levels free in your browser on any device. No download and no account needed."
+      "text": "Yes. Play all 35 levels free in your browser on any device. No download and no account needed."
      }
     }
    ]
@@ -258,18 +261,23 @@
           <button type="button" class="tool-btn" data-dir="down" aria-label="Move down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
           <button type="button" class="tool-btn" data-dir="right" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+          <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/></svg>Hint</button>
           <button id="restart" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5"/></svg>Restart</button>
         </div>
       </div>
-      <p class="board-hint">Use the arrow keys, swipe, or tap the arrows. Tap a square beside you to step there. Your record: <span id="record">0 of 30 levels solved</span></p>
+      <p class="board-hint">Tap a square to walk there, and tap a box beside you to push it. Arrow keys and swipes work too. Your record: <span id="record">0 of 35 levels solved</span></p>
     </section>
 
     <aside class="panel">
       <div class="bx-levels card">
         <button id="prev" type="button" class="icon-btn" aria-label="Previous level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <p><span>Level</span><b id="level">1 / 30</b></p>
+        <p><span>Level</span><b id="level">1 / 35</b></p>
         <button id="next" type="button" class="icon-btn" aria-label="Next level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
+      <details class="bx-all card">
+        <summary>All levels</summary>
+        <div id="level-list" class="bx-list"></div>
+      </details>
       <div class="players card solo-stats">
         <p><span>Moves</span><b id="moves">0</b></p>
         <p><span>Pushes</span><b id="pushes">0</b></p>
@@ -286,7 +294,7 @@
 
       <div class="panel-box card-dark">
         <h2>How to play</h2>
-        <p>Walk around the warehouse and push every box onto a gold target. Boxes can only be pushed, never pulled, and only one at a time.</p>
+        <p>Walk around the warehouse and push every box onto a target. A box on its target turns green. Boxes can only be pushed, never pulled, and only one at a time.</p>
       </div>
 
       <div class="panel-box card-dark">
@@ -301,12 +309,12 @@
   <h2 id="guide-h">How to play Box Pusher</h2>
   <p>Box Pusher is a warehouse puzzle. You’re the keeper, and your job is to push every box onto one of the target squares.</p>
   <ol>
-    <li><strong>Walk around.</strong> Move one square at a time with the arrow keys, by swiping on the board, or with the arrows below it.</li>
-    <li><strong>Push boxes.</strong> Walk into a box to push it one square. You can only push, never pull.</li>
+    <li><strong>Walk around.</strong> Tap a square to walk there, or move one square at a time with the arrow keys, a swipe, or the arrows below the board.</li>
+    <li><strong>Push boxes.</strong> Walk into a box, or tap one beside you, to push it one square. You can only push, never pull.</li>
     <li><strong>One at a time.</strong> You can’t push a box into a wall or into another box.</li>
-    <li><strong>Cover every target</strong> to finish the level. Boxes turn gold when they’re on a target.</li>
+    <li><strong>Cover every target</strong> to finish the level. Boxes turn green, with a tick, when they’re on a target.</li>
   </ol>
-  <p>There are 30 levels, getting harder as you go, from two boxes up to four. Solve a level to open the next one. <strong>Undo</strong> takes back moves one at a time, and <strong>Restart</strong> puts the level back to the start.</p>
+  <p>There are 35 levels, getting harder as you go, from one box up to four. The first five are short, to learn the moves. Solve a level to open the next one, and pick any open level from <strong>All levels</strong>. <strong>Hint</strong> marks the next box to push, <strong>Undo</strong> takes back your last step or walk, and <strong>Restart</strong> puts the level back to the start.</p>
 
   <h2>Quick tips for tricky levels</h2>
   <ul>
@@ -324,15 +332,15 @@
   <h2>Box Pusher FAQ</h2>
   <section class="faq">
     <h3>Is Box Pusher the same as Sokoban?</h3>
-    <p>It follows the same classic rules as Sokoban-style puzzles: push the boxes onto the targets, never pull. The 30 levels here were made for BoardGameSite.</p>
+    <p>It follows the same classic rules as Sokoban-style puzzles: push the boxes onto the targets, never pull. The 35 levels here were made for BoardGameSite.</p>
     <h3>Can every level be solved?</h3>
     <p>Yes. Every level was checked with a solver, which also worked out the fewest pushes needed.</p>
     <h3>What if I get stuck?</h3>
-    <p>Use Undo to step back, or Restart to put the level back to the start. A box in a corner or against the wrong wall usually means it’s time to undo.</p>
+    <p>Use Undo to step back, or Restart to put the level back to the start. Hint shows the next push, or tells you when the level can’t be solved from where you are. A box in a corner or against the wrong wall usually means it’s time to undo.</p>
     <h3>Is my progress saved?</h3>
-    <p>Yes. The levels you’ve solved and the one you’re playing are saved in your browser.</p>
+    <p>Yes. The levels you’ve solved and the one you’re playing are saved in your browser. With a free account, your solved levels follow you to any device.</p>
     <h3>Is Box Pusher free?</h3>
-    <p>Yes. Play all 30 levels free in your browser on any device. No download and no account needed.</p>
+    <p>Yes. Play all 35 levels free in your browser on any device. No download and no account needed.</p>
   </section>
 </section>
 
@@ -341,7 +349,7 @@
   <div class="related-grid">
     <a class="related-card card" href="/play/sudoku">
       <b>Sudoku</b>
-      <span>Fill the grid with 1 to 9. Three levels and a daily puzzle.</span>
+      <span>Fill the grid with 1 to 9. Four levels and a daily puzzle.</span>
     </a>
     <a class="related-card card" href="/play/tower-of-hanoi">
       <b>Tower of Hanoi</b>

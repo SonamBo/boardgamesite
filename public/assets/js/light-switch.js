@@ -1,20 +1,20 @@
 // Light Switch: every tap flips a light and its four neighbours. Turn them all off.
 import { store } from './site.js';
-import { setStatus, levelSwitch, gameInProgress } from './game-ui.js';
+import { setStatus, levelSwitch, gameInProgress, confirmNewGame } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
-import { clock, fmt, soloRecord } from './solo.js';
+import { clock, fmt, soloRecord, hintLine } from './solo.js';
 
 const $ = (id) => document.getElementById(id);
 const SIZES = { easy: 3, medium: 5, hard: 7 };
-const PRESSES = { easy: 4, medium: 9, hard: 18 };
+const PRESSES = { easy: [3, 6], medium: [6, 11], hard: [13, 22] };   // how many lights are tapped to make a puzzle
 const NAME = { easy: '3×3', medium: '5×5', hard: '7×7' };
 const SAVE = 'bgs-lights-game';
 const gridEl = $('ls-grid');
 const timer = clock($('time'));
 const rec = soloRecord('bgs-lights-stats', { onPaint: paintRecord });
 
-let N, lights, moves, par, started, done, level, hintAt = -1;
+let N, lights, moves, par, started, done, level, hints, hintAt = -1;
 let els = [];
 
 const around = (i) => {
@@ -108,10 +108,10 @@ function win() {
   const record = rec.won(level, t);
   render();
   store.set(SAVE, null);
-  const perfect = moves <= par;
+  const perfect = moves <= par && !hints;
   setStatus('Lights out!');
   $('result-text').textContent = perfect ? 'Lights out, in the fewest moves!' : 'Lights out!';
-  $('result-sub').textContent = moves + ' moves (fewest possible: ' + par + ') in ' + fmt(t) + '.' + (record ? ' A new best time!' : '');
+  $('result-sub').textContent = moves + ' moves (fewest possible: ' + par + ') in ' + fmt(t) + '.' + (record ? ' A new best time!' : '') + hintLine(hints);
   $('result').hidden = false;
   play('win', 0.1);
   track('game_end', { game: 'light-switch', result: 'win', level, moves, par });
@@ -130,24 +130,25 @@ function newGame() {
   do {
     lights = new Array(N * N).fill(false);
     const picks = new Set();
-    while (picks.size < PRESSES[level]) picks.add(Math.floor(Math.random() * N * N));
+    const [low, high] = PRESSES[level], taps = low + Math.floor(Math.random() * (high - low + 1));
+    while (picks.size < taps) picks.add(Math.floor(Math.random() * N * N));
     picks.forEach((i) => around(i).forEach((j) => { lights[j] = !lights[j]; }));
   } while (!lights.some(Boolean));
   par = solve(lights).filter(Boolean).length;
-  moves = 0; started = false; done = false; hintAt = -1;
+  moves = 0; hints = 0; started = false; done = false; hintAt = -1;
   timer.reset();
   $('result').hidden = true;
   store.set(SAVE, null);
   setStatus('Turn every light off', 'neutral');
   render();
 }
-function save() { if (started && !done) store.set(SAVE, { level, lights, moves, par, elapsed: timer.elapsed() }); }
+function save() { if (started && !done) store.set(SAVE, { level, lights, moves, par, hints, elapsed: timer.elapsed() }); }
 function resume() {
   const g = store.get(SAVE, null);
   if (!g || g.level !== level || !Array.isArray(g.lights) || g.lights.length !== SIZES[level] ** 2) return false;
   N = SIZES[level];
   build();
-  lights = g.lights.map(Boolean); moves = g.moves | 0; par = g.par | 0; started = true; done = false; hintAt = -1;
+  lights = g.lights.map(Boolean); moves = g.moves | 0; par = g.par | 0; hints = g.hints | 0; started = true; done = false; hintAt = -1;
   timer.start(Number(g.elapsed) || 0);
   setStatus('Your puzzle is where you left it', 'neutral');
   render();
@@ -161,12 +162,13 @@ $('hint').addEventListener('click', () => {
   if (!x) return;
   const opts = x.map((v, i) => (v ? i : -1)).filter((i) => i >= 0);
   hintAt = opts[Math.floor(Math.random() * opts.length)];
-  setStatus('Try the glowing ring', 'neutral');
+  hints++;
+  setStatus('Tap the marked light', 'neutral');
   play('king');
   render();
   els[hintAt].focus();
 });
-$('new-game').addEventListener('click', () => { play('shuffle'); newGame(); });
+$('new-game').addEventListener('click', async () => { if (await confirmNewGame()) { play('shuffle'); newGame(); } });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
 gridEl.addEventListener('keydown', (e) => {
   const i = els.indexOf(e.target);
