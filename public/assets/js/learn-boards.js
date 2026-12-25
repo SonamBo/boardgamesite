@@ -24,7 +24,9 @@ import { makeDie, paintDie } from './dice-ui.js';   // Go, Reversi, Four in a Ro
 import { play as sound } from './sound.js';
 import { slideIn, popIn } from './game-ui.js';
 import { hexBoardSvg } from './hex-board.js';
-import { squareLabels, pointLabels, columnLabels, pitLabels } from './board-labels.js';
+import { squareLabels, pointLabels, columnLabels, pitLabels, GO_LETTERS } from './board-labels.js';
+import * as MORRIS from './morris-board.js';
+import { dotsSvg } from './dots-board.js';
 import { faceHTML, faceClass } from './cards.js';   // the same card faces as the card games   // moves slide and stones pop in, as in the games
 
 const FILES = 'abcdefgh';
@@ -306,6 +308,7 @@ function ruleBoard(kind, el) {
   }
   if (kind === 'reversi') squareLabels(el, { top: 1, checks: false });
   else if (kind === 'gomoku') pointLabels(el);
+  else if (kind === 'go') pointLabels(el, 9, GO_LETTERS);
   else if (kind === 'c4') columnLabels(el);
   const legal = () => (b.live ? A.list(S) : []);
   function render() {
@@ -329,7 +332,7 @@ function ruleBoard(kind, el) {
       } else {
         c.firstChild.className = 'disc' + (v === 1 ? ' p1' : v === 2 ? ' p2' : '') + (extra.has(i) ? ' win' : '') + (i === last ? ' drop' : '');
         c.disabled = !S.b[i % 7] ? false : !b.tapFn;   // full columns can't take a disc
-        c.setAttribute('aria-label', 'Column ' + (i % 7 + 1) + ', ' + nm + (v === 1 ? ', gold' : v === 2 ? ', ivory' : ''));
+        c.setAttribute('aria-label', 'Column ' + (i % 7 + 1) + ', ' + nm + (v === 1 ? ', black' : v === 2 ? ', white' : ''));
       }
       c.dataset.mark = b.marks[nm] || (kind === 'c4' && i >= 35 ? b.marks[String(i % 7 + 1)] || '' : '');
     }
@@ -719,11 +722,11 @@ function hexBoard(el) {
 // The game's board in SVG. Tap to place; tap a piece, then where it goes; after a mill, tap the piece to remove.
 function morrisBoard(el) {
   const b = base(el);
-  const A = RULES.morris, { XY } = A.geometry;
+  const A = RULES.morris;
   let S, sel = null, pending = null, last = -1;
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'nm-board');
-  svg.setAttribute('viewBox', '-0.6 -0.6 7.2 7.2');
+  svg.setAttribute('viewBox', MORRIS.VIEW);
   svg.setAttribute('role', 'group');
   el.className = 'lp-board nm-lesson';
   el.textContent = '';
@@ -740,13 +743,11 @@ function morrisBoard(el) {
     const takes = new Set(pending ? moves.filter((m) => m.name.startsWith(pending + 'x')).map((m) => m.take) : []);
     const placing = S.hand[S.side] > 0;
     const targets = new Set(pending ? [] : placing ? moves.map((m) => m.to) : sel != null ? moves.filter((m) => m.from === sel).map((m) => m.to) : []);
-    let h = '<rect x="0" y="0" width="6" height="6" class="sq"/><rect x="1" y="1" width="4" height="4" class="sq"/><rect x="2" y="2" width="2" height="2" class="sq"/><path d="M3 0V2M3 4V6M0 3H2M4 3H6" class="sq"/>';
-    XY.forEach(([x, y], i) => {
+    let h = MORRIS.LINES;
+    MORRIS.XY.forEach(([x, y], i) => {
       const v = shown[i], nm = A.name(i), mark = b.marks[nm] || '';
-      h += '<g class="pt' + (targets.has(i) ? ' tgt' : '') + (takes.has(i) ? ' take' : '') + (sel === i ? ' sel' : '') + (last === i ? ' last' : '') + '" data-i="' + i + '" data-mark="' + mark + '" role="button" tabindex="0" aria-label="' + nm + (v ? (v === 1 ? ', gold' : ', ivory') : ', empty') + '">' +
-        '<circle cx="' + x + '" cy="' + y + '" r=".42" class="hitc"/><circle cx="' + x + '" cy="' + y + '" r=".12" class="spot"/>' +
-        (v ? '<circle cx="' + x + '" cy="' + y + '" r=".32" class="pc' + v + '"/>' : '') +
-        (mark ? '<circle cx="' + x + '" cy="' + y + '" r=".4" class="mk mk-' + mark + '"/>' : '') + '</g>';
+      h += MORRIS.point(i, v, (targets.has(i) ? ' tgt' : '') + (takes.has(i) ? ' take' : '') + (sel === i ? ' sel' : '') + (last === i ? ' last' : ''),
+        'data-mark="' + mark + '" tabindex="0" aria-label="' + nm + ', ' + MORRIS.colourName(v) + '"', mark ? '<circle cx="' + x + '" cy="' + y + '" r=".42" class="mk mk-' + mark + '"/>' : '');
     });
     svg.innerHTML = h;
   }
@@ -794,7 +795,7 @@ function morrisBoard(el) {
 
 
 // ---------- Dots and Boxes ----------
-// Tap between two dots to draw a line. Boxes you close show "You"; your opponent's show "Them".
+// Tap between two dots to draw a line. Boxes you close get a black stone; your opponent's a white one.
 function dotsBoard(el) {
   const b = base(el);
   const A = RULES.dots;
@@ -808,24 +809,12 @@ function dotsBoard(el) {
   svg.addEventListener('click', (e) => { const l = e.target.closest('[data-id]'); if (l) tap(l.dataset.id); });
   svg.addEventListener('keydown', (e) => { const l = e.target.closest('[data-id]'); if (l && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(l.dataset.id); } });
   function render() {
-    const n = S.n, g = 100 / (n + 0.6), off = g * 0.3;
-    const X = (c) => off + c * g, Y = (r) => off + r * g;
+    const n = S.n;
     svg.setAttribute('viewBox', '0 0 100 100');
-    let h = '';
-    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
-      const o = S.owner[r * n + c], mark = b.marks['b:' + r + ':' + c] || '';
-      if (o) h += '<rect x="' + (X(c) + 1) + '" y="' + (Y(r) + 1) + '" width="' + (g - 2) + '" height="' + (g - 2) + '" rx="2" class="bx p' + o + '"/><text x="' + (X(c) + g / 2) + '" y="' + (Y(r) + g / 2 + 2.4) + '" class="bxl">' + (o === 1 ? 'You' : 'Them') + '</text>';
-      if (mark) h += '<rect x="' + (X(c) + 3) + '" y="' + (Y(r) + 3) + '" width="' + (g - 6) + '" height="' + (g - 6) + '" rx="3" class="db-mark mk-' + mark + '"/>';
-    }
-    for (const id of A.lines(n)) {
-      const [t, r, c] = [id[0], +id.split(':')[1], +id.split(':')[2]];
-      const [x1, y1, x2, y2] = t === 'h' ? [X(c), Y(r), X(c + 1), Y(r)] : [X(c), Y(r), X(c), Y(r + 1)];
-      const on = S.lines.has(id), mark = b.marks[id] || '';
-      h += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="ln' + (on ? ' on' : '') + (id === last ? ' last' : '') + (mark ? ' mk-' + mark : '') + '"/>';
-      if (!on) h += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="hit" data-id="' + id + '" tabindex="0" role="button" aria-label="Line between two dots, ' + (t === 'h' ? 'across' : 'down') + ', row ' + (r + 1) + ', ' + (c + 1) + '"/>';
-    }
-    for (let r = 0; r <= n; r++) for (let c = 0; c <= n; c++) h += '<circle cx="' + X(c) + '" cy="' + Y(r) + '" r="1.5" class="dot"/>';
-    svg.innerHTML = h;
+    svg.innerHTML = dotsSvg({
+      n, lines: S.lines, owner: S.owner, last, tab: () => 0,
+      markBox: (r, c) => b.marks['b:' + r + ':' + c] || '', markLine: (id) => b.marks[id] || ''
+    });
     svg.classList.toggle('wait', !b.live && !b.tapFn);
   }
   function doMove(x, fromPerson) {

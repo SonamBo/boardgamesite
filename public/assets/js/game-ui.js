@@ -400,7 +400,7 @@ export function tapConfirm({ large = () => true } = {}) {
 }
 
 // ---------- Captured pieces, under each player (as on the Chess page) ----------
-// el: <div class="pc-cap">; n pieces of the colour `cls` ('ck-gold', 'ck-black', 'nm-gold', 'nm-ivory').
+// el: <div class="pc-cap">; n pieces of the colour `cls` ('ck-gold', 'ck-black', 'nm-black', 'nm-white').
 export function showCaptures(el, n, cls, label) {
   if (!el) return;
   const html = ('<i class="' + cls + '"></i>').repeat(Math.max(0, n));

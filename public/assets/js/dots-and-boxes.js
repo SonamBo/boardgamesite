@@ -1,16 +1,17 @@
 // Dots and Boxes: take turns drawing a line between two dots. Close a box to claim it and go again.
 import { store } from './site.js';
-import { setStatus, levelSwitch, opponentSwitch, record, showResult, sideSwitch, movesFirst, animationSwitch, drawIn, fadeIn, animating, stopAnimations, hintButton, tapConfirm, gameInProgress, confirmNewGame } from './game-ui.js';
+import { setStatus, levelSwitch, opponentSwitch, record, showResult, sideSwitch, movesFirst, animationSwitch, drawIn, fadeIn, animating, stopAnimations, hintButton, tapConfirm, gameInProgress, confirmNewGame, askResume, askCard, modeName } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
-import { wait } from './dice-ui.js';
+import { think, stopThinking, hintMove } from './think.js';
 import { online, roomInLink } from './online.js';
-import { pickLine } from './dots-ai.js';
+import { allLines as linesOf } from './dots-ai.js';
+import { dotsSvg } from './dots-board.js';
 
 const $ = (id) => document.getElementById(id);
-const SIZE_KEY = 'bgs-dots-size';
+const SIZE_KEY = 'bgs-dots-size', SAVE = 'bgs-dots-game';
 const score = record('dots');
-const getLevel = levelSwitch('dots');
+const getLevel = levelSwitch('dots', () => newGame());   // a new level starts a new game (it asks first)
 const getOpp = opponentSwitch('dots', () => newGame(), { you: 'You', cpu: 'Computer', p1: 'Player 1', p2: 'Player 2' });
 let onlineOn = roomInLink, ol = null;
 const vsCpu = () => !onlineOn && getOpp() === 'cpu';
@@ -20,16 +21,16 @@ const humanTurn = () => !busy && !over && !animating() && (onlineOn ? ol.myTurn(
 // Against the computer you draw the first line, the second, or either at random. You are always player 1.
 const getSide = sideSwitch('dots', ['first', 'second', 'random'], () => newGame());
 let gameNo = 0;   // a computer move still waiting when a new game starts is dropped
-// Show hint: Easy, against the computer
+// Show hint: Easy and Medium, against the computer
 const hint = hintButton({
-  shown: () => vsCpu() && getLevel() === 'easy',
+  shown: () => vsCpu() && ['easy', 'medium'].includes(getLevel()),
   find: () => {
     if (!humanTurn()) return null;
-    const id = cpuPick('hard');
-    return [...svg.querySelectorAll('.hit')].filter((l) => l.dataset.id === id);
+    const at = lines.size, game = gameNo;   // worked out in the background; dropped if a line is drawn meanwhile
+    return hintMove('dots', [[...lines], n, 'hint']).then((id) => (lines.size === at && game === gameNo ? [...svg.querySelectorAll('.hit')].filter((l) => l.dataset.id === id) : null));
   }
 });
-const undoBtn = $('undo');
+const undoBtn = $('undo'), resignBtn = $('resign');
 const svg = $('db-board');
 
 let n = [3, 4, 5, 6].includes(store.get(SIZE_KEY, 4)) ? store.get(SIZE_KEY, 4) : 4;
@@ -38,12 +39,7 @@ let lines, owner, turn, scores, over, busy, started, lastLine;
 // positions before each line, for Undo (vs the computer it takes back your line and its replies)
 let history = [];
 
-const allLines = () => {
-  const out = [];
-  for (let r = 0; r <= n; r++) for (let c = 0; c < n; c++) out.push('h:' + r + ':' + c);
-  for (let r = 0; r < n; r++) for (let c = 0; c <= n; c++) out.push('v:' + r + ':' + c);
-  return out;
-};
+const allLines = () => linesOf(n);
 const sidesOf = (r, c) => ['h:' + r + ':' + c, 'h:' + (r + 1) + ':' + c, 'v:' + r + ':' + c, 'v:' + r + ':' + (c + 1)];
 function boxesOf(id) {
   const [t, r, c] = [id[0], +id.split(':')[1], +id.split(':')[2]];
@@ -62,29 +58,28 @@ function draw(id, p) {
   return closed;
 }
 
-// ---------- The computer (dots-ai.js) ----------
-function cpuPick(lvl = getLevel()) { return pickLine(lines, n, lvl); }
-
 // ---------- Drawing ----------
-const G = 100 / (n + 1);
+// Tab reaches one line; the arrow keys go to the nearest line that can still be drawn in that direction.
+let cursor = 'h:0:0';
+const middle = (id) => { const [t, r, c] = id.split(':'); return t === 'h' ? [Number(c) + 0.5, Number(r)] : [Number(c), Number(r) + 0.5]; };
+const nearest = (id, way = null) => {
+  const [x, y] = middle(id);
+  let best = null, near = Infinity;
+  for (const l of allLines()) {
+    if (lines.has(l) || l === id) continue;
+    const [a, b] = middle(l), along = way ? (a - x) * way[0] + (b - y) * way[1] : 0, across = way ? Math.abs((a - x) * way[1]) + Math.abs((b - y) * way[0]) : Math.hypot(a - x, b - y);
+    if (way && along <= 0) continue;
+    if (along + across * 2 < near) { near = along + across * 2; best = l; }
+  }
+  return best;
+};
 function render() {
-  const g = 100 / (n + 0.6), off = g * 0.3;
-  const X = (c) => off + c * g, Y = (r) => off + r * g;
-  let h = '';
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
-    const o = owner[r * n + c];
-    if (o) h += '<rect x="' + (X(c) + 1) + '" y="' + (Y(r) + 1) + '" width="' + (g - 2) + '" height="' + (g - 2) + '" rx="2" class="bx p' + o + '" data-b="' + (r * n + c) + '"/><text x="' + (X(c) + g / 2) + '" y="' + (Y(r) + g / 2 + 2.4) + '" class="bxl">' + (onlineOn ? (o === ol.mySeat() + 1 ? 'You' : 'Them') : vsCpu() ? (o === 1 ? 'You' : 'CPU') : 'P' + o) + '</text>';
-  }
-  for (const id of allLines()) {
-    const [t, r, c] = [id[0], +id.split(':')[1], +id.split(':')[2]];
-    const [x1, y1, x2, y2] = t === 'h' ? [X(c), Y(r), X(c + 1), Y(r)] : [X(c), Y(r), X(c), Y(r + 1)];
-    const on = lines.has(id);
-    h += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="ln' + (on ? ' on' : '') + (id === lastLine ? ' last' : '') + '"/>';
-    if (!on) h += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="hit" data-id="' + id + '" tabindex="0" role="button" aria-label="Line ' + id + '"/>';
-  }
-  for (let r = 0; r <= n; r++) for (let c = 0; c <= n; c++) h += '<circle cx="' + X(c) + '" cy="' + Y(r) + '" r="1.5" class="dot"/>';
-  svg.innerHTML = h;
+  if (lines.has(cursor) || !allLines().includes(cursor)) cursor = nearest(allLines().includes(cursor) ? cursor : 'h:0:0') || (lines.has('h:0:0') ? cursor : 'h:0:0');
+  const typing = svg.contains(document.activeElement);   // a redraw must not lose a keyboard player's place
+  svg.innerHTML = dotsSvg({ n, lines, owner, last: lastLine, tab: (id) => (id === cursor ? 0 : -1) });
+  if (typing) svg.querySelector('.hit[tabindex="0"]')?.focus({ preventScroll: true });
   svg.classList.toggle('wait', !humanTurn());
+  resignBtn.disabled = over || !started || onlineOn;
   undoBtn.disabled = busy || over || onlineOn || !(vsCpu() ? history.some((h) => h.turn === 1) : history.length);
   $('score-you').textContent = String(scores[1]);
   $('score-cpu').textContent = String(scores[2]);
@@ -95,7 +90,8 @@ function render() {
 async function move(id, p, remote = false) {
   tap2.clear();
   history.push({ lines: new Set(lines), owner: owner.slice(), turn, scores: scores.slice(), lastLine });
-  if (!started) { started = true; track('game_start', { game: 'dots-and-boxes', opponent: getOpp(), size: n }); }
+  cursor = id;
+  if (!started && (!vsCpu() || p === 1)) { started = true; track('game_start', { game: 'dots-and-boxes', opponent: getOpp(), size: n }); }
   const before = owner.slice();
   const closed = draw(id, p);
   scores[p] += closed;
@@ -108,25 +104,29 @@ async function move(id, p, remote = false) {
   };
   if (lines.size === allLines().length) { render(); show(); return finish(); }
   if (!closed) turn = 3 - p;
+  save();
   render();
   show();
   if (onlineOn) { setStatus(ol.myTurn() ? (closed && p === ol.mySeat() + 1 ? 'You closed a box: go again' : 'Your turn') : 'Waiting for your friend', ol.myTurn() ? '' : 'cpu'); return; }
   const who = vsCpu() ? (turn === 1 ? 'Your turn' : 'Computer is thinking…') : (turn === 1 ? 'Player 1’s turn' : 'Player 2’s turn');
   setStatus(closed ? (p === 1 && vsCpu() ? 'You closed ' : (vsCpu() ? 'The computer closed ' : 'Player ' + p + ' closed ')) + (closed === 1 ? 'a box' : 'two boxes') + ': go again' : who, turn === 2 ? 'cpu' : '');
-  if (vsCpu() && turn === 2) cpuTurn(500);
+  if (vsCpu() && turn === 2) cpuTurn();
 }
-async function cpuTurn(ms) {
+async function cpuTurn() {
   const g = gameNo;
-  busy = true; render(); await wait(ms);
+  busy = true; render();
+  // in the background (think.js), at a natural pace; a line after closing a box comes a little sooner
+  const id = await think('dots', [[...lines], n, getLevel()], { minMs: lastLine && history.length && history[history.length - 1].turn === 2 ? 500 : 700 });
   if (g !== gameNo) return;
-  busy = false; move(cpuPick(), 2);
+  busy = false; move(id, 2);
 }
 
-function finish() {
+function finish(resigned = 0) {
   over = true;
+  clear();
   render();
   const [a, b] = [scores[1], scores[2]];
-  const res = a > b ? 'win' : a < b ? 'lose' : 'draw';
+  const res = resigned ? (resigned === 1 ? 'lose' : 'win') : a > b ? 'win' : a < b ? 'lose' : 'draw';
   if (onlineOn) {
     const me = ol.mySeat() + 1, [mine, theirs] = [scores[me], scores[3 - me]];
     const r = mine > theirs ? 'win' : mine < theirs ? 'lose' : 'draw';
@@ -136,23 +136,57 @@ function finish() {
     track('game_end', { game: 'dots-and-boxes', result: r, mode: 'online' });
     return;
   }
-  if (vsCpu()) { score.add(res); showResult(res, res === 'win' ? 'You won!' : res === 'lose' ? 'The computer won' : 'It’s a draw', 'Boxes: you ' + a + ', computer ' + b + '.'); }
-  else showResult(res === 'draw' ? 'draw' : 'win', res === 'draw' ? 'It’s a draw' : (a > b ? 'Player 1' : 'Player 2') + ' wins!', 'Boxes: ' + a + ' to ' + b + '.');
+  if (vsCpu()) { score.add(res); showResult(res, res === 'win' ? 'You won!' : resigned ? 'You resigned' : res === 'lose' ? 'The computer won' : 'It’s a draw', 'Boxes: you ' + a + ', computer ' + b + '.'); }
+  else showResult(res === 'draw' ? 'draw' : 'win', res === 'draw' ? 'It’s a draw' : (res === 'win' ? 'Player 1' : 'Player 2') + ' wins!', 'Boxes: ' + a + ' to ' + b + '.');
   setStatus('Game over: ' + a + ' to ' + b, res === 'lose' && vsCpu() ? 'cpu' : '');
   play(res === 'lose' && vsCpu() ? 'lose' : 'win', 0.1);
   track('game_end', { game: 'dots-and-boxes', result: res });
 }
 
+const clear = () => store.set(SAVE, null);
+const save = () => { if (started && !over && !onlineOn) store.set(SAVE, { n, mode: getOpp(), side: getSide(), first: history[0].turn, lines: [...lines] }); };
+// Pick up an unfinished game after a refresh or a return visit: its lines are drawn again from the start.
+function resume() {
+  const g = store.get(SAVE, null);
+  if (!g || !Array.isArray(g.lines) || !g.lines.length || g.n !== n || g.mode !== getOpp() || (vsCpu() && g.side !== getSide())) return false;
+  fresh();
+  turn = g.first === 2 ? 2 : 1;
+  const all = new Set(allLines());
+  for (const id of g.lines) {
+    if (!all.has(id) || lines.has(id)) { clear(); return false; }
+    history.push({ lines: new Set(lines), owner: owner.slice(), turn, scores: scores.slice(), lastLine });
+    const closed = draw(id, turn);
+    scores[turn] += closed;
+    if (!closed) turn = 3 - turn;
+  }
+  if (lines.size === all.size) { clear(); return false; }
+  started = true;
+  $('result').hidden = true;
+  busy = true; render();   // the saved game shows behind the question
+  askResume(modeName(!vsCpu(), getLevel(), n + '×' + n), { level: true }).then((ok) => {
+    busy = false;
+    if (!ok) return newGame();
+    render();
+    if (vsCpu() && turn === 2) { setStatus('Computer is thinking…', 'cpu'); return cpuTurn(); }
+    setStatus((vsCpu() ? 'Your' : turn === 1 ? 'Player 1’s' : 'Player 2’s') + ' turn: draw a line', !vsCpu() && turn === 2 ? 'cpu' : '');
+  });
+  return true;
+}
+function fresh() {
+  lines = new Set(); owner = new Array(n * n).fill(0); turn = 1; history = []; scores = [0, 0, 0]; over = false; busy = false; started = false; lastLine = null; cursor = 'h:0:0';
+}
 function newGame() {
   gameNo++;
+  stopThinking();
+  clear();
   stopAnimations();
   hint.reset();
-  lines = new Set(); owner = new Array(n * n).fill(0); turn = 1; history = []; scores = [0, 0, 0]; over = false; busy = false; started = false; lastLine = null;
+  fresh();
   if (vsCpu() && !movesFirst(getSide())) turn = 2;   // the computer draws first
   $('result').hidden = true;
   render();
   if (onlineOn) setStatus(ol.myTurn() ? 'Your turn: draw a line' : 'Waiting for your friend', ol.myTurn() ? '' : 'cpu');
-  else if (turn === 2) { setStatus('Computer is thinking…', 'cpu'); cpuTurn(500); }
+  else if (turn === 2) { setStatus('Computer is thinking…', 'cpu'); cpuTurn(); }
   else setStatus((vsCpu() ? 'Your' : 'Player 1’s') + ' turn: draw a line', '');
 }
 svg.addEventListener('click', (e) => {
@@ -161,7 +195,20 @@ svg.addEventListener('click', (e) => {
   // a click from the keyboard (detail 0) draws straight away; a tap may ask for a second tap first
   if (e.detail === 0 || tap2.ok(l.dataset.id, l, turn)) move(l.dataset.id, turn);
 });
-svg.addEventListener('keydown', (e) => { const l = e.target.closest('.hit'); if (l && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); l.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+svg.addEventListener('keydown', (e) => {
+  const l = e.target.closest('.hit');
+  if (!l || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); l.dispatchEvent(new MouseEvent('click', { bubbles: true })); return; }
+  const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (!way) return;
+  e.preventDefault();
+  const to = nearest(l.dataset.id, way);
+  if (!to) return;
+  l.setAttribute('tabindex', '-1');
+  cursor = to;
+  const el = svg.querySelector('.hit[data-id="' + to + '"]');
+  el.setAttribute('tabindex', '0'); el.focus();
+});
 document.querySelectorAll('[data-dsize]').forEach((b) => {
   b.setAttribute('aria-pressed', String(Number(b.dataset.dsize) === n));
   b.addEventListener('click', async () => {
@@ -171,7 +218,15 @@ document.querySelectorAll('[data-dsize]').forEach((b) => {
     newGame();
   });
 });
-$('new-game').addEventListener('click', () => { if (!busy && !onlineOn) newGame(); });
+$('new-game').addEventListener('click', async () => { if (!onlineOn && (await confirmNewGame())) newGame(); });
+resignBtn.addEventListener('click', async () => {
+  if (over || !started || onlineOn) return;
+  const id = gameNo;
+  if (!(await askCard({ title: 'Resign this game?', text: vsCpu() ? 'It will count as a loss.' : '', yes: 'Resign', no: 'Keep playing', focusNo: true })) || id !== gameNo || over) return;
+  gameNo++; stopThinking(); stopAnimations(); busy = false;
+  finish(vsCpu() ? 1 : turn);
+});
+resignBtn.classList.add('online-hide');
 $('again').addEventListener('click', () => { if (!onlineOn) newGame(); });
 $('new-game').classList.add('online-hide');
 $('again').classList.add('online-hide');
@@ -182,6 +237,9 @@ undoBtn.addEventListener('click', () => {
   while (vsCpu() && h.turn !== 1 && history.length) h = history.pop();
   if (vsCpu() && h.turn !== 1) { history.push(h); return; }
   ({ lines, owner, turn, scores, lastLine } = h);
+  // back to before your first line: no game to lose, so nothing to save or ask about
+  started = vsCpu() ? history.some((x) => x.turn === 1) : history.length > 0;
+  if (started) save(); else clear();
   play('card');
   render();
   setStatus((vsCpu() ? 'Your' : turn === 1 ? 'Player 1’s' : 'Player 2’s') + ' turn: draw a line', !vsCpu() && turn === 2 ? 'cpu' : '');
@@ -201,7 +259,6 @@ ol = online('dots-and-boxes', {
   over: () => over,
   onlineChanged: (on) => { onlineOn = on; document.body.classList.toggle('online', on); render(); }
 });
-void G;
-newGame();
+if (roomInLink || !resume()) newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first
 gameInProgress(() => started && !over);

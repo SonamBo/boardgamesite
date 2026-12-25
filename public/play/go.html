@@ -49,6 +49,7 @@
 <link rel="modulepreload" href="/assets/js/game-ui.js">
 <link rel="modulepreload" href="/assets/js/sound.js">
 <link rel="modulepreload" href="/assets/js/solo.js">
+<link rel="modulepreload" href="/assets/js/board-labels.js">
 <link rel="modulepreload" href="/assets/js/online.js">
 
 <script type="module" src="/assets/js/go.js"></script>
@@ -158,7 +159,7 @@
      "name": "How are dead stones counted?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "When the game ends, stones that would certainly be captured are worked out automatically and counted as captured. They’re shown faded on the final board."
+      "text": "When both players pass, the game works out which stones would be captured and fades them. Tap a stone if you disagree, then choose Count the score, or choose Keep playing to settle it on the board. In online games the count is automatic."
      }
     },
     {
@@ -166,7 +167,23 @@
      "name": "How strong is the computer?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It plays by trying thousands of quick random games for each move. Easy is gentle, while Hard gives beginners a real fight."
+      "text": "It plays by trying thousands of quick random games for each move. Easy plays every other move like a beginner. Medium picks its best move from those random games. Hard also reads ahead through replies, for about two seconds a move. On Easy and Medium, Show hint suggests a good move."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I take back a move?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Undo takes back your last move, and against the computer its reply too. Undo isn’t available in online games."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I play Go online with a friend?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Tap Create a game link beside the board and send the link. Your friend opens it on their own phone, tablet or computer and you play the same game together. To play side by side instead, choose 2 players."
      }
     }
    ]
@@ -260,7 +277,12 @@
         <div class="dice-btns" style="margin-top: 4px">
           <button id="pass" type="button" class="btn btn-outline">Pass</button>
           <button id="undo" type="button" class="btn btn-outline" disabled>Undo</button>
-          <button id="resign" type="button" class="btn btn-outline">Resign</button>
+          <button id="resign" type="button" class="btn btn-outline" disabled>Resign</button>
+        </div>
+        <div id="count-box" class="go-count card" hidden>
+          <p><b id="count-now"></b> Faded stones will be counted as captured. Tap a stone to change that.</p>
+          <button id="count-ok" type="button" class="btn btn-gold">Count the score</button>
+          <button id="count-back" type="button" class="btn btn-outline">Keep playing</button>
         </div>
       </div>
       <p class="board-hint">Tap a point to place a stone. When there’s nothing useful left to do, pass. Two passes in a row end the game. Your record: <span id="record">0 wins · 0 losses</span></p>
@@ -326,7 +348,7 @@
   </ol>
 
   <h2>Scoring</h2>
-  <p>We use area scoring: your score is your stones on the board plus the empty points surrounded only by your stones. White gets 6.5 points of <strong>komi</strong> to make up for going second. Stones that can’t avoid capture are counted as captured at the end; they’re shown faded.</p>
+  <p>We use area scoring: your score is your stones on the board plus the empty points surrounded only by your stones. White gets 6.5 points of <strong>komi</strong> to make up for going second. When both players pass, the game fades the stones that can’t avoid capture and counts them as captured. If it has one wrong, tap it to change it before you count the score, or keep playing.</p>
 
   <h2>Quick tips for beginners</h2>
   <ul>
@@ -350,9 +372,13 @@
     <h3>What is komi?</h3>
     <p>Extra points given to White to make up for Black moving first. Here it’s 6.5, so there are no draws.</p>
     <h3>How are dead stones counted?</h3>
-    <p>When the game ends, stones that would certainly be captured are worked out automatically and counted as captured. They’re shown faded on the final board.</p>
+    <p>When both players pass, the game works out which stones would be captured and fades them. Tap a stone if you disagree, then choose <strong>Count the score</strong>, or choose <strong>Keep playing</strong> to settle it on the board. In online games the count is automatic.</p>
     <h3>How strong is the computer?</h3>
-    <p>It plays by trying thousands of quick random games for each move. Easy is gentle, while Hard gives beginners a real fight.</p>
+    <p>It plays by trying thousands of quick random games for each move. Easy plays every other move like a beginner. Medium picks its best move from those random games. Hard also reads ahead through replies, for about two seconds a move. On Easy and Medium, <strong>Show hint</strong> suggests a good move.</p>
+    <h3>Can I take back a move?</h3>
+    <p>Yes. Undo takes back your last move, and against the computer its reply too. Undo isn’t available in online games.</p>
+    <h3>Can I play Go online with a friend?</h3>
+    <p>Yes. Tap <strong>Create a game link</strong> beside the board and send the link. Your friend opens it on their own phone, tablet or computer and you play the same game together. To play side by side instead, choose 2 players.</p>
   </section>
 </section>
 

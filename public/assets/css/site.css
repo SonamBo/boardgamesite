@@ -568,6 +568,24 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .must .piece.you { box-shadow: inset 0 -5px 0 var(--you-lo), 0 0 0 2px var(--ck-gold-rim), 0 0 0 5px var(--ck-ring); }
 .must .piece.cpu { box-shadow: inset 0 -5px 0 #0A0A0A, 0 0 0 2px var(--ck-black-rim), 0 0 0 5px var(--ck-gold-rim); }
 
+/* Four in a Row: a pine board in a walnut frame, with rimmed holes and glossy black and white balls (drawn in
+   assets/img/c4). The hole is the space itself, so a ball falls in front of the board. The lessons and the game
+   review use the same board. */
+.board { border-radius: 10px; background: url("/assets/img/hex/pine.webp") center / 100% 100% #D29A5A; box-shadow: 0 0 0 2px #4C230D, 0 0 0 11px #7B4A29, 0 0 0 12px #60371B, 0 18px 40px rgba(0,0,0,.45); margin: 10px; width: calc(100% - 20px); }
+.board button { position: relative; background: url("/assets/img/c4/hole.svg") center / 100% 100% no-repeat; border-radius: 0; }
+.board .disc { width: 100%; position: relative; background: none; box-shadow: none; transition: none; }
+.board .disc.p1 { background: url("/assets/img/c4/black.svg") center / 100% 100% no-repeat; box-shadow: none; }
+.board .disc.p2 { background: url("/assets/img/c4/white.svg") center / 100% 100% no-repeat; box-shadow: none; }
+.board.hover-ok button.col-hover .disc:not(.p1):not(.p2) { background: radial-gradient(circle closest-side, rgba(255,214,160,.28) 0 73%, transparent 74%); }
+.board .disc:is(.last, .win, .answer)::after { content: ""; position: absolute; inset: .8%; border-radius: 50%; border: clamp(2.5px, .6vw, 3.5px) solid #F05A0C; }
+.board .disc.win::after { border-color: #FFCC33; box-shadow: 0 0 0 1.5px #4C230D, inset 0 0 0 1.5px #4C230D; }
+.board .disc.answer { background: none; box-shadow: none; }
+.board .disc.answer::after { border-style: dashed; border-color: #FFF3DC; }
+.board button:focus-visible { outline: 3px solid #1E6FE0; outline-offset: -2px; border-radius: 50%; }
+.board .bl.col { color: #4A2A12; }
+.c4-players .dot.you { background: url("/assets/img/c4/black.svg") center / 114% no-repeat; box-shadow: none; } .c4-players .dot.cpu { background: url("/assets/img/c4/white.svg") center / 114% no-repeat; box-shadow: 0 0 0 1px #8E7E6C; }
+.c4-players .player.turn-you, .c4-players .player.turn-cpu { border-color: #F0782A; }
+
 /* Reversi: pine and walnut like Hex, with the same stones as Five in a Row, sized for the squares.
    The lessons and the game review use the same board. */
 .rv { --rv-line: #4A2A12; box-shadow: 0 0 0 2px #4F2C17, 0 0 0 11px #7B4A2A, 0 0 0 12px #4F2C17, 0 18px 40px rgba(0,0,0,.45); border-radius: 6px;
@@ -1725,8 +1743,8 @@ body.maxed .dice-wrap { max-width: none; }
 /* Show hint (game-ui.js): the suggested move's squares pulse with a bright ring */
 .hinted { outline: 4px solid #3FB6A8; outline-offset: -2px; box-shadow: 0 0 0 4px rgba(63, 182, 168, .35), 0 0 22px rgba(63, 182, 168, .8); animation: hint-pulse 1s ease-in-out 3; z-index: 2; }
 svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6A8 !important; stroke-width: .2; animation: hint-pulse 1s ease-in-out 3; }
-.db-board .hinted { stroke-width: 2.2 !important; stroke-dasharray: none; opacity: 1; }
-.nm-board .hinted .hitc, .nm-board g.hinted .hitc { fill: rgba(63,182,168,.45); }
+.db-board .hinted { stroke: #0B6B43 !important; stroke-width: 2.4 !important; }
+.nm-board g.hinted .ring { stroke: #0B6B43; stroke-width: .1; } .nm-board g.hinted .hitc { fill: rgba(11,107,67,.25); }
 @keyframes hint-pulse { 50% { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .hinted { animation: none; } }
 /* "No more useful moves": a bar across the middle of a solitaire table, with Undo and New game */
@@ -1747,9 +1765,9 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .pc-cap { display: flex; flex-wrap: wrap; gap: 3px; min-height: 14px; padding-left: 52px; margin-top: -6px; }
 .pc-cap:empty { display: none; }
 .pc-cap i { width: 14px; height: 14px; border-radius: 50%; }
-.pc-cap .ck-gold, .pc-cap .nm-gold { background: var(--you); box-shadow: inset 0 -2px 0 var(--you-lo), 0 0 0 1.5px var(--ck-gold-rim); }
+.pc-cap .ck-gold { background: var(--you); box-shadow: inset 0 -2px 0 var(--you-lo), 0 0 0 1.5px var(--ck-gold-rim); }
 .pc-cap .ck-black { background: var(--ck-black); box-shadow: 0 0 0 1.5px var(--ck-black-rim); }
-.pc-cap .nm-ivory { background: #F4ECDE; box-shadow: 0 0 0 1.5px #A8977A; }
+.pc-cap .nm-black { background: #1C1C1C; box-shadow: 0 0 0 1.5px #E8DCC8; } .pc-cap .nm-white { background: #FFF; box-shadow: 0 0 0 1.5px #8E7E6C; }
 .cs-dot.w { background: #FBF6EA; } .cs-dot.b { background: #2A1D20; box-shadow: 0 0 0 2px #FBF6EA; }
 .cs-moves { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow-y: auto; columns: 2; font-size: 14px; font-variant-numeric: tabular-nums; }
 .cs-moves li { padding: 2px 0; break-inside: avoid; } .cs-moves span { color: var(--muted); display: inline-block; min-width: 28px; }
@@ -1764,7 +1782,7 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .hx-board .hx.preview { stroke: #F0782A; stroke-width: .16; stroke-dasharray: .25 .15; }
 .hx-board .hx.preview.pv1 { fill: rgba(20,20,20,.6); }
 .hx-board .hx.preview.pv2 { fill: rgba(255,255,255,.75); }
-.db-board .hit.preview { stroke: color-mix(in srgb, var(--brand) 70%, transparent); stroke-dasharray: 2 1.5; }
+.db-board .hit.preview { stroke: #E8590C; stroke-width: 2; stroke-dasharray: 2 1.8; }
 /* move list and replay (game-ui.js moveHistory) */
 .mh { display: flex; flex-direction: column; gap: 10px; }
 .mh-mv { border: 0; background: none; padding: 1px 4px; border-radius: 6px; font: inherit; color: inherit; }
@@ -1851,32 +1869,36 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .gm-players .player.turn-you, .gm-players .player.turn-cpu { border-color: #F0782A; }
 
 /* ---------- Dots and Boxes ---------- */
-.db-board { width: 100%; aspect-ratio: 1; display: block; background: var(--ck-light); border-radius: 14px; box-shadow: 0 0 0 6px var(--brand), 0 18px 40px rgba(0,0,0,.4); }
-.db-board .dot { fill: #2A1D20; }
-.db-board .ln { stroke: rgba(42,29,32,.1); stroke-width: 1; stroke-linecap: round; stroke-dasharray: .6 1.6; }
-.db-board .ln.on { stroke: #2A1D20; stroke-width: 1.4; stroke-dasharray: none; }
-.db-board .ln.last { stroke: var(--brand); }
-.db-board .hit { stroke: transparent; stroke-width: 7; cursor: pointer; stroke-linecap: round; }
-.db-board .hit:hover, .db-board .hit:focus-visible { stroke: rgba(207,170,98,.45); outline: none; }
+/* a pine board with walnut lines, and a stone in each box that has been won (dots-board.js); the lessons use it too */
+.db-board { width: 100%; aspect-ratio: 1; display: block; background: url("/assets/img/hex/pine.webp") center / 100% 100% #D9A15E; border-radius: 8px; box-shadow: 0 0 0 2px #4F2C17, 0 0 0 9px #7B4A2A, 0 0 0 10px #4F2C17, 0 18px 40px rgba(0,0,0,.45); }
+.db-wrap .db-board, .nm-wrap .nm-board, .nm-lesson .nm-board, .db-lesson .db-board { margin: 10px; width: calc(100% - 20px); }
+.db-board .dot { fill: #2A1509; }
+.db-board .ln { stroke: rgba(74,42,18,.3); stroke-width: .6; stroke-linecap: round; }
+.db-board .ln.on { stroke: #4A2A12; stroke-width: 1.7; }
+.db-board .ln.last { stroke: #E8590C; }
+.db-board .hit { stroke: transparent; stroke-width: 7; cursor: pointer; stroke-linecap: round; outline: none; }
+.db-board .hit:hover { stroke: rgba(74,42,18,.35); stroke-width: 2.4; }
+.db-board .hit:focus-visible { stroke: #1E6FE0; stroke-width: 2.4; }
 .db-board.wait .hit { pointer-events: none; }
-.db-board .bx.p1 { fill: color-mix(in srgb, var(--you) 75%, #fff); } .db-board .bx.p2 { fill: #D9C9B4; }
-.db-board .bxl { font: 700 4px var(--body); text-anchor: middle; fill: rgba(42,29,32,.6); }
+.db-board .bx.p1 rect { fill: rgba(74,42,18,.42); } .db-board .bx.p2 rect { fill: rgba(255,243,220,.62); }
 
 /* ---------- Nine Men's Morris ---------- */
-.nm-board { width: 100%; aspect-ratio: 1; display: block; background: linear-gradient(135deg, #D8B47E, #C9A06A); border-radius: 14px; box-shadow: 0 0 0 8px var(--wood), 0 18px 40px rgba(0,0,0,.45); }
-.nm-board .sq { fill: none; stroke: #5A3C24; stroke-width: .07; }
-.nm-board .spot { fill: #5A3C24; }
+/* a pine board with walnut lines and the Go board's stones (morris-board.js); the lessons use it too */
+.nm-board { width: 100%; aspect-ratio: 1; display: block; background: url("/assets/img/hex/pine.webp") center / 100% 100% #D9A15E; border-radius: 8px; box-shadow: 0 0 0 2px #4F2C17, 0 0 0 9px #7B4A2A, 0 0 0 10px #4F2C17, 0 18px 40px rgba(0,0,0,.45); }
+.nm-board .sq { fill: none; stroke: #4A2A12; stroke-width: .055; }
+.nm-board .nm-no { font: 800 .24px var(--body); fill: #5B3218; text-anchor: middle; dominant-baseline: central; user-select: none; }
+.nm-board .spot { fill: #4A2A12; }
 .nm-board .hitc { fill: transparent; }
+.nm-board .aim, .nm-board .ring { fill: none; stroke: none; pointer-events: none; }
 .nm-board .pt { cursor: pointer; outline: none; }
-.nm-board .pc1 { fill: var(--you); stroke: var(--you-lo); stroke-width: .05; }
-.nm-board .pc2 { fill: #F4ECDE; stroke: #A8977A; stroke-width: .05; }
-.nm-board .tgt .hitc { fill: rgba(138,36,67,.18); }
-.nm-board .sel .pc1, .nm-board .sel .pc2 { stroke: var(--brand); stroke-width: .1; }
-.nm-board .take .pc1, .nm-board .take .pc2 { stroke: #C0392B; stroke-width: .1; stroke-dasharray: .12 .08; }
-.nm-board .last .spot { fill: var(--brand); }
-/* the piece that moved last: a halo round it (the spot is hidden under the piece) */
-.nm-board .last .hitc { fill: rgba(138,36,67,.32); }
-.nm-board .pt:focus-visible .hitc { fill: rgba(207,170,98,.4); }
+.nm-board .edge { fill: #5B4632; } .nm-board .pc1 .edge { fill: #1A1A1A; }
+/* where you can go: a small ring; the piece picked up, the last move and the pieces you may take: a ring round them */
+.nm-board .tgt .aim { stroke: #4A2A12; stroke-width: .045; fill: rgba(255,243,220,.55); }
+.nm-board .last .ring { stroke: #E8590C; stroke-width: .06; }
+.nm-board .sel .ring { stroke: #0B6B43; stroke-width: .08; }
+.nm-board .take .ring { stroke: #C0271B; stroke-width: .08; stroke-dasharray: .14 .08; }
+.nm-board .pt:focus-visible .ring { stroke: #1E6FE0; stroke-width: .07; stroke-dasharray: none; }
+@media (hover: hover) { .nm-board .tgt:hover .aim { fill: #FFF3DC; } }
 
 /* ---------- Hex ---------- */
 /* hex-board.js draws the wood; these are the played cells, the rails and the marks */
@@ -1937,6 +1959,14 @@ html[data-anim="off"] .hx-rail .rim { animation: none !important; }
 .gp.last.bk { background: radial-gradient(circle closest-side, var(--brand) 0 18%, transparent 19%), url("/assets/img/go/stone-black.webp") center / 100% no-repeat; }
 .gp.last.wh { background: radial-gradient(circle closest-side, var(--brand) 0 18%, transparent 19%), url("/assets/img/go/stone-white.webp?v=3") center / 100% no-repeat; }
 .gp.dead { opacity: .35; }
+.go-board { position: relative; }
+.go-wrap .dice-btns .btn { white-space: nowrap; }
+@media (max-width: 600px) { .go-wrap .dice-btns { gap: 6px; } .go-wrap .dice-btns .btn { padding-inline: 8px; font-size: 15px; } }
+.go-board .bl { font-size: clamp(9px, 1.7vw, 12px); }
+.go-count { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; }
+.go-count[hidden] { display: none; }
+.go-count p { flex: 1 1 260px; margin: 0; font-size: 15px; }
+.go-count .btn { min-height: 44px; }
 .gp.tb::after, .gp.tw::after { display: block; }
 .gp.tb { background: radial-gradient(circle closest-side, #1A1416 0 26%, transparent 30%); }
 .gp.tw { background: radial-gradient(circle closest-side, #FFFFFF 0 26%, transparent 30%); }

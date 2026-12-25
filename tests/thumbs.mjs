@@ -24,8 +24,8 @@ export const SHOTS = {
 // under way: the n-th clickable point of the board, as a fraction of how many there are
 const MOVES = {
   reversi: [0.3, 0.6, 0.2, 0.7, 0.5],
-  'tic-tac-toe': [0.5, 0.0], 'four-in-a-row': [0.45, 0.6, 0.45], go: [0.4, 0.62, 0.3], 'five-in-a-row': [0.5, 0.52, 0.47],
-  'dots-and-boxes': [0.1, 0.3, 0.5, 0.7], hex: [0.5, 0.45, 0.6]
+  'tic-tac-toe': [0.5, 0.0], go: [0.4, 0.62, 0.3], 'five-in-a-row': [0.5, 0.52, 0.47],
+  hex: [0.5, 0.45, 0.6]
 };
 // dice games are photographed after a roll, so the dice show their faces: the buttons to press, in order
 const ROLLS = {
@@ -35,7 +35,7 @@ const ROLLS = {
 // boards much taller than the thumbnail's 4:3: only their top, this many times as tall as wide
 const CLIP = { 'five-dice': 0.72 };
 // boards whose picture isn't a plain rectangle (rounded corners): photographed on a transparent page
-const CUTOUT = new Set(['tic-tac-toe', 'mancala', 'hex', 'checkers', 'russian-checkers', 'brazilian-checkers']);
+const CUTOUT = new Set(['go', 'four-in-a-row', 'nine-mens-morris', 'dots-and-boxes', 'tic-tac-toe', 'mancala', 'hex', 'checkers', 'russian-checkers', 'brazilian-checkers']);
 // a roll that shows the game well: rolled again on a new page until this is true (Pig: not a 1, which ends the
 // turn; Ship, Captain and Crew: the ship, captain and crew found, so no die is greyed out)
 const READY = {
@@ -46,6 +46,9 @@ const READY = {
 // a gold king and a jump coming up; a flying king on the long diagonal; three black pieces in one capture
 const at = (gold, black, kings) => { const b = Array(64).fill(0); gold.forEach((i) => { b[i] = 1; }); black.forEach((i) => { b[i] = -1; }); kings.forEach((i) => { b[i] *= 2; }); return b; };
 const SAVED = {
+  'nine-mens-morris': ['bgs-morris-game', { side: 'first', me: 1, moves: ['4', '10', '3', '5', '8', '1', '0', '21', '7', '6', '12', '19', '17x6', '6'] }],
+  'dots-and-boxes': ['bgs-dots-game', { n: 4, side: 'first', first: 1, lines: 'h:2:1 h:1:3 h:0:2 v:2:1 v:1:0 h:0:3 v:3:1 v:3:4 v:2:0 h:1:1 h:4:3 h:0:0 v:1:4 v:0:2 v:0:3 h:1:2 v:0:4 h:4:2 h:3:2 v:3:3 h:3:3 v:3:2 v:3:0 v:2:3 h:1:0 v:1:3 h:3:0 h:2:0 v:2:4 h:2:3'.split(' ') }],
+  'four-in-a-row': ['bgs-c4-game', ['.......', '.......', '...2...', '..212..', '.2112.1', '.1221.1'].join('').split('').map((c) => Number(c) || 0)],
   checkers: ['bgs-ck-game', at([3, 40, 42, 46, 49, 51, 53, 58, 62], [1, 7, 8, 12, 14, 17, 21, 26, 33], [3])],
   'russian-checkers': ['bgs-rck-game', at([35, 44, 46, 51, 53, 56, 58, 60, 62], [1, 3, 5, 7, 10, 12, 14, 19, 23, 24], [35])],
   'brazilian-checkers': ['bgs-bck-game', at([42, 46, 51, 53, 56, 58, 60, 62], [1, 3, 5, 7, 12, 14, 17, 19, 33], [])]
@@ -60,7 +63,7 @@ for (const slug of slugs) {
   let page;
   for (let tries = 0; tries < 20; tries++) {
     page = await ctx.newPage();
-    if (SAVED[slug]) await page.addInitScript(([k, board]) => localStorage.setItem(k, JSON.stringify({ board, quiet: 0, seen: {}, toMove: 1, lastPath: null, mode: 'cpu', me: 1 })), SAVED[slug]);
+    if (SAVED[slug]) await page.addInitScript(([k, board]) => localStorage.setItem(k, JSON.stringify({ ...(Array.isArray(board) ? { board } : board), quiet: 0, seen: {}, toMove: 1, lastPath: null, mode: 'cpu', me: 1 })), SAVED[slug]);
     await page.goto('http://localhost:8791/play/' + slug, { waitUntil: 'load' });
     await page.waitForTimeout(1500);
     if (SAVED[slug]) await page.click('.resume-card [data-r="1"]');

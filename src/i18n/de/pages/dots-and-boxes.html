@@ -25,12 +25,12 @@
       <div class="board-fit db-wrap">
         <svg id="db-board" class="db-board" viewBox="0 0 100 100" role="group" aria-label="Käsekästchen-Gitter. Tippe zwischen zwei Punkte, um eine Linie zu ziehen."></svg>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Aufgeben</button></div>
       <p class="board-hint">Tippe zwischen zwei benachbarte Punkte, um eine Linie zu ziehen. Deine Bilanz: <span id="record">Siege: 0 · Niederlagen: 0 · Unentschieden: 0</span></p>
     </section>
 
     <aside class="panel">
-      <div class="players card">
+      <div class="players card gm-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Du</b><small id="score-you">0</small></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computer</b><small id="score-cpu">0</small></div>
       </div>
@@ -48,6 +48,13 @@
           <button type="button" data-opponent="cpu">Computer</button>
           <button type="button" data-opponent="friend">2 Spieler</button>
         </div>
+      <p class="seg-label" data-cpu-only>Du spielst</p>
+      <div class="seg" role="group" aria-label="Deine Reihenfolge (startet ein neues Spiel)" data-cpu-only>
+        <button type="button" data-side="first">Zuerst</button>
+        <button type="button" data-side="second">Als Zweiter</button>
+        <button type="button" data-side="random">Zufällig</button>
+      </div>
+
         <p class="seg-label" data-cpu-only>Spielstärke des Computers</p>
         <div class="seg" role="group" aria-label="Spielstärke des Computers" data-cpu-only>
           <button type="button" data-level="easy">Leicht</button>
@@ -104,7 +111,7 @@
     <h3>Welche Brettgrößen gibt es?</h3>
     <p>3×3, 4×4, 5×5 oder 6×6 Kästchen. Größere Bretter dauern länger und lassen mehr Raum für Strategie.</p>
     <h3>Wie stark ist der Computer?</h3>
-    <p>Auf Leicht übersieht er manchmal Kästchen und schenkt sie dir. Auf Mittel gibt er dir nie ein Kästchen, wenn er es vermeiden kann. Auf Schwer hält er außerdem seine Verluste am Ende so klein wie möglich.</p>
+    <p>Auf Leicht übersieht der Computer oft Kästchen und schenkt dir welche. Auf Mittel passt er meistens auf, spielt aber ab und zu einen leichten Zug. Auf Schwer zählt er die Ketten und nutzt das Doppelkreuz. Auf Leicht und Mittel schlägt dir <strong>Tipp zeigen</strong> eine gute Linie vor.</p>
     <h3>Kann es unentschieden ausgehen?</h3>
     <p>Ja, auf Brettern mit einer geraden Zahl an Kästchen, wenn beide am Ende gleich viele haben.</p>
   </section>

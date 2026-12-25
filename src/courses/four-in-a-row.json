@@ -21,7 +21,7 @@
       {
        "type": "info",
        "position": "......./......./......./......./......./.......",
-       "text": "<p>Four in a Row is played on an upright grid: <strong>7 columns</strong> and <strong>6 rows</strong>. You have the <strong>gold</strong> discs and your opponent has <strong>ivory</strong>.</p><p>On your turn you drop one disc into a column. It falls to the <strong>lowest empty space</strong>. Gold always goes first.</p>"
+       "text": "<p>Four in a Row is played on an upright grid: <strong>7 columns</strong> and <strong>6 rows</strong>. You have the <strong>black</strong> discs and your opponent has <strong>white</strong>.</p><p>On your turn you drop one disc into a column. It falls to the <strong>lowest empty space</strong>. In these lessons you drop first; in a game you can choose to go first or second.</p>"
       },
       {
        "type": "move",
@@ -105,7 +105,7 @@
        "text": "<p>Sometimes nobody manages a line before the grid is full.</p>",
        "prompt": "What happens if all 42 spaces fill up with no four in a row?",
        "options": [
-        "Gold wins for going first",
+        "Whoever went first wins",
         "The game is a draw",
         "The player with more discs wins"
        ],
@@ -130,8 +130,8 @@
         "d1": "bad",
         "e1": "bad"
        },
-       "text": "<p>Ivory has three in a row along the bottom. If you don’t stop it, Ivory wins next turn.</p><p>A space where a player could win on their next move is called a <strong>threat</strong>.</p>",
-       "prompt": "Block Ivory’s four.",
+       "text": "<p>White has three in a row along the bottom. If you don’t stop it, White wins next turn.</p><p>A space where a player could win on their next move is called a <strong>threat</strong>.</p>",
+       "prompt": "Block White’s four.",
        "done": "Blocked. Always look for the other player’s threats first."
       },
       {
@@ -139,8 +139,8 @@
        "position": "......./......./......./..bg.../.bgg.../bggbb..",
        "goal": "block",
        "text": "<p>Diagonal threats are easy to miss.</p>",
-       "prompt": "Ivory can win next turn. Find the space and fill it.",
-       "wrong": "Look at the ivory discs climbing from the bottom left. Where would the fourth one go?",
+       "prompt": "White can win next turn. Find the space and fill it.",
+       "wrong": "Look at the white discs climbing from the bottom left. Where would the fourth one go?",
        "done": "Good spot. That diagonal would have beaten you."
       },
       {
@@ -184,8 +184,8 @@
        "type": "move",
        "position": "......./......./......./..b..../..b..../ggb..g.",
        "goal": "block",
-       "text": "<p>Now it’s Ivory who is close.</p>",
-       "prompt": "Stop Ivory from winning.",
+       "text": "<p>Now it’s White who is close.</p>",
+       "prompt": "Stop White from winning.",
        "done": "Column 3 is safe now."
       },
       {
@@ -277,7 +277,7 @@
        "text": "<p>One threat can be blocked. Two threats at once can’t: your opponent only gets one disc.</p><p>You have two discs together on the bottom row, with open space on both sides.</p>",
        "prompt": "Drop a disc that makes two winning spaces at once.",
        "wrong": "Make three in a row with an empty space at both ends.",
-       "done": "Three in a row, open at both ends. Ivory can only block one side."
+       "done": "Three in a row, open at both ends. White can only block one side."
       },
       {
        "type": "move",
@@ -288,11 +288,11 @@
         "5"
        ],
        "goal": "win",
-       "text": "<p>Now finish it off. Ivory will block one end.</p>",
+       "text": "<p>Now finish it off. White will block one end.</p>",
        "prompt": "Make the double threat, then win.",
        "wrong": "Same idea as before: three in a row, open at both ends.",
-       "good": "Two threats! Now watch Ivory block one…",
-       "next": "Ivory blocked one end. Win at the other.",
+       "good": "Two threats! Now watch White block one…",
+       "next": "White blocked one end. Win at the other.",
        "done": "One block, two threats: that’s a win."
       }
      ]
@@ -311,10 +311,10 @@
        "targets": [
         "e3"
        ],
-       "text": "<p>Ivory has three in a row on the third row. The fourth space is empty, but nobody can play there yet: the space under it is still empty.</p>",
-       "prompt": "Tap the space Ivory needs.",
-       "wrong": "Follow Ivory’s three discs on the third row. Which empty space would make four?",
-       "done": "That space. Ivory can’t drop there until something fills the space below."
+       "text": "<p>White has three in a row on the third row. The fourth space is empty, but nobody can play there yet: the space under it is still empty.</p>",
+       "prompt": "Tap the space White needs.",
+       "wrong": "Follow White’s three discs on the third row. Which empty space would make four?",
+       "done": "That space. White can’t drop there until something fills the space below."
       },
       {
        "type": "move",
@@ -330,9 +330,9 @@
        "marks": {
         "e3": "bad"
        },
-       "text": "<p>If <em>you</em> drop a disc into column 5, it lands right under Ivory’s winning space, and Ivory wins on top of it.</p>",
-       "prompt": "Make any move that doesn’t hand Ivory the win.",
-       "wrong": "Column 5 fills the space under Ivory’s threat, and Ivory drops in on top and wins. Choose another column.",
+       "text": "<p>If <em>you</em> drop a disc into column 5, it lands right under White’s winning space, and White wins on top of it.</p>",
+       "prompt": "Make any move that doesn’t hand White the win.",
+       "wrong": "Column 5 fills the space under White’s threat, and White drops in on top and wins. Choose another column.",
        "done": "Safe. Leave that column alone for as long as you can."
       }
      ]
@@ -341,7 +341,7 @@
      "slug": "four-in-a-row-odd-and-even-rows",
      "title": "Four in a Row endgames: odd and even rows",
      "summary": "Why threats on odd rows help the first player and even rows help the second: the counting rule behind Four in a Row endgames.",
-     "wrap": "Gold wants threats on odd rows, Ivory on even rows. That’s the Four in a Row path complete!",
+     "wrap": "Going first, aim for threats on odd rows; going second, on even rows. That’s the Four in a Row path complete!",
      "icon": "🏁",
      "steps": [
       {

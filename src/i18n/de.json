@@ -419,7 +419,9 @@
     "Start a new game?": "Neues Spiel beginnen?",
     "Your current game will be lost.": "Dein laufendes Spiel geht verloren.",
     "Resign this game?": "Dieses Spiel aufgeben?",
-    "Keep playing": "Weiterspielen"
+    "Keep playing": "Weiterspielen",
+    "Resume your game?": "Möchtest du weiterspielen?",
+    "Resume game": "Weiterspielen"
    },
    "patterns": [
     [
@@ -923,15 +925,31 @@
   "four-in-a-row": {
    "exact": {
     "The board is full.": "Das Brett ist voll.",
-    "Nicely played. Swap who goes first?": "Gut gespielt. Wer fängt diesmal an?",
     "Find the winning move": "Finde den Gewinnzug",
     "Solved!": "Gelöst!",
     "Not this time": "Diesmal nicht",
     "Not quite": "Knapp daneben",
     "Daily challenge": "Tagesrätsel",
-    "Come back tomorrow for a new one.": "Komm morgen für ein neues wieder."
+    "Come back tomorrow for a new one.": "Komm morgen für ein neues wieder.",
+    "Black to move. One move wins — you get one try.": "Schwarz ist am Zug. Ein Zug gewinnt, und du hast nur einen Versuch.",
+    "2 players": "2 Spieler",
+    "Nicely played. New game?": "Gut gespielt. Neues Spiel?",
+    "Your turn: you go first this time": "Du bist dran: Diesmal fängst du an",
+    "Computer, Easy, you go first": "Computer, Leicht, du fängst an",
+    "Computer, Easy, you go second": "Computer, Leicht, du bist als Zweiter dran",
+    "Computer, Easy, random order": "Computer, Leicht, zufällige Reihenfolge",
+    "Computer, Medium, you go first": "Computer, Mittel, du fängst an",
+    "Computer, Medium, you go second": "Computer, Mittel, du bist als Zweiter dran",
+    "Computer, Medium, random order": "Computer, Mittel, zufällige Reihenfolge",
+    "Computer, Hard, you go first": "Computer, Schwer, du fängst an",
+    "Computer, Hard, you go second": "Computer, Schwer, du bist als Zweiter dran",
+    "Computer, Hard, random order": "Computer, Schwer, zufällige Reihenfolge"
    },
    "patterns": [
+    [
+     "Player (\\d) resigned\\.",
+     "Spieler {1} gibt auf."
+    ],
     [
      "1 win",
      "1 Sieg"
@@ -1064,7 +1082,20 @@
   },
   "dots-and-boxes": {
    "exact": {
-    "Your turn: draw a line": "Du bist dran: zieh eine Linie"
+    "Your turn: draw a line": "Du bist dran: zieh eine Linie",
+    "2 players": "2 Spieler",
+    "Computer, Easy, 3×3": "Computer, Leicht, 3×3",
+    "Computer, Easy, 4×4": "Computer, Leicht, 4×4",
+    "Computer, Easy, 5×5": "Computer, Leicht, 5×5",
+    "Computer, Easy, 6×6": "Computer, Leicht, 6×6",
+    "Computer, Medium, 3×3": "Computer, Mittel, 3×3",
+    "Computer, Medium, 4×4": "Computer, Mittel, 4×4",
+    "Computer, Medium, 5×5": "Computer, Mittel, 5×5",
+    "Computer, Medium, 6×6": "Computer, Mittel, 6×6",
+    "Computer, Hard, 3×3": "Computer, Schwer, 3×3",
+    "Computer, Hard, 4×4": "Computer, Schwer, 4×4",
+    "Computer, Hard, 5×5": "Computer, Schwer, 5×5",
+    "Computer, Hard, 6×6": "Computer, Schwer, 6×6"
    },
    "patterns": [
     [
@@ -1116,8 +1147,12 @@
      "Kästchen: {1} zu {2}."
     ],
     [
-     "Line ([hv]):(\\d+):(\\d+)",
-     "Linie {1}:{2}:{3}"
+     "Line between two dots, across, row (\\d), (\\d)",
+     "Linie zwischen zwei Punkten, waagerecht, Reihe {1}, {2}"
+    ],
+    [
+     "Line between two dots, down, row (\\d), (\\d)",
+     "Linie zwischen zwei Punkten, senkrecht, Reihe {1}, {2}"
     ]
    ]
   },

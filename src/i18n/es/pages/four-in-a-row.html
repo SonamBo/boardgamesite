@@ -23,7 +23,7 @@
         <p id="status" class="status" role="status" aria-live="polite">Tu turno</p>
       </div>
       <div id="board" class="board" role="group" aria-label="Tablero de 7 columnas. Pulsa del 1 al 7 para soltar una ficha."></div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Deshacer</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Deshacer</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Abandonar</button></div>
       <p id="board-hint" class="board-hint">Toca una columna, o pulsa del 1 al 7, para soltar tu ficha.</p>
     </section>
 
@@ -33,7 +33,7 @@
         <a href="/play/four-in-a-row?mode=daily" data-mode-link="daily">Reto diario</a>
       </nav>
 
-      <div id="classic-panel" class="players card">
+      <div id="classic-panel" class="players card c4-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Tú</b></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Máquina</b></div>
         <p class="muted" style="font-size: 14px" data-cpu-only>Tu historial: <span id="record">Victorias: 0 · Derrotas: 0 · Empates: 0</span></p>
@@ -45,6 +45,13 @@
           <button type="button" data-opponent="cpu">Máquina</button>
           <button type="button" data-opponent="friend">2 jugadores</button>
         </div>
+      <p class="seg-label" data-cpu-only>Juegas</p>
+      <div class="seg" role="group" aria-label="Tu orden de juego (empieza una partida nueva)" data-cpu-only>
+        <button type="button" data-side="first">Primero</button>
+        <button type="button" data-side="second">Segundo</button>
+        <button type="button" data-side="random">Al azar</button>
+      </div>
+
         <p class="seg-label" data-cpu-only>Nivel de la máquina</p>
         <div class="seg" role="group" aria-label="Nivel de la máquina" data-cpu-only>
           <button type="button" data-level="easy">Fácil</button>
@@ -61,7 +68,7 @@
             <p id="daily-streak" style="font-family: var(--display); font-size: 34px; line-height: 1.1; color: var(--text)">0 días</p>
           </div>
         </div>
-        <p>Juegas con las doradas. Una sola jugada te da la victoria, pero las fichas marfil también amenazan. Mira bien: solo tienes un intento.</p>
+        <p>Juegas con las negras. Una sola jugada te da la victoria, pero las fichas blancas también amenazan. Mira bien: solo tienes un intento.</p>
       </div>
 
       <div id="result" class="result" hidden aria-live="polite">
@@ -87,7 +94,7 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">Cómo jugar al 4 en raya</h2>
-  <p>El 4 en raya (también conocido como Conecta 4 o cuatro en línea) se juega en un tablero vertical de 7 columnas y 6 filas. Tú juegas con las fichas doradas y empiezas; la máquina juega con las de color marfil.</p>
+  <p>El 4 en raya (también conocido como Conecta 4 o cuatro en línea) se juega en un tablero vertical de 7 columnas y 6 filas. Tú juegas con las fichas negras y la máquina con las blancas. Elige <strong>Juegas: Primero</strong>, <strong>Segundo</strong> o <strong>Al azar</strong> para decidir quién empieza.</p>
   <ol>
     <li><strong>Elige una columna.</strong> Tu ficha cae hasta el hueco libre más bajo de esa columna.</li>
     <li><strong>Jugad por turnos.</strong> Tú y la máquina soltáis una ficha cada vez.</li>
@@ -118,7 +125,9 @@
     <h3>¿Cuentan las líneas en diagonal?</h3>
     <p>Sí. Cuatro fichas seguidas en diagonal, en cualquier sentido, ganan igual que cuatro en horizontal o en vertical.</p>
     <h3>¿Con qué nivel empiezo?</h3>
-    <p>Fácil es relajado y deja huecos. Medio bloquea tus amenazas evidentes. Difícil calcula muchas jugadas por delante, así que para ganarle necesitarás crear dos amenazas a la vez.</p>
+    <p>Fácil es relajado y deja huecos. Medio bloquea la mayoría de las amenazas, pero falla de vez en cuando. Difícil calcula todo lo que puede en medio segundo y juega casi perfecto en cuanto el tablero está medio lleno. En Fácil y Medio, <strong>Ver pista</strong> te sugiere una buena jugada.</p>
+    <h3>¿Puedo repasar mi partida?</h3>
+    <p>Sí. Después de una partida contra la máquina, toca <strong>Revisar partida</strong> para ver cómo de buena fue cada una de tus jugadas y volver a intentar los momentos clave.</p>
   </section>
 </section>
 

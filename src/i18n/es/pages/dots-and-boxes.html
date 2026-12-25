@@ -25,12 +25,12 @@
       <div class="board-fit db-wrap">
         <svg id="db-board" class="db-board" viewBox="0 0 100 100" role="group" aria-label="Cuadrícula de timbiriche. Toca entre dos puntos para trazar una línea."></svg>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Deshacer</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Deshacer</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Abandonar</button></div>
       <p class="board-hint">Toca entre dos puntos vecinos para trazar una línea. Tu historial: <span id="record">Victorias: 0 · Derrotas: 0 · Empates: 0</span></p>
     </section>
 
     <aside class="panel">
-      <div class="players card">
+      <div class="players card gm-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Tú</b><small id="score-you">0</small></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Máquina</b><small id="score-cpu">0</small></div>
       </div>
@@ -48,6 +48,13 @@
           <button type="button" data-opponent="cpu">Máquina</button>
           <button type="button" data-opponent="friend">2 jugadores</button>
         </div>
+      <p class="seg-label" data-cpu-only>Juegas</p>
+      <div class="seg" role="group" aria-label="Tu orden de juego (empieza una partida nueva)" data-cpu-only>
+        <button type="button" data-side="first">Primero</button>
+        <button type="button" data-side="second">Segundo</button>
+        <button type="button" data-side="random">Al azar</button>
+      </div>
+
         <p class="seg-label" data-cpu-only>Nivel de la máquina</p>
         <div class="seg" role="group" aria-label="Nivel de la máquina" data-cpu-only>
           <button type="button" data-level="easy">Fácil</button>
@@ -104,7 +111,7 @@
     <h3>¿Qué tamaños de tablero hay?</h3>
     <p>De 3×3, 4×4, 5×5 o 6×6 cuadros. Los tableros grandes duran más y dan más juego a la estrategia.</p>
     <h3>¿Qué nivel tiene la máquina?</h3>
-    <p>En Fácil a veces se le escapan cuadros y te los regala. En Medio nunca te da un cuadro si puede evitarlo. En Difícil, además, reduce al mínimo sus pérdidas al final.</p>
+    <p>En Fácil se le escapan cuadros y te regala algunos. En Medio suele tener cuidado, pero de vez en cuando juega una línea floja. En Difícil cuenta las cadenas y usa la doble cruz. En Fácil y Medio, <strong>Ver pista</strong> te sugiere una buena línea.</p>
     <h3>¿Puede haber empate?</h3>
     <p>Sí, en los tableros con un número par de cuadros, si los dos terminan con los mismos.</p>
   </section>

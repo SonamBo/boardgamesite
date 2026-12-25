@@ -25,12 +25,12 @@
       <div class="board-fit db-wrap">
         <svg id="db-board" class="db-board" viewBox="0 0 100 100" role="group" aria-label="Grille de pipopipette. Touchez entre deux points pour tracer un trait."></svg>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Annuler</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Annuler</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Abandonner</button></div>
       <p class="board-hint">Touchez entre deux points voisins pour tracer un trait. Votre historique : <span id="record">Victoires : 0 · Défaites : 0 · Nuls : 0</span></p>
     </section>
 
     <aside class="panel">
-      <div class="players card">
+      <div class="players card gm-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Vous</b><small id="score-you">0</small></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Ordinateur</b><small id="score-cpu">0</small></div>
       </div>
@@ -48,6 +48,13 @@
           <button type="button" data-opponent="cpu">Ordinateur</button>
           <button type="button" data-opponent="friend">2 joueurs</button>
         </div>
+      <p class="seg-label" data-cpu-only>Vous jouez</p>
+      <div class="seg" role="group" aria-label="Votre ordre de jeu (lance une nouvelle partie)" data-cpu-only>
+        <button type="button" data-side="first">En premier</button>
+        <button type="button" data-side="second">En second</button>
+        <button type="button" data-side="random">Au hasard</button>
+      </div>
+
         <p class="seg-label" data-cpu-only>Niveau de l’ordinateur</p>
         <div class="seg" role="group" aria-label="Niveau de l’ordinateur" data-cpu-only>
           <button type="button" data-level="easy">Facile</button>
@@ -104,7 +111,7 @@
     <h3>Quelles tailles de grille ?</h3>
     <p>3×3, 4×4, 5×5 ou 6×6 carrés. Les grandes grilles durent plus longtemps et laissent plus de place à la stratégie.</p>
     <h3>Quel est le niveau de l’ordinateur ?</h3>
-    <p>En Facile, il rate parfois des carrés et vous les laisse. En Moyen, il ne vous donne jamais un carré s’il peut l’éviter. En Difficile, il limite aussi ses pertes au minimum en fin de partie.</p>
+    <p>En Facile, l’ordinateur oublie souvent des carrés et vous en offre. En Moyen, il fait attention, mais joue parfois un trait faible. En Difficile, il compte les chaînes et utilise le double-croisement. En Facile et en Moyen, <strong>Voir un indice</strong> vous propose un bon trait.</p>
     <h3>Peut-il y avoir match nul ?</h3>
     <p>Oui, sur les grilles comptant un nombre pair de carrés, si les deux joueurs finissent à égalité.</p>
   </section>

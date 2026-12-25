@@ -23,7 +23,7 @@
         <p id="status" class="status" role="status" aria-live="polite">Sua vez</p>
       </div>
       <div id="board" class="board" role="group" aria-label="Tabuleiro de 7 colunas. Aperte de 1 a 7 para soltar uma ficha."></div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Desistir</button></div>
       <p id="board-hint" class="board-hint">Toque em uma coluna, ou aperte de 1 a 7, para soltar sua ficha.</p>
     </section>
 
@@ -33,7 +33,7 @@
         <a href="/play/four-in-a-row?mode=daily" data-mode-link="daily">Desafio diário</a>
       </nav>
 
-      <div id="classic-panel" class="players card">
+      <div id="classic-panel" class="players card c4-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Você</b></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computador</b></div>
         <p class="muted" style="font-size: 14px" data-cpu-only>Seu histórico: <span id="record">Vitórias: 0 · Derrotas: 0 · Empates: 0</span></p>
@@ -45,6 +45,13 @@
           <button type="button" data-opponent="cpu">Computador</button>
           <button type="button" data-opponent="friend">2 jogadores</button>
         </div>
+      <p class="seg-label" data-cpu-only>Você joga</p>
+      <div class="seg" role="group" aria-label="Sua ordem de jogo (começa uma nova partida)" data-cpu-only>
+        <button type="button" data-side="first">Primeiro</button>
+        <button type="button" data-side="second">Segundo</button>
+        <button type="button" data-side="random">Aleatório</button>
+      </div>
+
         <p class="seg-label" data-cpu-only>Nível do computador</p>
         <div class="seg" role="group" aria-label="Nível do computador" data-cpu-only>
           <button type="button" data-level="easy">Fácil</button>
@@ -61,7 +68,7 @@
             <p id="daily-streak" style="font-family: var(--display); font-size: 34px; line-height: 1.1; color: var(--text)">0 dias</p>
           </div>
         </div>
-        <p>Você joga com as douradas. Um único lance te dá a vitória, mas as fichas marfim também ameaçam. Olhe bem: você só tem uma tentativa.</p>
+        <p>Você joga com as pretas. Um único lance te dá a vitória, mas as fichas brancas também ameaçam. Olhe bem: você só tem uma tentativa.</p>
       </div>
 
       <div id="result" class="result" hidden aria-live="polite">
@@ -87,7 +94,7 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">Como jogar Lig 4</h2>
-  <p>O Lig 4 (também conhecido como quatro em linha ou Connect Four) é jogado em um tabuleiro vertical de 7 colunas e 6 linhas. Você joga com as fichas douradas e começa; o computador joga com as cor de marfim.</p>
+  <p>O Lig 4 (também conhecido como quatro em linha ou Connect Four) é jogado em um tabuleiro vertical de 7 colunas e 6 linhas. Você joga com as fichas pretas e o computador com as brancas. Escolha <strong>Você joga: Primeiro</strong>, <strong>Segundo</strong> ou <strong>Aleatório</strong> para decidir quem começa.</p>
   <ol>
     <li><strong>Escolha uma coluna.</strong> Sua ficha cai até o espaço livre mais baixo dessa coluna.</li>
     <li><strong>Joguem alternadamente.</strong> Você e o computador soltam uma ficha por vez.</li>
@@ -118,7 +125,9 @@
     <h3>Linhas na diagonal contam?</h3>
     <p>Sim. Quatro fichas seguidas na diagonal, em qualquer sentido, vencem do mesmo jeito que na horizontal ou na vertical.</p>
     <h3>Em que nível eu começo?</h3>
-    <p>O Fácil é tranquilo e deixa brechas. O Médio bloqueia suas ameaças óbvias. O Difícil calcula vários lances à frente, então para vencê-lo você vai precisar criar duas ameaças ao mesmo tempo.</p>
+    <p>O Fácil é tranquilo e deixa brechas. O Médio bloqueia a maioria das ameaças, mas erra de vez em quando. O Difícil calcula o mais longe que consegue em meio segundo e joga quase sem erros quando o tabuleiro está meio cheio. No Fácil e no Médio, <strong>Ver dica</strong> sugere um bom lance.</p>
+    <h3>Posso rever a minha partida?</h3>
+    <p>Sim. Depois de uma partida contra o computador, toque em <strong>Rever partida</strong> para ver a nota de cada lance seu e tentar de novo os momentos decisivos.</p>
   </section>
 </section>
 

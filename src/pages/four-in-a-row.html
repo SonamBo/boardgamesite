@@ -22,7 +22,7 @@
         <p id="status" class="status" role="status" aria-live="polite">Your turn</p>
       </div>
       <div id="board" class="board" role="group" aria-label="Game board, 7 columns. Press 1 to 7 to drop a disc."></div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Resign</button></div>
       <p id="board-hint" class="board-hint">Click a column, or press 1–7, to drop your disc.</p>
     </section>
 
@@ -32,7 +32,7 @@
         <a href="/play/four-in-a-row?mode=daily" data-mode-link="daily">Daily challenge</a>
       </nav>
 
-      <div id="classic-panel" class="players card">
+      <div id="classic-panel" class="players card c4-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">You</b></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computer</b></div>
         <p class="muted" style="font-size: 14px" data-cpu-only>Your record: <span id="record">0 wins · 0 losses · 0 draws</span></p>
@@ -66,7 +66,7 @@
             <p id="daily-streak" style="font-family: var(--display); font-size: 34px; line-height: 1.1; color: var(--text)">0 days</p>
           </div>
         </div>
-        <p>You’re gold. One move wins it, but the ivory discs are threatening too. Look carefully: you get one try.</p>
+        <p>You’re black. One move wins it, but the white discs are threatening too. Look carefully: you get one try.</p>
       </div>
 
       <div id="result" class="result" hidden aria-live="polite">
@@ -92,7 +92,7 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">How to play Four in a Row</h2>
-  <p>Four in a Row is played on an upright board with 7 columns and 6 rows. You play gold and the computer plays ivory. Choose <strong>You play: First</strong>, <strong>Second</strong> or <strong>Random</strong> to set who drops the first disc.</p>
+  <p>Four in a Row is played on an upright board with 7 columns and 6 rows. You play black and the computer plays white. Choose <strong>You play: First</strong>, <strong>Second</strong> or <strong>Random</strong> to set who drops the first disc.</p>
   <ol>
     <li><strong>Pick a column.</strong> Your disc falls to the lowest empty space in that column.</li>
     <li><strong>Take turns.</strong> You and the computer drop one disc at a time.</li>
@@ -132,7 +132,9 @@
     <h3>Do diagonal lines count?</h3>
     <p>Yes. Four discs in a row diagonally, in either direction, win just like four across or four down.</p>
     <h3>Which level should I start on?</h3>
-    <p>Easy is relaxed and leaves gaps. Medium blocks your obvious threats. Hard looks many moves ahead, so you’ll need to set up two threats at once to beat it.</p>
+    <p>Easy is relaxed and leaves gaps. Medium blocks most threats but slips now and then. Hard looks as far ahead as it can in half a second, and once the board is about half full it plays almost perfectly, so you’ll need a plan from the first disc. On Easy and Medium, <strong>Show hint</strong> suggests a good move.</p>
+    <h3>Can I look back at my game?</h3>
+    <p>Yes. After a game against the computer, tap <strong>Review game</strong> to see how each of your moves rated and try the key moments again.</p>
   </section>
 </section>
 

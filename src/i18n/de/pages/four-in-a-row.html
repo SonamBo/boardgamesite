@@ -23,7 +23,7 @@
         <p id="status" class="status" role="status" aria-live="polite">Du bist dran</p>
       </div>
       <div id="board" class="board" role="group" aria-label="Brett mit 7 Spalten. Drück 1 bis 7, um einen Stein einzuwerfen."></div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Aufgeben</button></div>
       <p id="board-hint" class="board-hint">Tippe auf eine Spalte oder drück 1 bis 7, um deinen Stein einzuwerfen.</p>
     </section>
 
@@ -33,7 +33,7 @@
         <a href="/play/four-in-a-row?mode=daily" data-mode-link="daily">Tagesrätsel</a>
       </nav>
 
-      <div id="classic-panel" class="players card">
+      <div id="classic-panel" class="players card c4-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Du</b></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computer</b></div>
         <p class="muted" style="font-size: 14px" data-cpu-only>Deine Bilanz: <span id="record">Siege: 0 · Niederlagen: 0 · Unentschieden: 0</span></p>
@@ -45,6 +45,13 @@
           <button type="button" data-opponent="cpu">Computer</button>
           <button type="button" data-opponent="friend">2 Spieler</button>
         </div>
+      <p class="seg-label" data-cpu-only>Du spielst</p>
+      <div class="seg" role="group" aria-label="Deine Reihenfolge (startet ein neues Spiel)" data-cpu-only>
+        <button type="button" data-side="first">Zuerst</button>
+        <button type="button" data-side="second">Als Zweiter</button>
+        <button type="button" data-side="random">Zufällig</button>
+      </div>
+
         <p class="seg-label" data-cpu-only>Spielstärke des Computers</p>
         <div class="seg" role="group" aria-label="Spielstärke des Computers" data-cpu-only>
           <button type="button" data-level="easy">Leicht</button>
@@ -61,7 +68,7 @@
             <p id="daily-streak" style="font-family: var(--display); font-size: 34px; line-height: 1.1; color: var(--text)">0 Tage</p>
           </div>
         </div>
-        <p>Du spielst Gold. Ein einziger Zug bringt dir den Sieg, aber auch Elfenbein hat Drohungen. Schau genau hin: Du hast nur einen Versuch.</p>
+        <p>Du spielst Schwarz. Ein einziger Zug bringt dir den Sieg, aber auch Weiß hat Drohungen. Schau genau hin: Du hast nur einen Versuch.</p>
       </div>
 
       <div id="result" class="result" hidden aria-live="polite">
@@ -87,7 +94,7 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">Wie spielt man Vier gewinnt?</h2>
-  <p>Vier gewinnt (international als Connect Four bekannt) wird auf einem senkrechten Brett mit 7 Spalten und 6 Reihen gespielt. Du spielst die goldenen Steine und fängst an, der Computer spielt Elfenbein.</p>
+  <p>Vier gewinnt (international als Connect Four bekannt) wird auf einem senkrechten Brett mit 7 Spalten und 6 Reihen gespielt. Du spielst die schwarzen Steine, der Computer die weißen. Mit <strong>Du spielst: Zuerst</strong>, <strong>Als Zweiter</strong> oder <strong>Zufällig</strong> legst du fest, wer anfängt.</p>
   <ol>
     <li><strong>Wähl eine Spalte.</strong> Dein Stein fällt auf den untersten freien Platz dieser Spalte.</li>
     <li><strong>Spielt abwechselnd.</strong> Du und der Computer werft jeweils einen Stein ein.</li>
@@ -118,7 +125,9 @@
     <h3>Zählen diagonale Reihen?</h3>
     <p>Ja. Vier Steine diagonal in einer Linie, in beide Richtungen, gewinnen genauso wie waagerecht oder senkrecht.</p>
     <h3>Mit welcher Stufe soll ich anfangen?</h3>
-    <p>Leicht ist entspannt und lässt Lücken. Mittel blockiert deine offensichtlichen Drohungen. Schwer rechnet viele Züge voraus, also brauchst du zwei Drohungen gleichzeitig, um zu gewinnen.</p>
+    <p>Leicht ist entspannt und lässt Lücken. Mittel blockiert die meisten Drohungen, macht aber ab und zu einen Fehler. Schwer rechnet so weit voraus, wie es in einer halben Sekunde kann, und spielt fast fehlerfrei, sobald das Brett etwa halb voll ist. Auf Leicht und Mittel schlägt dir <strong>Tipp zeigen</strong> einen guten Zug vor.</p>
+    <h3>Kann ich mir meine Partie noch einmal ansehen?</h3>
+    <p>Ja. Tippe nach einer Partie gegen den Computer auf <strong>Partie analysieren</strong>: Du siehst, wie gut jeder deiner Züge war, und kannst die wichtigen Momente noch einmal spielen.</p>
   </section>
 </section>
 

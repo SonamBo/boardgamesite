@@ -43,6 +43,10 @@ def ck_board(gold, black, kings=()):
     return f'<div class="grid8 ck">{"".join(cells)}</div>'
 
 
+HEX_IMG = (PUB / "assets" / "img" / "hex").as_uri()
+C4_IMG = (PUB / "assets" / "img" / "c4").as_uri()
+
+
 def checkers():
     # A mid-game position: a gold king, and a jump coming up.
     return ck_board({3, 40, 42, 46, 49, 51, 53, 58, 62}, {1, 7, 8, 12, 14, 17, 21, 26, 33}, {3})
@@ -69,20 +73,9 @@ def reversi():
 
 
 def four():
-    # rows top to bottom, 7 columns; g = gold, v = ivory
-    rows = [
-        ".......",
-        ".......",
-        "...g...",
-        "..gv...",
-        "..vgv..",
-        ".vggvg.",
-    ]
-    cells = "".join(
-        f'<b>{"<i class=\"pc g\"></i>" if ch == "g" else "<i class=\"pc v\"></i>" if ch == "v" else ""}</b>'
-        for row in rows for ch in row
-    )
-    return f'<div class="c4">{cells}</div>'
+    # rows top to bottom, 7 columns; b = black, w = white (the same position as the game card, tests/thumbs.mjs)
+    rows = [".......", ".......", "...w...", "..wbw..", ".wbbw.b", ".bwwb.b"]
+    return '<div class="c4">' + "".join(f'<b class="{ch if ch != "." else ""}"></b>' for row in rows for ch in row) + "</div>"
 
 
 def tic_tac_toe():
@@ -486,26 +479,32 @@ def five_in_a_row():
 
 
 def nine_mens_morris():
+    # the board of the site (morris-board.js), with the same game as the card (tests/thumbs.mjs)
     xy = [[0,0],[3,0],[6,0],[1,1],[3,1],[5,1],[2,2],[3,2],[4,2],[0,3],[1,3],[2,3],[4,3],[5,3],[6,3],[2,4],[3,4],[4,4],[1,5],[3,5],[5,5],[0,6],[3,6],[6,6]]
-    gold = {0, 1, 2, 10, 17}
-    ivory = {4, 13, 19, 21}
-    dots = "".join(f'<circle cx="{x}" cy="{y}" r="{0.34 if i in gold or i in ivory else 0.12}" fill="{"#CFAA62" if i in gold else "#F4ECDE" if i in ivory else "#5A3C24"}" stroke="{"#6E5626" if i in gold else "#A8977A" if i in ivory else "none"}" stroke-width=".07"/>' for i, (x, y) in enumerate(xy))
-    return ('<svg class="nmb" viewBox="-0.6 -0.6 7.2 7.2"><rect x="-0.6" y="-0.6" width="7.2" height="7.2" rx=".4" fill="#E2C597"/>'
-            '<g fill="none" stroke="#5A3C24" stroke-width=".08"><rect x="0" y="0" width="6" height="6"/><rect x="1" y="1" width="4" height="4"/><rect x="2" y="2" width="2" height="2"/><path d="M3 0V2M3 4V6M0 3H2M4 3H6"/></g>'
-            '<path d="M0 0H6" stroke="#8A2443" stroke-width=".16" stroke-linecap="round"/>' + dots + '</svg>')
+    pieces = "120112211020100001020200"
+    out = ""
+    for (x, y), v in zip(xy, pieces):
+        out += f'<circle cx="{x}" cy="{y}" r=".1" fill="#4A2A12"/>'
+        if v != "0":
+            out += (f'<circle cx="{x}" cy="{y}" r=".365" fill="{"#1A1A1A" if v == "1" else "#5B4632"}"/>'
+                    f'<image href="{GO_IMG}/stone-{"black" if v == "1" else "white"}.webp" x="{x - .38}" y="{y - .38}" width=".76" height=".76"/>')
+    return ('<svg class="nmb" viewBox="-0.72 -0.72 7.44 7.44"><g fill="none" stroke="#4A2A12" stroke-width=".055"><rect x="0" y="0" width="6" height="6"/><rect x="1" y="1" width="4" height="4"/>'
+            '<rect x="2" y="2" width="2" height="2"/><path d="M3 0V2M3 4V6M0 3H2M4 3H6"/></g>' + out + '</svg>')
 
 
 def dots_and_boxes():
-    g = 70
-    lines = ""
-    on = {("h", 0, 0), ("h", 0, 1), ("v", 0, 0), ("v", 0, 1), ("h", 1, 0), ("v", 0, 2), ("h", 1, 1), ("h", 2, 2), ("v", 1, 3), ("v", 2, 1), ("h", 3, 0)}
-    for (t, r, c) in on:
-        x1, y1 = c * g + 20, r * g + 20
-        x2, y2 = (x1 + g, y1) if t == "h" else (x1, y1 + g)
-        lines += f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#2A1D20" stroke-width="6" stroke-linecap="round"/>'
-    boxes = f'<rect x="{20 + 3}" y="{20 + 3}" width="{g - 6}" height="{g - 6}" rx="4" fill="#E6C88A"/><rect x="{20 + g + 3}" y="{20 + 3}" width="{g - 6}" height="{g - 6}" rx="4" fill="#E6C88A"/>'
-    dots = "".join(f'<circle cx="{c * g + 20}" cy="{r * g + 20}" r="7" fill="#2A1D20"/>' for r in range(4) for c in range(4))
-    return f'<svg class="dbb" viewBox="0 0 250 250"><rect width="250" height="250" rx="16" fill="#EFE6D8"/>{boxes}{lines}{dots}</svg>'
+    # the board of the site (dots-board.js): walnut lines, and a stone in each box won
+    g, o = 70, 20
+    on = [("h", 0, 0), ("h", 0, 1), ("v", 0, 0), ("v", 0, 1), ("h", 1, 0), ("v", 0, 2), ("h", 1, 1), ("h", 2, 2), ("v", 1, 3), ("v", 1, 2), ("h", 1, 2), ("v", 2, 1), ("h", 3, 0)]
+    line = lambda t, r, c, a: f'<line x1="{c * g + o}" y1="{r * g + o}" x2="{(c + (t == "h")) * g + o}" y2="{(r + (t == "v")) * g + o}" {a}/>'
+    out = "".join(line(t, r, c, 'stroke="#4A2A12" stroke-opacity=".3" stroke-width="1.5"') for t in "hv" for r in range(4 if t == "h" else 3) for c in range(3 if t == "h" else 4))
+    for r, c, who in ((0, 0, "black"), (0, 1, "black"), (1, 2, "white")):
+        x, y = c * g + o, r * g + o
+        out += (f'<rect x="{x}" y="{y}" width="{g}" height="{g}" fill="{"#4A2A12" if who == "black" else "#FFF3DC"}" fill-opacity="{.42 if who == "black" else .62}"/>'
+                f'<image href="{GO_IMG}/stone-{who}.webp" x="{x + 14}" y="{y + 14}" width="42" height="42"/>')
+    out += "".join(line(t, r, c, 'stroke="#4A2A12" stroke-width="6" stroke-linecap="round"') for t, r, c in on)
+    out += "".join(f'<circle cx="{c * g + o}" cy="{r * g + o}" r="6.5" fill="#2A1509"/>' for r in range(4) for c in range(4))
+    return f'<svg class="dbb" viewBox="0 0 250 250">{out}</svg>'
 
 
 def hex():
@@ -628,10 +627,12 @@ h1.long {{ font-size: 84px; }}
 .ttt b.w {{ box-shadow: 0 0 0 4px #E0A23B, 0 0 16px rgba(224,162,59,.75); }}
 .ttt b.x {{ background-image: url("{IMG_URI}/tic-tac-toe/tile-x.webp"); }} .ttt b.o {{ background-image: url("{IMG_URI}/tic-tac-toe/tile-o.webp"); }}
 .ttt svg {{ display: none; }}
-.c4 {{ display: grid; grid-template-columns: repeat(7, 62px); grid-template-rows: repeat(6, 62px); gap: 8px; padding: 18px;
-  background: {MERLOT}; border-radius: 22px; box-shadow: 0 30px 60px rgba(0,0,0,.55), inset 0 -6px 0 #5E1530; margin-left: 70px; }}
-.c4 b {{ background: #1A0D11; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 4px 6px rgba(0,0,0,.6); }}
-.c4 .pc {{ width: 92%; height: 92%; }}
+/* the Four in a Row board of the site */
+.c4 {{ display: grid; grid-template-columns: repeat(7, 62px); grid-template-rows: repeat(6, 62px); gap: 6px; padding: 14px; margin-left: 70px; border-radius: 12px;
+  background: url("{HEX_IMG}/pine.webp") center / 100% 100% #D29A5A; box-shadow: 0 0 0 2px #4C230D, 0 0 0 12px #7B4A29, 0 0 0 13px #60371B, 0 30px 60px rgba(0,0,0,.45); }}
+.c4 b {{ background: url("{C4_IMG}/hole.svg") center / 100% no-repeat; }}
+.c4 b.b {{ background: url("{C4_IMG}/black.svg") center / 100% no-repeat, url("{C4_IMG}/hole.svg") center / 100% no-repeat; }}
+.c4 b.w {{ background: url("{C4_IMG}/white.svg") center / 100% no-repeat, url("{C4_IMG}/hole.svg") center / 100% no-repeat; }}
 .fan {{ position: relative; width: 470px; height: 380px; margin-left: 80px; }}
 .card {{ position: absolute; left: calc(50% - 95px); top: 40px; width: 190px; height: 266px; border-radius: 16px; background: #FBF8F3;
   color: #110D0E; box-shadow: 0 20px 40px rgba(0,0,0,.5); transform-origin: 50% 140%; padding: 14px 16px; }}
@@ -811,8 +812,8 @@ h1.long {{ font-size: 84px; }}
 .mcb b:nth-child(2n) i {{ background: radial-gradient(circle at 35% 30%, #D8E8E0, #7FA598); }}
 .gmb {{ width: 444px; height: 444px; border-radius: 8px; overflow: hidden; transform: rotate(-3deg); margin-left: 40px; box-shadow: 0 0 0 8px #17110F, 0 30px 60px rgba(0,0,0,.55); background: url("{IMG_URI}/hex/pine.webp") center / 100% 100% #D9A15E; }}
 .gmb svg {{ width: 100%; height: 100%; display: block; }}
-.nmb {{ width: 360px; height: 360px; margin-left: 40px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }}
-.dbb {{ width: 330px; height: 330px; margin-left: 40px; transform: rotate(-3deg); filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }}
+.nmb {{ width: 360px; height: 360px; margin-left: 40px; background: url("{HEX_IMG}/pine.webp") center / 100% 100% #D9A15E; border-radius: 10px; box-shadow: 0 0 0 2px #4F2C17, 0 0 0 11px #7B4A2A, 0 0 0 12px #4F2C17, 0 30px 60px rgba(0,0,0,.45); }}
+.dbb {{ width: 330px; height: 330px; margin-left: 40px; transform: rotate(-3deg); background: url("{HEX_IMG}/pine.webp") center / 100% 100% #D9A15E; border-radius: 10px; box-shadow: 0 0 0 2px #4F2C17, 0 0 0 11px #7B4A2A, 0 0 0 12px #4F2C17, 0 30px 60px rgba(0,0,0,.45); }}
 .hxb {{ width: 540px; height: 358px; margin-left: 0; filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); }}
 """
 
