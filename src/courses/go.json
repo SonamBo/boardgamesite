@@ -138,7 +138,7 @@
        "type": "move",
        "position": "........./........./........./........./...xox.../....x..../........./........./.........",
        "goal": "capture",
-       "text": "<p>When a stone or group has <strong>no liberties left</strong>, it’s <strong>captured</strong> and taken off the board. Captures count towards your score.</p><p>This white stone has one liberty left.</p>",
+       "text": "<p>When a stone or group has <strong>no liberties left</strong>, it’s <strong>captured</strong> and taken off the board. Captures don’t score points by themselves, but they leave you the ground the stones stood on.</p><p>This white stone has one liberty left.</p>",
        "prompt": "Capture the white stone.",
        "done": "Captured. The point is empty again."
       },

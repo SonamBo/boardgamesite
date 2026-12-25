@@ -3,6 +3,7 @@
 // site.css; Hex carries its labels on the rails, hex-board.js.)
 // Each label is placed on the grid cell it names; they are only for the eye (the cells carry aria-labels).
 const L = 'abcdefghijklmno';
+export const GO_LETTERS = 'abcdefghj';
 function put(el, text, row, col, cls) {
   const s = document.createElement('span');
   s.className = 'bl ' + cls;
@@ -26,11 +27,12 @@ export function squareLabels(el, { top = 8, checks = true } = {}) {
     put(el, L[k], 1, k + 1, 'file turned' + tone(0, k));
   }
 }
-// Five in a Row: letters under the board, numbers beside it (15 at the top).
-export function pointLabels(el, n = 15) {
+// Five in a Row and Go: letters under the board, numbers beside it (the highest at the top).
+// Go leaves out the letter i, as Go boards do.
+export function pointLabels(el, n = 15, letters = L) {
   for (let k = 0; k < n; k++) {
     put(el, String(n - k), k + 1, 1, 'side');
-    put(el, L[k], n, k + 1, 'foot');
+    put(el, letters[k], n, k + 1, 'foot');
   }
 }
 // Four in a Row: 1 to 7 under the columns.

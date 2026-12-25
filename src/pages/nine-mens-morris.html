@@ -22,18 +22,18 @@
         <p id="status" class="status" role="status" aria-live="polite">Your turn: place a piece</p>
       </div>
       <div class="board-fit nm-wrap">
-        <svg id="nm-board" class="nm-board" viewBox="-0.6 -0.6 7.2 7.2" role="group" aria-label="Nine Men’s Morris board"></svg>
+        <svg id="nm-board" class="nm-board" viewBox="-0.72 -0.72 7.44 7.44" role="group" aria-label="Nine Men’s Morris board"></svg>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Resign</button></div>
       <p class="board-hint">Tap a point to place a piece. Later, tap one of your pieces and then an empty point next to it. Your record: <span id="record">0 wins · 0 losses · 0 draws</span></p>
     </section>
 
     <aside class="panel">
-      <div class="players card">
+      <div class="players card gm-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">You</b><small id="hand1">9 to place</small></div>
-        <div id="cap-you" class="pc-cap" aria-label="Pieces gold has removed: 0"></div>
+        <div id="cap-you" class="pc-cap" aria-label="Pieces black has removed: 0"></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computer</b><small id="hand2">9 to place</small></div>
-        <div id="cap-cpu" class="pc-cap" aria-label="Pieces ivory has removed: 0"></div>
+        <div id="cap-cpu" class="pc-cap" aria-label="Pieces white has removed: 0"></div>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 16px">
@@ -80,9 +80,9 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">How to play Nine Men’s Morris</h2>
-  <p>Nine Men’s Morris is one of the oldest board games, played for over two thousand years. Each player has nine pieces and a board of 24 points. Gold moves first. Against the computer, choose <strong>You play: First</strong> (gold), <strong>Second</strong> (ivory) or <strong>Random</strong>.</p>
+  <p>Nine Men’s Morris is one of the oldest board games, played for over two thousand years. Each player has nine pieces and a board of 24 points. Black moves first. Against the computer, choose <strong>You play: First</strong> (black), <strong>Second</strong> (white) or <strong>Random</strong>.</p>
   <ol>
-    <li><strong>Place.</strong> Take turns placing one piece on any empty point until all 18 pieces are placed.</li>
+    <li><strong>Place.</strong> The letters and numbers on the board name the points, from a1 to g7. Take turns placing one piece on any empty point until all 18 pieces are placed.</li>
     <li><strong>Move.</strong> Then take turns moving a piece along a line to a neighbouring empty point.</li>
     <li><strong>Make a mill.</strong> Three of your pieces in a straight line along a line of the board is a mill. Each time you make one, remove one of your opponent’s pieces. Pieces in a mill can’t be taken unless all their pieces are in mills.</li>
     <li><strong>Fly.</strong> When a player is down to three pieces, they can move a piece to any empty point.</li>
@@ -119,6 +119,8 @@
     <p>When a player has only three pieces left, they can move a piece to any empty point, not just a neighbouring one.</p>
     <h3>Can Nine Men’s Morris end in a draw?</h3>
     <p>Yes. Here a game is drawn if the same position comes up three times with the same player to move, or if 50 moves each go by without a piece being removed. That stops endgames, especially three against three with both sides flying, from going on for ever.</p>
+    <h3>Which level should I start on?</h3>
+    <p>Easy sees simple mills but often moves without looking ahead. Medium looks two moves ahead, with a careless move now and then. Hard searches as deep as it can in about a second. On Easy and Medium, <strong>Show hint</strong> suggests a good move.</p>
     <h3>How old is the game?</h3>
     <p>Very old: boards have been found carved into ancient Roman buildings, and it was popular across medieval Europe.</p>
   </section>

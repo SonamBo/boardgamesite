@@ -44,12 +44,15 @@ export const winningCols = (b, p) => validCols(b).filter((c) => findLine(place(b
 
 // ---- Computer players ----
 // easy:   takes a win when it sees one, blocks only half the time, otherwise plays loosely
-// medium: looks 4 moves ahead (sees simple traps) and picks among moves close to its best
-// hard:   looks 8 moves ahead
-export function pickComputerMove(b, level = 'medium', rnd = Math.random) {
+// medium: looks 4 moves ahead (sees simple traps) and picks among moves close to its best; about one move in three
+//         is played as Easy would, so a careful beginner can win
+// hard:   looks as far ahead as it can in half a second (to the end of the game once the board is about half full)
+// side: the player to move for (the computer is CPU; a hint asks for YOU). ms: a different time for hard and hint.
+export function pickComputerMove(board, level = 'medium', rnd = Math.random, side = CPU, ms = 0) {
+  const b = side === CPU ? board : board.map((v) => (v ? 3 - v : 0));
   if (level === 'easy') return easyMove(b, rnd);
-  if (level === 'hard') return hardMove(b);
-  return mediumMove(b, rnd);
+  if (level === 'hard' || level === 'hint') return hardMove(b, ms || (level === 'hint' ? 300 : 500));
+  return rnd() < 0.35 ? easyMove(b, rnd) : mediumMove(b, rnd);
 }
 
 function easyMove(b, rnd) {
@@ -131,7 +134,6 @@ export function dailyPuzzle(key) {
 
 // ---- Hard: negamax search with alpha-beta pruning ----
 const ORDER = [3, 2, 4, 1, 5, 0, 6];
-const HARD_DEPTH = 8;
 const WIN_SCORE = 1000000;
 const WINDOWS = (() => {
   const out = [];
@@ -203,20 +205,59 @@ function negamax(b, p, depth, alpha, beta) {
   return best;
 }
 
-function hardMove(board) {
-  const b = board.slice();
-  let bestCol = -1, bestV = -Infinity;
-  for (const c of ORDER) {
-    const r = lowestRow(b, c);
-    if (r < 0) continue;
-    const idx = r * COLS + c;
-    b[idx] = CPU;
-    if (winsAt(b, idx, CPU)) return c;
-    const v = -negamax(b, YOU, HARD_DEPTH - 1, -Infinity, -bestV);
-    b[idx] = 0;
-    if (v > bestV || bestCol < 0) { bestV = v; bestCol = c; }
+// Hard: the same scoring, one move deeper at a time until the time is up, remembering positions it has met.
+const KEYS = (() => {
+  let s = 19741988;
+  const next = () => (s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff);
+  return Array.from({ length: ROWS * COLS * 2 }, () => [next() & 0x3fffffff, next() & 0x3fffff]);
+})();
+function hardMove(board, ms) {
+  const b = board.slice(), end = performance.now() + ms, table = new Map();
+  let nodes = 0;
+  const OUT = {};   // thrown when the time is up
+  const drop = (c) => lowestRow(b, c) * COLS + c;
+  const wins = (i, p) => { b[i] = p; const w = winsAt(b, i, p); b[i] = 0; return w; };
+  function search(p, d, al, be, h1, h2) {
+    if ((++nodes & 511) === 0 && performance.now() > end) throw OUT;
+    const o = 3 - p;
+    let cols = ORDER.filter((c) => b[c] === 0);
+    if (!cols.length) return 0;
+    for (const c of cols) if (wins(drop(c), p)) return WIN_SCORE + d;   // quicker wins score higher
+    const forced = cols.filter((c) => wins(drop(c), o));
+    if (forced.length) cols = [forced[0]];
+    if (d <= 0) return evaluate(b, p);
+    const key = h1 * 4194304 + h2, known = table.get(key);
+    if (known) {
+      if (known.d >= d && (known.f === 0 || (known.f === 1 && known.v >= be) || (known.f === 2 && known.v <= al))) return known.v;
+      if (cols.includes(known.c)) cols = [known.c, ...cols.filter((c) => c !== known.c)];
+    }
+    let best = -Infinity, bc = cols[0];
+    const al0 = al;
+    for (const c of cols) {
+      const i = drop(c), k = KEYS[i * 2 + p - 1];
+      b[i] = p;
+      let v;
+      try { v = -search(o, d - 1, -be, -al, h1 ^ k[0], h2 ^ k[1]); } finally { b[i] = 0; }
+      if (v > best) { best = v; bc = c; }
+      if (v > al) al = v;
+      if (al >= be) break;
+    }
+    if (table.size < 500000) table.set(key, { d, v: best, c: bc, f: best >= be ? 1 : best <= al0 ? 2 : 0 });
+    return best;
   }
-  return bestCol;
+  const open = ORDER.filter((c) => b[c] === 0);
+  for (const c of open) if (wins(drop(c), CPU)) return c;
+  let h1 = 0, h2 = 0, best = open[0];
+  b.forEach((v, i) => { if (v) { h1 ^= KEYS[i * 2 + v - 1][0]; h2 ^= KEYS[i * 2 + v - 1][1]; } });
+  const left = b.filter((v) => !v).length;
+  try {
+    for (let d = 2; d <= left + 1; d++) {
+      const v = search(CPU, d, -Infinity, Infinity, h1, h2), got = table.get(h1 * 4194304 + h2);
+      if (got) best = got.c;
+      if (Math.abs(v) > WIN_SCORE / 2) break;   // decided within the search
+    }
+  } catch (e) { if (e !== OUT) throw e; }
+  return best;
 }
 
 // Post-game review: score every column for player p (from p's point of view; a forced win scores near 1,000,000),

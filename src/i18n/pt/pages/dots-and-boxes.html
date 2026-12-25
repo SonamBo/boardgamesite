@@ -25,12 +25,12 @@
       <div class="board-fit db-wrap">
         <svg id="db-board" class="db-board" viewBox="0 0 100 100" role="group" aria-label="Grade do jogo dos pontinhos. Toque entre dois pontos para traçar uma linha."></svg>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Desistir</button></div>
       <p class="board-hint">Toque entre dois pontos vizinhos para traçar uma linha. Seu histórico: <span id="record">Vitórias: 0 · Derrotas: 0 · Empates: 0</span></p>
     </section>
 
     <aside class="panel">
-      <div class="players card">
+      <div class="players card gm-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Você</b><small id="score-you">0</small></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computador</b><small id="score-cpu">0</small></div>
       </div>
@@ -48,6 +48,13 @@
           <button type="button" data-opponent="cpu">Computador</button>
           <button type="button" data-opponent="friend">2 jogadores</button>
         </div>
+      <p class="seg-label" data-cpu-only>Você joga</p>
+      <div class="seg" role="group" aria-label="Sua ordem de jogo (começa uma nova partida)" data-cpu-only>
+        <button type="button" data-side="first">Primeiro</button>
+        <button type="button" data-side="second">Segundo</button>
+        <button type="button" data-side="random">Aleatório</button>
+      </div>
+
         <p class="seg-label" data-cpu-only>Nível do computador</p>
         <div class="seg" role="group" aria-label="Nível do computador" data-cpu-only>
           <button type="button" data-level="easy">Fácil</button>
@@ -104,7 +111,7 @@
     <h3>Quais tamanhos de tabuleiro existem?</h3>
     <p>3×3, 4×4, 5×5 ou 6×6 quadrados. Tabuleiros maiores duram mais e dão mais espaço para estratégia.</p>
     <h3>Qual é o nível do computador?</h3>
-    <p>No Fácil ele às vezes deixa passar quadrados e entrega para você. No Médio nunca te dá um quadrado se puder evitar. No Difícil, além disso, reduz ao mínimo suas perdas no final.</p>
+    <p>No Fácil, ele deixa passar quadrados e dá alguns de presente. No Médio, costuma ter cuidado, mas às vezes joga uma linha fraca. No Difícil, conta as correntes e usa a dupla cruz. No Fácil e no Médio, <strong>Ver dica</strong> sugere uma boa linha.</p>
     <h3>Pode dar empate?</h3>
     <p>Sim, nos tabuleiros com um número par de quadrados, se os dois terminarem com a mesma quantidade.</p>
   </section>

@@ -27,7 +27,7 @@
          9
         ]
        },
-       "text": "<p>The board has <strong>24 points</strong> on three squares, one inside the other, joined by four short lines across the middle of each side.</p><p>Each player has <strong>nine pieces</strong>, which start off the board. Gold moves first.</p>"
+       "text": "<p>The board has <strong>24 points</strong> on three squares, one inside the other, joined by four short lines across the middle of each side.</p><p>Each player has <strong>nine pieces</strong>, which start off the board. Black moves first.</p>"
       },
       {
        "type": "info",
@@ -65,7 +65,7 @@
        "goal": "any",
        "text": "<p>The game starts with <strong>placing</strong>: players take turns putting one piece on any empty point.</p>",
        "prompt": "Place your first piece.",
-       "done": "Placed. Now it’s Ivory’s turn."
+       "done": "Placed. Now it’s White’s turn."
       }
      ],
      "icon": "★"
@@ -103,9 +103,9 @@
        },
        "goal": "mill",
        "text": "<p>You have two pieces on the top line.</p>",
-       "prompt": "Make a mill, then tap an ivory piece to remove it.",
+       "prompt": "Make a mill, then tap a white piece to remove it.",
        "wrong": "Complete the line of three along the top.",
-       "done": "A mill! One ivory piece is gone."
+       "done": "A mill! One white piece is gone."
       },
       {
        "type": "tap",
@@ -122,13 +122,13 @@
         "f4"
        ],
        "text": "<p>Pieces in a mill are <strong>protected</strong>: you can’t remove one unless all of your opponent’s pieces are in mills.</p><p>You’ve just made a mill.</p>",
-       "prompt": "Tap every ivory piece you’re allowed to remove.",
-       "wrong": "That piece is part of Ivory’s mill along the bottom.",
+       "prompt": "Tap every white piece you’re allowed to remove.",
+       "wrong": "That piece is part of White’s mill along the bottom.",
        "done": "Right: only the two pieces outside the mill."
       },
       {
        "type": "choice",
-       "text": "<p>And if every ivory piece is in a mill?</p>",
+       "text": "<p>And if every white piece is in a mill?</p>",
        "prompt": "Can you remove one?",
        "options": [
         "No, never",
@@ -238,10 +238,10 @@
         ]
        },
        "goal": "win",
-       "text": "<p>Ivory has three pieces left.</p>",
+       "text": "<p>White has three pieces left.</p>",
        "prompt": "Win the game.",
-       "wrong": "Make a mill, and the piece you remove leaves Ivory with two.",
-       "done": "Ivory is down to two pieces. You win!"
+       "wrong": "Make a mill, and the piece you remove leaves White with two.",
+       "done": "White is down to two pieces. You win!"
       },
       {
        "type": "choice",
@@ -304,8 +304,8 @@
         "e5"
        ],
        "text": "<p>Question 2. You’ve made a mill.</p>",
-       "prompt": "Tap every ivory piece you may remove.",
-       "wrong": "That piece is in Ivory’s mill.",
+       "prompt": "Tap every white piece you may remove.",
+       "wrong": "That piece is in White’s mill.",
        "done": "Correct."
       },
       {
@@ -333,7 +333,7 @@
        "goal": "win",
        "text": "<p>Question 4.</p>",
        "prompt": "Win the game.",
-       "wrong": "A mill now leaves Ivory with two pieces.",
+       "wrong": "A mill now leaves White with two pieces.",
        "done": "Won."
       },
       {
@@ -377,7 +377,7 @@
        "marks": {
         "g1": "bad"
        },
-       "text": "<p>Ivory has two pieces along the bottom line, and the third point is empty. Next turn that’s a mill, and you lose a piece.</p>"
+       "text": "<p>White has two pieces along the bottom line, and the third point is empty. Next turn that’s a mill, and you lose a piece.</p>"
       },
       {
        "type": "move",
@@ -391,8 +391,8 @@
        },
        "goal": "block",
        "text": "<p>You’re still placing pieces.</p>",
-       "prompt": "Stop Ivory’s mill.",
-       "wrong": "Ivory can still finish the line. Put your piece on its empty point.",
+       "prompt": "Stop White’s mill.",
+       "wrong": "White can still finish the line. Put your piece on its empty point.",
        "done": "Blocked."
       }
      ],
@@ -460,7 +460,7 @@
         "c3": "hint",
         "d3": "target"
        },
-       "text": "<p>A <strong>running mill</strong> is a mill where one piece can step out and back in. Every time it closes, you remove a piece.</p><p>Last turn you moved a piece out of your mill at the bottom of the middle line. No ivory piece is next to the empty point, so Ivory couldn’t block it.</p>"
+       "text": "<p>A <strong>running mill</strong> is a mill where one piece can step out and back in. Every time it closes, you remove a piece.</p><p>Last turn you moved a piece out of your mill at the bottom of the middle line. No white piece is next to the empty point, so White couldn’t block it.</p>"
       },
       {
        "type": "move",
@@ -500,7 +500,7 @@
        "marks": {
         "g7": "bad"
        },
-       "text": "<p>Ivory is down to three pieces, so Ivory can <strong>fly</strong>. Any two ivory pieces in a line with the third point empty can become a mill next turn.</p>"
+       "text": "<p>White is down to three pieces, so White can <strong>fly</strong>. Any two white pieces in a line with the third point empty can become a mill next turn.</p>"
       },
       {
        "type": "move",
@@ -513,9 +513,9 @@
         ]
        },
        "goal": "block",
-       "text": "<p>Ivory’s top line needs one more piece.</p>",
-       "prompt": "Block Ivory’s mill.",
-       "wrong": "Ivory can still fly into the top line. Move a piece onto the empty point.",
+       "text": "<p>White’s top line needs one more piece.</p>",
+       "prompt": "Block White’s mill.",
+       "wrong": "White can still fly into the top line. Move a piece onto the empty point.",
        "done": "Blocked. Keep watching every pair."
       }
      ],

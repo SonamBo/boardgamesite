@@ -23,7 +23,7 @@
         <p id="status" class="status" role="status" aria-live="polite">À vous de jouer</p>
       </div>
       <div id="board" class="board" role="group" aria-label="Grille de 7 colonnes. Appuyez sur 1 à 7 pour lâcher un jeton."></div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Annuler</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Annuler</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Abandonner</button></div>
       <p id="board-hint" class="board-hint">Touchez une colonne, ou appuyez sur 1 à 7, pour lâcher votre jeton.</p>
     </section>
 
@@ -33,7 +33,7 @@
         <a href="/play/four-in-a-row?mode=daily" data-mode-link="daily">Défi du jour</a>
       </nav>
 
-      <div id="classic-panel" class="players card">
+      <div id="classic-panel" class="players card c4-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">Vous</b></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Ordinateur</b></div>
         <p class="muted" style="font-size: 14px" data-cpu-only>Votre historique : <span id="record">Victoires : 0 · Défaites : 0 · Nuls : 0</span></p>
@@ -45,6 +45,13 @@
           <button type="button" data-opponent="cpu">Ordinateur</button>
           <button type="button" data-opponent="friend">2 joueurs</button>
         </div>
+      <p class="seg-label" data-cpu-only>Vous jouez</p>
+      <div class="seg" role="group" aria-label="Votre ordre de jeu (lance une nouvelle partie)" data-cpu-only>
+        <button type="button" data-side="first">En premier</button>
+        <button type="button" data-side="second">En second</button>
+        <button type="button" data-side="random">Au hasard</button>
+      </div>
+
         <p class="seg-label" data-cpu-only>Niveau de l’ordinateur</p>
         <div class="seg" role="group" aria-label="Niveau de l’ordinateur" data-cpu-only>
           <button type="button" data-level="easy">Facile</button>
@@ -61,7 +68,7 @@
             <p id="daily-streak" style="font-family: var(--display); font-size: 34px; line-height: 1.1; color: var(--text)">0 jour</p>
           </div>
         </div>
-        <p>Vous jouez les jetons dorés. Un seul coup gagne, mais les jetons ivoire menacent aussi. Regardez bien : vous n’avez qu’un essai.</p>
+        <p>Vous jouez les jetons noirs. Un seul coup gagne, mais les jetons blancs menacent aussi. Regardez bien : vous n’avez qu’un essai.</p>
       </div>
 
       <div id="result" class="result" hidden aria-live="polite">
@@ -87,7 +94,7 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">Comment jouer au Puissance 4</h2>
-  <p>Le Puissance 4 se joue sur une grille verticale de 7 colonnes et 6 rangées. Vous jouez les jetons dorés et commencez ; l’ordinateur joue les jetons ivoire.</p>
+  <p>Le Puissance 4 se joue sur une grille verticale de 7 colonnes et 6 rangées. Vous jouez les jetons noirs et l’ordinateur les blancs. Choisissez <strong>Vous jouez : En premier</strong>, <strong>En second</strong> ou <strong>Au hasard</strong> pour décider qui commence.</p>
   <ol>
     <li><strong>Choisissez une colonne.</strong> Votre jeton tombe dans la case libre la plus basse de cette colonne.</li>
     <li><strong>Jouez chacun votre tour.</strong> Vous et l’ordinateur lâchez un jeton à la fois.</li>
@@ -118,7 +125,9 @@
     <h3>Les diagonales comptent-elles ?</h3>
     <p>Oui. Quatre jetons alignés en diagonale, dans un sens ou dans l’autre, gagnent comme quatre à l’horizontale ou à la verticale.</p>
     <h3>Par quel niveau commencer ?</h3>
-    <p>Facile est détendu et laisse des ouvertures. Moyen bloque vos menaces évidentes. Difficile voit loin : pour le battre, il faudra créer deux menaces à la fois.</p>
+    <p>Facile est détendu et laisse des ouvertures. Moyen bloque la plupart des menaces, mais se trompe parfois. Difficile calcule aussi loin qu’il le peut en une demi-seconde et joue presque sans faute dès que la grille est à moitié pleine. En Facile et en Moyen, <strong>Voir un indice</strong> vous propose un bon coup.</p>
+    <h3>Puis-je revoir ma partie ?</h3>
+    <p>Oui. Après une partie contre l’ordinateur, touchez <strong>Analyser la partie</strong> pour voir ce que valait chacun de vos coups et rejouer les moments clés.</p>
   </section>
 </section>
 

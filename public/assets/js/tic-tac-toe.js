@@ -9,14 +9,14 @@ const $ = (id) => document.getElementById(id);
 const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
 const X = 1, O = 2;
 const score = record('ttt');
-const getLevel = levelSwitch('ttt');
+const getLevel = levelSwitch('ttt', () => { if (!onlineOn) newGame(); });   // a new level starts a new game (it asks first)
 const getOpp = opponentSwitch('ttt', () => { if (!onlineOn) newGame(); });
 // Against the computer you play X (first), O, or take turns going first (Alternate).
 const getSide = sideSwitch('ttt', ['x', 'o', 'alt'], () => { if (!onlineOn) newGame(); }, 'alt');
 let cpuTimer = 0;
-// Show hint: Easy, against the computer
+// Show hint: Easy and Medium, against the computer
 const hint = hintButton({
-  shown: () => vsCpu() && getLevel() === 'easy',
+  shown: () => vsCpu() && ['easy', 'medium'].includes(getLevel()),
   find: () => {
     if (over || busy || !vsCpu() || turn !== youAre) return null;
     // the Hard computer's search, from your side (minimax is written from O's side)
@@ -147,7 +147,7 @@ function finish(w) {
   } else {
     const who = w.who === X ? 'X' : 'O';
     setStatus(who + ' wins!');
-    showResult('win', who + ' wins!', 'Three in a row. Swap who goes first?');
+    showResult('win', who + ' wins!', 'Three in a row. New game?');
   }
   play(w.who === 0 ? 'drop' : 'win', 0.1);
   track('game_end', { game: 'tic-tac-toe', mode: onlineOn ? 'online' : getOpp(), level: getLevel(), result: w.who === 0 ? 'draw' : 'win' });

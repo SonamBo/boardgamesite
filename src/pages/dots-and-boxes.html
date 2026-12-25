@@ -24,12 +24,12 @@
       <div class="board-fit db-wrap">
         <svg id="db-board" class="db-board" viewBox="0 0 100 100" role="group" aria-label="Dots and Boxes grid. Tap between two dots to draw a line."></svg>
       </div>
-      <div class="peg-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button></div>
+      <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Resign</button></div>
       <p class="board-hint">Tap between two neighbouring dots to draw a line. Your record: <span id="record">0 wins · 0 losses · 0 draws</span></p>
     </section>
 
     <aside class="panel">
-      <div class="players card">
+      <div class="players card gm-players">
         <div id="row-you" class="player"><span class="dot you" aria-hidden="true"></span><b data-name="p1">You</b><small id="score-you">0</small></div>
         <div id="row-cpu" class="player"><span class="dot cpu" aria-hidden="true"></span><b data-name="p2">Computer</b><small id="score-cpu">0</small></div>
       </div>
@@ -85,7 +85,7 @@
 
 <section class="page game-guide" aria-labelledby="guide-h">
   <h2 id="guide-h">How to play Dots and Boxes</h2>
-  <p>Dots and Boxes is a classic pencil-and-paper game, simple to learn and full of clever traps. Against the computer, choose <strong>You play: First</strong>, <strong>Second</strong> or <strong>Random</strong> to set who draws the first line.</p>
+  <p>Dots and Boxes is a classic pencil-and-paper game, simple to learn and full of clever traps. Against the computer, choose <strong>You play: First</strong>, <strong>Second</strong> or <strong>Random</strong> to set who draws the first line. Boxes you win get a black stone, and your opponent’s a white one.</p>
   <ol>
     <li><strong>Take turns drawing one line</strong> between two dots next to each other, across or down.</li>
     <li><strong>Close a box</strong> by drawing its fourth side, and it’s yours.</li>
@@ -118,7 +118,7 @@
     <h3>What board sizes can I play?</h3>
     <p>3×3, 4×4, 5×5 or 6×6 boxes. Bigger boards take longer and have more room for strategy.</p>
     <h3>How good is the computer?</h3>
-    <p>Easy sometimes misses boxes and gives them away. Medium never hands you a box if it can help it. Hard also keeps its losses as small as possible at the end.</p>
+    <p>Easy often misses boxes and gives some away. Medium is careful most of the time, but plays a loose line now and then. Hard counts the chains and uses the double-cross, and on small boards it plays the ending perfectly. On Easy and Medium, <strong>Show hint</strong> suggests a good line.</p>
     <h3>Can it be a draw?</h3>
     <p>Yes, on boards with an even number of boxes, if both players finish with the same number.</p>
   </section>

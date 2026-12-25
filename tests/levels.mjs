@@ -76,14 +76,13 @@ const checks = {
 
   async c4() {
     const E = await load('c4-engine.js');
-    const flip = (b) => b.map((v) => (v === E.YOU ? E.CPU : v === E.CPU ? E.YOU : v));
     const play = (la, lb) => (aFirst) => {
       let b = E.emptyBoard(), p = E.YOU;
       const lvl = { [E.YOU]: aFirst ? la : lb, [E.CPU]: aFirst ? lb : la };
       const who = { [E.YOU]: aFirst ? 'a' : 'b', [E.CPU]: aFirst ? 'b' : 'a' };
       for (;;) {
         if (E.isFull(b)) return 'd';
-        b = E.place(b, p === E.CPU ? E.pickComputerMove(b, lvl[p]) : E.pickComputerMove(flip(b), lvl[p]), p);
+        b = E.place(b, E.pickComputerMove(b, lvl[p], Math.random, p, 60), p);   // Hard gets 0.06 s a move here, 0.5 s on the site
         if (E.findLine(b, p)) return who[p];
         p = p === E.YOU ? E.CPU : E.YOU;
       }
@@ -232,7 +231,7 @@ checks.hearts = async () => {
   return [[`Hearts hard vs medium: ${hard.toFixed(1)} vs ${medium.toFixed(1)} points per round (need at least 1 fewer)`, hard <= medium - 1]];
 };
 
-// Dots and Boxes (4×4 boxes): Hard's double-cross must beat Medium's plain greed
+// Dots and Boxes (4×4 boxes)
 checks.dots = async () => {
   const D = await load('dots-ai.js');
   const n = 4, total = D.allLines(n).length;
@@ -240,7 +239,7 @@ checks.dots = async () => {
     const L = new Set(), sc = { a: 0, b: 0 };
     let p = aFirst ? 'a' : 'b';
     while (L.size < total) {
-      const id = D.pickLine(L, n, p === 'a' ? la : lb);
+      const id = D.pickLine(L, n, p === 'a' ? la : lb, Math.random, 20);   // Hard gets 0.02 s a line here, 0.45 s on the site
       const closed = D.boxesOf(n, id).filter(([r, c]) => D.count(L, r, c) === 3).length;
       L.add(id);
       if (closed) sc[p] += closed; else p = p === 'a' ? 'b' : 'a';
@@ -248,6 +247,15 @@ checks.dots = async () => {
     return sc.a === sc.b ? 'd' : sc.a > sc.b ? 'a' : 'b';
   };
   return [await spacing('Dots and Boxes', 'easy', 'medium', 60, play), await spacing('Dots and Boxes', 'medium', 'hard', 100, play)];
+};
+
+// Go: the count at the end is the same every time, and right for a finished board with dead stones on it
+checks.go = async () => {
+  const G = await load('go-engine.js');
+  const rows = ['..xo.o...', 'x.xo...o.', '..xxoo...', '.x..xoooo', '....xxxxo', '.o...x.xx', '....x....', '..x...x..', '.........'];
+  const b = rows.join('').split('').map((c) => (c === 'x' ? 1 : c === 'o' ? 2 : 0));
+  const a = G.deadStones(b), again = G.deadStones(b), lone = 5 * 9 + 1;
+  return [['Go: the count is the same twice', a.join() === again.join()], ['Go: a stone alone in the other side’s area is dead, and only that one', a.length === 1 && a[0] === lone]];
 };
 
 // Nine Men's Morris (Hard gets 0.2 s a move here, 1 s on the site)

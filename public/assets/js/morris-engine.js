@@ -55,8 +55,11 @@ export function evaluate(s, p) {
   return v;
 }
 // The computer. Easy looks 2 moves ahead and picks among moves that cost it less than about half a piece, the
-// better ones more often (a believable slip, never a random move). Medium plays its best move 2 moves ahead.
-// Hard searches deeper and deeper (up to 8 moves) until about a second has gone, and plays its best.
+// better ones more often; one move in five it plays without looking ahead. Medium plays its best move 2 moves
+// ahead, with a move like that one time in seven. Hard searches deeper and deeper (up to 8 moves) until about a
+// second has gone, and plays its best.
+// seen: how often each position has come up (posKey), so a side that is ahead makes progress instead of repeating.
+export const posKey = (s, turn) => s.b.join('') + s.hand.join(',') + turn;
 let deadline = Infinity, nodes = 0;
 function timedSearch(s, p, depth, alpha, beta, me) {
   if ((++nodes & 1023) === 0 && Date.now() > deadline) throw new Error('time');
@@ -73,23 +76,31 @@ function timedSearch(s, p, depth, alpha, beta, me) {
 }
 const scoreAll = (s, p, ms, depth) => ms.map((m) => ({ m, v: timedSearch(apply(s, p, m), 3 - p, depth - 1, -Infinity, Infinity, p) }));
 
-export function pickMove(s, p, lvl = 'medium', rnd = Math.random, timeMs = 1000) {
+// a move without looking ahead: often a mill if there is one, otherwise anything
+function careless(ms, rnd) {
+  const mills = ms.filter((m) => m.take != null), from = mills.length && rnd() < 0.6 ? mills : ms;
+  return from[Math.floor(rnd() * from.length)];
+}
+export function pickMove(s, p, lvl = 'medium', rnd = Math.random, timeMs = 1000, seen = null) {
   const ms = fullMoves(s, p);
   if (ms.length <= 1) return ms[0];
+  if (rnd() < ({ easy: 0.2, medium: 0.15 }[lvl] || 0)) return careless(ms, rnd);
+  // going back to a position that has been on the board is worth no more than a draw
+  const again = (x) => (seen && x.v > 0 && seen[posKey(apply(s, p, x.m), 3 - p)] ? { m: x.m, v: 0 } : x);
   if (lvl === 'hard') {
     deadline = Date.now() + timeMs; nodes = 0;
-    let scored = scoreAll(s, p, ms, 2).map((x) => ({ ...x, v: x.v + rnd() }));
+    let scored = scoreAll(s, p, ms, 2).map(again).map((x) => ({ ...x, v: x.v + rnd() }));
     try {
       for (let d = 3; d <= 8; d++) {
         // best moves first, so a search cut short still covered the likeliest ones
-        scored = scoreAll(s, p, scored.sort((a, b) => b.v - a.v).map((x) => x.m), d).map((x) => ({ ...x, v: x.v + rnd() }));
+        scored = scoreAll(s, p, scored.sort((a, b) => b.v - a.v).map((x) => x.m), d).map(again).map((x) => ({ ...x, v: x.v + rnd() }));
       }
     } catch (e) { /* out of time: keep the last full depth */ }
     deadline = Infinity;
     return scored.reduce((a, b) => (b.v > a.v ? b : a)).m;
   }
   deadline = Infinity;
-  const scored = scoreAll(s, p, ms, 2).map((x) => ({ ...x, v: x.v + rnd() }));
+  const scored = scoreAll(s, p, ms, 2).map(again).map((x) => ({ ...x, v: x.v + rnd() }));
   const top = Math.max(...scored.map((x) => x.v));
   if (lvl !== 'easy') return scored.find((x) => x.v === top).m;
   const pool = scored.filter((x) => x.v >= top - 60);

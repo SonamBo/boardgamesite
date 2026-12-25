@@ -72,7 +72,7 @@ export function score(b, dead = null) {
   return { diff: black - white - KOMI, black, white: white + KOMI, owner };
 }
 
-// Random numbers for playouts; deadStones can swap in a seeded generator so two devices agree.
+// Random numbers for playouts; deadStones swaps in its own.
 let R = Math.random;
 // One random game to the end; returns the final board.
 function playout(b0, col, prev0) {
@@ -95,21 +95,38 @@ function playout(b0, col, prev0) {
   return b;
 }
 
-// Guess which stones are dead at the end of the game: stones that random playouts usually lose.
-export function deadStones(b, toMove = 1, samples = 120, rand = null) {
-  if (rand) R = rand;
-  try { return deadInner(b, toMove, samples); } finally { R = Math.random; }
-}
-function deadInner(b, toMove, samples) {
+// Which stones are dead at the end of the game. The rest is played out many times at random, and each point goes to
+// whoever usually ends up with it; a group whose points usually end up the other side's is dead. Whole groups live
+// or die together. The random numbers come from the position itself, so the same board always gives the same
+// answer, on both devices of an online game too.
+export function deadStones(b, samples = 700) {
+  let seed = b.reduce((h, v, i) => Math.imul(h ^ (v * 83 + i), 16777619) >>> 0, 2166136261);
+  R = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const own = new Float32Array(N * N);
-  for (let s = 0; s < samples; s++) {
-    const end = playout(b, toMove, null);
-    const o = score(end).owner;
-    for (let i = 0; i < N * N; i++) if (b[i] && o[i] === b[i]) own[i]++;
+  try {
+    for (let s = 0; s < samples; s++) {
+      const o = score(playout(b, 1 + (s % 2), null)).owner;
+      for (let i = 0; i < N * N; i++) own[i] += o[i] === 1 ? 1 : o[i] === 2 ? -1 : 0;
+    }
+  } finally { R = Math.random; }
+  const seen = new Uint8Array(N * N), dead = [];
+  for (let i = 0; i < N * N; i++) {
+    if (!b[i] || seen[i]) continue;
+    const g = group(b, i).stones;
+    let mean = 0;
+    for (const j of g) { seen[j] = 1; mean += own[j]; }
+    mean /= g.length * samples;
+    if (b[i] === 1 ? mean < -0.15 : mean > 0.15) dead.push(...g);
   }
-  const dead = [];
-  for (let i = 0; i < N * N; i++) if (b[i] && own[i] / samples < 0.3) dead.push(i);
   return dead;
+}
+// The stones a player means when they tap one to mark it dead or alive: its group, and the groups of the same
+// colour in the same area (nothing but empty points between them).
+export function sameArea(b, i) {
+  const col = b[i], out = [], q = [i], seen = new Uint8Array(N * N);
+  seen[i] = 1;
+  while (q.length) { const x = q.pop(); if (b[x] === col) out.push(x); for (const j of NB[x]) if (!seen[j] && (b[j] === col || !b[j])) { seen[j] = 1; q.push(j); } }
+  return out;
 }
 
 // The legal moves for col (not filling its own eyes), each with a small prior: captures are good, and early on
@@ -160,14 +177,32 @@ function treeMove(b0, col, prev0, ms) {
   return { i: best.i, winrate: best.wins / best.visits };
 }
 
+// What a beginner sees: a capture, a stone of theirs about to be captured, a stone to threaten, or simply a point
+// near the middle of the action. Easy plays about half its moves like this.
+function casual(cands, b, col) {
+  const any = (l) => l[Math.floor(Math.random() * l.length)];
+  const cap = cands.filter((c) => c.r.captured);
+  if (cap.length) return cap.reduce((a, c) => (c.r.captured > a.r.captured ? c : a));
+  const mine = [], stones = b.filter(Boolean).length;
+  b.forEach((v, i) => { if (v === col && group(b, i).libs === 1) mine.push(i); });
+  const save = mine.length ? cands.filter((c) => mine.some((i) => group(c.r.b, i).libs > 1)) : [];
+  if (save.length) return any(save);
+  const ok = cands.filter((c) => group(c.r.b, c.i).libs > 1);
+  const threat = ok.filter((c) => NB[c.i].some((j) => b[j] === 3 - col && group(c.r.b, j).libs === 1));
+  if (threat.length && Math.random() < 0.6) return any(threat);
+  const near = ok.filter((c) => stones > 14 || Math.min(Math.floor(c.i / N), c.i % N, N - 1 - Math.floor(c.i / N), N - 1 - (c.i % N)) >= 2);
+  return near.length && stones < 55 ? any(near) : null;
+}
+
 // Easy and Medium: flat Monte Carlo, trying each move with random games and keeping the one that wins most
-// often (Easy with less time and some randomness). Hard: the tree search above, for about 2 seconds.
+// often (Easy with less time and some randomness, and every other move as a beginner would). Hard, and hints:
+// the tree search above, for about 2 seconds (a hint: 1 second).
 export function bestMove(b, col, prev, level = 'medium', msOverride = 0) {
-  const ms = msOverride || { easy: 250, medium: 900, hard: 2200 }[level] || 900;
-  if (level === 'hard') return treeMove(b, col, prev, ms);
+  const ms = msOverride || { easy: 80, medium: 900, hard: 2200, hint: 1000 }[level] || 900;
+  if (level === 'hard' || level === 'hint') return treeMove(b, col, prev, ms);
   const cands = candidates(b, col, prev);
   if (!cands.length) return { pass: true };
-  // urgent: save own group in atari / capture
+  if (level === 'easy' && Math.random() < 0.5) { const c = casual(cands, b, col); if (c) return { i: c.i, winrate: 0.5 }; }
   const stop = Date.now() + ms;
   let rounds = 0;
   while (Date.now() < stop) {

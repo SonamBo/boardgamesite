@@ -425,7 +425,9 @@
     "Start a new game?": "Começar uma nova partida?",
     "Your current game will be lost.": "Sua partida atual será perdida.",
     "Resign this game?": "Desistir desta partida?",
-    "Keep playing": "Continuar jogando"
+    "Keep playing": "Continuar jogando",
+    "Resume your game?": "Quer continuar sua partida?",
+    "Resume game": "Continuar partida"
    },
    "patterns": [
     [
@@ -941,15 +943,31 @@
   "four-in-a-row": {
    "exact": {
     "The board is full.": "O tabuleiro está cheio.",
-    "Nicely played. Swap who goes first?": "Bem jogado. Trocar quem começa?",
     "Find the winning move": "Encontre a jogada da vitória",
     "Solved!": "Resolvido!",
     "Not this time": "Não foi dessa vez",
     "Not quite": "Quase",
     "Daily challenge": "Desafio diário",
-    "Come back tomorrow for a new one.": "Volte amanhã para um novo."
+    "Come back tomorrow for a new one.": "Volte amanhã para um novo.",
+    "Black to move. One move wins — you get one try.": "Vez das pretas. Um lance vence, e você só tem uma tentativa.",
+    "2 players": "2 jogadores",
+    "Nicely played. New game?": "Bem jogado. Nova partida?",
+    "Your turn: you go first this time": "Sua vez: desta vez você começa",
+    "Computer, Easy, you go first": "Computador, Fácil, você começa",
+    "Computer, Easy, you go second": "Computador, Fácil, você joga em segundo",
+    "Computer, Easy, random order": "Computador, Fácil, ordem aleatória",
+    "Computer, Medium, you go first": "Computador, Médio, você começa",
+    "Computer, Medium, you go second": "Computador, Médio, você joga em segundo",
+    "Computer, Medium, random order": "Computador, Médio, ordem aleatória",
+    "Computer, Hard, you go first": "Computador, Difícil, você começa",
+    "Computer, Hard, you go second": "Computador, Difícil, você joga em segundo",
+    "Computer, Hard, random order": "Computador, Difícil, ordem aleatória"
    },
    "patterns": [
+    [
+     "Player (\\d) resigned\\.",
+     "O jogador {1} desistiu."
+    ],
     [
      "1 win",
      "1 vitória"
@@ -1082,7 +1100,20 @@
   },
   "dots-and-boxes": {
    "exact": {
-    "Your turn: draw a line": "Sua vez: trace uma linha"
+    "Your turn: draw a line": "Sua vez: trace uma linha",
+    "2 players": "2 jogadores",
+    "Computer, Easy, 3×3": "Computador, Fácil, 3×3",
+    "Computer, Easy, 4×4": "Computador, Fácil, 4×4",
+    "Computer, Easy, 5×5": "Computador, Fácil, 5×5",
+    "Computer, Easy, 6×6": "Computador, Fácil, 6×6",
+    "Computer, Medium, 3×3": "Computador, Médio, 3×3",
+    "Computer, Medium, 4×4": "Computador, Médio, 4×4",
+    "Computer, Medium, 5×5": "Computador, Médio, 5×5",
+    "Computer, Medium, 6×6": "Computador, Médio, 6×6",
+    "Computer, Hard, 3×3": "Computador, Difícil, 3×3",
+    "Computer, Hard, 4×4": "Computador, Difícil, 4×4",
+    "Computer, Hard, 5×5": "Computador, Difícil, 5×5",
+    "Computer, Hard, 6×6": "Computador, Difícil, 6×6"
    },
    "patterns": [
     [
@@ -1134,8 +1165,12 @@
      "Quadrados: {1} a {2}."
     ],
     [
-     "Line ([hv]):(\\d+):(\\d+)",
-     "Linha {1}:{2}:{3}"
+     "Line between two dots, across, row (\\d), (\\d)",
+     "Linha entre dois pontos, horizontal, fileira {1}, {2}"
+    ],
+    [
+     "Line between two dots, down, row (\\d), (\\d)",
+     "Linha entre dois pontos, vertical, fileira {1}, {2}"
     ]
    ]
   },
