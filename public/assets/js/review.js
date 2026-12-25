@@ -42,6 +42,16 @@ function marksFor(game, move, kind, base = {}) {
   else out[move] = kind;
   return out;
 }
+// Checkers games: a capture jumps over a piece, so one stands between two squares of the move's path.
+const at = (sq) => [8 - Number(sq[1]), FILES.indexOf(sq[0])];
+function isCapture(position, path) {
+  return path.slice(1).some((to, k) => {
+    let [r, c] = at(path[k]);
+    const [tr, tc] = at(to), dr = Math.sign(tr - r), dc = Math.sign(tc - c);
+    for (r += dr, c += dc; r !== tr && c !== tc; r += dr, c += dc) if (position[r * 8 + c]) return true;
+    return false;
+  });
+}
 function label(game, position, move) {
   if (!move) return '';
   if (game === 'chess') {
@@ -52,7 +62,7 @@ function label(game, position, move) {
     });
     return m ? C.san(s, m) : move;
   }
-  if (game === 'checkers' || game === 'russian-checkers' || game === 'brazilian-checkers') return move.replace(/-/g, move.split('-').length > 2 ? '×' : '-');
+  if (game === 'checkers' || game === 'russian-checkers' || game === 'brazilian-checkers') { const path = move.split('-'); return path.join(isCapture(position, path) ? '×' : '-'); }
   if (game === 'reversi' || game === 'hex' || game === 'gomoku') return move;
   if (game === 'c4') return 'column ' + move;
   return 'pit ' + move.replace('t', '');
@@ -81,9 +91,17 @@ async function openReview(g) {
     </div></div>`;
   document.body.appendChild(box);
   document.body.classList.add('jtest-open');
-  const close = () => { box.remove(); document.body.classList.remove('jtest-open'); };
+  const from = document.activeElement;
+  const close = () => {
+    box.remove();
+    document.body.classList.remove('jtest-open');
+    document.removeEventListener('keydown', onKey, true);
+    if (from && from.isConnected) from.focus({ preventScroll: true });
+  };
+  // Esc closes the review only: a game in full screen stays in full screen
+  const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  document.addEventListener('keydown', onKey, true);
   box.querySelector('.jtest-x').addEventListener('click', close);
-  box.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   box.querySelector('.jtest-x').focus();
 
   const $ = (s) => box.querySelector(s);
@@ -92,7 +110,9 @@ async function openReview(g) {
   const { makeBoard } = await import('./learn-boards.js');
   const board = makeBoard(g.board, $('.rv-board'));
   const last = g.plies[g.plies.length - 1];
-  board.set(g.final || last.position);
+  // the same way round as the game was played
+  if (board.turn) board.turn(g.me === 'b' || g.me === -1);
+  board.set(g.final || last.position, g.me);
   board.interactive(false);
 
   const results = await analyseGame(g, (k, n, r) => {
@@ -121,7 +141,7 @@ async function openReview(g) {
       at = i;
       const r = sum.key[i];
       const n = results.indexOf(r) + 1;
-      board.set(r.position);
+      board.set(r.position, g.me);
       board.interactive(false);
       board.onMove(null);
       board.mark(marksFor(g.game, r.move, 'bad', marksFor(g.game, r.best, 'good')));
@@ -137,7 +157,7 @@ async function openReview(g) {
       if (nb) nb.onclick = () => show((at + 1) % sum.key.length);
     };
     const tryIt = (r) => {
-      board.set(r.position);
+      board.set(r.position, g.me);
       board.mark({});
       board.interactive(true);
       $('.rv-caption').textContent = 'Find a better move than the one you played.';
@@ -167,7 +187,7 @@ async function openReview(g) {
     b.title = CLASS_NAME[r.cls];
     b.innerHTML = '<small>' + n + '</small>' + esc(label(g.game, r.position, r.move)) + '<i>' + ICON[r.cls] + '</i>';
     b.onclick = () => {
-      board.set(r.position);
+      board.set(r.position, g.me);
       board.interactive(false);
       board.mark(marksFor(g.game, r.move, r.cls === 'best' || r.cls === 'good' ? 'good' : 'bad', r.cls === 'best' ? {} : marksFor(g.game, r.best, 'good')));
       $('.rv-caption').textContent = 'Your move ' + n + ': ' + CLASS_NAME[r.cls].toLowerCase() + (r.cls === 'best' ? '.' : '. Best was ' + label(g.game, r.position, r.best) + '.');

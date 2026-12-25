@@ -5,6 +5,7 @@ import { setStatus, levelSwitch, opponentSwitch, record, showResult, sideSwitch,
 import { ladder } from './ladder.js';
 import { online, roomInLink } from './online.js';
 import { offerReview, hideReview } from './review.js';
+import { pitLabels } from './board-labels.js';
 
 // every move this game, for the post-game review (pits '1'–'6' along the bottom, 't1'–'t6' along the top)
 let gameLog = [];
@@ -51,6 +52,7 @@ function cpuPick(b, p) { return pick(b, p, getLevel()); }
 
 // ---------- Drawing ----------
 const pitEls = [...document.querySelectorAll('.mc-pit')];
+pitLabels([...document.querySelectorAll('.mc-row.bot .mc-pit')]);
 // at most `cap` seeds are drawn (the count says how many): 24 in a pit, all 48 in a store
 function seedsHtml(n, cap = 24) {
   let h = '';

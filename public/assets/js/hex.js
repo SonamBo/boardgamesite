@@ -81,7 +81,7 @@ function render() {
   if (cursor < 0 || cursor >= n * n) cursor = Math.floor(n / 2) * n + Math.floor(n / 2);
   board.draw({
     n, b: B, last, win: winPath, turn: over ? 0 : turn,
-    cell: (i, v) => 'tabindex="' + (i === cursor ? 0 : -1) + '" role="button" aria-label="Row ' + (Math.floor(i / n) + 1) + ', column ' + (i % n + 1) + ', ' + (v ? colour(v).toLowerCase() : 'empty') + '"'
+    cell: (i, v) => 'tabindex="' + (i === cursor ? 0 : -1) + '" role="button" aria-label="' + 'abcdefghijk'[i % n] + (Math.floor(i / n) + 1) + ', ' + (v ? colour(v).toLowerCase() : 'empty') + '"'
   });
   if (focused) cellEl(cursor)?.focus({ preventScroll: true });
   svg.classList.toggle('wait', busy || over || cpuTurnNow());

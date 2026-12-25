@@ -8,6 +8,7 @@ import { play } from './sound.js';
 import { online, roomInLink } from './online.js';
 import { ladder } from './ladder.js';
 import { offerReview, hideReview } from './review.js';
+import { squareLabels } from './board-labels.js';
 
 // every move this game, for the post-game review (squares named a1–h8, gold moves up from rank 1)
 let gameLog = [];
@@ -82,6 +83,7 @@ for (let i = 0; i < 64; i++) {
   boardEl.appendChild(btn);
   cells.push(btn);
 }
+squareLabels(boardEl);
 boardEl.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-i]');
   if (btn) onSquare(Number(btn.dataset.i));

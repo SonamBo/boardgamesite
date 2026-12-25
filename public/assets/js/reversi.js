@@ -5,6 +5,7 @@ import { online, roomInLink } from './online.js';
 import { setStatus, showResult, hideResult, setTurn, levelSwitch, record, opponentSwitch, sideSwitch, movesFirst, hintButton, moveHistory, askResume, modeName, gameInProgress, confirmNewGame, askCard, tapConfirm, animationSwitch, playAgain } from './game-ui.js';
 import { track } from './firebase.js';
 import { offerReview, hideReview } from './review.js';
+import { squareLabels } from './board-labels.js';
 import { store } from './site.js';
 import { play } from './sound.js';
 
@@ -65,6 +66,7 @@ for (let i = 0; i < 64; i++) {
   boardEl.appendChild(btn);
   cells.push(btn);
 }
+squareLabels(boardEl, { top: 1, checks: false });
 boardEl.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-i]');
   // key: a click from the keyboard plays straight away; a tap may first show what the move flips

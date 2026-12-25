@@ -298,11 +298,13 @@ export function moveHistory({ show }) {
 // play black" with Resume game / New game. Resolves true to resume.
 export const modeName = (friend, level, extra = '') => (friend ? '2 players' : 'Computer, ' + level[0].toUpperCase() + level.slice(1) + (extra ? ', ' + extra : ''));
 // A question in a card over the board (the style of the Resume card). Resolves true for the first button.
+let closeMaxMenu = () => {};   // set by setupMaximise
 export function askCard({ title, text, detail = '', yes, no, focusNo = false, closeOn = null }) {
   return new Promise((done) => {
     // over the board (Solitaire has no board column: over its whole table)
     const col = document.querySelector('[data-max-root] .board-col') || document.querySelector('[data-max-root]');
     if (!col) return done(true);
+    closeMaxMenu();   // in full screen the menu would cover the question on a phone
     if (getComputedStyle(col).position === 'static') col.style.position = 'relative';
     const card = document.createElement('div');
     card.className = 'resume-card';
@@ -740,6 +742,7 @@ function setupMaximise() {
     (acts.querySelector('button:not([hidden]):not(:disabled)') || menuBtn).focus();
   };
   const closeMenu = () => { document.body.classList.remove('max-menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+  closeMaxMenu = closeMenu;
   menuBtn.addEventListener('click', () => (document.body.classList.contains('max-menu-open') ? closeMenu() : openMenu()));
   fab.querySelector('#max-exit').addEventListener('click', () => btn.click());
   // a tap outside the menu closes it
