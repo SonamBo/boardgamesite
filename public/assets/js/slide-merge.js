@@ -6,6 +6,7 @@ import { play } from './sound.js';
 import { soloRecord, miniStats } from './solo.js';
 
 const $ = (id) => document.getElementById(id);
+const T = (w) => (window.BGS_T ? window.BGS_T(w) : w);   // the page's language, for the board's description
 const N = 4;
 const SAVE = 'bgs-merge-game';
 const rec = soloRecord('bgs-merge-stats', { onPaint: paintRecord });
@@ -161,7 +162,7 @@ function render() {
   $('score').textContent = String(score);
   $('best').textContent = String(Math.max(score, rec.best.top || 0));
   $('undo').disabled = !prev;
-  boardEl.setAttribute('aria-label', 'Board: ' + grid.map((row) => row.map((t) => (t ? t.v : 'empty')).join(', ')).join('; '));
+  boardEl.setAttribute('aria-label', T('Board') + ': ' + grid.map((row) => row.map((t) => (t ? t.v : T('empty'))).join(', ')).join('; '));
 }
 
 function showResult(kind, text, sub, btn) {

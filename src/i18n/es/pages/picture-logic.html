@@ -1,0 +1,115 @@
+<!-- title: Nonogramas online gratis | BoardGameSite -->
+<!-- description: Resuelve nonogramas gratis en tu navegador: 77 dibujos de 5×5, 10×10 y 15×15, todos con lógica y sin adivinar, con pistas, deshacer y mejores tiempos. -->
+<!-- path: /es/jugar/nonogramas -->
+<!-- out: es/jugar/nonogramas.html -->
+<!-- alt: /play/picture-logic -->
+<!-- nav: play -->
+<!-- script: /assets/js/picture-logic.js -->
+<!-- kind: game -->
+<!-- game: picture-logic -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos los juegos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 0.95">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Nonogramas</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Sonido" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Descubre el dibujo escondido</p>
+      </div>
+      <div class="pic-bar">
+        <div class="seg" role="group" aria-label="Qué hace un toque">
+          <button type="button" data-tool="fill"><span class="pic-swatch" aria-hidden="true"></span>Rellenar</button>
+          <button type="button" data-tool="cross"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Tachar</button>
+        </div>
+        <button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Deshacer</button>
+        <button id="clear" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Borrar</button>
+        <button id="check" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Revisar</button>
+        <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Pista</button>
+      </div>
+      <div class="board-fit pic-wrap">
+        <div id="pic-grid" class="pic" role="group" aria-label="Cuadrícula. Muévete con las flechas, rellena con Intro y tacha con X."></div>
+      </div>
+      <p class="board-hint">Toca para rellenar o arrastra por una fila o columna. Haz clic derecho o usa Tachar para marcar las casillas vacías. Tu historial: <span id="record">0 dibujos resueltos</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card solo-stats">
+        <p><span>Tiempo</span><b id="time">0:00</b></p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Tamaño de la cuadrícula</p>
+        <div class="seg" role="group" aria-label="Tamaño de la cuadrícula (empieza una partida nueva)">
+          <button type="button" data-level="easy">5×5</button>
+          <button type="button" data-level="medium">10×10</button>
+          <button type="button" data-level="hard">15×15</button>
+        </div>
+        <p class="seg-label">Puzles</p>
+        <div class="seg" role="group" aria-label="Tipo de puzle (empieza una partida nueva)">
+          <button type="button" data-kind="pictures">Dibujos</button>
+          <button type="button" data-kind="random">Al azar</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jugar otra vez</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Nueva partida</button>
+
+      <div class="panel-box card-dark">
+        <h2>Cómo se juega</h2>
+        <p>Los números de cada fila y columna indican, en orden, la longitud de los grupos de casillas rellenas. Rellena las casillas para cumplir todas las pistas.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crea una cuenta gratis para guardar tu historial en cualquier dispositivo.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Regístrate gratis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Cómo resolver un nonograma</h2>
+  <p>Un nonograma esconde un dibujo en una cuadrícula. Los números junto a cada fila y sobre cada columna te dicen cómo encontrarlo.</p>
+  <ol>
+    <li><strong>Lee los números.</strong> Cada uno es un grupo de casillas rellenas en esa fila o columna, en orden. <strong>3 1</strong> significa tres seguidas, al menos un hueco y luego una sola.</li>
+    <li><strong>Rellena las casillas seguras.</strong> Toca una casilla o arrastra para rellenar varias.</li>
+    <li><strong>Tacha las que quedan vacías.</strong> Cambia a <strong>Tachar</strong> o haz clic derecho. Las cruces son solo notas para ti.</li>
+    <li><strong>Termina el dibujo.</strong> Cuando todas las filas y columnas cumplen sus números, está resuelto. Un número se pone gris cuando los grupos miden lo correcto, pero eso no prueba que estén en su sitio.</li>
+  </ol>
+  <p>Hay 77 dibujos: 23 pequeños, 34 medianos y 20 grandes. Si quieres más, elige <strong>Al azar</strong> y no se acaban nunca. ¿No avanzas? <strong>Pista</strong> rellena una casilla y te dice qué fila o columna lo demuestra. <strong>Revisar</strong> marca los errores en rojo.</p>
+
+  <h2>Trucos para resolverlos</h2>
+  <ul>
+    <li><strong>Empieza por los números grandes.</strong> En una fila de 10, un 8 obliga a rellenar las 6 casillas del centro.</li>
+    <li><strong>Suma los números.</strong> Si con un hueco entre cada uno ocupan toda la fila, ya la tienes completa.</li>
+    <li><strong>Alterna filas y columnas.</strong> Cada casilla que decides en una fila te da información de su columna.</li>
+    <li><strong>Aprovecha los bordes.</strong> Una casilla rellena en el borde es siempre el principio de un grupo.</li>
+  </ul>
+
+  <h2>Preguntas frecuentes sobre nonogramas</h2>
+  <section class="faq">
+    <h3>¿Hay que adivinar alguna vez?</h3>
+    <p>No. Todos están comprobados y se resuelven con lógica, línea a línea.</p>
+    <h3>¿Para qué sirven las cruces?</h3>
+    <p>Te recuerdan qué casillas van vacías. No cuentan para el resultado.</p>
+    <h3>¿Las pistas afectan a mi mejor tiempo?</h3>
+    <p>Con Pista o Revisar el nonograma cuenta como resuelto, pero los mejores tiempos son solo sin ayuda.</p>
+    <h3>¿Se guarda mi nonograma?</h3>
+    <p>Sí. La cuadrícula, los pasos y el tiempo se guardan en tu navegador.</p>
+    <h3>¿Es gratis?</h3>
+    <p>Sí. Juega todo lo que quieras en cualquier dispositivo, sin descargas y sin cuenta.</p>
+  </section>
+</section>
+
+{{related:picture-logic}}

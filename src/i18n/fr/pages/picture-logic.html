@@ -1,0 +1,115 @@
+<!-- title: Nonogramme en ligne gratuit (logigraphe) | BoardGameSite -->
+<!-- description: Résolvez des nonogrammes gratuits en ligne : 77 dessins en 5×5, 10×10 et 15×15, toujours par la logique, avec indices, annulation et meilleurs temps. -->
+<!-- path: /fr/jouer/nonogramme -->
+<!-- out: fr/jouer/nonogramme.html -->
+<!-- alt: /play/picture-logic -->
+<!-- nav: play -->
+<!-- script: /assets/js/picture-logic.js -->
+<!-- kind: game -->
+<!-- game: picture-logic -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Tous les jeux
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 0.95">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Nonogramme</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Son" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Trouvez le dessin caché</p>
+      </div>
+      <div class="pic-bar">
+        <div class="seg" role="group" aria-label="Effet d’un appui">
+          <button type="button" data-tool="fill"><span class="pic-swatch" aria-hidden="true"></span>Remplir</button>
+          <button type="button" data-tool="cross"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Barrer</button>
+        </div>
+        <button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Annuler</button>
+        <button id="clear" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Effacer</button>
+        <button id="check" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Vérifier</button>
+        <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Indice</button>
+      </div>
+      <div class="board-fit pic-wrap">
+        <div id="pic-grid" class="pic" role="group" aria-label="Grille. Déplacez-vous avec les flèches, remplissez avec Entrée, barrez avec X."></div>
+      </div>
+      <p class="board-hint">Touchez pour remplir, ou glissez le long d’une ligne ou d’une colonne. Clic droit ou Barrer pour marquer les cases vides. Votre historique : <span id="record">0 dessin trouvé</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card solo-stats">
+        <p><span>Temps</span><b id="time">0:00</b></p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Taille de la grille</p>
+        <div class="seg" role="group" aria-label="Taille de la grille (lance une nouvelle partie)">
+          <button type="button" data-level="easy">5×5</button>
+          <button type="button" data-level="medium">10×10</button>
+          <button type="button" data-level="hard">15×15</button>
+        </div>
+        <p class="seg-label">Grilles</p>
+        <div class="seg" role="group" aria-label="Type de grille (lance une nouvelle partie)">
+          <button type="button" data-kind="pictures">Dessins</button>
+          <button type="button" data-kind="random">Au hasard</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Rejouer</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Nouvelle partie</button>
+
+      <div class="panel-box card-dark">
+        <h2>Comment jouer</h2>
+        <p>Les nombres de chaque ligne et colonne donnent, dans l’ordre, la longueur des groupes de cases remplies. Remplissez les cases pour respecter tous les nombres.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Créez un compte gratuit pour retrouver votre historique sur tous vos appareils.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Inscription gratuite</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Comment résoudre un nonogramme</h2>
+  <p>Un nonogramme, ou logigraphe, cache un dessin dans une grille. Les nombres à côté de chaque ligne et au-dessus de chaque colonne vous disent comment le trouver.</p>
+  <ol>
+    <li><strong>Lisez les nombres.</strong> Chacun est un groupe de cases remplies dans la ligne ou la colonne, dans l’ordre. <strong>3 1</strong> veut dire trois cases, au moins un vide, puis une seule case.</li>
+    <li><strong>Remplissez les cases sûres.</strong> Touchez une case, ou glissez pour en remplir plusieurs.</li>
+    <li><strong>Barrez les cases vides.</strong> Passez sur <strong>Barrer</strong> ou faites un clic droit. Les croix sont de simples repères.</li>
+    <li><strong>Terminez le dessin.</strong> Quand toutes les lignes et colonnes respectent leurs nombres, c’est gagné. Un nombre devient gris quand les groupes ont la bonne longueur, mais cela ne prouve pas qu’ils sont à la bonne place.</li>
+  </ol>
+  <p>Il y a 77 dessins à trouver : 23 petits, 34 moyens et 20 grands. Pour en avoir plus, choisissez <strong>Au hasard</strong>, sans limite. Bloqué ? <strong>Indice</strong> remplit une case et nomme la ligne ou la colonne qui le prouve. <strong>Vérifier</strong> marque les erreurs en rouge.</p>
+
+  <h2>Astuces pour avancer</h2>
+  <ul>
+    <li><strong>Commencez par les grands nombres.</strong> Sur une ligne de 10, un 8 impose les 6 cases du milieu.</li>
+    <li><strong>Faites l’addition.</strong> Si les nombres, avec un vide entre chacun, remplissent toute la ligne, elle est entièrement connue.</li>
+    <li><strong>Alternez lignes et colonnes.</strong> Chaque case trouvée dans une ligne renseigne sa colonne.</li>
+    <li><strong>Servez-vous des bords.</strong> Une case remplie contre le bord est toujours le début d’un groupe.</li>
+  </ul>
+
+  <h2>Questions fréquentes sur les nonogrammes</h2>
+  <section class="faq">
+    <h3>Faut-il parfois deviner ?</h3>
+    <p>Non. Chaque grille est vérifiée et se résout par la logique, ligne après ligne.</p>
+    <h3>À quoi servent les croix ?</h3>
+    <p>Elles rappellent les cases qui restent vides. Elles ne comptent pas dans le résultat.</p>
+    <h3>Les indices comptent-ils pour mon meilleur temps ?</h3>
+    <p>Avec Indice ou Vérifier, la grille compte comme résolue, mais les meilleurs temps sont réservés aux grilles faites sans aide.</p>
+    <h3>Ma grille est-elle enregistrée ?</h3>
+    <p>Oui. La grille, les coups et le temps sont enregistrés dans votre navigateur.</p>
+    <h3>Est-ce gratuit ?</h3>
+    <p>Oui. Jouez autant que vous voulez sur tous vos appareils, sans téléchargement ni compte.</p>
+  </section>
+</section>
+
+{{related:picture-logic}}

@@ -328,7 +328,7 @@ test('Picture Logic: Check marks mistakes, Hint explains, the finished picture i
   await expect(cells.nth(empty)).not.toHaveClass(/\bon\b/);
   for (let i = 0; i < flat.length; i++) if (flat[i] && !/\bon\b/.test(await cells.nth(i).getAttribute('class'))) await cells.nth(i).click();
   await expect(page.locator('#result-text')).toContainText(P.name + '!');
-  await expect(page.locator('#result-sub')).toContainText('1 of 23 pictures found at this size.');
+  await expect(page.locator('#result-sub')).toContainText('Pictures found at this size: 1 of 23.');
   await page.click('.result-peek');
   await page.click('[data-kind="random"]');
   await expect(status(page)).toHaveText('Fill in the pattern');

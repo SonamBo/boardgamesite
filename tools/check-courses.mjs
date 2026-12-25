@@ -88,7 +88,7 @@ const mancala = {
 };
 // Go, Reversi and Four in a Row: the lesson boards' own rules, so the two can't disagree
 const wrap = (A) => ({ ...A, load(p, where) { try { return A.load(p); } catch (e) { err(where, e.message); return null; } } });
-const ADAPTERS = { chess, checkers, 'russian-checkers': checkersWith(RK), 'brazilian-checkers': checkersWith(BK), mancala, go: wrap(RULES.go), reversi: wrap(RULES.reversi), c4: wrap(RULES.c4), gomoku: wrap(RULES.gomoku), hex: wrap(RULES.hex), morris: wrap(RULES.morris), dots: wrap(RULES.dots), tricks: wrap(RULES.tricks), gin: wrap(RULES.gin), freecell: wrap(RULES.freecell), spider: wrap(RULES.spider), dice: wrap(RULES.dice), mines: wrap(RULES.mines), nonogram: wrap(RULES.nonogram), cryptogram: wrap(RULES.cryptogram), sudoku: wrap(RULES.sudoku), backgammon: wrap(RULES.backgammon), solitaire: wrap(RULES.solitaire) };
+const ADAPTERS = { chess, checkers, 'russian-checkers': checkersWith(RK), 'brazilian-checkers': checkersWith(BK), mancala, go: wrap(RULES.go), reversi: wrap(RULES.reversi), c4: wrap(RULES.c4), gomoku: wrap(RULES.gomoku), hex: wrap(RULES.hex), morris: wrap(RULES.morris), dots: wrap(RULES.dots), tricks: wrap(RULES.tricks), gin: wrap(RULES.gin), freecell: wrap(RULES.freecell), spider: wrap(RULES.spider), dice: wrap(RULES.dice), mines: wrap(RULES.mines), nonogram: wrap(RULES.nonogram), cryptogram: wrap(RULES.cryptogram), merge: wrap(RULES.merge), sudoku: wrap(RULES.sudoku), backgammon: wrap(RULES.backgammon), solitaire: wrap(RULES.solitaire) };
 
 function checkCourse(file) {
   const course = JSON.parse(readFileSync(join(dir, file), 'utf8'));

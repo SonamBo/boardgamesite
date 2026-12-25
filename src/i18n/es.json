@@ -42,7 +42,8 @@
   "3 min": "3 min",
   "5 min": "5 min",
   "10 min": "10 min",
-  "For teachers": "Para docentes"
+  "For teachers": "Para docentes",
+  "8 min": "8 min"
  },
  "games": {
   "chess": {
@@ -176,6 +177,24 @@
    "full": "Solitario Golf",
    "card": "Juega cartas una más alta o más baja que la del descarte para despejar siete columnas. Como en el golf, menos es mejor.",
    "blurb": "Despeja siete columnas, una más o una menos. Gana la puntuación baja."
+  },
+  "slide-merge": {
+   "name": "2048",
+   "full": "2048",
+   "card": "Desliza las fichas y une números iguales. Deja la más grande en una esquina y llega hasta 2048.",
+   "blurb": "Une números iguales hasta llegar a 2048."
+  },
+  "sliding-tiles": {
+   "name": "Puzle deslizante",
+   "full": "Puzle deslizante",
+   "card": "El clásico juego del 15. Pon en orden las fichas numeradas en un tablero de 3×3, 4×4 o 5×5.",
+   "blurb": "Ordena las fichas, de 3×3 a 5×5."
+  },
+  "picture-logic": {
+   "name": "Nonogramas",
+   "full": "Nonogramas",
+   "card": "Los números de cada fila y columna te dicen qué casillas rellenar hasta que aparece un dibujo.",
+   "blurb": "Descubre un dibujo escondido con lógica."
   }
  },
  "runtime": {
@@ -2578,6 +2597,210 @@
     [
      "Your best is (\\d+)\\.",
      "Tu mejor marca es {1}."
+    ]
+   ]
+  },
+  "slide-merge": {
+   "exact": {
+    "Slide & Merge": "2048",
+    "Join the numbers to reach 2048": "Une los números hasta llegar a 2048",
+    "You made 2048!": "¡Has llegado a 2048!",
+    "Keep going to beat your best.": "Sigue para superar tu récord.",
+    "Keep going": "Seguir jugando",
+    "No moves left": "No quedan jugadas",
+    "A new best score!": "¡Nuevo récord de puntos!",
+    "Keep going: how high can you get?": "Sigue: ¿hasta dónde llegarás?",
+    "Your last move was taken back": "Se ha deshecho tu última jugada",
+    "empty": "vacía",
+    "Board": "Tablero"
+   },
+   "patterns": [
+    [
+     "Score (\\d+)\\.",
+     "{1} puntos."
+    ],
+    [
+     "Final score (\\d+)\\.",
+     "Puntuación final: {1}."
+    ],
+    [
+     "Biggest tile (\\d+)\\.",
+     "Ficha más alta: {1}."
+    ],
+    [
+     "(\\d+) times? reached 2048",
+     "{1} veces has llegado a 2048"
+    ],
+    [
+     "best score (\\d+)",
+     "récord {1}"
+    ]
+   ]
+  },
+  "sliding-tiles": {
+   "exact": {
+    "Sliding Tiles": "Puzle deslizante",
+    "Your puzzle is where you left it": "Tu puzle sigue donde lo dejaste",
+    "Puzzle solved!": "¡Puzle resuelto!",
+    "Your fewest moves yet!": "¡Tu mínimo de movimientos!",
+    "3×3: 8 tiles to put in order": "3×3: 8 fichas que ordenar",
+    "4×4: 15 tiles, the classic size": "4×4: 15 fichas, el tamaño clásico",
+    "5×5: 24 tiles to put in order": "5×5: 24 fichas que ordenar"
+   },
+   "patterns": [
+    [
+     "Put the tiles in order, 1 to (\\d+)",
+     "Pon las fichas en orden, del 1 al {1}"
+    ],
+    [
+     "Solved in (\\d+) moves!",
+     "¡Resuelto en {1} movimientos!"
+    ],
+    [
+     "(\\d+) moves in ([\\d:]+)\\.",
+     "{1} movimientos en {2}."
+    ],
+    [
+     "(\\d+) puzzles? solved",
+     "{1} puzles resueltos"
+    ],
+    [
+     "(\\d×\\d) best ([\\d:]+), (\\d+) moves",
+     "{1}: mejor {2}, {3} movimientos"
+    ],
+    [
+     "(\\d×\\d) best ([\\d:]+)",
+     "{1}: mejor {2}"
+    ],
+    [
+     "Tile (\\d+), row (\\d), column (\\d), can slide",
+     "Ficha {1}, fila {2}, columna {3}, se puede mover"
+    ],
+    [
+     "Tile (\\d+), row (\\d), column (\\d)",
+     "Ficha {1}, fila {2}, columna {3}"
+    ],
+    [
+     "(\\d+) moves",
+     "{1} movimientos"
+    ]
+   ]
+  },
+  "picture-logic": {
+   "exact": {
+    "Fill in the hidden picture": "Descubre el dibujo escondido",
+    "Fill in the pattern": "Completa el patrón",
+    "Pattern complete!": "¡Patrón completo!",
+    "Nothing to check yet": "Todavía no hay nada que revisar",
+    "No mistakes so far": "Ningún error por ahora",
+    "1 square is wrong: it’s marked in red": "1 casilla está mal: la tienes en rojo",
+    "Hint: the marked square was wrong, so it’s blank again.": "Pista: la casilla marcada estaba mal y vuelve a estar vacía.",
+    "Best times are for puzzles solved without help.": "Los mejores tiempos son solo sin ayuda.",
+    "Your picture is where you left it": "Tu dibujo sigue donde lo dejaste",
+    "5×5: a small picture, good for learning": "5×5: un dibujo pequeño, ideal para aprender",
+    "10×10: a medium picture": "10×10: un dibujo mediano",
+    "15×15: a big picture, with the most to work out": "15×15: un dibujo grande, con mucho que pensar",
+    "filled": "rellena",
+    "empty": "vacía",
+    "blank": "vacía",
+    "crossed out": "tachada",
+    "row": "fila",
+    "column": "columna",
+    "an anchor": "un ancla",
+    "an apple": "una manzana",
+    "an arrow": "una flecha",
+    "a balloon": "un globo",
+    "a bell": "una campana",
+    "a butterfly": "una mariposa",
+    "a cactus": "un cactus",
+    "a car": "un coche",
+    "a castle": "un castillo",
+    "a cat": "un gato",
+    "a chair": "una silla",
+    "a crescent moon": "una luna creciente",
+    "a crown": "una corona",
+    "a cup and saucer": "una taza con platillo",
+    "a cup of tea": "una taza de té",
+    "a dinosaur": "un dinosaurio",
+    "a duck": "un pato",
+    "a fish": "un pez",
+    "a flag": "una bandera",
+    "a frog": "una rana",
+    "a gem": "una gema",
+    "a ghost": "un fantasma",
+    "a heart": "un corazón",
+    "an hourglass": "un reloj de arena",
+    "a house": "una casa",
+    "a key": "una llave",
+    "a lamp": "una lámpara",
+    "a lighthouse": "un faro",
+    "a mushroom": "una seta",
+    "a musical note": "una nota musical",
+    "musical notes": "notas musicales",
+    "an owl": "un búho",
+    "a penguin": "un pingüino",
+    "a pine tree": "un pino",
+    "a present": "un regalo",
+    "a rabbit": "un conejo",
+    "a robot": "un robot",
+    "a rocket": "un cohete",
+    "a sailing boat": "un velero",
+    "a skull": "una calavera",
+    "a smiling face": "una cara sonriente",
+    "a snowman": "un muñeco de nieve",
+    "a star": "una estrella",
+    "a tent": "una tienda de campaña",
+    "a tree": "un árbol",
+    "a trophy": "un trofeo",
+    "a tulip": "un tulipán",
+    "a turtle": "una tortuga",
+    "an umbrella": "un paraguas",
+    "a whale": "una ballena"
+   },
+   "patterns": [
+    [
+     "It’s (an? .+)!",
+     "¡Es {1}!"
+    ],
+    [
+     "They’re (.+)!",
+     "¡Son {1}!"
+    ],
+    [
+     "(\\d+) squares are wrong: they’re marked in red",
+     "{1} casillas están mal: las tienes en rojo"
+    ],
+    [
+     "Hint: the clue for (row|column) (\\d+) proves the marked square is (filled|empty)\\.",
+     "Pista: los números de la {1} {2} demuestran que la casilla marcada está {3}."
+    ],
+    [
+     "(\\d+×\\d+) in ([\\d:]+)\\.",
+     "{1} en {2}."
+    ],
+    [
+     "Pictures found at this size: (\\d+) of (\\d+)\\.",
+     "Dibujos encontrados en este tamaño: {1} de {2}."
+    ],
+    [
+     "(\\d+) pictures? solved",
+     "{1} dibujos resueltos"
+    ],
+    [
+     "(\\d+×\\d+) best ([\\d:]+)",
+     "{1}: mejor {2}"
+    ],
+    [
+     "Row (\\d+), column (\\d+): (.+)",
+     "Fila {1}, columna {2}: {3}"
+    ],
+    [
+     "Column (\\d+): ([\\d, ]+)",
+     "Columna {1}: {2}"
+    ],
+    [
+     "Row (\\d+): ([\\d, ]+)",
+     "Fila {1}: {2}"
     ]
    ]
   }

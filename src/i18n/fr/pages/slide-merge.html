@@ -1,0 +1,103 @@
+<!-- title: Jouer au 2048 gratuit en ligne | BoardGameSite -->
+<!-- description: Jouez au 2048 gratuitement dans votre navigateur : faites glisser les tuiles, fusionnez les nombres égaux, annulez un coup et battez votre record. Sans téléchargement. -->
+<!-- path: /fr/jouer/2048 -->
+<!-- out: fr/jouer/2048.html -->
+<!-- alt: /play/slide-merge -->
+<!-- nav: play -->
+<!-- script: /assets/js/slide-merge.js -->
+<!-- kind: game -->
+<!-- game: slide-merge -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Tous les jeux
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 0.8">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">2048</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Son" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Fusionnez les nombres jusqu’à 2048</p>
+      </div>
+      <div class="board-fit mg-wrap">
+        <div id="merge-board" class="mg-board" role="img" aria-label="Plateau">
+          <div id="merge-tiles" class="mg-tiles"></div>
+        </div>
+        <div class="mg-pad" aria-label="Déplacer les tuiles">
+          <button type="button" class="tool-btn" data-dir="left" aria-label="Glisser à gauche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="tool-btn" data-dir="up" aria-label="Glisser vers le haut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+          <button type="button" class="tool-btn" data-dir="down" aria-label="Glisser vers le bas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+          <button type="button" class="tool-btn" data-dir="right" aria-label="Glisser à droite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Annuler</button>
+        </div>
+      </div>
+      <p class="board-hint">Glissez le doigt sur le plateau ou utilisez les flèches. Votre historique : <span id="record">0 fois 2048 atteint</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card solo-stats">
+        <p><span>Score</span><b id="score">0</b></p>
+        <p><span>Record</span><b id="best">0</b></p>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Rejouer</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Nouvelle partie</button>
+
+      <div class="panel-box card-dark">
+        <h2>Comment jouer</h2>
+        <p>Faites glisser toutes les tuiles dans une direction. Deux tuiles de même nombre fusionnent en une seule, avec leur somme. Obtenez une tuile 2048 pour gagner.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Créez un compte gratuit pour retrouver votre historique sur tous vos appareils.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Inscription gratuite</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Comment jouer au 2048</h2>
+  <p>Le 2048 est un jeu de nombres sur un plateau de 4×4. Chaque coup fait glisser toutes les tuiles aussi loin que possible dans une direction, et les nombres égaux fusionnent.</p>
+  <ol>
+    <li><strong>Faites glisser les tuiles.</strong> Glissez le doigt sur le plateau, utilisez les flèches du clavier ou touchez les flèches en dessous. Chaque tuile va aussi loin qu’elle peut.</li>
+    <li><strong>Fusionnez les nombres égaux.</strong> Quand deux tuiles de même nombre se rencontrent, elles n’en font plus qu’une, avec leur somme : deux 8 donnent 16. Une tuile ne fusionne qu’une fois par coup.</li>
+    <li><strong>Une nouvelle tuile apparaît.</strong> Après chaque coup, un 2, ou parfois un 4, arrive sur une case libre.</li>
+    <li><strong>Atteignez 2048 pour gagner.</strong> Vous pouvez ensuite continuer et viser une tuile encore plus grande.</li>
+    <li><strong>La partie se termine</strong> quand le plateau est plein et que rien ne peut plus fusionner.</li>
+  </ol>
+  <p>Chaque fusion ajoute la valeur de la nouvelle tuile à votre score. Une erreur ? <strong>Annuler</strong> reprend votre dernier coup, même celui qui a mis fin à la partie.</p>
+
+  <h2>Astuces pour atteindre 2048</h2>
+  <ul>
+    <li><strong>Gardez la plus grande tuile dans un coin.</strong> Plutôt un coin du bas, pendant toute la partie.</li>
+    <li><strong>Utilisez surtout deux directions.</strong> Si votre coin est en bas à gauche, jouez surtout vers le bas et vers la gauche, et évitez le haut.</li>
+    <li><strong>Gardez la ligne du bas pleine.</strong> Une ligne pleine ne bouge pas sur le côté : votre grande tuile reste dans son coin.</li>
+    <li><strong>Construisez une chaîne.</strong> Rangez la ligne du bas du plus grand au plus petit, par exemple 256, 128, 64, 32. Une petite fusion entraîne alors toutes les autres.</li>
+  </ul>
+
+  <h2>Questions fréquentes sur le 2048</h2>
+  <section class="faq">
+    <h3>Est-ce le 2048 classique ?</h3>
+    <p>Oui. Les règles sont les mêmes : faites glisser les tuiles, fusionnez les nombres égaux et obtenez une tuile 2048.</p>
+    <h3>Peut-on continuer après 2048 ?</h3>
+    <p>Oui. Choisissez Continuer et visez 4096 et plus, tant qu’il reste des coups possibles.</p>
+    <h3>Peut-on annuler un coup ?</h3>
+    <p>Oui, le dernier, une fois avant d’en jouer un autre.</p>
+    <h3>Ma partie est-elle enregistrée ?</h3>
+    <p>Oui. Le plateau et le score sont enregistrés dans votre navigateur : vous pouvez reprendre plus tard.</p>
+    <h3>Est-ce gratuit ?</h3>
+    <p>Oui. Jouez autant que vous voulez sur téléphone, tablette ou ordinateur, sans téléchargement ni compte.</p>
+  </section>
+</section>
+
+{{related:slide-merge}}

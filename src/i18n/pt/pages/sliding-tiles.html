@@ -1,0 +1,100 @@
+<!-- title: Quebra-cabeça deslizante grátis (jogo do 15) | BoardGameSite -->
+<!-- description: Jogue grátis o clássico quebra-cabeça deslizante: ponha as peças numeradas em ordem em 3×3, 4×4 ou 5×5, com melhores tempos e menos movimentos. -->
+<!-- path: /pt/jogar/quebra-cabeca-deslizante -->
+<!-- out: pt/jogar/quebra-cabeca-deslizante.html -->
+<!-- alt: /play/sliding-tiles -->
+<!-- nav: play -->
+<!-- script: /assets/js/sliding-tiles.js -->
+<!-- kind: game -->
+<!-- game: sliding-tiles -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos os jogos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 0.95">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Quebra-cabeça deslizante</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Som" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Ponha as peças em ordem</p>
+      </div>
+      <div class="board-fit st-wrap">
+        <div id="slide-board" class="st-board" role="group" aria-label="Quebra-cabeça deslizante. Toque em uma peça alinhada com o espaço para movê-la, ou use as setas."></div>
+      </div>
+      <p class="board-hint">Toque em uma peça da mesma linha ou coluna do espaço para movê-la. As setas também funcionam. Seu histórico: <span id="record">0 quebra-cabeças resolvidos</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card solo-stats">
+        <p><span>Movimentos</span><b id="moves">0</b></p>
+        <p><span>Tempo</span><b id="time">0:00</b></p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Tamanho do tabuleiro</p>
+        <div class="seg" role="group" aria-label="Tamanho do tabuleiro (começa uma nova partida)">
+          <button type="button" data-level="easy">3×3</button>
+          <button type="button" data-level="medium">4×4</button>
+          <button type="button" data-level="hard">5×5</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jogar de novo</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Nova partida</button>
+
+      <div class="panel-box card-dark">
+        <h2>Como se joga</h2>
+        <p>Deslize as peças para o espaço até ficarem em ordem: o 1 em cima à esquerda e o espaço embaixo à direita.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crie uma conta grátis para salvar seu histórico em qualquer aparelho.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Cadastre-se grátis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Como resolver o quebra-cabeça deslizante</h2>
+  <p>No quebra-cabeça deslizante, também chamado de jogo do 15, peças numeradas ficam embaralhadas em um quadro com um espaço vazio. Mova-as até voltarem à ordem.</p>
+  <ol>
+    <li><strong>Deslize uma peça para o espaço.</strong> Toque em uma peça ao lado do espaço e ela vai para lá.</li>
+    <li><strong>Mova várias de uma vez.</strong> Toque em uma peça mais longe na mesma linha ou coluna, e todas as do meio deslizam junto. Cada peça conta como um movimento.</li>
+    <li><strong>Ponha em ordem.</strong> O 1 fica em cima à esquerda e segue linha por linha, com o espaço embaixo à direita.</li>
+  </ol>
+  <p>Escolha <strong>3×3</strong> (8 peças) para algo rápido, <strong>4×4</strong> (15 peças) para o clássico ou <strong>5×5</strong> (24 peças) para um desafio longo. Peças no lugar certo ficam douradas.</p>
+
+  <h2>Dicas para resolver</h2>
+  <ul>
+    <li><strong>Resolva primeiro a linha de cima, depois a seguinte.</strong> Linha pronta não se mexe mais.</li>
+    <li><strong>Coloque juntas as duas últimas peças de uma linha.</strong> No 4×4: ponha o 4 onde vai o 3, o 3 logo abaixo e o espaço no canto. Com dois movimentos, a linha fica pronta.</li>
+    <li><strong>Deixe as duas últimas linhas para o fim.</strong> Resolva coluna por coluna, da esquerda para a direita.</li>
+    <li><strong>No começo, não conte os movimentos.</strong> Aprenda o método e depois ganhe velocidade.</li>
+  </ul>
+
+  <h2>Perguntas frequentes sobre o quebra-cabeça deslizante</h2>
+  <section class="faq">
+    <h3>Todos têm solução?</h3>
+    <p>Sim. Cada um parte de um tabuleiro resolvido, embaralhado com movimentos de verdade.</p>
+    <h3>O que é o jogo do 15?</h3>
+    <p>A versão 4×4, com 15 peças e um espaço. Virou febre no mundo todo por volta de 1880.</p>
+    <h3>Quantos movimentos são necessários?</h3>
+    <p>Qualquer 3×3 se resolve em até 31 movimentos, e qualquer 4×4 em até 80. Indo linha por linha costuma ser mais, mas sempre dá certo.</p>
+    <h3>Meu quebra-cabeça fica salvo?</h3>
+    <p>Sim. O tabuleiro, os movimentos e o tempo ficam salvos no navegador.</p>
+    <h3>É grátis?</h3>
+    <p>Sim. Jogue quanto quiser em qualquer aparelho, sem download e sem conta.</p>
+  </section>
+</section>
+
+{{related:sliding-tiles}}

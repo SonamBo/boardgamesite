@@ -73,6 +73,10 @@
 //               Mines: rows top first, '.' hidden, 'F' flag, '0'–'8' open (tap names 'r1c1', top left).
 //               Picture Logic: { rows: ['1 1', '3', …], cols: […], grid: ['..#', 'x..', …] } with '#' filled, 'x' crossed
 //               (tap names 'r1c1'). Cryptogram: { text: 'XLI UYMGO …', key: { X: 'T' } } (tap names: the cipher letter).
+//   Slide & Merge  4 rows, top first, tiles separated by spaces, '.' empty: ['. . . .', '. 2 . 2', …]. Moves: 'left', 'right', 'up',
+//               'down' (only those that move something). No new tile appears in a lesson, so a move does just what it says.
+//               Squares for marks and taps: 'r1c1' (top left) to 'r4c4', and the four arrows by their names.
+//               Facts: merged (how many pairs joined), made (the biggest new tile).
 //   Solitaire   Klondike, one card at a time. { tab: ['#5S #2D KH', …7 columns, bottom card first, '#' = face down],
 //               found: { S: 3, H: 0, D: 1, C: 0 } (cards already up, ace first), stock: '9C 4D' (top card last),
 //               waste: '8H' (top card last) }. Cards are rank + suit: 'AS', '10H', 'QD', 'KC'.
@@ -827,6 +831,37 @@ export const cryptogram = noMoves('cryptogram', (p) => {
 }, (n) => /^[A-Z]$/.test(n));
 
 
+// ---------- Slide & Merge ----------
+const MG_DIRS = ['left', 'up', 'down', 'right'];
+export const merge = {
+  kind: 'merge',
+  load(p) {
+    if (!Array.isArray(p) || p.length !== 4) fail('Slide & Merge position needs 4 rows');
+    const g = p.map((row) => String(row).trim().split(/\s+/).map((t) => (t === '.' ? 0 : Number(t))));
+    if (g.some((row) => row.length !== 4 || row.some((v) => v && !(v >= 2 && Number.isInteger(Math.log2(v)))))) fail('each row needs 4 tiles: . or 2, 4, 8…');
+    return { g, side: 0 };
+  },
+  slide(g, dir) {
+    const out = g.map((row) => row.slice()), f = { merged: 0, made: 0 };
+    let moved = false;
+    for (let k = 0; k < 4; k++) {
+      const at = [0, 1, 2, 3].map((j) => (dir === 'left' ? [k, j] : dir === 'right' ? [k, 3 - j] : dir === 'up' ? [j, k] : [3 - j, k]));
+      const t = at.map(([r, c]) => g[r][c]).filter(Boolean), line = [];
+      for (let i = 0; i < t.length; i++) {
+        if (t[i] === t[i + 1]) { line.push(t[i] * 2); f.merged++; f.made = Math.max(f.made, t[i] * 2); i++; } else line.push(t[i]);
+      }
+      at.forEach(([r, c], j) => { out[r][c] = line[j] || 0; if (out[r][c] !== g[r][c]) moved = true; });
+    }
+    return moved ? { g: out, f } : null;
+  },
+  list(s) { return MG_DIRS.filter((d) => this.slide(s.g, d)).map((name) => ({ name })); },
+  find(s, name) { return this.list(s).find((x) => x.name === name); },
+  apply(s, x) { const r = this.slide(s.g, x.name); return { s: { g: r.g, side: 0 }, f: r.f }; },
+  dests: () => [],
+  isSquare: (n) => /^r[1-4]c[1-4]$/.test(n) || MG_DIRS.includes(n)
+};
+
+
 // ---------- Spider ----------
 export const spider = {
   kind: 'spider',
@@ -882,4 +917,4 @@ export const spider = {
   isSquare: (n) => /^(A|[2-9]|10|J|Q|K)[SHDC]$/.test(n) || /^(t([1-9]|10)|deal)$/.test(n)
 };
 
-export const RULES = { go, reversi, c4, sudoku, backgammon, solitaire, gomoku, hex, morris, dots, tricks, gin, freecell, spider, dice, mines, nonogram, cryptogram };
+export const RULES = { go, reversi, c4, sudoku, backgammon, solitaire, gomoku, hex, morris, dots, tricks, gin, freecell, spider, dice, mines, nonogram, cryptogram, merge };

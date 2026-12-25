@@ -12,7 +12,7 @@ import { GAMES } from './games-data.js';
 
 // Progress that follows the player between devices: every game's record (from games.py) plus the daily streak.
 // Learning paths, BGS Ratings, the practice ladder, daily puzzles and the activity log sync too.
-const LEARN_GAMES = ['chess', 'checkers', 'russian-checkers', 'brazilian-checkers', 'mancala', 'go', 'reversi', 'four-in-a-row', 'five-in-a-row', 'hex', 'nine-mens-morris', 'dots-and-boxes', 'spades', 'hearts', 'gin-rummy', 'freecell', 'mines', 'picture-logic', 'liars-dice', 'spider', 'hot-dice', 'dice-poker', 'cryptogram', 'sudoku', 'backgammon', 'solitaire'];   // as learn-progress.js
+const LEARN_GAMES = ['chess', 'checkers', 'russian-checkers', 'brazilian-checkers', 'mancala', 'go', 'reversi', 'four-in-a-row', 'five-in-a-row', 'hex', 'nine-mens-morris', 'dots-and-boxes', 'spades', 'hearts', 'gin-rummy', 'freecell', 'mines', 'picture-logic', 'slide-merge', 'liars-dice', 'spider', 'hot-dice', 'dice-poker', 'cryptogram', 'sudoku', 'backgammon', 'solitaire'];   // as learn-progress.js
 const LEARN_KEYS = LEARN_GAMES.flatMap((g) => ['bgs-learn-' + g, 'bgs-rating-' + g, 'bgs-ladder-' + g]).concat('bgs-activity', 'bgs-puzzles', 'bgs-daily-log');
 // the win/loss record at each computer level (game-ui.js: bgs-<game>-by-level), for games with a win/loss record
 const BY_LEVEL_KEYS = [...new Set(GAMES.filter((g) => g.record === 'wld').map((g) => g.key.replace(/-score$/, '-by-level')))];

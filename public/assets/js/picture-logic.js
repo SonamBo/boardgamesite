@@ -230,7 +230,7 @@ function win() {
     const found = store.get(FOUND, {}), mine = new Set(found[level] || []);
     mine.add(P.name);
     found[level] = [...mine]; store.set(FOUND, found);
-    count = ' ' + mine.size + ' of ' + PICTURES[level].length + ' pictures found at this size.';
+    count = ' Pictures found at this size: ' + mine.size + ' of ' + PICTURES[level].length + '.';
   }
   const title = P.name ? an(P.name) : 'Pattern complete!';
   setStatus(title);

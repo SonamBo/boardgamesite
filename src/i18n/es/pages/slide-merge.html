@@ -1,0 +1,103 @@
+<!-- title: Jugar al 2048 gratis online | BoardGameSite -->
+<!-- description: Juega al 2048 gratis en tu navegador: desliza las fichas y une números iguales, con flechas o con el dedo, deshacer y mejor puntuación guardada. Sin descargas. -->
+<!-- path: /es/jugar/2048 -->
+<!-- out: es/jugar/2048.html -->
+<!-- alt: /play/slide-merge -->
+<!-- nav: play -->
+<!-- script: /assets/js/slide-merge.js -->
+<!-- kind: game -->
+<!-- game: slide-merge -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Todos los juegos
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 0.8">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">2048</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Sonido" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Une los números hasta llegar a 2048</p>
+      </div>
+      <div class="board-fit mg-wrap">
+        <div id="merge-board" class="mg-board" role="img" aria-label="Tablero">
+          <div id="merge-tiles" class="mg-tiles"></div>
+        </div>
+        <div class="mg-pad" aria-label="Mover las fichas">
+          <button type="button" class="tool-btn" data-dir="left" aria-label="Deslizar a la izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="tool-btn" data-dir="up" aria-label="Deslizar hacia arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+          <button type="button" class="tool-btn" data-dir="down" aria-label="Deslizar hacia abajo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+          <button type="button" class="tool-btn" data-dir="right" aria-label="Deslizar a la derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Deshacer</button>
+        </div>
+      </div>
+      <p class="board-hint">Desliza el dedo por el tablero o usa las flechas. Tu historial: <span id="record">0 veces has llegado a 2048</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card solo-stats">
+        <p><span>Puntos</span><b id="score">0</b></p>
+        <p><span>Récord</span><b id="best">0</b></p>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Jugar otra vez</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Nueva partida</button>
+
+      <div class="panel-box card-dark">
+        <h2>Cómo se juega</h2>
+        <p>Desliza todas las fichas en una dirección. Dos fichas con el mismo número se unen en una con la suma. Consigue una ficha de 2048 para ganar.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Crea una cuenta gratis para guardar tu historial en cualquier dispositivo.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Regístrate gratis</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Cómo jugar al 2048</h2>
+  <p>El 2048 es un juego de números en un tablero de 4×4. Cada jugada desliza todas las fichas hasta el fondo en una dirección, y los números iguales se unen.</p>
+  <ol>
+    <li><strong>Desliza las fichas.</strong> Pasa el dedo por el tablero, usa las flechas del teclado o toca las flechas de abajo. Cada ficha se mueve todo lo que puede.</li>
+    <li><strong>Une números iguales.</strong> Cuando chocan dos fichas con el mismo número, se convierten en una con la suma: dos 8 hacen un 16. Cada ficha se une solo una vez por jugada.</li>
+    <li><strong>Aparece una ficha nueva.</strong> Después de cada jugada sale un 2, o a veces un 4, en una casilla libre.</li>
+    <li><strong>Llega a 2048 para ganar.</strong> Después puedes seguir y buscar una ficha todavía mayor.</li>
+    <li><strong>La partida termina</strong> cuando el tablero está lleno y no se puede unir nada.</li>
+  </ol>
+  <p>Cada unión suma a tu puntuación el valor de la ficha nueva. ¿Te has equivocado? <strong>Deshacer</strong> anula tu última jugada, incluso la que acabó la partida.</p>
+
+  <h2>Trucos para llegar a 2048</h2>
+  <ul>
+    <li><strong>Deja la ficha más grande en una esquina.</strong> Mejor una de las de abajo, durante toda la partida.</li>
+    <li><strong>Usa sobre todo dos direcciones.</strong> Si tu esquina es la inferior izquierda, desliza casi siempre hacia abajo y a la izquierda, y evita subir.</li>
+    <li><strong>Mantén llena la fila de abajo.</strong> Una fila llena no se mueve de lado, así que tu ficha grande no sale de la esquina.</li>
+    <li><strong>Haz una cadena.</strong> Ordena la fila de abajo de mayor a menor, por ejemplo 256, 128, 64, 32. Así una unión pequeña provoca todas las demás.</li>
+  </ul>
+
+  <h2>Preguntas frecuentes sobre el 2048</h2>
+  <section class="faq">
+    <h3>¿Es el 2048 de siempre?</h3>
+    <p>Sí. Tiene las mismas reglas: desliza las fichas, une números iguales y consigue una de 2048.</p>
+    <h3>¿Puedo seguir jugando después de 2048?</h3>
+    <p>Sí. Elige Seguir jugando y ve a por 4096 y más, mientras te queden jugadas.</p>
+    <h3>¿Se puede deshacer?</h3>
+    <p>Sí, tu última jugada, una vez antes de hacer otra.</p>
+    <h3>¿Se guarda la partida?</h3>
+    <p>Sí. El tablero y los puntos se guardan en tu navegador, así que puedes seguir más tarde.</p>
+    <h3>¿Es gratis?</h3>
+    <p>Sí. Juega todo lo que quieras en el móvil, la tablet o el ordenador, sin descargas y sin cuenta.</p>
+  </section>
+</section>
+
+{{related:slide-merge}}

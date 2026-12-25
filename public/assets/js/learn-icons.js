@@ -22,6 +22,7 @@ export const LEARN_ICONS = [
   { game: 'freecell', name: 'FreeCell', icon: '♦' },
   { game: 'mines', name: 'Mines', icon: 'mn' },
   { game: 'picture-logic', name: 'Picture Logic', icon: 'pic' },
+  { game: 'slide-merge', name: 'Slide & Merge', icon: '2048' },
   { game: 'liars-dice', name: 'Liar’s Dice', icon: 'die:1' },
   { game: 'spider', name: 'Spider Solitaire', icon: 'K♠' },
   { game: 'hot-dice', name: 'Hot Dice', icon: 'die:5' },

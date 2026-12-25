@@ -1,0 +1,100 @@
+<!-- title: Schiebepuzzle online kostenlos (15-Puzzle) | BoardGameSite -->
+<!-- description: Spiel das klassische Schiebepuzzle kostenlos im Browser: Bring die Zahlen in 3×3, 4×4 oder 5×5 in die richtige Reihenfolge, mit Bestzeiten und wenigsten Zügen. -->
+<!-- path: /de/spielen/schiebepuzzle -->
+<!-- out: de/spielen/schiebepuzzle.html -->
+<!-- alt: /play/sliding-tiles -->
+<!-- nav: play -->
+<!-- script: /assets/js/sliding-tiles.js -->
+<!-- kind: game -->
+<!-- game: sliding-tiles -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Alle Spiele
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 0.95">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Schiebepuzzle</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Ton" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Bring die Kacheln in die richtige Reihenfolge</p>
+      </div>
+      <div class="board-fit st-wrap">
+        <div id="slide-board" class="st-board" role="group" aria-label="Schiebepuzzle. Tippe auf eine Kachel in einer Linie mit der Lücke oder nimm die Pfeiltasten."></div>
+      </div>
+      <p class="board-hint">Tippe auf eine Kachel in der Zeile oder Spalte der Lücke, um sie zu schieben. Die Pfeiltasten gehen auch. Deine Bilanz: <span id="record">0 Puzzles gelöst</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card solo-stats">
+        <p><span>Züge</span><b id="moves">0</b></p>
+        <p><span>Zeit</span><b id="time">0:00</b></p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Größe</p>
+        <div class="seg" role="group" aria-label="Größe (startet ein neues Spiel)">
+          <button type="button" data-level="easy">3×3</button>
+          <button type="button" data-level="medium">4×4</button>
+          <button type="button" data-level="hard">5×5</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Nochmal spielen</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Neues Spiel</button>
+
+      <div class="panel-box card-dark">
+        <h2>So wird gespielt</h2>
+        <p>Schieb die Kacheln in die Lücke, bis sie wieder der Reihe nach liegen: die 1 oben links, die Lücke unten rechts.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Erstelle ein kostenloses Konto, um deine Bilanz auf jedem Gerät zu speichern.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Kostenlos registrieren</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Wie löst man ein Schiebepuzzle?</h2>
+  <p>Beim Schiebepuzzle, auch 15-Puzzle genannt, liegen nummerierte Kacheln durcheinander in einem Rahmen mit einer Lücke. Du schiebst sie, bis sie wieder der Reihe nach liegen.</p>
+  <ol>
+    <li><strong>Schieb eine Kachel in die Lücke.</strong> Tippe auf eine Kachel neben der Lücke, und sie rutscht hinein.</li>
+    <li><strong>Beweg mehrere auf einmal.</strong> Tippst du auf eine Kachel weiter weg in derselben Zeile oder Spalte, rutschen alle dazwischen mit. Jede Kachel zählt als ein Zug.</li>
+    <li><strong>Bring sie in Ordnung.</strong> Die 1 kommt nach oben links, dann Zeile für Zeile weiter, mit der Lücke unten rechts.</li>
+  </ol>
+  <p>Wähl <strong>3×3</strong> (8 Kacheln) für zwischendurch, <strong>4×4</strong> (15 Kacheln) für den Klassiker oder <strong>5×5</strong> (24 Kacheln) für eine große Aufgabe. Kacheln am richtigen Platz werden golden.</p>
+
+  <h2>Tricks zum Lösen</h2>
+  <ul>
+    <li><strong>Lös zuerst die obere Zeile, dann die nächste.</strong> Eine fertige Zeile musst du nie wieder anfassen.</li>
+    <li><strong>Setz die letzten beiden Kacheln einer Zeile zusammen ein.</strong> Beispiel 4×4: Leg die 4 dorthin, wo die 3 hingehört, die 3 direkt darunter und die Lücke in die Ecke. Zwei Züge, und die Zeile stimmt.</li>
+    <li><strong>Heb dir die letzten zwei Zeilen für den Schluss auf.</strong> Lös sie Spalte für Spalte von links.</li>
+    <li><strong>Achte anfangs nicht auf die Züge.</strong> Lern erst die Methode, dann werd schneller.</li>
+  </ul>
+
+  <h2>Häufige Fragen zum Schiebepuzzle</h2>
+  <section class="faq">
+    <h3>Ist jedes Puzzle lösbar?</h3>
+    <p>Ja. Jedes entsteht aus einem gelösten Feld, das mit echten Zügen gemischt wird.</p>
+    <h3>Was ist das 15-Puzzle?</h3>
+    <p>Die 4×4-Version mit 15 Kacheln und einer Lücke. Um 1880 war sie ein weltweiter Trend.</p>
+    <h3>Wie viele Züge braucht man höchstens?</h3>
+    <p>Jedes 3×3-Puzzle lässt sich in höchstens 31 Zügen lösen, jedes 4×4-Puzzle in höchstens 80. Mit der Zeile-für-Zeile-Methode sind es meist mehr, aber sie klappt immer.</p>
+    <h3>Wird mein Puzzle gespeichert?</h3>
+    <p>Ja. Feld, Züge und Zeit werden im Browser gespeichert.</p>
+    <h3>Ist es kostenlos?</h3>
+    <p>Ja. Spiel, so viel du willst, auf jedem Gerät, ohne Download und ohne Konto.</p>
+  </section>
+</section>
+
+{{related:sliding-tiles}}
