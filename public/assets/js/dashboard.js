@@ -189,6 +189,7 @@ function recommendations(st) {
         mines: 'Learn the 1-2-1 and 1-1 patterns, then when to guess.',
         'picture-logic': 'Learn the overlap and edge methods for nonograms.',
         'slide-merge': 'Merge basics, then the corner, the full row and the chain that reach 2048.',
+        'sliding-tiles': 'The row-by-row method that solves any sliding puzzle, with the trick for the last two tiles.',
         'liars-dice': 'Learn bid odds and when to call Liar.',
         spider: 'Learn same-suit runs and how to use empty columns.',
         'hot-dice': 'Learn the scoring combos and when to bank.',

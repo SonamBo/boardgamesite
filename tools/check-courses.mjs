@@ -88,7 +88,7 @@ const mancala = {
 };
 // Go, Reversi and Four in a Row: the lesson boards' own rules, so the two can't disagree
 const wrap = (A) => ({ ...A, load(p, where) { try { return A.load(p); } catch (e) { err(where, e.message); return null; } } });
-const ADAPTERS = { chess, checkers, 'russian-checkers': checkersWith(RK), 'brazilian-checkers': checkersWith(BK), mancala, go: wrap(RULES.go), reversi: wrap(RULES.reversi), c4: wrap(RULES.c4), gomoku: wrap(RULES.gomoku), hex: wrap(RULES.hex), morris: wrap(RULES.morris), dots: wrap(RULES.dots), tricks: wrap(RULES.tricks), gin: wrap(RULES.gin), freecell: wrap(RULES.freecell), spider: wrap(RULES.spider), dice: wrap(RULES.dice), mines: wrap(RULES.mines), nonogram: wrap(RULES.nonogram), cryptogram: wrap(RULES.cryptogram), merge: wrap(RULES.merge), sudoku: wrap(RULES.sudoku), backgammon: wrap(RULES.backgammon), solitaire: wrap(RULES.solitaire) };
+const ADAPTERS = { chess, checkers, 'russian-checkers': checkersWith(RK), 'brazilian-checkers': checkersWith(BK), mancala, go: wrap(RULES.go), reversi: wrap(RULES.reversi), c4: wrap(RULES.c4), gomoku: wrap(RULES.gomoku), hex: wrap(RULES.hex), morris: wrap(RULES.morris), dots: wrap(RULES.dots), tricks: wrap(RULES.tricks), gin: wrap(RULES.gin), freecell: wrap(RULES.freecell), spider: wrap(RULES.spider), dice: wrap(RULES.dice), mines: wrap(RULES.mines), nonogram: wrap(RULES.nonogram), cryptogram: wrap(RULES.cryptogram), merge: wrap(RULES.merge), tiles: wrap(RULES.tiles), sudoku: wrap(RULES.sudoku), backgammon: wrap(RULES.backgammon), solitaire: wrap(RULES.solitaire) };
 
 function checkCourse(file) {
   const course = JSON.parse(readFileSync(join(dir, file), 'utf8'));
@@ -148,8 +148,19 @@ function checkCourse(file) {
         }
         if (s.type === 'move') {
           if (!s.accept && !s.goal && !s.line) return err(W, 'move needs accept, goal or line');
-          if (s.goal && !['check', 'mate', 'capture', 'castle', 'promote', 'king', 'again', 'any', 'win', 'atari', 'saved', 'corner', 'threat', 'double', 'block', 'three', 'bridge', 'connect', 'shorter', 'longer', 'mill', 'removed', 'box', 'gift', 'follow', 'trump', 'duck', 'dump', 'clean', 'best', 'gin', 'knock', 'cell', 'freed', 'insuit', 'complete', 'deal', 'hit', 'entered', 'safe', 'point', 'off', 'single', 'hidden', 'found', 'reveal', 'empty'].includes(s.goal)) err(W, 'unknown goal ' + s.goal);
+          if (s.goal && !['check', 'mate', 'capture', 'castle', 'promote', 'king', 'again', 'any', 'win', 'atari', 'saved', 'corner', 'threat', 'double', 'block', 'three', 'bridge', 'connect', 'shorter', 'longer', 'mill', 'removed', 'box', 'gift', 'follow', 'trump', 'duck', 'dump', 'clean', 'best', 'gin', 'knock', 'cell', 'freed', 'insuit', 'complete', 'deal', 'hit', 'entered', 'safe', 'point', 'off', 'single', 'hidden', 'found', 'reveal', 'empty', 'met'].includes(s.goal)) err(W, 'unknown goal ' + s.goal);
           const before = state;
+          // any moves until the goal is met: it must be reachable, within the limit, and the next step says where it starts
+          if (s.free) {
+            if (!A.solve || s.position === undefined || !s.goal) return err(W, 'a free step needs a position, a goal and a board that can solve it');
+            const way = A.solve(before);
+            if (!way) return err(W, 'the goal can’t be reached (or is too far to check)');
+            if (!way.length) err(W, 'the goal is already met');
+            if (s.max && way.length > s.max) err(W, 'needs ' + way.length + ' slides, more than the ' + s.max + ' allowed');
+            info(W, 'shortest: ' + way.length + ' (' + way.join(' ') + ')');
+            if (lesson.steps[k + 1] && lesson.steps[k + 1].position === undefined) err(W, 'the step after a free step needs its own position');
+            return;
+          }
           if (s.line) {
             if (s.line.length % 2 !== 1) err(W, 'a line ends on the person’s move (odd length)');
             let f = null;

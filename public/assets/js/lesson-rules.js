@@ -77,6 +77,11 @@
 //               'down' (only those that move something). No new tile appears in a lesson, so a move does just what it says.
 //               Squares for marks and taps: 'r1c1' (top left) to 'r4c4', and the four arrows by their names.
 //               Facts: merged (how many pairs joined), made (the biggest new tile).
+//   Sliding Tiles  { rows: ['1 2 3', '4 5 6', '7 . 8'], goal: 'r1c1=1 r1c2=2' } ('.' is the gap; the goal is the tiles that must
+//               end up in those squares, or the whole puzzle in order when left out; impossible: true allows a mix-up that
+//               can't be solved). A move is a tile in line with the gap: 't8' (the tiles between slide too). Names for marks
+//               and taps: 't1'… (a tile) and 'gap'. Facts: slides (how many tiles moved), met (the goal is reached).
+//               solve(s) → the fewest single slides to the goal, as tile names (null when too far to search).
 //   Solitaire   Klondike, one card at a time. { tab: ['#5S #2D KH', …7 columns, bottom card first, '#' = face down],
 //               found: { S: 3, H: 0, D: 1, C: 0 } (cards already up, ace first), stock: '9C 4D' (top card last),
 //               waste: '8H' (top card last) }. Cards are rank + suit: 'AS', '10H', 'QD', 'KC'.
@@ -862,6 +867,73 @@ export const merge = {
 };
 
 
+// ---------- Sliding Tiles ----------
+const tilesMet = (s) => s.goal.every(([i, v]) => s.t[i] === v);
+export const tiles = {
+  kind: 'tiles',
+  load(p) {
+    const rows = (p && p.rows || []).map((r) => String(r).trim().split(/\s+/).map((x) => (x === '.' ? 0 : Number(x))));
+    const n = rows.length, t = rows.flat();
+    if (n < 3 || n > 5 || rows.some((r) => r.length !== n)) fail('Sliding Tiles position needs n rows of n tiles');
+    if (t.slice().sort((a, b) => a - b).some((v, i) => v !== i)) fail('Sliding Tiles needs every tile once, and one gap');
+    const seq = t.filter(Boolean);
+    let inv = 0;
+    seq.forEach((v, i) => { for (let j = i + 1; j < seq.length; j++) if (v > seq[j]) inv++; });
+    const can = n % 2 ? inv % 2 === 0 : (inv + Math.floor(t.indexOf(0) / n) + n - 1) % 2 === 0;
+    if (can === !!p.impossible) fail(can ? 'this position can be solved' : 'this position can never be solved');
+    const goal = p.goal ? p.goal.trim().split(/\s+/).map((g) => {
+      const m = /^r(\d)c(\d)=(\d+)$/.exec(g);
+      if (!m || m[1] < 1 || m[1] > n || m[2] < 1 || m[2] > n) fail('bad goal ' + g);
+      return [(m[1] - 1) * n + (m[2] - 1), Number(m[3])];
+    }) : t.map((_, i) => [i, (i + 1) % (n * n)]);
+    return { n, t, goal, side: 0 };
+  },
+  list(s) {
+    const b = s.t.indexOf(0), n = s.n;
+    return s.t.map((v, i) => ({ v, i })).filter(({ v, i }) => v && (i % n === b % n || Math.floor(i / n) === Math.floor(b / n))).map(({ v, i }) => ({ name: 't' + v, i }));
+  },
+  find(s, name) { return this.list(s).find((x) => x.name === name); },
+  apply(s, x) {
+    const t = s.t.slice(), n = s.n;
+    let b = t.indexOf(0), slides = 0;
+    const step = Math.floor(x.i / n) === Math.floor(b / n) ? Math.sign(x.i - b) : Math.sign(x.i - b) * n;
+    while (b !== x.i) { t[b] = t[b + step]; b += step; slides++; }
+    t[b] = 0;
+    const next = { ...s, t };
+    return { s: next, f: { slides, met: tilesMet(next) } };
+  },
+  // Breadth first, treating the tiles the goal doesn't mention as all alike, so a few tiles on a big board stay quick.
+  solve(s, limit = 600000) {
+    const n = s.n, want = new Set(s.goal.map(([, v]) => v));
+    const start = s.t.map((v) => (v === 0 || want.has(v) ? v : 99)), key = (a) => String.fromCharCode(...a);
+    const seen = new Map([[key(start), null]]);
+    for (let q = [start]; q.length;) {
+      const nextQ = [];
+      for (const a of q) {
+        if (s.goal.every(([i, v]) => a[i] === v)) {
+          const cells = [];
+          for (let e = seen.get(key(a)); e; e = seen.get(e.from)) cells.unshift(e.cell);
+          const t = s.t.slice();
+          return cells.map((i) => { const v = t[i]; t[t.indexOf(0)] = v; t[i] = 0; return 't' + v; });
+        }
+        const b = a.indexOf(0), c = b % n;
+        for (const j of [b - n, b + n, c ? b - 1 : -1, c < n - 1 ? b + 1 : -1]) {
+          if (j < 0 || j >= n * n) continue;
+          const x = a.slice(); x[b] = a[j]; x[j] = 0;
+          const k = key(x);
+          if (!seen.has(k)) { seen.set(k, { from: key(a), cell: j }); nextQ.push(x); }
+        }
+      }
+      if (seen.size > limit) return null;
+      q = nextQ;
+    }
+    return null;
+  },
+  dests: () => [],
+  isSquare: (n) => /^(t([1-9]|1\d|2[0-4])|gap)$/.test(n)
+};
+
+
 // ---------- Spider ----------
 export const spider = {
   kind: 'spider',
@@ -917,4 +989,4 @@ export const spider = {
   isSquare: (n) => /^(A|[2-9]|10|J|Q|K)[SHDC]$/.test(n) || /^(t([1-9]|10)|deal)$/.test(n)
 };
 
-export const RULES = { go, reversi, c4, sudoku, backgammon, solitaire, gomoku, hex, morris, dots, tricks, gin, freecell, spider, dice, mines, nonogram, cryptogram, merge };
+export const RULES = { go, reversi, c4, sudoku, backgammon, solitaire, gomoku, hex, morris, dots, tricks, gin, freecell, spider, dice, mines, nonogram, cryptogram, merge, tiles };
