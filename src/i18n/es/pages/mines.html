@@ -29,6 +29,8 @@
         </div>
         <p class="mines-count"><span>Minas</span><b id="left">10</b></p>
         <p class="mines-count"><span>Tiempo</span><b id="time">0:00</b></p>
+        <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Pista</button>
+        <button id="zoom" type="button" class="tool-btn" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Zoom</button>
       </div>
       <div class="mines-fit board-fit">
         <div id="field" class="mines" role="grid" aria-label="Campo de minas. Usa las flechas para moverte, Intro para cavar y F para poner una bandera."></div>
@@ -43,6 +45,11 @@
           <button type="button" data-level="easy">Fácil</button>
           <button type="button" data-level="medium">Medio</button>
           <button type="button" data-level="hard">Difícil</button>
+        </div>
+        <p class="seg-label">Adivinar</p>
+        <div class="seg" role="group" aria-label="Adivinar (empieza una partida nueva)">
+          <button type="button" data-fair="on">Nunca hace falta</button>
+          <button type="button" data-fair="off">Clásico</button>
         </div>
       </div>
 
@@ -78,14 +85,15 @@
     <li><strong>Despeja alrededor de un número.</strong> Cuando un número tiene todas sus minas marcadas, tócalo para abrir de golpe el resto de casillas que lo rodean.</li>
     <li><strong>Ganas</strong> al destapar todas las casillas sin mina. Si cavas en una mina, se acaba la partida.</li>
   </ol>
-  <p>Hay tres tamaños de campo. <strong>Fácil</strong> es de 9×9 con 10 minas, <strong>Medio</strong> de 16×16 con 40 y <strong>Difícil</strong> de 30×16 con 99. En el móvil, el campo difícil se gira para que todas las casillas sean fáciles de tocar.</p>
+  <p>Hay tres tamaños de campo. <strong>Fácil</strong> es de 9×9 con 10 minas, <strong>Medio</strong> de 16×16 con 40 y <strong>Difícil</strong> de 30×16 con 99. En el móvil, el campo difícil se gira, y con <strong>Zoom</strong> las casillas se agrandan y puedes arrastrar el campo.</p>
+  <p>Todos los campos se pueden despejar solo con lógica: nunca tienes que adivinar. Si prefieres el estilo de siempre, con minas al azar y algo de suerte, pon Adivinar en <strong>Clásico</strong>. ¿No avanzas? <strong>Pista</strong> marca una casilla segura y los números que lo demuestran.</p>
 
   <h2>Trucos para despejar el campo</h2>
   <ul>
     <li><strong>Empieza por los 1.</strong> Un 1 con una sola casilla tapada al lado significa que esa casilla es una mina.</li>
     <li><strong>Cuenta las banderas que ya hay.</strong> Si un 2 ya tiene dos banderas alrededor, el resto de casillas que lo rodean son seguras.</li>
     <li><strong>Compara números vecinos.</strong> Dos números juntos comparten casi todas sus casillas vecinas. Compararlos suele revelar qué casillas son seguras.</li>
-    <li><strong>Adivina solo cuando no quede otra.</strong> A veces los números no pueden decirte nada, sobre todo en las últimas casillas. Entonces es cara o cruz.</li>
+    <li><strong>No adivines: vuelve a mirar.</strong> Siempre hay una casilla segura en algún sitio. Solo un campo clásico puede dejarte a cara o cruz.</li>
   </ul>
 
   <h2>Preguntas frecuentes sobre el buscaminas</h2>
@@ -97,7 +105,9 @@
     <h3>¿Cómo pongo una bandera en el móvil?</h3>
     <p>Mantén pulsada la casilla medio segundo, o cambia el control Cavar / Bandera a Bandera y toca. Vuelve a Cavar para seguir destapando.</p>
     <h3>¿Se pueden resolver todas las partidas sin adivinar?</h3>
-    <p>No siempre. Como en el juego clásico, las minas se colocan al azar, así que de vez en cuando llegarás a un punto en el que los números no indican qué casilla es segura.</p>
+    <p>Sí, salvo que elijas Clásico. Cada campo se resuelve con lógica antes de que juegues, así que siempre hay una casilla que puedes demostrar que es segura. Los campos clásicos son al azar, como en el original: la mayoría de los difíciles obligan a adivinar al menos una vez.</p>
+    <h3>¿Se guarda la partida?</h3>
+    <p>Sí. El campo, las banderas y el tiempo se guardan en tu navegador, así que puedes seguir más tarde. Los mejores tiempos son solo para partidas sin pistas.</p>
     <h3>¿Es gratis?</h3>
     <p>Sí. Juega todas las partidas que quieras en tu navegador, en cualquier dispositivo, sin descargas y sin cuenta.</p>
   </section>

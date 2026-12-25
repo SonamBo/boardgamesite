@@ -46,7 +46,7 @@ for (const [slug, notes] of Object.entries({
   tripeaks: { easy: /forgives/, medium: /plan your chains/, hard: /few ways to win/ },
   pyramid: { easy: /as often as you like/, medium: /3 times/, hard: /once/ },
   golf: { easy: /Kings and Aces connect/, classic: /nothing goes on a King/ },
-  sudoku: { easy: /about 40/, medium: /about 32/, hard: /about 26/ },
+  sudoku: { easy: /scan the boxes/, medium: /rows, columns/, hard: /pairs/, expert: /X-wing/ },
   mines: { easy: /10 mines/, medium: /40 mines/, hard: /99 mines/ },
   cryptogram: { easy: /3 letters/, medium: /1 letter/, hard: /no letters/ },
   'light-switch': { easy: /9 lights/, medium: /25 lights/, hard: /49 lights/ },

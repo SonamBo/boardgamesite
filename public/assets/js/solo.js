@@ -94,6 +94,32 @@ export function dayNumber(date = today()) {
   return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2026, 0, 1)) / 86400000) + 1;
 }
 
+// The panel's score, moves or time are out of sight in full screen and below the board on a phone, so a small copy
+// sits by the board there (site.css shows it only then).
+export function miniStats() {
+  const from = document.querySelector('.panel .solo-stats'), head = document.querySelector('.board-col .board-head');
+  if (!from || !head) return;
+  const el = document.createElement('div');
+  el.className = 'mini-stats';
+  el.setAttribute('aria-hidden', 'true');
+  from.querySelectorAll('p').forEach((p) => {
+    const row = document.createElement('p'), b = document.createElement('b'), src = p.querySelector('b');
+    const name = document.createElement('span');
+    name.textContent = p.querySelector('span').textContent;
+    const copy = () => { b.textContent = src.textContent; };
+    copy();
+    new MutationObserver(copy).observe(src, { childList: true, characterData: true, subtree: true });
+    row.append(name, ' ', b);
+    el.appendChild(row);
+  });
+  head.appendChild(el);
+}
+
+// One Tab stop for a grid: only the current square can be reached with Tab, and the arrow keys move from there.
+export function oneTabStop(els, current) {
+  els.forEach((el, i) => { const t = i === current ? 0 : -1; if (el.getAttribute('tabindex') !== String(t)) el.tabIndex = t; });
+}
+
 export function shake(el, play) {
   el.classList.remove('shake');
   void el.offsetWidth;

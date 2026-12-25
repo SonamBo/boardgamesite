@@ -1,5 +1,5 @@
 <!-- title: Sudoku gratuit en ligne et grille du jour | BoardGameSite -->
-<!-- description: Jouez au sudoku gratuitement dans votre navigateur : trois niveaux, notes, indices, annulation et une nouvelle grille du jour chaque jour. Sans inscription. -->
+<!-- description: Jouez au sudoku gratuitement dans votre navigateur : quatre niveaux, notes, indices, annulation et une nouvelle grille du jour chaque jour. Sans inscription. -->
 <!-- path: /fr/jouer/sudoku -->
 <!-- out: fr/jouer/sudoku.html -->
 <!-- alt: /play/sudoku -->
@@ -52,6 +52,7 @@
           <button type="button" data-level="easy">Facile</button>
           <button type="button" data-level="medium">Moyen</button>
           <button type="button" data-level="hard">Difficile</button>
+          <button type="button" data-level="expert">Expert</button>
         </div>
       </div>
 
@@ -95,12 +96,12 @@
     <li><strong>Chaque chiffre une fois par ligne.</strong> Chaque ligne doit contenir les chiffres de 1 à 9, sans répétition.</li>
     <li><strong>Une fois par colonne.</strong> Même règle pour les neuf colonnes.</li>
     <li><strong>Une fois par carré.</strong> Et pour chacun des neuf carrés de 3×3, délimités par des traits plus épais.</li>
-    <li><strong>Pas besoin de deviner.</strong> Chaque grille a une solution unique, que l’on peut toujours trouver par la logique.</li>
+    <li><strong>Pas besoin de deviner.</strong> Chaque grille a une solution unique, et on vérifie qu’elle se trouve par la logique.</li>
   </ol>
   <p>Touchez une case, puis un chiffre pour la remplir. Au clavier, utilisez les flèches pour vous déplacer, les chiffres de 1 à 9 pour écrire et la touche Retour arrière pour effacer. Si un chiffre entre en conflit avec un autre de la même ligne, colonne ou carré, les deux passent en rouge.</p>
 
   <h2>Notes, indices et annulation</h2>
-  <p>Activez les <strong>Notes</strong> (ou appuyez sur N) pour inscrire de petits chiffres dans une case pendant que vous réfléchissez. Quand vous placez un chiffre, il disparaît automatiquement des notes de sa ligne, de sa colonne et de son carré. <strong>Indice</strong> remplit une case pour vous : celle que vous avez sélectionnée, ou la plus facile qui reste. <strong>Annuler</strong> reprend autant de coups que vous voulez.</p>
+  <p>Activez les <strong>Notes</strong> (ou appuyez sur N) pour inscrire de petits chiffres dans une case pendant que vous réfléchissez. Quand vous placez un chiffre, il disparaît automatiquement des notes de sa ligne, de sa colonne et de son carré. <strong>Indice</strong> remplit une case pour vous et explique pourquoi ce chiffre va là : celle que vous avez sélectionnée, ou la prochaine que la logique permet de trouver. <strong>Annuler</strong> reprend autant de coups que vous voulez.</p>
 
   <h2>La grille du jour</h2>
   <p>Chaque jour, une nouvelle <a href="/play/sudoku?mode=daily">grille du jour</a>, la même de niveau moyen pour tout le monde. Résolvez-la pour prolonger votre série, puis revenez demain pour la suivante.</p>
@@ -119,8 +120,10 @@
     <p>Oui. Jouez autant de grilles que vous voulez, plus une nouvelle grille du jour, gratuitement dans votre navigateur, sur téléphone, tablette ou ordinateur. Sans téléchargement ni compte.</p>
     <h3>Chaque grille a-t-elle une seule solution ?</h3>
     <p>Oui. Chaque grille est vérifiée à sa création : il n’existe qu’une seule façon correcte de la remplir, et vous n’avez jamais besoin de deviner.</p>
-    <h3>Quelle différence entre facile, moyen et difficile ?</h3>
-    <p>Les grilles faciles commencent avec environ 40 chiffres, les moyennes avec environ 32 et les difficiles avec environ 26. Moins de chiffres au départ, c’est moins d’indices et plus de réflexion.</p>
+    <h3>Quelle différence entre les niveaux ?</h3>
+    <p>Le niveau dépend des méthodes nécessaires, pas seulement du nombre de chiffres au départ. Facile se résout en balayant les carrés de 3×3. Moyen demande aussi de vérifier les lignes, les colonnes et les cases une à une. Difficile demande des paires, des triplets ou des chiffres alignés. Expert exige des méthodes avancées, comme le X-Wing.</p>
+    <h3>Les indices comptent-ils pour mon meilleur temps ?</h3>
+    <p>Une grille résolue avec un indice compte comme résolue, mais les meilleurs temps et les défis entre amis sont réservés aux grilles résolues sans indice.</p>
     <h3>Vais-je perdre ma grille si je ferme la page ?</h3>
     <p>Non. Votre grille, vos notes et votre temps sont enregistrés dans le navigateur : vous reprenez là où vous vous étiez arrêté.</p>
     <h3>Faut-il être bon en maths pour jouer au sudoku ?</h3>

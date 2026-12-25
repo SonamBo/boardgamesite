@@ -72,8 +72,8 @@
   "sudoku": {
    "name": "Sudoku",
    "full": "Sudoku",
-   "card": "Füll jede Zeile, Spalte und jeden Block mit den Zahlen 1 bis 9. Drei Stufen, Notizen, Tipps und ein tägliches Sudoku.",
-   "blurb": "Füll das Gitter mit 1 bis 9. Drei Stufen und ein Tagesrätsel."
+   "card": "Füll jede Zeile, Spalte und jeden Block mit den Zahlen 1 bis 9. Vier Stufen, Notizen, Tipps und ein tägliches Sudoku.",
+   "blurb": "Füll das Gitter mit 1 bis 9. Vier Stufen und ein Tagesrätsel."
   },
   "four-in-a-row": {
    "name": "Vier gewinnt",
@@ -1504,11 +1504,62 @@
     "Medium puzzle": "Mittleres Sudoku",
     "Hard puzzle": "Schweres Sudoku",
     "A new puzzle arrives at midnight.": "Um Mitternacht kommt ein neues.",
-    "Easy: about 40 numbers filled in": "Leicht: etwa 40 Zahlen vorgegeben",
-    "Medium: about 32 numbers filled in": "Mittel: etwa 32 Zahlen vorgegeben",
-    "Hard: about 26 numbers filled in": "Schwer: etwa 26 Zahlen vorgegeben"
+    "pointing numbers": "ausgerichtete Zahlen",
+    "colouring": "Färbung",
+    "row": "Zeile",
+    "column": "Spalte",
+    "box": "Block",
+    "Easy: scan the boxes one number at a time": "Leicht: Such die Blöcke Zahl für Zahl ab",
+    "Medium: check rows, columns and single squares too": "Mittel: Prüf auch Zeilen, Spalten und einzelne Felder",
+    "Hard: you’ll need pairs and pointing numbers": "Schwer: Du brauchst Paare und ausgerichtete Zahlen",
+    "Expert: needs advanced methods, like the X-wing": "Experte: verlangt fortgeschrittene Methoden wie den X-Wing",
+    "Expert puzzle": "Experten-Sudoku",
+    "Your puzzle is where you left it": "Dein Sudoku ist noch da, wo du aufgehört hast",
+    "It’s the only number that fits there.": "Nur diese Zahl passt dort.",
+    "Best times are for puzzles solved without hints.": "Bestzeiten gibt es nur ohne Tipps.",
+    "Expert": "Experte",
+    "a naked pair": "ein nacktes Paar",
+    "a naked triple": "ein nackter Drilling",
+    "a box-line reduction": "Block-Linien-Reduktion",
+    "a hidden pair": "ein verstecktes Paar",
+    "a hidden triple": "ein versteckter Drilling",
+    "an X-wing": "ein X-Wing",
+    "a swordfish": "ein Schwertfisch",
+    "an XY-wing": "ein XY-Wing"
    },
    "patterns": [
+    [
+     "Hint: (\\d) goes in row (\\d), column (\\d)\\.",
+     "Tipp: Die {1} gehört in Zeile {2}, Spalte {3}."
+    ],
+    [
+     "Hint: row (\\d), column (\\d) was wrong\\.",
+     "Tipp: Zeile {1}, Spalte {2} war falsch."
+    ],
+    [
+     "It’s (\\d)\\.",
+     "Dort gehört die {1} hin."
+    ],
+    [
+     "It’s the only place for (\\d) in this box\\.",
+     "Im Block ist das der einzige Platz für die {1}."
+    ],
+    [
+     "It’s the only place for (\\d) in this row\\.",
+     "In der Zeile ist das der einzige Platz für die {1}."
+    ],
+    [
+     "It’s the only place for (\\d) in this column\\.",
+     "In der Spalte ist das der einzige Platz für die {1}."
+    ],
+    [
+     "Key step: (.+) in (row|column|box) (\\d)\\.",
+     "Entscheidend: {1} in {2} {3}."
+    ],
+    [
+     "Key step: (.+)\\.",
+     "Entscheidend: {1}."
+    ],
     [
      "Solved in (\\d+:\\d\\d) with (\\d+) hints?\\.",
      "Gelöst in {1} mit {2} Tipps."
@@ -1518,16 +1569,12 @@
      "Gelöst in {1}."
     ],
     [
-     "A new best time for (Easy|Medium|Hard)!",
+     "A new best time for (Easy|Medium|Hard|Expert)!",
      "Neue Bestzeit ({1})!"
     ],
     [
      "Streak: (\\d+) days?\\.",
      "Serie: {1} Tage."
-    ],
-    [
-     "Hint: (\\d) goes in row (\\d), column (\\d)",
-     "Tipp: Die {1} gehört in Zeile {2}, Spalte {3}"
     ],
     [
      "Easy puzzle",
@@ -1566,7 +1613,7 @@
      "{1} Sudokus gelöst"
     ],
     [
-     "(Easy|Medium|Hard) best (\\d+:\\d\\d)",
+     "(Easy|Medium|Hard|Expert) best (\\d+:\\d\\d)",
      "Bestzeit {1}: {2}"
     ],
     [
@@ -1587,9 +1634,28 @@
     "A new best time!": "Neue Bestzeit!",
     "Easy: 9×9 field with 10 mines": "Leicht: Feld 9×9 mit 10 Minen",
     "Medium: 16×16 field with 40 mines": "Mittel: Feld 16×16 mit 40 Minen",
-    "Hard: 30×16 field with 99 mines": "Schwer: Feld 30×16 mit 99 Minen"
+    "Hard: 30×16 field with 99 mines": "Schwer: Feld 30×16 mit 99 Minen",
+    "Dig any square to start: the first one is always safe": "Deck irgendein Feld auf: Das erste ist immer sicher",
+    "Hint: the marked square is safe.": "Tipp: Das markierte Feld ist sicher.",
+    "The highlighted number already touches all its mines.": "Um die markierte Zahl sind schon alle Minen gefunden.",
+    "Compare the two highlighted numbers.": "Vergleich die beiden markierten Zahlen.",
+    "Every way to place the mines around the highlighted numbers leaves it clear.": "Egal wie die Minen um die markierten Zahlen liegen, hier ist keine.",
+    "All the mines left are somewhere else.": "Alle übrigen Minen liegen woanders.",
+    "No square is certain here, so this one comes down to a guess": "Hier ist kein Feld sicher, jetzt hilft nur Raten",
+    "Hint: the marked flag is wrong.": "Tipp: Die markierte Flagge ist falsch.",
+    "There’s no mine there.": "Dort liegt keine Mine.",
+    "Best times are for games won without hints.": "Bestzeiten gibt es nur ohne Tipps.",
+    "Your game is where you left it": "Dein Spiel ist noch da, wo du aufgehört hast"
    },
    "patterns": [
+    [
+     "Flag (\\d) more mines? around that (\\d) first",
+     "{1} Minen um diese {2} fehlen noch als Flagge"
+    ],
+    [
+     "There are too many flags around that (\\d)",
+     "Um diese {1} stehen zu viele Flaggen"
+    ],
     [
      "(Easy|Medium|Hard): (\\d+) mines hidden",
      "{1}: {2} versteckte Minen"

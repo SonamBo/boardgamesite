@@ -1,9 +1,11 @@
 // Mines: uncover every safe square. Numbers say how many of the 8 neighbours hide a mine.
 // Tap to dig, long-press or right-click (or switch to Flag) to flag. Tap a number to clear around it.
-import { setStatus, levelSwitch, MASCOT, gameInProgress } from './game-ui.js';
+// The reasoning behind hints and no-guess fields is in mines-engine.js.
+import { setStatus, levelSwitch, MASCOT, gameInProgress, confirmNewGame } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
-import { clock, fmt, soloRecord, rng } from './solo.js';
+import * as M from './mines-engine.js';
+import { clock, fmt, soloRecord, rng, oneTabStop } from './solo.js';
 import { store } from './store.js';
 import { challengeFor, takeSeed, challengeWin } from './challenge.js';
 
@@ -16,44 +18,52 @@ const LEVELS = {
 const FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V4"/><path d="M7 4h10l-2.5 4L17 12H7" class="cloth"/></svg>';
 const MINE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>';
 
+const SAVE = 'bgs-mines-game';
+const FAIR = 'bgs-mines-fair';   // 'on': fields that never need a guess (the default); 'off': classic random fields
 const field = $('field');
 const timer = clock($('time'));
 const rec = soloRecord('bgs-mines-stats', { onPaint: paintRecord });
 
-let L, W, H, mines, open, flags, cells, started, over, opened, flagMode = false, levelKey;
+let L, W, H, NB, mines, open, flags, cells, started, over, opened, flagMode = false, levelKey, fair;
+let hints = 0, tip = null, focusAt = 0;   // tip: { cell, at } a hint on show and the numbers behind it
 // Challenges: mines come from a seed, laid out on the board in its usual orientation (Hard turns on its side
 // on narrow screens), so a friend gets the same field. A challenge also fixes the first square, marked on the board.
 let tall = false, seed = 0, startC = null, chStart = null;
 const CH = challengeFor('mines');
-if (CH && LEVELS[CH.o]) store.set('bgs-mines-level', CH.o);
+// the option says the level, with a + for a no-guess field
+const chLevel = CH ? String(CH.o).replace('+', '') : '';
+if (CH && LEVELS[chLevel]) store.set('bgs-mines-level', chLevel);
 const toCanon = (i) => { const x = i % W, y = Math.floor(i / W); return tall ? x * L.w + y : i; };
 const fromCanon = (c) => (tall ? (c % L.w) * W + Math.floor(c / L.w) : c);
 const startCell = () => (chStart != null && !started && chStart < W * H ? fromCanon(chStart) : -1);
 
-function neighbours(i) {
-  const x = i % W, y = Math.floor(i / W), out = [];
-  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-    if (!dx && !dy) continue;
-    const nx = x + dx, ny = y + dy;
-    if (nx >= 0 && ny >= 0 && nx < W && ny < H) out.push(ny * W + nx);
-  }
-  return out;
-}
+const neighbours = (i) => NB[i];
 const count = (i) => neighbours(i).filter((j) => mines[j]).length;
 const flagCount = () => flags.filter(Boolean).length;
 
 function newGame(keepSeed) {
+  if (!keepSeed) {
+    const d = takeSeed();
+    seed = d.seed; chStart = d.st;
+    fair = d.challenge ? String(d.challenge.o).includes('+') : store.get(FAIR, 'on') !== 'off';
+  }
+  startC = null; hints = 0;
+  store.set(SAVE, null);
+  build();
+  setStatus(L.name + ': ' + L.mines + ' mines hidden', 'neutral');
+}
+function build() {
   L = LEVELS[levelKey];
-  if (!keepSeed) { const d = takeSeed(); seed = d.seed; chStart = d.st; }
-  startC = null;
   // Hard is 30 wide; on a narrow screen it turns on its side so the squares stay big enough to tap.
   const room = field.parentElement.clientWidth || 600;
   tall = L.w > L.h && room / L.w < 22;
   W = tall ? L.h : L.w; H = tall ? L.w : L.h;
+  NB = M.neighboursOf(W, H);
   mines = new Array(W * H).fill(false);
   open = new Array(W * H).fill(false);
   flags = new Array(W * H).fill(false);
-  started = false; over = false; opened = 0;
+  started = false; over = false; opened = 0; tip = null;
+  focusAt = Math.floor(H / 2) * W + Math.floor(W / 2);
   timer.reset();
   $('result').hidden = true;
   field.style.setProperty('--cols', W);
@@ -71,31 +81,35 @@ function newGame(keepSeed) {
     field.appendChild(b);
     cells.push(b);
   }
-  setStatus(L.name + ': ' + L.mines + ' mines hidden', 'neutral');
+  paintFair();
   fitText();
   render();
 }
 function fitText() {
   const cell = field.clientWidth / W;
+  // small squares (Medium and Hard on a phone) can be zoomed; the field then scrolls
+  if (!zoomed()) $('zoom').hidden = cell >= 27;
   field.style.setProperty('--fs', Math.max(10, Math.min(24, Math.round(cell * 0.56))) + 'px');
 }
 
+const zoomed = () => document.querySelector('.mines-fit').classList.contains('zoomed');
+function setZoom(on) {
+  document.querySelector('.mines-fit').classList.toggle('zoomed', on);
+  $('zoom').setAttribute('aria-pressed', String(on));
+  fitText();
+  const near = cells[focusAt];
+  if (on && near) near.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
 function layMines(safe) {
-  // Keep the first square and its neighbours clear, so the first tap always opens an area.
+  // The first square and its neighbours stay clear, so the first tap always opens an area.
   // Worked in the board's usual orientation, from the seed, so the same seed and first square give the same field anywhere.
-  const keep = new Set([safe, ...neighbours(safe)].map(toCanon));
-  const spots = [];
-  for (let c = 0; c < W * H; c++) if (!keep.has(c)) spots.push(c);
-  const rand = rng(seed);
-  for (let k = 0; k < L.mines; k++) {
-    const j = k + Math.floor(rand() * (spots.length - k));
-    [spots[k], spots[j]] = [spots[j], spots[k]];
-    mines[fromCanon(spots[k])] = true;
-  }
+  M.lay(L.w, L.h, L.mines, toCanon(safe), rng(seed), fair).forEach((m, c) => { if (m) mines[fromCanon(c)] = true; });
 }
 
 function dig(i) {
   if (over || flags[i]) return;
+  focusAt = i;
   if (open[i]) return chord(i);
   if (!started) {
     const s = startCell();
@@ -130,7 +144,15 @@ function chord(i) {
   const c = count(i);
   if (!c) return;
   const ns = neighbours(i);
-  if (ns.filter((j) => flags[j]).length !== c) { play('error'); return; }
+  const missing = c - ns.filter((j) => flags[j]).length, covered = ns.filter((j) => !open[j] && !flags[j]);
+  if (missing && covered.length) {
+    play('error');
+    setStatus(missing > 0 ? 'Flag ' + missing + (missing === 1 ? ' more mine' : ' more mines') + ' around that ' + c + ' first' : 'There are too many flags around that ' + c, 'neutral');
+    // show which squares it means
+    covered.forEach((j) => cells[j].classList.add('around'));
+    setTimeout(() => cells.forEach((el) => el.classList.remove('around')), 900);
+    return;
+  }
   let hit = -1, n = 0;
   for (const j of ns) {
     if (open[j] || flags[j]) continue;
@@ -143,35 +165,101 @@ function chord(i) {
 
 function flag(i) {
   if (over || open[i]) return;
+  focusAt = i; tip = null;
   flags[i] = !flags[i];
   play(flags[i] ? 'place' : 'flip');
   if (navigator.vibrate) try { navigator.vibrate(15); } catch (e) { /* ignore */ }
   render();
+  save();
 }
 
 function after() {
+  tip = null;
+  setStatus(L.name + ': ' + L.mines + ' mines hidden', 'neutral');
   if (opened === W * H - L.mines) return win();
   render();
+  save();
 }
+
+// ---------- Hint: one square that's certain to be safe, and why ----------
+const WHY = {
+  count: 'The highlighted number already touches all its mines.',
+  pair: 'Compare the two highlighted numbers.',
+  cases: 'Every way to place the mines around the highlighted numbers leaves it clear.',
+  left: 'All the mines left are somewhere else.'
+};
+function hint() {
+  if (over) return;
+  if (!started) { setStatus('Dig any square to start: the first one is always safe', 'neutral'); return; }
+  hints++;
+  const badFlag = flags.findIndex((f, i) => f && !mines[i]);
+  if (badFlag >= 0) {
+    tip = { cell: badFlag, at: [] };
+    setStatus('Hint: the marked flag is wrong. There’s no mine there.', 'neutral');
+  } else {
+    const view = open.map((o, i) => (o ? count(i) : -1)), known = view.map(() => 0);
+    let s, safe = -1;
+    while ((s = M.step(view, NB, L.mines, known))) {
+      if (s.safe.length) { safe = s.safe[0]; break; }
+      s.mines.forEach((i) => { known[i] = 1; });
+    }
+    if (safe < 0) {
+      tip = null; hints--;
+      setStatus('No square is certain here, so this one comes down to a guess', 'neutral');
+    } else {
+      tip = { cell: safe, at: s.at };
+      setStatus('Hint: the marked square is safe. ' + WHY[s.how], 'neutral');
+    }
+  }
+  render();
+  save();
+  if (tip) { focusAt = tip.cell; if (zoomed()) cells[tip.cell].scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+}
+
+// ---------- Saved game: squares are kept in the board's usual orientation, so it comes back on any screen ----------
+const list = (a) => a.flatMap((v, i) => (v ? [toCanon(i)] : []));
+function save() {
+  if (started && !over) store.set(SAVE, { level: levelKey, fair, seed, startC, hints, mines: list(mines), open: list(open), flags: list(flags), elapsed: timer.elapsed() });
+}
+function resume() {
+  const g = store.get(SAVE, null), l = g && LEVELS[g.level];
+  const good = (a) => Array.isArray(a) && a.every((c) => Number.isInteger(c) && c >= 0 && c < l.w * l.h);
+  if (!l || g.level !== levelKey || !good(g.mines) || g.mines.length !== l.mines || !good(g.open) || !g.open.length || !good(g.flags) || g.open.some((c) => g.mines.includes(c))) return false;
+  fair = !!g.fair; seed = g.seed; startC = g.startC; chStart = null; hints = g.hints | 0;
+  build();
+  g.mines.forEach((c) => { mines[fromCanon(c)] = true; });
+  g.open.forEach((c) => { open[fromCanon(c)] = true; });
+  g.flags.forEach((c) => { if (!open[fromCanon(c)]) flags[fromCanon(c)] = true; });
+  opened = open.filter(Boolean).length;
+  started = true;
+  timer.start(Number(g.elapsed) || 0);
+  setStatus('Your game is where you left it', 'neutral');
+  render();
+  return true;
+}
+window.addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
 
 function win() {
   over = true;
   timer.stop();
+  store.set(SAVE, null);
   const t = timer.elapsed();
   // Flag the rest for the player.
   mines.forEach((m, i) => { if (m) flags[i] = true; });
-  const record = rec.won(levelKey, t);
+  const record = rec.won(levelKey, hints ? null : t);   // a best time is one without hints
   render();
   setStatus('Cleared in ' + fmt(t) + '!');
-  showResult('win', 'Field cleared!', L.name + ' in ' + fmt(t) + '.' + (record ? ' A new best time!' : ''));
+  showResult('win', 'Field cleared!', L.name + ' in ' + fmt(t) + '.' + (record ? ' A new best time!' : '') + (hints ? ' Best times are for games won without hints.' : ''));
   play('win', 0.1);
   track('game_end', { game: 'mines', result: 'win', level: levelKey, seconds: Math.round(t / 1000) });
-  challengeWin({ seed, o: levelKey, t, st: startC });
+  if (!hints) challengeWin({ seed, o: levelKey + (fair ? '+' : ''), t, st: startC });
 }
 
 function lose(i) {
-  over = true;
+  over = true; tip = null;
   timer.stop();
+  store.set(SAVE, null);
   rec.lost();
   render(i);
   setStatus('Boom! You hit a mine', 'cpu');
@@ -207,11 +295,14 @@ function render(boom = -1) {
       html = FLAG;
       label = 'flagged';
     } else label = i === startCell() ? 'start here' : 'hidden';
+    if (tip && !over) { if (i === tip.cell) { cls += ' hinted'; label += ', hint'; } else if (tip.at.includes(i)) cls += ' why'; }
     if (b.className !== cls) b.className = cls;
     if (b.innerHTML !== html) b.innerHTML = html;
     b.setAttribute('aria-label', 'Row ' + y + ', column ' + x + ': ' + label);
     b.disabled = over;
   }
+  oneTabStop(cells, focusAt);
+  $('hint').disabled = over;
   $('left').textContent = String(L.mines - flagCount());
   field.classList.toggle('flagging', flagMode);
 }
@@ -269,7 +360,7 @@ field.addEventListener('keydown', (e) => {
   if (d) {
     e.preventDefault();
     const j = i + d;
-    if (j >= 0 && j < W * H && !(Math.abs(d) === 1 && Math.floor(j / W) !== Math.floor(i / W))) cells[j].focus();
+    if (j >= 0 && j < W * H && !(Math.abs(d) === 1 && Math.floor(j / W) !== Math.floor(i / W))) { focusAt = j; oneTabStop(cells, j); cells[j].focus(); }
   }
 });
 
@@ -286,7 +377,9 @@ document.addEventListener('keydown', (e) => {
   if ((e.key === 'm' || e.key === 'M') && !e.target.closest?.('input, textarea')) { flagMode = !flagMode; paintMode(); render(); }
 });
 
-$('new-game').addEventListener('click', () => { play('shuffle'); newGame(); });
+$('hint').addEventListener('click', hint);
+$('zoom').addEventListener('click', () => { setZoom(!zoomed()); play('select'); });
+$('new-game').addEventListener('click', async () => { if (await confirmNewGame()) { play('shuffle'); newGame(); } });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
 const getLevel = levelSwitch('mines', (l) => { levelKey = l; newGame(); }, {
   easy: 'Easy: 9×9 field with 10 mines',
@@ -295,7 +388,19 @@ const getLevel = levelSwitch('mines', (l) => { levelKey = l; newGame(); }, {
 });
 levelKey = getLevel();
 paintMode();
-newGame();
+// No guessing or classic fields
+function paintFair() { document.querySelectorAll('[data-fair]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.fair === 'on') === fair))); }
+document.querySelectorAll('[data-fair]').forEach((b) => b.addEventListener('click', async () => {
+  if ((b.dataset.fair === 'on') === fair || !(await confirmNewGame())) return;
+  store.set(FAIR, b.dataset.fair);
+  play('shuffle');
+  newGame();
+}));
+if (CH) {
+  // a challenge link: carry on with the same field after a reload, otherwise start it
+  const g = store.get(SAVE, null);
+  if (g && g.seed === CH.s && !!g.fair === String(CH.o).includes('+') && resume()) takeSeed(); else newGame();
+} else if (!resume()) newGame();
 // A game in progress keeps its shape; between games, re-fit Hard to the screen.
 window.addEventListener('resize', () => { if (!started && levelKey === 'hard') newGame(true); else fitText(); });
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first

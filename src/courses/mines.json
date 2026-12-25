@@ -328,7 +328,7 @@
      "slug": "when-to-guess-in-mines",
      "title": "When to guess",
      "icon": "?",
-     "summary": "Sometimes the numbers in Mines can’t decide between two squares. Learn to finish every certain move first, then guess as wisely as you can.",
+     "summary": "In Classic fields, the numbers sometimes can’t decide between two squares. Learn to finish every certain move first, then guess as wisely as you can.",
      "wrap": "Finish the logic, then guess, and use the mine counter near the end. You’re ready for a real field.",
      "steps": [
       {
@@ -367,7 +367,7 @@
         "No, it’s a true 50/50"
        ],
        "answer": 2,
-       "explain": "No. Every number that sees one also sees the other. Mines are placed at random, so now and then you have to guess."
+       "explain": "No. Every number that sees one also sees the other. In Classic fields the mines are placed at random, so now and then you have to guess. The other fields here never need one."
       },
       {
        "type": "choice",

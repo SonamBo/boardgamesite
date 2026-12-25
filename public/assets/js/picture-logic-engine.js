@@ -1,4 +1,5 @@
-// Picture Logic (nonograms): makes random pictures that can be solved by logic alone, one line at a time.
+// Picture Logic (nonograms): puzzles that can be solved by logic alone, one line at a time.
+// The drawings are in picture-logic-pictures.js; generate() makes endless random patterns.
 // A grid is an array of rows; each cell is 1 (filled) or 0 (empty).
 
 export function clues(line) {
@@ -106,4 +107,29 @@ export function generate(rand, level = 'medium') {
   // Fallback that's always solvable: a filled frame with a cross.
   const pic = Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, c) => (r === 0 || c === 0 || r === n - 1 || c === n - 1 || r === c ? 1 : 0)));
   return { n, pic, rowClues: pic.map(clues), colClues: pic[0].map((_, c) => clues(pic.map((row) => row[c]))) };
+}
+
+// A puzzle from one of the drawings: rows joined with '/', # for a filled square.
+export function fromDrawing(rows, name) {
+  const pic = rows.split('/').map((row) => [...row].map((ch) => (ch === '#' ? 1 : 0)));
+  return { n: pic.length, pic, name, rowClues: pic.map(clues), colClues: pic[0].map((_, c) => clues(pic.map((row) => row[c]))) };
+}
+
+// One square that a single row or column proves, given the player's marks (all of them right): state is a flat
+// array, 0 blank, 1 filled, 2 crossed out. Returns { i, v, line: 'row' | 'column', n } or null.
+export function certain(P, state) {
+  const n = P.n, known = state.map((v) => (v === 1 ? 1 : v === 2 ? 0 : -1));
+  let best = null;
+  for (const line of ['row', 'column']) for (let k = 0; k < n; k++) {
+    const at = Array.from({ length: n }, (_, j) => (line === 'row' ? k * n + j : j * n + k));
+    const res = solveLine(line === 'row' ? P.rowClues[k] : P.colClues[k], at.map((i) => known[i]));
+    if (!res) continue;
+    const fresh = at.filter((i, j) => known[i] === -1 && res[j] !== -1);
+    // the line that proves the most, and a filled square rather than an empty one
+    if (fresh.length && (!best || fresh.length > best.many)) {
+      const i = fresh.find((x) => res[at.indexOf(x)] === 1) ?? fresh[0];
+      best = { i, v: res[at.indexOf(i)], line, n: k + 1, many: fresh.length };
+    }
+  }
+  return best;
 }
