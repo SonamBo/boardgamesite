@@ -1,0 +1,513 @@
+{
+ "game": "brazilian-checkers",
+ "name": "Brazilian Checkers",
+ "board": "brazilian-checkers",
+ "play": "/play/brazilian-checkers",
+ "intro": "Learn Brazilian Checkers (damas) from scratch: capturing both ways, the law of the majority, flying kings and when a man is crowned, then the shots and endgame ideas that win games.",
+ "ladder": [
+  {
+   "id": "penny",
+   "name": "Penny",
+   "rating": 600,
+   "level": "easy",
+   "blurb": "Just learned the moves. Walks into captures."
+  },
+  {
+   "id": "mira",
+   "name": "Mira",
+   "rating": 900,
+   "level": "medium",
+   "blurb": "Steady player. Spots the simple shots."
+  },
+  {
+   "id": "monocle",
+   "name": "The Monocle",
+   "rating": 1200,
+   "level": "hard",
+   "blurb": "Counts every capture. Knows the law of the majority by heart."
+  }
+ ],
+ "units": [
+  {
+   "id": "basics",
+   "stage": "rules",
+   "name": "How Brazilian Checkers works",
+   "blurb": "The board, moving, the law of the majority, flying kings and how you win.",
+   "lessons": [
+    {
+     "slug": "brazilian-checkers-board-setup",
+     "title": "How to set up Brazilian Checkers",
+     "summary": "How to set up a Brazilian Checkers board: 12 men each on the dark squares, a dark corner on your left, and who moves first.",
+     "wrap": "That’s the starting position. Next: how the men move.",
+     "steps": [
+      {
+       "type": "info",
+       "position": ".b.b.b.b/b.b.b.b./.b.b.b.b/......../......../g.g.g.g./.g.g.g.g/g.g.g.g.",
+       "text": "<p>Brazilian Checkers, or <strong>damas</strong>, is played on the 8×8 board, only on the dark squares. Each player has <strong>12 men</strong> on the three rows nearest them.</p><p>The two middle rows start empty.</p>"
+      },
+      {
+       "type": "info",
+       "position": ".b.b.b.b/b.b.b.b./.b.b.b.b/......../......../g.g.g.g./.g.g.g.g/g.g.g.g.",
+       "marks": {
+        "a1": "hint"
+       },
+       "text": "<p>Each player has a dark square in the bottom-left corner (a1 for you).</p><p>The rules are those of international draughts, the 10×10 game, played on a smaller board.</p>"
+      },
+      {
+       "type": "choice",
+       "text": "<p>Quick check.</p>",
+       "prompt": "Which side moves first?",
+       "options": [
+        "Black (the dark pieces)",
+        "White (the light pieces)",
+        "Whoever has more pieces"
+       ],
+       "answer": 1,
+       "explain": "White moves first. On BoardGameSite gold takes White’s role, so gold moves first."
+      }
+     ],
+     "icon": "★"
+    },
+    {
+     "slug": "how-brazilian-checkers-pieces-move",
+     "title": "How the men move",
+     "summary": "A man in Brazilian Checkers steps one square diagonally forward onto an empty dark square. Practise moving on a real board.",
+     "wrap": "One step, diagonally, forwards. Next: capturing.",
+     "steps": [
+      {
+       "type": "info",
+       "position": ".......b/......../......../......../.....g../......../......../........",
+       "text": "<p>An ordinary piece is a <strong>man</strong>. It moves <strong>one square diagonally forward</strong> onto an empty dark square, and never steps backwards.</p>"
+      },
+      {
+       "type": "tap",
+       "from": "f4",
+       "position": ".......b/......../......../......../.....g../......../......../........",
+       "targets": [
+        "e5",
+        "g5"
+       ],
+       "text": "<p>Your man on f4 has two choices.</p>",
+       "prompt": "Tap every square this man can move to.",
+       "wrong": "Only diagonally forward, one square.",
+       "done": "e5 and g5: the two forward diagonals."
+      }
+     ],
+     "icon": "ck"
+    },
+    {
+     "slug": "capturing-in-brazilian-checkers",
+     "title": "Capturing, forwards and backwards",
+     "summary": "In Brazilian Checkers a man captures by jumping an enemy piece, forwards or backwards, and captures are compulsory. Learn with puzzles.",
+     "wrap": "Men capture in all four directions, and a capture must be taken. Next: which capture you must take.",
+     "steps": [
+      {
+       "type": "info",
+       "position": ".......b/......../......../..g...../...b..../......../......../........",
+       "marks": {
+        "d4": "bad"
+       },
+       "text": "<p>You capture by <strong>jumping</strong> over an enemy piece next to you, onto the empty square straight beyond it.</p><p>Men step only forwards, but they capture <strong>forwards and backwards</strong>. If you can capture, <strong>you must</strong>.</p>"
+      },
+      {
+       "type": "move",
+       "position": ".......b/......../......../..g...../...b..../......../......../........",
+       "accept": [
+        "c5-e3"
+       ],
+       "text": "<p>The black man on d4 is behind yours.</p>",
+       "prompt": "Capture it.",
+       "wrong": "Jump over d4: men can capture backwards.",
+       "done": "A backward capture."
+      },
+      {
+       "type": "move",
+       "position": ".......b/......../......../......../.b.b..../g......./......../........",
+       "accept": [
+        "a3-c5-e3"
+       ],
+       "text": "<p>If your man can capture again from where it lands, it <strong>must keep going</strong> in the same move.</p>",
+       "prompt": "Capture both black men in one move.",
+       "wrong": "Jump to c5 first, then take d4 backwards.",
+       "done": "Two in one move, the second one backwards."
+      }
+     ],
+     "icon": "⤴"
+    },
+    {
+     "slug": "law-of-the-majority-brazilian-checkers",
+     "title": "The law of the majority",
+     "summary": "In Brazilian Checkers you must take the capture that wins the most pieces. Learn the law of the majority with puzzles.",
+     "wrap": "Count before you capture: the biggest one is the only one allowed. Next: flying kings.",
+     "steps": [
+      {
+       "type": "info",
+       "position": "......../b......./.....b../......../...b.b../....g.../......../........",
+       "marks": {
+        "d4": "bad",
+        "f4": "bad",
+        "f6": "bad"
+       },
+       "text": "<p>This is the rule that makes the Brazilian game special: if you can capture in more than one way, you must take the way that captures <strong>the most pieces</strong>. It’s called the <strong>law of the majority</strong>.</p><p>Men and kings count the same.</p>"
+      },
+      {
+       "type": "move",
+       "position": "......../b......./.....b../......../...b.b../....g.../......../........",
+       "accept": [
+        "e3-g5-e7"
+       ],
+       "text": "<p>Your man on e3 can jump d4, which takes one piece, or f4 and then f6, which takes two.</p>",
+       "prompt": "Make the only capture the rules allow.",
+       "wrong": "That takes only one. Start with the man on f4.",
+       "done": "Two pieces, so that’s the one you must take."
+      },
+      {
+       "type": "choice",
+       "text": "<p>One capture takes two men. Another takes a man and a king.</p>",
+       "prompt": "Which one must you take?",
+       "options": [
+        "The one with the king",
+        "Either: both take two pieces",
+        "The one with two men"
+       ],
+       "answer": 1,
+       "explain": "Only the number counts. When two captures take the same number of pieces, you choose."
+      }
+     ],
+     "icon": "＞"
+    },
+    {
+     "slug": "flying-kings-in-brazilian-checkers",
+     "title": "Flying kings",
+     "summary": "A Brazilian Checkers king flies any distance along a diagonal and captures from afar. Learn how kings move and capture, with puzzles.",
+     "wrap": "A king is worth about three men. Next: when a man becomes one.",
+     "steps": [
+      {
+       "type": "info",
+       "position": ".......b/......../......../......../...G..../......../......../........",
+       "text": "<p>A king (<strong>dama</strong>) <strong>flies</strong>: it moves any number of empty squares along a diagonal, forwards or backwards.</p><p>It captures from a distance too, and lands on any empty square beyond the piece it takes.</p>"
+      },
+      {
+       "type": "move",
+       "position": "......../b......./......../....b.../......../......../......../G.......",
+       "goal": "capture",
+       "text": "<p>The way from a1 to e5 is empty, and so are the squares beyond.</p>",
+       "prompt": "Capture the man on e5.",
+       "wrong": "Tap your king, then a square beyond e5 on the same diagonal.",
+       "done": "Captured from three squares away."
+      },
+      {
+       "type": "move",
+       "position": "......../......../.b....../......../...G..../....b.b./......../........",
+       "accept": [
+        "d4-f2-h4"
+       ],
+       "text": "<p>The law of the majority holds for kings as well. Taking b6 wins one piece. There is a way to win two.</p>",
+       "prompt": "Take the most pieces.",
+       "wrong": "Start with the man on e3, and land where you can capture again.",
+       "done": "Two pieces: the only capture allowed."
+      }
+     ],
+     "icon": "ck-king"
+    },
+    {
+     "slug": "when-a-man-is-crowned-brazilian-checkers",
+     "title": "When a man is crowned",
+     "summary": "In Brazilian Checkers a man is crowned only if its move ends on the far row. Passing through during a capture doesn’t count.",
+     "wrap": "Stop on the far row: a king. Pass through: still a man. Next: pieces that stay until the move ends.",
+     "steps": [
+      {
+       "type": "info",
+       "position": ".......b/..b.b.../.g....../......../......../......../......../........",
+       "marks": {
+        "d8": "hint"
+       },
+       "text": "<p>A man that <strong>ends its move</strong> on the far row becomes a king.</p><p>If it only passes through the far row in the middle of a capture, it stays a man. (In Russian Checkers it would be crowned on the way.)</p>"
+      },
+      {
+       "type": "move",
+       "position": ".......b/..b.b.../.g....../......../......../......../......../........",
+       "accept": [
+        "b6-d8-f6"
+       ],
+       "text": "<p>Your man can take c7, touch the far row on d8, and carry on over e7.</p>",
+       "prompt": "Capture both black men.",
+       "wrong": "Jump to d8, then keep going over e7.",
+       "done": "Two men taken, and yours is still a man: it didn’t stop on d8."
+      },
+      {
+       "type": "move",
+       "position": "......../..b...../.g...b../......../......../......../......../........",
+       "accept": [
+        "b6-d8"
+       ],
+       "text": "<p>This time the capture stops on d8.</p>",
+       "prompt": "Take the man on c7 and get crowned.",
+       "wrong": "Jump over c7 onto the far row.",
+       "done": "Crowned. The man on f6 has to wait: your king starts capturing next turn."
+      }
+     ],
+     "icon": "👑"
+    },
+    {
+     "slug": "captured-pieces-stay-brazilian-checkers",
+     "title": "Captured pieces stay until the move ends",
+     "summary": "In Brazilian Checkers jumped pieces come off together at the end of the move, so no piece is jumped twice and jumped pieces block the way.",
+     "wrap": "Captured pieces come off at the end of the move. Next: how to win.",
+     "steps": [
+      {
+       "type": "info",
+       "position": ".......b/......../...b..../......../.....b../..b...../......../G.......",
+       "marks": {
+        "c3": "bad",
+        "d6": "bad",
+        "f4": "bad"
+       },
+       "text": "<p>During a capture, the pieces you jump <strong>stay on the board</strong> until the whole move is over.</p><p>So you can’t jump the same piece twice, and a piece you’ve already jumped blocks the way like any other.</p>"
+      },
+      {
+       "type": "move",
+       "position": ".......b/......../...b..../......../.....b../..b...../......../G.......",
+       "goal": "capture",
+       "text": "<p>Take c3 and land on e5. From there your king can take f4 or d6, but not both: the piece it has just jumped is in the way back.</p>",
+       "prompt": "Capture two black men.",
+       "wrong": "Land on e5 after the first jump, then take another man.",
+       "done": "Two captured."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Quick check.</p>",
+       "prompt": "When do captured pieces leave the board?",
+       "options": [
+        "As soon as each one is jumped",
+        "All together, when the move ends"
+       ],
+       "answer": 1,
+       "explain": "All together at the end. Strong players use this to stop a long capture halfway."
+      }
+     ],
+     "icon": "⊘"
+    },
+    {
+     "slug": "how-to-win-brazilian-checkers",
+     "title": "How to win at Brazilian Checkers",
+     "summary": "You win at Brazilian Checkers by capturing all your opponent’s pieces or leaving them with no legal move. Learn both, and the draw rules.",
+     "wrap": "You know every rule of Brazilian Checkers. Test yourself in the rules check.",
+     "steps": [
+      {
+       "type": "info",
+       "position": "......../......../......../..b...../...g..../......../......../........",
+       "text": "<p>You win when your opponent <strong>can’t move</strong>: all their pieces are captured, or every piece they have left is blocked.</p>"
+      },
+      {
+       "type": "move",
+       "position": "......../......../......../..b...../...g..../......../......../........",
+       "goal": "win",
+       "text": "<p>Black has one man left.</p>",
+       "prompt": "Win the game.",
+       "wrong": "Jump over the man on c5.",
+       "done": "No black pieces left: you win!"
+      },
+      {
+       "type": "choice",
+       "text": "<p>And if neither side can win?</p>",
+       "prompt": "Which of these is a draw on BoardGameSite?",
+       "options": [
+        "The same position three times, or 20 moves each with only kings moving and no captures",
+        "Any time both players have a king",
+        "Only when the board is full"
+       ],
+       "answer": 0,
+       "explain": "Both of those are draws, and the site applies them automatically."
+      }
+     ],
+     "icon": "🏁"
+    }
+   ]
+  },
+  {
+   "id": "rules-check",
+   "stage": "check",
+   "name": "Rules check",
+   "blurb": "Five questions on every rule. Pass to unlock strategy.",
+   "lessons": [
+    {
+     "slug": "brazilian-checkers-rules-quiz",
+     "xp": 40,
+     "title": "Brazilian Checkers rules quiz",
+     "summary": "Test your knowledge of the Brazilian Checkers rules: the law of the majority, flying kings, backward captures and crowning.",
+     "wrap": "Rules check passed. Now for the ideas that win games.",
+     "steps": [
+      {
+       "type": "tap",
+       "from": "b2",
+       "position": "......../......../......../......../.......b/......../.G....../........",
+       "targets": [
+        "a1",
+        "c1",
+        "a3",
+        "c3",
+        "d4",
+        "e5",
+        "f6",
+        "g7",
+        "h8"
+       ],
+       "text": "<p>Question 1.</p>",
+       "prompt": "Tap every square this king can move to.",
+       "wrong": "A king flies along all four diagonals until something is in the way.",
+       "done": "Correct: nine squares."
+      },
+      {
+       "type": "move",
+       "position": ".......b/......../......../......../.....g../....b.../......../........",
+       "accept": [
+        "f4-d2"
+       ],
+       "text": "<p>Question 2.</p>",
+       "prompt": "Make the capture.",
+       "wrong": "Men can capture backwards.",
+       "done": "A backward capture."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Question 3.</p>",
+       "prompt": "You can take one piece or three. Must you take three?",
+       "options": [
+        "Yes: the law of the majority",
+        "No, either capture is allowed"
+       ],
+       "answer": 0,
+       "explain": "Yes. The capture that takes the most pieces is the only one allowed."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Question 4.</p>",
+       "prompt": "A man passes through the far row in the middle of a capture and carries on. What is it afterwards?",
+       "options": [
+        "A king",
+        "Still a man"
+       ],
+       "answer": 1,
+       "explain": "Still a man. It is crowned only if its move ends on the far row."
+      },
+      {
+       "type": "move",
+       "position": "......../......../......../......../...b..../......../......../G.......",
+       "goal": "win",
+       "text": "<p>Question 5.</p>",
+       "prompt": "Win the game in one move.",
+       "wrong": "Fly along the long diagonal and jump the man on d4.",
+       "done": "Your king flies over the last piece."
+      }
+     ],
+     "icon": "🏆"
+    }
+   ]
+  },
+  {
+   "id": "shots",
+   "stage": "strategy",
+   "name": "Shots and endgames",
+   "blurb": "Using the law of the majority, trapping a king and the long diagonal.",
+   "lessons": [
+    {
+     "slug": "majority-shot-brazilian-checkers",
+     "title": "A shot with the law of the majority",
+     "summary": "Your opponent must take the biggest capture, so you can steer their piece. Learn a give two, take three shot in Brazilian Checkers.",
+     "wrap": "Before every move, count what your opponent would be forced to take, and where they would land.",
+     "steps": [
+      {
+       "type": "info",
+       "position": "......../......b./...b..../......b./...b..../..b...../.....g.g/..g.....",
+       "text": "<p>The law of the majority binds your opponent too. If you offer them two pieces, they <strong>must</strong> take both, and they land where you want them.</p><p>A sacrifice like this is called a <strong>shot</strong>.</p>"
+      },
+      {
+       "type": "move",
+       "position": "......../......b./...b..../......b./...b..../..b...../.....g.g/..g.....",
+       "line": [
+        "c1-d2",
+        "c3-e1-g3",
+        "h2-f4-h6-f8"
+       ],
+       "text": "<p>Black’s man on c3 is close to crowning. Give it two men, so that it runs through your back row and stops in front of h2.</p>",
+       "prompt": "Set up the shot.",
+       "wrong": "Offer the man on c1: it has to stand right in front of c3.",
+       "good": "Black has to take two, and passes through e1 without becoming a king…",
+       "next": "Now take three.",
+       "done": "Gave two, took three, and got a king."
+      }
+     ],
+     "icon": "2:3"
+    },
+    {
+     "slug": "trap-a-king-brazilian-checkers",
+     "title": "Trapping a flying king",
+     "summary": "Kings have to capture as well in Brazilian Checkers. Learn to offer a man so a flying king lands where you can take it.",
+     "wrap": "Compulsory capture applies to kings as well. Lead them onto the square you choose.",
+     "steps": [
+      {
+       "type": "info",
+       "position": ".b....../......B./......../......../......../......../...g..../g.......",
+       "marks": {
+        "g7": "bad"
+       },
+       "text": "<p>A king is worth about three men, so winning one is worth a sacrifice.</p><p>Kings must capture when they can. <strong>Offer one a piece</strong> so that it has to land where you take it.</p>"
+      },
+      {
+       "type": "move",
+       "position": ".b....../......B./......../......../......../......../...g..../g.......",
+       "line": [
+        "d2-c3",
+        "g7-b2",
+        "a1-c3"
+       ],
+       "text": "<p>The black king stands on the long diagonal. Put a man on that diagonal, so the king has to take it and land right in front of a1.</p>",
+       "prompt": "Set the trap.",
+       "wrong": "Move a man onto the long diagonal.",
+       "good": "The king has to capture…",
+       "next": "Now take the king.",
+       "done": "One man for a king: a great trade."
+      }
+     ],
+     "icon": "🪤"
+    },
+    {
+     "slug": "long-diagonal-brazilian-checkers",
+     "title": "The long diagonal",
+     "summary": "The long a1–h8 diagonal decides many Brazilian Checkers endgames. A lone king that holds it can draw against three.",
+     "wrap": "Hold the long diagonal when you’re behind; take it when you’re ahead. That completes the path: time for the ladder.",
+     "steps": [
+      {
+       "type": "info",
+       "position": "......../....B.../......../......../.......B/......../.......G/..B.....",
+       "marks": {
+        "a1": "hint",
+        "b2": "hint",
+        "c3": "hint",
+        "d4": "hint",
+        "e5": "hint",
+        "f6": "hint",
+        "g7": "hint",
+        "h8": "hint"
+       },
+       "text": "<p>The <strong>long diagonal</strong> runs from a1 to h8. A king on it watches eight squares.</p><p>Three kings against one usually win, but only if the lone king does <strong>not</strong> hold this diagonal. If it does, the game is normally a draw.</p>"
+      },
+      {
+       "type": "move",
+       "position": "......../....B.../......../......../.......B/......../.......G/..B.....",
+       "accept": [
+        "h2-e5"
+       ],
+       "text": "<p>You have one king against three. Get onto the long diagonal where no black king can capture you.</p>",
+       "prompt": "Put your king on the long diagonal.",
+       "wrong": "Find the move that lands on the a1–h8 diagonal.",
+       "done": "On the long diagonal. Now Black will struggle to win."
+      }
+     ],
+     "icon": "↗"
+    }
+   ]
+  }
+ ]
+}
