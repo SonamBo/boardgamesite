@@ -469,7 +469,7 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
   aspect-ratio: 1; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer;
   display: flex; align-items: center; justify-content: center; min-width: 0; border-radius: 50%;
 }
-.board button:disabled { cursor: default; }
+.board button:disabled { cursor: default; opacity: 1; }
 .disc {
   display: block; width: 88%; aspect-ratio: 1; border-radius: 50%; background: var(--felt-deep);
   box-shadow: inset 0 4px 6px rgba(0,0,0,.45); transition: background .15s;
@@ -525,6 +525,19 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .seg[hidden] + .level-note { display: none; }
 .level-tip { margin: 4px 0 10px; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
 .result.as-pop .level-tip { color: rgba(255, 255, 255, .9); }
+
+/* ---------- Letters and numbers on the boards (board-labels.js) ---------- */
+/* each label is laid over the grid cell it names */
+.grid8, .board.numbered { position: relative; }
+.bl { position: absolute; inset: 0; pointer-events: none; display: flex; font: 800 clamp(8px, 1.6vw, 11px)/1 var(--body); color: #5B3218; }
+.bl::before { content: attr(data-t); }
+.bl.on-dark { color: #F6E2C4; }
+.bl.rank { padding: 3px; } .bl.file { padding: 3px; align-items: flex-end; justify-content: flex-end; }
+.bl.turned, .flipped > .bl:not(.turned) { display: none; } .flipped > .bl.turned { display: flex; }
+.bl.side { inset: 0 auto 0 -27%; width: 0; align-items: center; justify-content: center; } .bl.foot { inset: auto 0 -27% 0; height: 0; align-items: center; justify-content: center; }
+.bl.side, .bl.foot { color: #4A2A12; }
+.board.numbered { grid-template-rows: repeat(6, auto); padding-bottom: 28px; }
+.bl.col { inset: auto 0 -20px 0; justify-content: center; font-size: 15px; color: #F8DE97; }
 
 /* ---------- 8×8 boards (Checkers, Reversi) ---------- */
 .grid8 {
@@ -1790,6 +1803,8 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .mc-pit.store b { bottom: 7%; font-size: clamp(12px, 2.4cqw, 28px); }
 /* a bigger tap area: each pit reaches halfway into the gap around it (pits are small on phones) */
 .mc-pit:not(.store)::after { content: ""; position: absolute; inset: -10%; border-radius: 50%; }
+.mc-no { position: absolute; z-index: 1; left: 50%; top: calc(100% + .55cqw); transform: translateX(-50%); display: grid; place-items: center; width: clamp(13px, 2.9cqw, 26px); aspect-ratio: 1; border-radius: 50%; background: #F8DE97; pointer-events: none; }
+.mc-no::before { content: attr(data-t); color: #2A150A; font: 800 clamp(10px, 2.1cqw, 18px)/1 var(--body); }
 .mc-pit.can { cursor: pointer; box-shadow: 0 0 0 3px var(--you); }
 .mc-pit.last { box-shadow: 0 0 0 3px var(--text-hi); }
 .mc-pit.sown { box-shadow: 0 0 0 3px transparent; outline: 2px dashed var(--text-hi); outline-offset: 1px; }
@@ -1798,16 +1813,16 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 
 /* ---------- Five in a Row ---------- */
 /* pine like the Hex board, with the Go game's stones; the lessons and the game review use it too */
-.gm-board { --gm-line: #4A2A12; display: grid; grid-template-columns: repeat(15, 1fr); aspect-ratio: 1; padding: 3.3%; border-radius: 8px;
+.gm-board { --gm-line: #4A2A12; display: grid; position: relative; grid-template-columns: repeat(15, 1fr); grid-template-rows: repeat(15, 1fr); aspect-ratio: 1; padding: 3.3%; border-radius: 8px;
   background: url("/assets/img/hex/pine.webp") center / 100% 100% #D9A15E; box-shadow: 0 0 0 2px #4F2C17, 0 0 0 9px #7B4A2A, 0 0 0 10px #4F2C17, 0 18px 40px rgba(0,0,0,.45); }
 .gm-wrap .gm-board { margin: 6px; }
 .gm { position: relative; border: 0; padding: 0; margin: 0; aspect-ratio: 1; background: transparent; cursor: pointer; }
 .gm::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--gm-line); opacity: .8; }
 .gm::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--gm-line); opacity: .8; }
 .gm:nth-child(15n+1)::before { left: 50%; } .gm:nth-child(15n)::before { right: 50%; }
-.gm:nth-child(-n+15)::after { top: 50%; } .gm:nth-last-child(-n+15)::after { bottom: 50%; }
+.gm:nth-child(-n+15)::after { top: 50%; } .gm:nth-child(n+211)::after { bottom: 50%; }
 /* the edge lines are heavier, and the five star points help you count */
-.gm:nth-child(-n+15)::before, .gm:nth-last-child(-n+15)::before { height: 2px; margin-top: -.5px; opacity: 1; }
+.gm:nth-child(-n+15)::before, .gm:nth-child(n+211)::before { height: 2px; margin-top: -.5px; opacity: 1; }
 .gm:nth-child(15n+1)::after, .gm:nth-child(15n)::after { width: 2px; margin-left: -.5px; opacity: 1; }
 .gm:is(:nth-child(49), :nth-child(57), :nth-child(113), :nth-child(169), :nth-child(177)) { background: radial-gradient(circle closest-side at calc(50% + .5px) calc(50% + .5px), var(--gm-line) 0 20%, transparent 26%); }
 .gm.p1, .gm.p2 { z-index: 1; }
@@ -1831,7 +1846,7 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
   .gm-board[data-turn="2"]:not(.wait) .gm:not(.p1, .p2, .preview, .hinted):hover { background-image: url("/assets/img/go/stone-white.webp?v=3"); opacity: .7; }
 }
 /* phones: the frame reaches the edges of the screen, so the points are further apart */
-@media (max-width: 600px) { body:not(.maxed) .gm-wrap .gm-board { margin: 8px -6px; padding: 2.4%; } }
+@media (max-width: 600px) { body:not(.maxed) .gm-wrap .gm-board { margin: 8px -6px; padding: 3.4%; } }
 .gm-players .dot.you { background: url("/assets/img/go/stone-black.webp") center / 108% no-repeat; box-shadow: 0 0 0 2px #E8DCC8; } .gm-players .dot.cpu { background: url("/assets/img/go/stone-white.webp?v=3") center / 108% no-repeat; box-shadow: 0 0 0 1px #8E7E6C; }
 .gm-players .player.turn-you, .gm-players .player.turn-cpu { border-color: #F0782A; }
 
@@ -1887,6 +1902,7 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 @keyframes hx-glow { 50% { stroke: #FFF0C4; stroke-width: .8; } }
 html[data-anim="off"] .hx-rail .rim { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .hx-rail .rim { animation: none !important; } }
+.hx-at { font-family: var(--body); font-weight: 800; text-anchor: middle; dominant-baseline: central; } .hx-at.a1 { fill: #FFF; } .hx-at.a2 { fill: #1A1A1A; }
 .hx-labels text { font: 700 .56px var(--body); fill: #F3DFC4; text-anchor: middle; }
 .hx-players .dot.you { background: #141414; box-shadow: 0 0 0 2px #D9BC8E; } .hx-players .dot.cpu { background: #FFF; box-shadow: 0 0 0 1.5px #5B4632; }
 .hx-players .player.turn-you, .hx-players .player.turn-cpu { border-color: #F0782A; }
@@ -1940,12 +1956,13 @@ html[data-anim="off"] .hx-rail .rim { animation: none !important; }
 .ol-row .btn { flex: 1; min-height: 44px; }
 body.online [data-cpu-only], body.online .online-hide { display: none !important; }
 /* online: the second player sees the board from their side */
-.board.flipped, #board.flipped { transform: rotate(180deg); }
-.board.flipped > *, #board.flipped > * { transform: rotate(180deg); }
+.board.flipped, #board.flipped, .lp-board.flipped { transform: rotate(180deg); }
+.board.flipped > *, #board.flipped > *, .lp-board.flipped > * { transform: rotate(180deg); }
 
 /* ---------- Learn: lesson player ---------- */
 .lp-bar { flex: 1; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .lp-bar span { display: block; height: 100%; width: 0; background: var(--accent-text); border-radius: inherit; transition: width .35s; }
+.lp-board.flipped { box-shadow: 0 0 0 10px #7B4A2A, 0 -18px 40px rgba(0,0,0,.45); }   /* turned round, so its shadow is too */
 .lp-board.cs-board, .lp-board.grid8 { width: 100%; max-width: 560px; margin: 0 auto; }
 .lp-board.mc-board { --mc-w: min(100%, 640px); width: var(--mc-w); margin: 0 auto; }
 /* square lesson boards never grow taller than the space they have: the window, less the lesson's top bar,
@@ -2452,6 +2469,7 @@ body.returning #daily { display: none; }
 
 /* ---------- Post-game review ---------- */
 .review-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.game-review { z-index: 75; }   /* above a game in full screen and its corner buttons */
 .game-review .rv-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, 1fr); gap: 24px; align-items: start; }
 .rv-board-wrap { display: flex; flex-direction: column; gap: 10px; padding: 10px; }
 .rv-board-wrap > .cs-board, .rv-board-wrap > .grid8 { width: 100%; max-width: 560px; margin: 0 auto; }
@@ -2730,6 +2748,10 @@ body.returning #daily { display: none; }
 .simple-table th, .simple-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
 .simple-table th { font-weight: 700; color: var(--accent-text); }
 .simple-table td:last-child { font-variant-numeric: tabular-nums; }
+.peg-map { margin: 18px 0; max-width: 340px; } .peg-map svg { width: 100%; height: auto; display: block; }
+.peg-map text { font: 700 12px var(--body); fill: var(--text-2); text-anchor: middle; dominant-baseline: central; }
+.peg-map .peg { fill: #E3C27A; stroke: #7B5A22; } .peg-map .hole { fill: #2A150A; } .peg-map .in-peg { fill: #2A150A; font-size: 11px; } .peg-map .in-hole { fill: #FFF3DC; font-size: 11px; }
+.peg-map figcaption { font-size: 14px; color: var(--text-2); margin-top: 8px; }
 .page ol.peg-solution { display: block; columns: 4 7.5em; column-gap: 24px; font-variant-numeric: tabular-nums; }
 .page ol.peg-solution li { break-inside: avoid; margin-bottom: 6px; }
 .teach-table { max-width: none; }
@@ -2814,6 +2836,7 @@ body.returning #daily { display: none; }
 .email-pref > span { display: flex; flex-direction: column; gap: 3px; }
 .email-pref small { font-size: 14px; }
 /* one-time reminder opt-in for players who signed up before reminders existed */
+body.maxed .optin-ask { display: none; }   /* it waits until full screen ends */
 .optin-ask { position: fixed; z-index: 55; right: 20px; bottom: 20px; max-width: 420px; display: flex; gap: 12px; align-items: flex-start; padding: 16px; box-shadow: 0 12px 40px rgba(40, 20, 10, .22); animation: optin-in .3s ease-out; }
 @keyframes optin-in { from { transform: translateY(16px); opacity: 0; } }
 .optin-ask img { width: 64px; height: 64px; flex: none; }

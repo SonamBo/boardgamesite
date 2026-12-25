@@ -8,8 +8,9 @@ const f = (x) => x.toFixed(3);
 const hexagon = (x, y, s) => [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 6 + k * Math.PI / 3; return f(x + s * Math.cos(a)) + ',' + f(y + s * Math.sin(a)); }).join(' ');
 export const cellCentre = (i, n) => { const r = Math.floor(i / n), c = i % n; return [W * (c + r / 2) + W / 2, 1.5 * R * r + R]; };
 
-// small: a phone. The frame is thinner and has no labels, so the cells are as large as they can be.
-const margin = (small) => (small ? 1.2 : 2.3);
+// The rails carry the cells' names: letters on the black rails, numbers on the white ones.
+// small: a phone. The frame is thinner and doesn't say who joins what, so the cells are as large as they can be.
+const margin = (small) => (small ? 1.45 : 2.3);
 const size = (n) => [W * (n + (n - 1) / 2), 1.5 * R * (n - 1) + 2 * R];
 export function boardRatio(n, small) { const [w, h] = size(n), m = margin(small); return (w + 2 * m) / (h + 2 * m); }
 
@@ -18,7 +19,7 @@ const DEFS = '<defs>' +
   '<linearGradient id="hx-white" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F6F3EE"/><stop offset="1" stop-color="#DDD6CB"/></linearGradient>';
 
 function wood(n, small) {
-  const [w, h] = size(n), m = margin(small), T = small ? 0.72 : 0.95, V = small ? 0.52 : 0.68, thick = small ? 0.36 : 0.42;
+  const [w, h] = size(n), m = margin(small), T = small ? 0.84 : 1, V = small ? 0.62 : 0.72, thick = small ? 0.76 : 0.66;
   const x0 = -m, y0 = -m, vw = w + 2 * m, vh = h + 2 * m, inset = m * 0.2;
   const inner = 'x="' + f(x0 + inset) + '" y="' + f(y0 + inset) + '" width="' + f(vw - 2 * inset) + '" height="' + f(vh - 2 * inset) + '" rx=".5"', key = n + (small ? 's' : 'l');
   let clip = '', grooves = '';
@@ -44,6 +45,14 @@ function wood(n, small) {
     '<g clip-path="url(#hx-cells-' + n + ')">' + pic('pine', 0, 0, w, h) + '</g>' +
     '<g stroke="#4A2A12" stroke-width=".1" stroke-linejoin="round">' + grooves + '</g>' +
     rail(1, 0.3, -V, top - 0.3, -V) + rail(2, left(R * 0.8, T), R * 0.8, left(h - R * 0.8, T), h - R * 0.8);
+  const mark = (x, y, t, p) => '<text class="hx-at a' + p + '" x="' + f(x) + '" y="' + f(y) + '" font-size="' + (small ? 0.68 : 0.56) + '">' + t + '</text>';
+  s += '<g aria-hidden="true">';
+  for (let k = 0; k < n; k++) {
+    const letter = 'abcdefghijk'[k], y = cellCentre(k * n, n)[1];
+    s += mark(cellCentre(k, n)[0], -V, letter, 1) + mark(cellCentre((n - 1) * n + k, n)[0], h + V, letter, 1) +
+      mark(left(y, T), y, k + 1, 2) + mark(w - left(h - y, T), y, k + 1, 2);
+  }
+  s += '</g>';
   if (!small) {
     const label = (x, y, text, deg) => '<text x="' + f(x) + '" y="' + f(y) + '"' + (deg ? ' transform="rotate(' + deg + ' ' + f(x) + ' ' + f(y) + ')"' : '') + '>' + text + '</text>';
     const tb = 'Black joins top ↔ bottom', lr = 'White joins left ↔ right';

@@ -6,6 +6,7 @@ import { levelSwitch, opponentSwitch, record, sideSwitch, movesFirst, hintButton
 import { play } from './sound.js';
 import { track } from './firebase.js';
 import { offerReview, hideReview } from './review.js';
+import { columnLabels } from './board-labels.js';
 import { online, roomInLink } from './online.js';
 
 const $ = (id) => document.getElementById(id);
@@ -47,6 +48,7 @@ for (let i = 0; i < E.ROWS * E.COLS; i++) {
   boardEl.appendChild(btn);
   buttons.push(btn);
 }
+columnLabels(boardEl);
 boardEl.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-col]');
   if (btn) onColumn(Number(btn.dataset.col));

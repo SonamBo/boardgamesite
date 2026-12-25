@@ -7,6 +7,7 @@
 //   onTap(fn)           tap mode: fn(squareName) for any square (used by "tap every square…" steps)
 //   interactive(on)     whether the person may move
 //   mark(map)           highlight squares/pits: { e4: 'good' | 'bad' | 'hint' | 'target' }
+//   turn(on)            Chess and the Checkers games: look from the other side (the review of a game played second)
 //   moves()             the legal moves for the side to move, by name
 // Move names: chess 'e2e4' ('e7e8q' to promote); checkers 'c3-d4' or 'c3-e5-c7' for jumps; mancala '1'–'6' for
 // the bottom pits left to right ('t1'–'t6' for the top player's pits, from their left).
@@ -22,6 +23,7 @@ import { makeDie, paintDie } from './dice-ui.js';   // Go, Reversi, Four in a Ro
 import { play as sound } from './sound.js';
 import { slideIn, popIn } from './game-ui.js';
 import { hexBoardSvg } from './hex-board.js';
+import { squareLabels, pointLabels, columnLabels, pitLabels } from './board-labels.js';
 import { faceHTML, faceClass } from './cards.js';   // the same card faces as the card games   // moves slide and stones pop in, as in the games
 
 const FILES = 'abcdefgh';
@@ -51,6 +53,10 @@ function chessBoard(el) {
     if (i >= 56) btn.classList.add('edge-file');
     el.appendChild(btn);
     cells.push(btn);
+  }
+  function turn(on) {
+    el.classList.toggle('flipped', on);
+    cells.forEach((c, i) => { c.classList.toggle('edge-rank', i % 8 === (on ? 7 : 0)); c.classList.toggle('edge-file', on ? i < 8 : i >= 56); });
   }
   const facts = (m, next) => {
     const st = C.status(next);
@@ -107,6 +113,7 @@ function chessBoard(el) {
     moves: () => legalNow.map(uci),
     mark(map) { b.marks = map || {}; render(); },
     interactive(on) { b.live = on; if (!on) sel = null; render(); },
+    turn,
     side: () => S.turn
   });
 }
@@ -134,6 +141,7 @@ function checkersBoard(el, K = CK) {
     el.appendChild(btn);
     cells.push(btn);
   }
+  squareLabels(el);
   const name = (m) => m.path.map(nameOf).join('-');
   const legal = () => K.legalMoves(B, side);
   function render() {
@@ -186,7 +194,7 @@ function checkersBoard(el, K = CK) {
     if (done) doMove(done, true); else render();
   }
   return Object.assign(b, {
-    set(rows) { B = Array.isArray(rows) ? rows.slice() : checkersFrom(rows); side = 1; partial = []; last = null; render(); },
+    set(rows, toMove = 1) { B = Array.isArray(rows) ? rows.slice() : checkersFrom(rows); side = toMove; partial = []; last = null; render(); },
     play(n) {
       const m = legal().find((x) => name(x) === n);
       return m ? doMove(m, false) : null;
@@ -194,6 +202,7 @@ function checkersBoard(el, K = CK) {
     moves: () => legal().map(name),
     mark(map) { b.marks = map || {}; render(); },
     interactive(on) { b.live = on; partial = []; render(); },
+    turn(on) { el.classList.toggle('flipped', on); },
     side: () => side
   });
 }
@@ -219,6 +228,7 @@ function mancalaBoard(el) {
   [12, 11, 10, 9, 8, 7].forEach((i) => top.appendChild(els[i]));
   [0, 1, 2, 3, 4, 5].forEach((i) => bot.appendChild(els[i]));
   el.append(els[13], top, bot, els[6]);
+  pitLabels(els.slice(0, 6));
   const pitName = (i) => (i <= 5 ? String(i + 1) : 't' + (13 - i));
   const pitIndex = (n) => (n[0] === 't' ? 13 - Number(n.slice(1)) : Number(n) - 1);
   function seeds(n, cap = 24) {   // at most 24 seeds drawn in a pit, all 48 in a store, as on the game page
@@ -293,6 +303,9 @@ function ruleBoard(kind, el) {
     el.appendChild(btn);
     cells.push(btn);
   }
+  if (kind === 'reversi') squareLabels(el, { top: 1, checks: false });
+  else if (kind === 'gomoku') pointLabels(el);
+  else if (kind === 'c4') columnLabels(el);
   const legal = () => (b.live ? A.list(S) : []);
   function render() {
     const can = new Set(legal().map((x) => (kind === 'c4' ? x.c : x.i)));

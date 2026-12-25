@@ -7,6 +7,7 @@ import { online, roomInLink } from './online.js';
 import { lineAt } from './gomoku-ai.js';
 import { think, stopThinking, hintMove } from './think.js';
 import { offerReview, hideReview } from './review.js';
+import { pointLabels } from './board-labels.js';
 
 const $ = (id) => document.getElementById(id);
 const N = 15, SAVE = 'bgs-gomoku-game';
@@ -51,6 +52,7 @@ for (let i = 0; i < N * N; i++) {
   boardEl.appendChild(b);
   cells.push(b);
 }
+pointLabels(boardEl);
 const rc = (i) => [Math.floor(i / N), i % N];
 // Tab reaches one point of the board; the arrow keys move between points
 let cursor = (N * N - 1) / 2;
@@ -70,7 +72,7 @@ function render() {
   cells.forEach((b, i) => {
     b.className = 'gm' + (B[i] === 1 ? ' p1' : B[i] === 2 ? ' p2' : '') + (i === last ? ' last' : '') + (winLine && winLine.includes(i) ? ' win' : '');
     const [r, c] = rc(i);
-    b.setAttribute('aria-label', 'Row ' + (r + 1) + ', column ' + (c + 1) + (B[i] ? (B[i] === 1 ? ', black stone' : ', white stone') : ', empty'));
+    b.setAttribute('aria-label', 'abcdefghijklmno'[c] + (N - r) + (B[i] ? (B[i] === 1 ? ', black stone' : ', white stone') : ', empty'));
     // not `disabled`: the arrow keys have to be able to cross a stone
     b.setAttribute('aria-disabled', String(over || !!B[i]));
     b.tabIndex = i === cursor ? 0 : -1;
