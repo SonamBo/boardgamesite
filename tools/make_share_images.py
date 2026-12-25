@@ -672,7 +672,8 @@ h1.long {{ font-size: 84px; }}
 .ls b.on {{ background: radial-gradient(circle at 50% 42%, #FFFFFF, #FFFBEA 34%, #FFE9A6 70%, #F7C452); box-shadow: inset 0 -5px 0 #D99A2B, 0 0 0 2px #7A4324, 0 0 18px rgba(255,226,140,.85); }}
 .bx {{ display: grid; grid-template-columns: repeat(7, 62px); grid-template-rows: repeat(6, 62px); transform: rotate(-3deg); margin-left: 40px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }}
 .bx b {{ position: relative; }}
-.bx .w {{ background: linear-gradient(180deg, #683E21, #7D4E2C 34%); border-radius: 4px; box-shadow: inset 0 -5px 0 rgba(52,24,8,.5); }}
+.bx .w {{ background: #4A2A13; }}
+.bx .w::before {{ content: ""; position: absolute; inset: 0 3px 3px 0; border-radius: 4px; background: linear-gradient(180deg, #683E21, #7D4E2C 34%); box-shadow: inset 0 1px 0 rgba(255,240,215,.18); }}
 .bx .f {{ background: #EADBC0; box-shadow: inset 0 0 0 .5px rgba(90,56,32,.35); }}
 .bx .g::after {{ content: ""; position: absolute; inset: 22%; border-radius: 50%; border: 4px solid {MERLOT}; background: radial-gradient(circle, {MERLOT} 0 28%, transparent 32%); }}
 .bx .b::before {{ content: ""; position: absolute; inset: 7%; border-radius: 12%; background: linear-gradient(160deg, #D9964E, #B26F2C); box-shadow: inset 0 0 0 4px #74421A, 0 4px 6px rgba(0,0,0,.35); z-index: 1; }}

@@ -1233,7 +1233,9 @@ body.maxed .sdk-wrap { max-width: none; }
 }
 .bx-cell, .bx-box, .bx-player { position: absolute; width: calc(100% / var(--w)); height: calc(100% / var(--h)); left: calc(100% / var(--w) * var(--x)); top: calc(100% / var(--h) * var(--y)); }
 .bx-cell.floor { background: #EADBC0; box-shadow: inset 0 0 0 .5px rgba(90,56,32,.28); }
-.bx-cell.wall { background: linear-gradient(180deg, #683E21 0, #7D4E2C 34%); border-radius: 3px; box-shadow: inset 0 -4px 0 rgba(52,24,8,.5), inset 0 1px 0 rgba(255,240,215,.18); }
+/* each wall square is a block: the dark brown behind it shows as the same cut to its right and below it */
+.bx-cell.wall { background: #4A2A13; }
+.bx-cell.wall::before { content: ""; position: absolute; inset: 0 max(2px, 4.5%) max(2px, 4.5%) 0; border-radius: 4px; background: linear-gradient(180deg, #683E21 0, #7D4E2C 34%); box-shadow: inset 0 1px 0 rgba(255,240,215,.18), inset 1px 0 0 rgba(255,240,215,.1); }
 .bx-cell.goal::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; border: 3px solid #8A2443; background: radial-gradient(circle, #8A2443 0 28%, transparent 32%); }
 .bx-box, .bx-player { transition: left .1s linear, top .1s linear; }
 .bx-box::before {
