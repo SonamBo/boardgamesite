@@ -1,10 +1,10 @@
 // Sudoku page: pick a square, then a number. Notes, undo, hints, a daily puzzle and saved games.
 import * as S from './sudoku-engine.js';
 import { store } from './site.js';
-import { setStatus, levelSwitch, gameInProgress } from './game-ui.js';
+import { setStatus, levelSwitch, gameInProgress, confirmNewGame } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
-import { clock, fmt, soloRecord, rng, seedFrom, today, dayNumber, shake } from './solo.js';
+import { clock, fmt, soloRecord, rng, seedFrom, today, dayNumber, shake, miniStats, oneTabStop } from './solo.js';
 import { challengeFor, takeSeed, challengeWin } from './challenge.js';
 
 const $ = (id) => document.getElementById(id);
@@ -12,7 +12,9 @@ const mode = new URLSearchParams(location.search).get('mode') === 'daily' ? 'dai
 const DATE = today();
 const SAVE = mode === 'daily' ? 'bgs-sdk-daily-game' : 'bgs-sdk-game';
 const DAILY = 'bgs-sdk-daily';
-const LEVEL_NAME = { easy: 'Easy', medium: 'Medium', hard: 'Hard', daily: 'Daily' };
+// Daily puzzles are graded by the methods they need from this day on; earlier ones stay as everyone had them.
+const GRADED_FROM = '2027-01-01';
+const LEVEL_NAME = { easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert', daily: 'Daily' };
 
 const gridEl = $('grid');
 const padEl = $('pad');
@@ -22,7 +24,7 @@ const rec = soloRecord('bgs-sdk-stats', { onPaint: paintRecord });
 let puzzle, solution, grid, notes, history, sel, notesOn = false, level, started, done, hints;
 let seed = null;   // a classic puzzle's seed, for a challenge link (the daily puzzle has its own share)
 const CH = mode === 'classic' ? challengeFor('sudoku') : null;
-if (CH && ['easy', 'medium', 'hard'].includes(CH.o)) store.set('bgs-sdk-level', CH.o);
+if (CH && ['easy', 'medium', 'hard', 'expert'].includes(CH.o)) store.set('bgs-sdk-level', CH.o);
 
 // ---------- Board ----------
 const boxes = Array.from({ length: 9 }, () => {
@@ -37,6 +39,7 @@ for (let i = 0; i < 81; i++) {
   b.type = 'button';
   b.className = 'sdk-cell';
   b.dataset.i = String(i);
+  b.tabIndex = -1;
   b.addEventListener('click', () => select(i));
   boxes[S.BOX(i)].appendChild(b);
   cells.push(b);
@@ -62,7 +65,7 @@ function render() {
     const given = puzzle[i] !== 0;
     b.classList.toggle('given', given);
     b.classList.toggle('mine', !given && !!v);
-    b.classList.toggle('bad', bad.has(i) && !given);
+    b.classList.toggle('bad', bad.has(i));
     b.classList.toggle('sel', i === sel);
     b.classList.toggle('peer', sel != null && i !== sel && S.PEERS[sel].includes(i));
     b.classList.toggle('same', !!selVal && v === selVal && i !== sel);
@@ -76,11 +79,11 @@ function render() {
       b.textContent = '';
     }
     const rc = 'row ' + (S.ROW(i) + 1) + ', column ' + (S.COL(i) + 1);
-    b.setAttribute('aria-label', v ? rc + ': ' + v + (given ? '' : (bad.has(i) ? ', clashes' : '')) : rc + ': empty');
+    b.setAttribute('aria-label', v ? rc + ': ' + v + (bad.has(i) ? ', clashes' : '') : rc + ': empty');
     b.setAttribute('aria-pressed', String(i === sel));
   }
   const used = new Array(10).fill(0);
-  grid.forEach((v, i) => { if (v && v === solution[i]) used[v]++; });
+  grid.forEach((v) => { if (v) used[v]++; });   // every digit counts, right or wrong, so the count gives nothing away
   padBtns.forEach((b, k) => {
     const left = 9 - used[k + 1];
     b.querySelector('small').textContent = left > 0 ? String(left) : '';
@@ -93,6 +96,7 @@ function render() {
   $('erase').disabled = done;
   gridEl.classList.toggle('notes-mode', notesOn);
   $('hints-used').textContent = String(hints);
+  oneTabStop(cells, sel ?? 40);
 }
 
 function select(i) {
@@ -153,31 +157,38 @@ function undo() {
   afterMove();
 }
 
+// "a naked pair", "an X-wing", "pointing numbers"
+const methodName = (t) => (/^(pointing|colouring)/.test(t) ? '' : /^X/.test(t) ? 'an ' : 'a ') + t;
+
+// Fills one square and says why it goes there: a wrong number is put right first, then the selected square,
+// then the next one that logic can reach.
 function hint() {
   if (done) return;
-  let i = sel;
-  if (i == null || puzzle[i] || grid[i] === solution[i]) {
-    // the empty (or wrong) square with the fewest possibilities
-    const wrong = grid.findIndex((v, k) => v && v !== solution[k] && !puzzle[k]);
-    if (wrong >= 0) i = wrong;
-    else {
-      let best = -1, bestN = 10;
-      for (let k = 0; k < 81; k++) {
-        if (grid[k]) continue;
-        const seen = new Set(S.PEERS[k].map((j) => grid[j]).filter(Boolean));
-        if (9 - seen.size < bestN) { bestN = 9 - seen.size; best = k; }
-      }
-      i = best;
+  const open = (i) => i != null && !puzzle[i] && !grid[i];
+  const wrong = sel != null && grid[sel] && !puzzle[sel] && grid[sel] !== solution[sel] ? sel
+    : grid.findIndex((v, k) => v && v !== solution[k] && !puzzle[k]);
+  let i, say;
+  const where = (k) => 'row ' + (S.ROW(k) + 1) + ', column ' + (S.COL(k) + 1);
+  if (wrong >= 0) {
+    i = wrong;
+    say = 'Hint: ' + where(i) + ' was wrong. It’s ' + solution[i] + '.';
+  } else {
+    const step = (open(sel) && S.nextStep(grid, sel)) || S.nextStep(grid);
+    i = step ? step.i : open(sel) ? sel : grid.findIndex((v) => !v);
+    if (i < 0) return;
+    say = 'Hint: ' + solution[i] + ' goes in ' + where(i) + '.';
+    if (step) {
+      say += step.how === 'cell' ? ' It’s the only number that fits there.' : ' It’s the only place for ' + step.v + ' in this ' + step.unit.kind + '.';
+      if (step.key) say += ' Key step: ' + methodName(step.key.tech) + (step.key.unit ? ' in ' + step.key.unit.kind + ' ' + step.key.unit.n : '') + '.';
     }
   }
-  if (i < 0) return;
   startClock();
   sel = i;
   hints++;
   setCell(i, solution[i], 0);
   for (const j of S.PEERS[i]) notes[j] &= ~(1 << solution[i]);
   play('king');
-  setStatus('Hint: ' + solution[i] + ' goes in row ' + (S.ROW(i) + 1) + ', column ' + (S.COL(i) + 1));
+  setStatus(say);
   afterMove(true);
 }
 
@@ -185,7 +196,7 @@ function afterMove(keepStatus) {
   if (S.isSolved(grid, solution)) return win();
   if (!keepStatus) {
     const filled = grid.every(Boolean);
-    if (filled) setStatus('All filled, but something clashes', 'neutral');
+    if (filled) setStatus('Every square is full, but something clashes', 'neutral');
     else setStatus(mode === 'daily' ? 'Daily puzzle #' + dayNumber(DATE) : LEVEL_NAME[level] + ' puzzle');
   }
   render();
@@ -197,15 +208,17 @@ function win() {
   timer.stop();
   const t = timer.elapsed();
   const lvl = mode === 'daily' ? 'daily' : level;
-  const record = rec.won(lvl, t);
+  const record = rec.won(lvl, hints ? null : t);   // a best time is one without hints
   sel = null;
   render();
   store.set(SAVE, null);
   let sub = 'Solved in ' + fmt(t) + (hints ? ' with ' + hints + (hints === 1 ? ' hint' : ' hints') : '') + '.';
+  if (hints && mode === 'classic') sub += ' Best times are for puzzles solved without hints.';
   if (mode === 'daily') {
     const d = store.get(DAILY, {});
     const streak = d.lastSolved === yesterday() ? (d.streak || 0) + 1 : d.lastSolved === DATE ? d.streak || 1 : 1;
     store.set(DAILY, { lastSolved: DATE, streak, time: t });
+    paintStreak();
     sub += ' Streak: ' + streak + (streak === 1 ? ' day' : ' days') + '. A new puzzle arrives at midnight.';
   } else if (record) sub += ' A new best time for ' + LEVEL_NAME[level] + '!';
   setStatus('Solved!');
@@ -215,7 +228,7 @@ function win() {
   $('again').textContent = mode === 'daily' ? 'Play a classic puzzle' : 'New puzzle';
   play('win', 0.1);
   track('game_end', { game: 'sudoku', result: 'win', level: lvl, seconds: Math.round(t / 1000), hints });
-  if (mode === 'classic') challengeWin({ seed, o: level, t });
+  if (mode === 'classic' && !hints) challengeWin({ seed, o: level, t });
 }
 
 function yesterday() {
@@ -227,14 +240,15 @@ function paintRecord(stats, best) {
   const el = $('record');
   if (!el) return;
   const parts = [stats.won + (stats.won === 1 ? ' puzzle' : ' puzzles') + ' solved'];
-  ['easy', 'medium', 'hard'].forEach((l) => { if (best[l]) parts.push(LEVEL_NAME[l] + ' best ' + fmt(best[l])); });
+  ['easy', 'medium', 'hard', 'expert'].forEach((l) => { if (best[l]) parts.push(LEVEL_NAME[l] + ' best ' + fmt(best[l])); });
   el.textContent = parts.join(' · ');
 }
 
 // ---------- New game, save and resume ----------
+const dailyPuzzle = () => S.generate(rng(seedFrom('sudoku-' + DATE)), 'medium', { graded: DATE >= GRADED_FROM });
 function newGame() {
   const made = mode === 'daily'
-    ? S.generate(rng(seedFrom('sudoku-' + DATE)), 'medium')
+    ? dailyPuzzle()
     : S.generate(rng(seed = takeSeed().seed), level);
   if (mode === 'daily') seed = null;
   puzzle = made.puzzle; solution = made.solution;
@@ -279,7 +293,7 @@ $('notes-btn').addEventListener('click', () => { notesOn = !notesOn; play('selec
 $('erase').addEventListener('click', erase);
 $('undo').addEventListener('click', undo);
 $('hint').addEventListener('click', hint);
-$('new-game').addEventListener('click', () => { if (mode === 'daily') location.href = '/play/sudoku'; else newGame(); });
+$('new-game').addEventListener('click', async () => { if (mode === 'daily') location.href = '/play/sudoku'; else if (await confirmNewGame()) newGame(); });
 $('again').addEventListener('click', () => { if (mode === 'daily') location.href = '/play/sudoku'; else newGame(); });
 
 document.addEventListener('keydown', (e) => {
@@ -293,6 +307,8 @@ document.addEventListener('keydown', (e) => {
   const move = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 }[k];
   if (move) {
     e.preventDefault();
+    // reached with Tab but not chosen yet: move from the square that has the focus
+    if (sel == null && cells.includes(document.activeElement)) sel = cells.indexOf(document.activeElement);
     if (sel == null) sel = 40;
     else {
       const r = S.ROW(sel), c = S.COL(sel);
@@ -312,22 +328,26 @@ document.querySelectorAll('[data-mode-link]').forEach((a) => {
 });
 $('level-box').hidden = mode === 'daily';
 $('daily-panel').hidden = mode !== 'daily';
-if (mode === 'daily') {
+function paintStreak() {
   const d = store.get(DAILY, {});
   const streak = d.lastSolved === DATE || d.lastSolved === yesterday() ? d.streak || 0 : 0;
   $('daily-streak').textContent = streak + (streak === 1 ? ' day' : ' days');
+}
+if (mode === 'daily') {
+  paintStreak();
   $('daily-title').textContent = 'Daily puzzle #' + dayNumber(DATE);
 }
 const getLevel = levelSwitch('sdk', (l) => { level = l; newGame(); }, {
-  easy: 'Easy: about 40 numbers filled in',
-  medium: 'Medium: about 32 numbers filled in',
-  hard: 'Hard: about 26 numbers filled in'
+  easy: 'Easy: scan the boxes one number at a time',
+  medium: 'Medium: check rows, columns and single squares too',
+  hard: 'Hard: you’ll need pairs and pointing numbers',
+  expert: 'Expert: needs advanced methods, like the X-wing'
 });
 level = getLevel();
 
 if (mode === 'daily' && store.get(DAILY, {}).lastSolved === DATE) {
   // Already solved today: show the finished grid.
-  const made = S.generate(rng(seedFrom('sudoku-' + DATE)), 'medium');
+  const made = dailyPuzzle();
   puzzle = made.puzzle; solution = made.solution; grid = solution.slice();
   notes = new Array(81).fill(0); history = []; sel = null; done = true; started = true; hints = 0;
   timer.reset();
@@ -345,3 +365,4 @@ if (mode === 'daily' && store.get(DAILY, {}).lastSolved === DATE) {
 } else if (!resume()) newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first
 gameInProgress(() => started && !done);
+miniStats();

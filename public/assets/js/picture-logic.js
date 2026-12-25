@@ -1,10 +1,11 @@
 // Picture Logic (nonograms): use the number clues to fill in the hidden picture.
 import * as E from './picture-logic-engine.js';
+import { PICTURES } from './picture-logic-pictures.js';
 import { store } from './site.js';
-import { setStatus, levelSwitch, gameInProgress } from './game-ui.js';
+import { setStatus, levelSwitch, gameInProgress, confirmNewGame } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
-import { clock, fmt, soloRecord } from './solo.js';
+import { clock, fmt, soloRecord, miniStats, oneTabStop } from './solo.js';
 
 const $ = (id) => document.getElementById(id);
 const SAVE = 'bgs-pic-game';
@@ -13,7 +14,10 @@ const gridEl = $('pic-grid');
 const timer = clock($('time'));
 const rec = soloRecord('bgs-pic-stats', { onPaint: paintRecord });
 
-let P, state, history, started, done, level, tool = 'fill';
+// 'pictures': our own drawings; 'random': an endless supply of patterns
+const KIND = 'bgs-pic-kind', FOUND = 'bgs-pic-found';
+let kind = store.get(KIND, 'pictures') === 'random' ? 'random' : 'pictures';
+let P, state, history, started, done, level, hints = 0, focusAt = 0, tool = 'fill';
 let cellEls = [], rowClueEls = [], colClueEls = [];
 
 function build() {
@@ -70,6 +74,8 @@ function render() {
     colClueEls[c].classList.toggle('ok', E.clues(line).join() === P.colClues[c].join());
   }
   $('undo').disabled = !history.length || done;
+  $('hint').disabled = done; $('check').disabled = done;
+  oneTabStop(cellEls, focusAt);
   gridEl.classList.toggle('done', done);
 }
 
@@ -79,11 +85,23 @@ function isSolved() {
 
 // ---------- Painting: press on a square, drag across a line to paint the same way ----------
 let stroke = null;
+// the clues of the row and column you're on stand out
+function lineUp(i) {
+  const n = P.n;
+  rowClueEls.forEach((el, r) => el.classList.toggle('at', i >= 0 && r === Math.floor(i / n)));
+  colClueEls.forEach((el, c) => el.classList.toggle('at', i >= 0 && c === i % n));
+}
+gridEl.addEventListener('pointerover', (e) => { const b = e.target.closest('.pic-cell'); if (b && !stroke) lineUp(cellEls.indexOf(b)); });
+gridEl.addEventListener('pointerleave', () => { if (!stroke) lineUp(-1); });
+gridEl.addEventListener('focusin', (e) => { const b = e.target.closest('.pic-cell'); if (b) { focusAt = cellEls.indexOf(b); lineUp(focusAt); } });
+const unmark = () => cellEls.forEach((b) => b.classList.remove('wrong', 'hinted'));
 gridEl.addEventListener('pointerdown', (e) => {
   const b = e.target.closest('.pic-cell');
   if (!b || done || e.button > 0 && e.button !== 2) return;
   e.preventDefault();
+  unmark();
   const i = cellEls.indexOf(b);
+  focusAt = i; lineUp(i);
   const want = e.button === 2 || tool === 'cross' ? 2 : 1;
   const value = state[i] === want ? 0 : want; // tapping the same mark again clears it
   stroke = { value, start: i, axis: null, changed: [], before: state.slice() };
@@ -104,13 +122,20 @@ gridEl.addEventListener('pointermove', (e) => {
   const a = stroke.axis === 'row' ? Math.min(c, c0) : Math.min(r, r0), z = stroke.axis === 'row' ? Math.max(c, c0) : Math.max(r, r0);
   for (let k = a; k <= z; k++) paint(stroke.axis === 'row' ? r0 * n + k : k * n + c0);
 });
+function startClock() {
+  if (started) return;
+  started = true;
+  timer.start(0);
+  rec.played();
+  track('game_start', { game: 'picture-logic', level, kind });
+}
 function endStroke() {
   if (!stroke) return;
   const s = stroke;
   stroke = null;
   if (!s.changed.length) return;
   history.push(s.before);
-  if (!started) { started = true; timer.start(0); rec.played(); track('game_start', { game: 'picture-logic', level }); }
+  startClock();
   render();
   if (isSolved()) win(); else save();
 }
@@ -124,6 +149,7 @@ function paint(i) {
   state[i] = stroke.value;
   stroke.changed.push(i);
   play(stroke.value === 1 ? 'select' : 'flip');
+  lineUp(i);
   cellEls[i].classList.toggle('on', state[i] === 1);
   cellEls[i].classList.toggle('x', state[i] === 2);
 }
@@ -135,30 +161,81 @@ gridEl.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ' || e.key === 'x' || e.key === 'X') {
     e.preventDefault();
     const want = e.key === 'x' || e.key === 'X' || tool === 'cross' ? 2 : 1;
+    unmark();
     history.push(state.slice());
     state[i] = state[i] === want ? 0 : want;
-    if (!started) { started = true; timer.start(0); rec.played(); }
+    startClock();
     play('select');
     render();
     if (isSolved()) win(); else save();
     return;
   }
   const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key];
-  if (d) { e.preventDefault(); const j = i + d; if (j >= 0 && j < n * n && !(Math.abs(d) === 1 && Math.floor(j / n) !== Math.floor(i / n))) cellEls[j].focus(); }
+  if (d) { e.preventDefault(); const j = i + d; if (j >= 0 && j < n * n && !(Math.abs(d) === 1 && Math.floor(j / n) !== Math.floor(i / n))) { focusAt = j; oneTabStop(cellEls, j); cellEls[j].focus(); } }
 });
+
+// ---------- Check and Hint ----------
+const wrongOnes = () => state.flatMap((v, i) => (v && (v === 1) !== !!P.pic[Math.floor(i / P.n)][i % P.n] ? [i] : []));
+function check() {
+  if (done) return;
+  unmark();
+  if (!state.some(Boolean)) { setStatus('Nothing to check yet', 'neutral'); return; }
+  hints++;
+  const bad = wrongOnes();
+  bad.forEach((i) => cellEls[i].classList.add('wrong'));
+  setStatus(bad.length ? (bad.length === 1 ? '1 square is wrong: it’s marked in red' : bad.length + ' squares are wrong: they’re marked in red') : 'No mistakes so far', bad.length ? 'cpu' : 'neutral');
+  save();
+}
+function hint() {
+  if (done) return;
+  unmark();
+  const bad = wrongOnes();
+  let i, v, say;
+  if (bad.length) {
+    i = bad[0]; v = 0;
+    say = 'Hint: the marked square was wrong, so it’s blank again.';
+  } else {
+    const s = E.certain(P, state);
+    if (!s) return;
+    i = s.i; v = s.v ? 1 : 2;
+    say = 'Hint: the clue for ' + s.line + ' ' + s.n + ' proves the marked square is ' + (s.v ? 'filled' : 'empty') + '.';
+  }
+  startClock();
+  hints++;
+  history.push(state.slice());
+  state[i] = v;
+  focusAt = i;
+  play('king');
+  render();
+  cellEls[i].classList.add('hinted'); lineUp(i);
+  setStatus(say, 'neutral');
+  if (isSolved()) win(); else save();
+}
+
+// "It's an owl!" / "They're musical notes!"
+const an = (name) => (/^(musical notes)$/.test(name) ? 'They’re ' + name : 'It’s ' + (/^([aeiou]|hour)/.test(name) ? 'an ' : 'a ') + name) + '!';
 
 function win() {
   done = true;
   timer.stop();
   const t = timer.elapsed();
-  const record = rec.won(level, t);
+  const record = rec.won(level, hints ? null : t);   // a best time is one without help
   // clear the crosses to show the finished picture
   state = state.map((v) => (v === 1 ? 1 : 0));
   render();
   store.set(SAVE, null);
-  setStatus('Picture complete!');
-  $('result-text').textContent = 'Picture complete!';
-  $('result-sub').textContent = LEVEL_NAME[level] + ' in ' + fmt(t) + '.' + (record ? ' A new best time!' : '');
+  lineUp(-1);
+  let count = '';
+  if (P.name) {
+    const found = store.get(FOUND, {}), mine = new Set(found[level] || []);
+    mine.add(P.name);
+    found[level] = [...mine]; store.set(FOUND, found);
+    count = ' ' + mine.size + ' of ' + PICTURES[level].length + ' pictures found at this size.';
+  }
+  const title = P.name ? an(P.name) : 'Pattern complete!';
+  setStatus(title);
+  $('result-text').textContent = title;
+  $('result-sub').textContent = LEVEL_NAME[level] + ' in ' + fmt(t) + '.' + (record ? ' A new best time!' : '') + count + (hints ? ' Best times are for puzzles solved without help.' : '');
   $('result').hidden = false;
   play('win', 0.1);
   track('game_end', { game: 'picture-logic', result: 'win', level, seconds: Math.round(t / 1000) });
@@ -171,21 +248,31 @@ function paintRecord(stats, best) {
 }
 
 function newGame() {
-  P = E.generate(Math.random, level);
+  if (kind === 'random') P = E.generate(Math.random, level);
+  else {
+    // a drawing you haven't finished yet; once you've found them all, any of them (but not the same one twice running)
+    const all = PICTURES[level], found = (store.get(FOUND, {})[level]) || [], last = P && P.name;
+    const fresh = all.filter(([name]) => !found.includes(name) && name !== last);
+    const from = fresh.length ? fresh : all.filter(([name]) => name !== last);
+    const [name, rows] = from[Math.floor(Math.random() * from.length)];
+    P = E.fromDrawing(rows, name);
+  }
   state = new Array(P.n * P.n).fill(0);
-  history = []; started = false; done = false;
+  history = []; started = false; done = false; hints = 0;
+  focusAt = 0;
   timer.reset();
   $('result').hidden = true;
   store.set(SAVE, null);
   build();
-  setStatus('Fill in the hidden picture', 'neutral');
+  setStatus(kind === 'random' ? 'Fill in the pattern' : 'Fill in the hidden picture', 'neutral');
   render();
 }
-function save() { if (started && !done) store.set(SAVE, { level, P, state, elapsed: timer.elapsed() }); }
+function save() { if (started && !done) store.set(SAVE, { level, P, state, hints, history: history.slice(-60).map((h) => h.join('')), elapsed: timer.elapsed() }); }
 function resume() {
   const g = store.get(SAVE, null);
   if (!g || g.level !== level || !g.P || !Array.isArray(g.state) || g.state.length !== g.P.n * g.P.n) return false;
-  P = g.P; state = g.state; history = []; started = true; done = false;
+  P = g.P; state = g.state; started = true; done = false; hints = g.hints | 0;
+  history = (Array.isArray(g.history) ? g.history : []).filter((h) => typeof h === 'string' && h.length === state.length).map((h) => [...h].map(Number));
   build();
   timer.start(Number(g.elapsed) || 0);
   setStatus('Your picture is where you left it', 'neutral');
@@ -200,9 +287,11 @@ document.addEventListener('visibilitychange', () => {
 
 function paintTool() { document.querySelectorAll('[data-tool]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === tool))); }
 document.querySelectorAll('[data-tool]').forEach((b) => b.addEventListener('click', () => { tool = b.dataset.tool; paintTool(); play('select'); }));
-$('undo').addEventListener('click', () => { if (!history.length || done) return; state = history.pop(); play('card'); render(); save(); });
-$('clear').addEventListener('click', () => { if (done || !state.some(Boolean)) return; history.push(state.slice()); state = state.map(() => 0); play('shuffle'); render(); save(); });
-$('new-game').addEventListener('click', () => { play('shuffle'); newGame(); });
+$('hint').addEventListener('click', hint);
+$('check').addEventListener('click', check);
+$('undo').addEventListener('click', () => { if (!history.length || done) return; unmark(); state = history.pop(); play('card'); render(); save(); });
+$('clear').addEventListener('click', () => { if (done || !state.some(Boolean)) return; unmark(); history.push(state.slice()); state = state.map(() => 0); play('shuffle'); render(); save(); });
+$('new-game').addEventListener('click', async () => { if (await confirmNewGame()) { play('shuffle'); newGame(); } });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
 const getLevel = levelSwitch('pic', (l) => { level = l; newGame(); }, {
   easy: '5×5: a small picture, good for learning',
@@ -211,6 +300,17 @@ const getLevel = levelSwitch('pic', (l) => { level = l; newGame(); }, {
 });
 level = getLevel();
 paintTool();
+function paintKind() { document.querySelectorAll('[data-kind]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === kind))); }
+document.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', async () => {
+  if (b.dataset.kind === kind || !(await confirmNewGame())) return;
+  kind = b.dataset.kind;
+  store.set(KIND, kind);
+  paintKind();
+  play('shuffle');
+  newGame();
+}));
+paintKind();
 if (!resume()) newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first
 gameInProgress(() => started && !done);
+miniStats();

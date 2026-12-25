@@ -1,9 +1,9 @@
 // Sliding Tiles (the 15 puzzle): slide the numbered tiles back into order.
 import { store } from './site.js';
-import { setStatus, levelSwitch, gameInProgress } from './game-ui.js';
+import { setStatus, levelSwitch, gameInProgress, confirmNewGame } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
-import { clock, fmt, soloRecord, shake, rng } from './solo.js';
+import { clock, fmt, soloRecord, shake, rng, miniStats } from './solo.js';
 import { challengeFor, takeSeed, challengeWin } from './challenge.js';
 
 const $ = (id) => document.getElementById(id);
@@ -92,15 +92,15 @@ function win() {
   done = true;
   timer.stop();
   const t = timer.elapsed();
+  // the fewest moves are stored first, so the record line shows them at once
+  const bm = store.get('bgs-slide-moves', {}), old = bm[level];
+  if (!old || moves < old) { bm[level] = moves; store.set('bgs-slide-moves', bm); }
   const record = rec.won(level, t);
-  const bm = store.get('bgs-slide-moves', {});
-  const fewer = !bm[level] || moves < bm[level];
-  if (fewer) { bm[level] = moves; store.set('bgs-slide-moves', bm); }
   render();
   store.set(SAVE, null);
   setStatus('Solved in ' + moves + ' moves!');
   $('result-text').textContent = 'Puzzle solved!';
-  $('result-sub').textContent = moves + ' moves in ' + fmt(t) + '.' + (record ? ' A new best time!' : fewer && bm[level] !== moves ? '' : '');
+  $('result-sub').textContent = moves + ' moves in ' + fmt(t) + '.' + (record ? ' A new best time!' : '') + (old && moves < old ? ' Your fewest moves yet!' : '');
   $('result').hidden = false;
   play('win', 0.15);
   track('game_end', { game: 'sliding-tiles', result: 'win', level, moves, seconds: Math.round(t / 1000) });
@@ -155,7 +155,7 @@ document.addEventListener('keydown', (e) => {
   if (t >= 0) tap(t);
 });
 
-$('new-game').addEventListener('click', () => { play('shuffle'); newGame(); });
+$('new-game').addEventListener('click', async () => { if (await confirmNewGame()) { play('shuffle'); newGame(); } });
 $('again').addEventListener('click', () => { play('shuffle'); newGame(); });
 const getLevel = levelSwitch('slide', (l) => { level = l; newGame(); }, {
   easy: '3×3: 8 tiles to put in order',
@@ -163,6 +163,11 @@ const getLevel = levelSwitch('slide', (l) => { level = l; newGame(); }, {
   hard: '5×5: 24 tiles to put in order'
 });
 level = getLevel();
-if (CH || !resume()) newGame();
+if (CH) {
+  // a challenge link: carry on with the same puzzle after a reload, otherwise start it
+  const g = store.get(SAVE, null);
+  if (g && g.seed === CH.s && resume()) takeSeed(); else newGame();
+} else if (!resume()) newGame();
 // a game under way (a move made, not finished): changing a setting that starts a new game asks first
 gameInProgress(() => started && !done);
+miniStats();

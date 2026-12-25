@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="yandex-verification" content="91f80b62fa92c0fb">
 <title>When to guess | BoardGameSite</title>
-<meta name="description" content="Sometimes the numbers in Mines can’t decide between two squares. Learn to finish every certain move first, then guess as wisely as you can.">
+<meta name="description" content="In Classic fields, the numbers sometimes can’t decide between two squares. Learn to finish every certain move first, then guess as wisely as you can.">
 <link rel="canonical" href="https://boardgamesite.com/learn/mines/when-to-guess-in-mines">
 
 <meta name="theme-color" content="#FFF7EC">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="BoardGameSite">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="When to guess | BoardGameSite">
-<meta property="og:description" content="Sometimes the numbers in Mines can’t decide between two squares. Learn to finish every certain move first, then guess as wisely as you can.">
+<meta property="og:description" content="In Classic fields, the numbers sometimes can’t decide between two squares. Learn to finish every certain move first, then guess as wisely as you can.">
 <meta property="og:url" content="https://boardgamesite.com/learn/mines/when-to-guess-in-mines">
 <meta property="og:image" content="https://boardgamesite.com/assets/img/og/mines.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="When to guess on BoardGameSite">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="When to guess | BoardGameSite">
-<meta name="twitter:description" content="Sometimes the numbers in Mines can’t decide between two squares. Learn to finish every certain move first, then guess as wisely as you can.">
+<meta name="twitter:description" content="In Classic fields, the numbers sometimes can’t decide between two squares. Learn to finish every certain move first, then guess as wisely as you can.">
 <meta name="twitter:image" content="https://boardgamesite.com/assets/img/og/mines.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -48,8 +48,10 @@
 <link rel="modulepreload" href="/assets/js/chess-engine.js">
 <link rel="modulepreload" href="/assets/js/chess-pieces.js">
 <link rel="modulepreload" href="/assets/js/checkers-engine.js">
+<link rel="modulepreload" href="/assets/js/checkers-ai.js">
 <link rel="modulepreload" href="/assets/js/russian-checkers-engine.js">
 <link rel="modulepreload" href="/assets/js/checkers-flying.js">
+<link rel="modulepreload" href="/assets/js/brazilian-checkers-engine.js">
 <link rel="modulepreload" href="/assets/js/mancala-rules.js">
 <link rel="modulepreload" href="/assets/js/lesson-rules.js">
 <link rel="modulepreload" href="/assets/js/go-engine.js">
@@ -61,6 +63,11 @@
 <link rel="modulepreload" href="/assets/js/dice-ui.js">
 <link rel="modulepreload" href="/assets/js/sound.js">
 <link rel="modulepreload" href="/assets/js/game-ui.js">
+<link rel="modulepreload" href="/assets/js/hex-board.js">
+<link rel="modulepreload" href="/assets/js/board-labels.js">
+<link rel="modulepreload" href="/assets/js/morris-board.js">
+<link rel="modulepreload" href="/assets/js/dots-board.js">
+<link rel="modulepreload" href="/assets/js/dots-ai.js">
 <link rel="modulepreload" href="/assets/js/cards.js">
 <link rel="modulepreload" href="/assets/js/confetti.js">
 
@@ -76,13 +83,13 @@
    ],
    "@id": "https://boardgamesite.com/learn/mines/when-to-guess-in-mines#lesson",
    "headline": "When to guess",
-   "description": "Sometimes the numbers in Mines can’t decide between two squares. Learn to finish every certain move first, then guess as wisely as you can.",
+   "description": "In Classic fields, the numbers sometimes can’t decide between two squares. Learn to finish every certain move first, then guess as wisely as you can.",
    "image": "https://boardgamesite.com/assets/img/og/mines.jpg",
    "learningResourceType": "Interactive lesson",
    "educationalLevel": "Beginner",
    "teaches": "How to play Mines",
    "isAccessibleForFree": true,
-   "dateModified": "2026-11-10",
+   "dateModified": "2026-12-25",
    "inLanguage": "en",
    "author": {
     "@id": "https://boardgamesite.com/#org"
@@ -208,7 +215,7 @@
 <article class="lesson-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/learn">Learn</a><span aria-hidden="true">/</span><a href="/learn/mines">Mines</a><span aria-hidden="true">/</span><span aria-current="page">Patterns and guessing</span></nav>
   <h1>When to guess</h1>
-  <p class="lede text-2">Sometimes the numbers in Mines can’t decide between two squares. Learn to finish every certain move first, then guess as wisely as you can. <span class="muted">Patterns and guessing · lesson 3 of 3.</span></p>
+  <p class="lede text-2">In Classic fields, the numbers sometimes can’t decide between two squares. Learn to finish every certain move first, then guess as wisely as you can. <span class="muted">Patterns and guessing · lesson 3 of 3.</span></p>
   <div id="lesson" data-course="mines" data-lesson="when-to-guess-in-mines"><noscript><p class="muted">The interactive board needs JavaScript. The lesson is written out below.</p></noscript></div>
   <details class="lesson-text" open>
   <summary>Read this lesson as text</summary>
@@ -222,7 +229,7 @@
   <section class="lesson-read page faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Questions</h2>
     <h3>Can the numbers tell you which one is the mine?</h3>
-    <p>No. Every number that sees one also sees the other. Mines are placed at random, so now and then you have to guess.</p>
+    <p>No. Every number that sees one also sees the other. In Classic fields the mines are placed at random, so now and then you have to guess. The other fields here never need one.</p>
     <h3>When should you make a guess like that?</h3>
     <p>Last. If you guess early and lose, the safe squares you hadn’t opened yet are wasted. When you do guess earlier in a game, pick a square that would open up the most if it’s safe, often one away from the tangle.</p>
     <h3>The counter says 1 mine is left. One way the last squares could work needs 1 mine, another needs 2. Which is right?</h3>

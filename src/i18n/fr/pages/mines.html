@@ -29,6 +29,8 @@
         </div>
         <p class="mines-count"><span>Mines</span><b id="left">10</b></p>
         <p class="mines-count"><span>Temps</span><b id="time">0:00</b></p>
+        <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Indice</button>
+        <button id="zoom" type="button" class="tool-btn" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Zoom</button>
       </div>
       <div class="mines-fit board-fit">
         <div id="field" class="mines" role="grid" aria-label="Champ de mines. Utilisez les flèches pour vous déplacer, Entrée pour creuser et F pour poser un drapeau."></div>
@@ -43,6 +45,11 @@
           <button type="button" data-level="easy">Facile</button>
           <button type="button" data-level="medium">Moyen</button>
           <button type="button" data-level="hard">Difficile</button>
+        </div>
+        <p class="seg-label">Deviner</p>
+        <div class="seg" role="group" aria-label="Deviner (lance une nouvelle partie)">
+          <button type="button" data-fair="on">Jamais nécessaire</button>
+          <button type="button" data-fair="off">Classique</button>
         </div>
       </div>
 
@@ -80,7 +87,8 @@
   </ol>
 
   <h2>Les trois niveaux, comme sur Windows</h2>
-  <p>Les terrains ont les mêmes tailles que dans le démineur classique de Windows. Sur téléphone, le grand terrain pivote pour que chaque case reste assez grande.</p>
+  <p>Les terrains ont les mêmes tailles que dans le démineur classique de Windows. Sur téléphone, le grand terrain pivote, et <strong>Zoom</strong> agrandit les cases pour que vous puissiez faire glisser le terrain.</p>
+  <p>Chaque terrain peut se déminer par la seule logique : vous n’avez jamais à deviner. Si vous préférez la version d’origine, avec des mines au hasard et une part de chance, réglez Deviner sur <strong>Classique</strong>. Bloqué ? <strong>Indice</strong> marque une case sûre et les chiffres qui le prouvent.</p>
   <table class="simple-table">
     <thead><tr><th>Niveau ici</th><th>Niveau Windows</th><th>Terrain</th><th>Mines</th></tr></thead>
     <tbody>
@@ -97,7 +105,7 @@
     <li><strong>Comparez les chiffres voisins.</strong> Deux chiffres côte à côte partagent la plupart de leurs voisines. Les comparer révèle souvent les cases sûres.</li>
     <li><strong>Retenez le motif 1-2-1.</strong> Le long d’un bord droit, une suite 1-2-1 signifie que les mines sont en face des deux 1, et que la case en face du 2 est sûre.</li>
     <li><strong>Et le motif 1-2-2-1.</strong> Cette fois, les mines sont en face des deux 2, et les cases en face des 1 sont sûres.</li>
-    <li><strong>Ne devinez qu’en dernier recours.</strong> Parfois, les chiffres ne peuvent vraiment pas trancher, souvent sur les dernières cases. C’est alors pile ou face.</li>
+    <li><strong>Ne devinez pas, regardez encore.</strong> Il y a toujours une case sûre quelque part. Seul un terrain classique peut se jouer à pile ou face.</li>
   </ul>
 
   <h2>Questions fréquentes sur le démineur</h2>
@@ -109,13 +117,15 @@
     <h3>Comment poser un drapeau sur téléphone ?</h3>
     <p>Gardez le doigt sur la case environ une demi-seconde, ou passez la commande Creuser / Drapeau sur Drapeau et touchez. Revenez sur Creuser pour continuer.</p>
     <h3>Chaque partie peut-elle se résoudre sans deviner ?</h3>
-    <p>Pas toujours. Comme dans le jeu classique, les mines sont placées au hasard : il arrive que les chiffres ne permettent pas de savoir quelle case est sûre.</p>
+    <p>Oui, sauf si vous choisissez Classique. Chaque terrain est résolu par la logique avant que vous jouiez : il y a toujours une case dont on peut prouver qu’elle est sûre. Les terrains classiques sont aléatoires, comme dans l’original : la plupart des difficiles obligent à deviner au moins une fois.</p>
     <h3>Peut-on encore jouer au démineur de Windows ?</h3>
     <p>Le démineur n’est plus installé d’office depuis Windows 8. Ici, vous retrouvez les mêmes règles et les mêmes niveaux directement dans le navigateur, sur ordinateur, tablette ou téléphone, sans rien installer.</p>
     <h3>Quel niveau choisir pour débuter ?</h3>
     <p>Commencez par Facile (9 × 9, 10 mines). Une partie dure une ou deux minutes, et c’est le meilleur moyen d’apprendre à lire les chiffres. Passez à Moyen quand vous gagnez la plupart de vos parties.</p>
     <h3>Mes records sont-ils enregistrés ?</h3>
-    <p>Oui. Votre meilleur temps sur chaque niveau et votre nombre de victoires sont enregistrés dans votre navigateur. Créez un compte gratuit pour les retrouver sur tous vos appareils.</p>
+    <p>Oui. Votre meilleur temps sans indice sur chaque niveau et votre nombre de victoires sont enregistrés dans votre navigateur. Créez un compte gratuit pour les retrouver sur tous vos appareils.</p>
+    <h3>Ma partie est-elle enregistrée ?</h3>
+    <p>Oui. Le terrain, les drapeaux et le temps sont enregistrés dans votre navigateur : vous pouvez reprendre plus tard.</p>
     <h3>Le démineur est-il gratuit ?</h3>
     <p>Oui. Jouez autant de parties que vous voulez dans votre navigateur, sur n’importe quel appareil, sans téléchargement ni compte.</p>
   </section>

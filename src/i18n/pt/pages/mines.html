@@ -29,6 +29,8 @@
         </div>
         <p class="mines-count"><span>Minas</span><b id="left">10</b></p>
         <p class="mines-count"><span>Tempo</span><b id="time">0:00</b></p>
+        <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Dica</button>
+        <button id="zoom" type="button" class="tool-btn" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Zoom</button>
       </div>
       <div class="mines-fit board-fit">
         <div id="field" class="mines" role="grid" aria-label="Campo minado. Use as setas para se mover, Enter para abrir e F para pôr uma bandeira."></div>
@@ -43,6 +45,11 @@
           <button type="button" data-level="easy">Fácil</button>
           <button type="button" data-level="medium">Médio</button>
           <button type="button" data-level="hard">Difícil</button>
+        </div>
+        <p class="seg-label">Chutar</p>
+        <div class="seg" role="group" aria-label="Chutar (começa uma nova partida)">
+          <button type="button" data-fair="on">Nunca precisa</button>
+          <button type="button" data-fair="off">Clássico</button>
         </div>
       </div>
 
@@ -78,14 +85,15 @@
     <li><strong>Abra ao redor de um número.</strong> Quando um número já tem todas as suas minas marcadas, toque nele para abrir de uma vez as outras casas em volta.</li>
     <li><strong>Você vence</strong> ao abrir todas as casas sem mina. Se abrir uma mina, a partida acaba.</li>
   </ol>
-  <p>Há três tamanhos de campo. <strong>Fácil</strong> é 9×9 com 10 minas, <strong>Médio</strong> 16×16 com 40 e <strong>Difícil</strong> 30×16 com 99. No celular, o campo difícil gira para que todas as casas fiquem fáceis de tocar.</p>
+  <p>Há três tamanhos de campo. <strong>Fácil</strong> é 9×9 com 10 minas, <strong>Médio</strong> 16×16 com 40 e <strong>Difícil</strong> 30×16 com 99. No celular, o campo difícil gira, e com <strong>Zoom</strong> as casas ficam maiores e você pode arrastar o campo.</p>
+  <p>Todo campo pode ser limpo só com lógica: você nunca precisa chutar. Se prefere o jeito antigo, com minas ao acaso e um pouco de sorte, coloque Chutar em <strong>Clássico</strong>. Travou? <strong>Dica</strong> marca uma casa segura e os números que provam isso.</p>
 
   <h2>Truques para limpar o campo</h2>
   <ul>
     <li><strong>Comece pelos 1.</strong> Um 1 com uma única casa fechada ao lado significa que essa casa é uma mina.</li>
     <li><strong>Conte as bandeiras que já existem.</strong> Se um 2 já tem duas bandeiras em volta, o resto das casas ao redor é seguro.</li>
     <li><strong>Compare números vizinhos.</strong> Dois números lado a lado dividem quase todas as casas vizinhas. Comparar os dois costuma mostrar quais casas são seguras.</li>
-    <li><strong>Chute só quando não tiver jeito.</strong> Às vezes os números não dizem nada, principalmente nas últimas casas. Aí é cara ou coroa.</li>
+    <li><strong>Não chute: olhe de novo.</strong> Sempre existe uma casa segura em algum lugar. Só um campo clássico pode acabar em cara ou coroa.</li>
   </ul>
 
   <h2>Perguntas frequentes sobre campo minado</h2>
@@ -97,7 +105,9 @@
     <h3>Como coloco uma bandeira no celular?</h3>
     <p>Segure a casa por meio segundo, ou mude o controle Abrir / Bandeira para Bandeira e toque. Volte para Abrir para continuar abrindo.</p>
     <h3>Dá para resolver todas as partidas sem chutar?</h3>
-    <p>Nem sempre. Como no jogo clássico, as minas são colocadas ao acaso, então de vez em quando você chega a um ponto em que os números não dizem qual casa é segura.</p>
+    <p>Sim, a menos que você escolha Clássico. Cada campo é resolvido com lógica antes de você jogar, então sempre há uma casa que dá para provar que é segura. Os campos clássicos são aleatórios, como no original: a maioria dos difíceis exige pelo menos um chute.</p>
+    <h3>Minha partida fica salva?</h3>
+    <p>Sim. O campo, as bandeiras e o tempo ficam salvos no navegador, então você pode continuar depois. Os melhores tempos valem só para partidas sem dicas.</p>
     <h3>É grátis?</h3>
     <p>Sim. Jogue quantas partidas quiser no navegador, em qualquer aparelho, sem download e sem conta.</p>
   </section>

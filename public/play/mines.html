@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="yandex-verification" content="91f80b62fa92c0fb">
 <title>Minesweeper Online – Play Mines Free | BoardGameSite</title>
-<meta name="description" content="Play Mines, the classic minesweeping puzzle, free in your browser. Easy, medium and hard fields, a safe first tap, flags and best times.">
+<meta name="description" content="Play Mines, the classic minesweeping puzzle, free in your browser. Fields you can clear without guessing, a safe first tap, hints, flags and best times.">
 <link rel="canonical" href="https://boardgamesite.com/play/mines">
 <link rel="alternate" hreflang="de" href="https://boardgamesite.com/de/spielen/minesweeper">
 <link rel="alternate" hreflang="en" href="https://boardgamesite.com/play/mines">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="BoardGameSite">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Minesweeper Online – Play Mines Free | BoardGameSite">
-<meta property="og:description" content="Play Mines, the classic minesweeping puzzle, free in your browser. Easy, medium and hard fields, a safe first tap, flags and best times.">
+<meta property="og:description" content="Play Mines, the classic minesweeping puzzle, free in your browser. Fields you can clear without guessing, a safe first tap, hints, flags and best times.">
 <meta property="og:url" content="https://boardgamesite.com/play/mines">
 <meta property="og:image" content="https://boardgamesite.com/assets/img/og/mines.jpg">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="Mines on BoardGameSite">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Minesweeper Online – Play Mines Free | BoardGameSite">
-<meta name="twitter:description" content="Play Mines, the classic minesweeping puzzle, free in your browser. Easy, medium and hard fields, a safe first tap, flags and best times.">
+<meta name="twitter:description" content="Play Mines, the classic minesweeping puzzle, free in your browser. Fields you can clear without guessing, a safe first tap, hints, flags and best times.">
 <meta name="twitter:image" content="https://boardgamesite.com/assets/img/og/mines.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -52,6 +52,7 @@
 <link rel="modulepreload" href="/assets/js/games-data.js">
 <link rel="modulepreload" href="/assets/js/game-ui.js">
 <link rel="modulepreload" href="/assets/js/sound.js">
+<link rel="modulepreload" href="/assets/js/mines-engine.js">
 <link rel="modulepreload" href="/assets/js/solo.js">
 <link rel="modulepreload" href="/assets/js/challenge.js">
 
@@ -68,7 +69,7 @@
    "@id": "https://boardgamesite.com/play/mines#game",
    "name": "Mines (Minesweeper)",
    "url": "https://boardgamesite.com/play/mines",
-   "description": "Play Mines, the classic minesweeping puzzle, free in your browser. Easy, medium and hard fields, a safe first tap, flags and best times.",
+   "description": "Play Mines, the classic minesweeping puzzle, free in your browser. Fields you can clear without guessing, a safe first tap, hints, flags and best times.",
    "image": "https://boardgamesite.com/assets/img/og/mines.jpg",
    "genre": [
     "Puzzle",
@@ -159,7 +160,23 @@
      "name": "Is every game solvable without guessing?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Not always. Like the classic game, mines are placed at random, so now and then you’ll reach a spot where the numbers can’t tell you which square is safe."
+      "text": "Yes, unless you choose Classic. Each field is solved by reasoning before you play it, so there’s always a square you can prove is safe. Classic fields are random, like the original game: most Hard ones need at least one guess."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will my game be saved?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Your field, flags and time are saved in your browser, so you can close the page and carry on later."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do hints affect my best time?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A field cleared with a hint still counts as a win, but best times and friend challenges are only for games without hints."
      }
     },
     {
@@ -263,6 +280,8 @@
         </div>
         <p class="mines-count"><span>Mines left</span><b id="left">10</b></p>
         <p class="mines-count"><span>Time</span><b id="time">0:00</b></p>
+        <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Hint</button>
+        <button id="zoom" type="button" class="tool-btn" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Zoom</button>
       </div>
       <div class="mines-fit board-fit">
         <div id="field" class="mines" role="grid" aria-label="Minefield. Use the arrow keys to move, Enter to dig and F to flag."></div>
@@ -277,6 +296,11 @@
           <button type="button" data-level="easy">Easy</button>
           <button type="button" data-level="medium">Medium</button>
           <button type="button" data-level="hard">Hard</button>
+        </div>
+        <p class="seg-label">Guessing</p>
+        <div class="seg" role="group" aria-label="Guessing (starts a new game)">
+          <button type="button" data-fair="on">Never needed</button>
+          <button type="button" data-fair="off">Classic</button>
         </div>
       </div>
 
@@ -312,14 +336,15 @@
     <li><strong>Clear around a number.</strong> Once a number has all its mines flagged, tap it to open every other square around it in one go.</li>
     <li><strong>Win</strong> by uncovering every square without a mine. Dig a mine and the game is over.</li>
   </ol>
-  <p>There are three field sizes. <strong>Easy</strong> is 9×9 with 10 mines, <strong>Medium</strong> is 16×16 with 40, and <strong>Hard</strong> is 30×16 with 99. On a phone, the Hard field turns on its side so every square is big enough to tap.</p>
+  <p>There are three field sizes. <strong>Easy</strong> is 9×9 with 10 mines, <strong>Medium</strong> is 16×16 with 40, and <strong>Hard</strong> is 30×16 with 99. On a phone, the Hard field turns on its side, and <strong>Zoom</strong> makes the squares bigger so you can drag the field around.</p>
+  <p>Every field can be cleared by reasoning alone: you never have to guess. If you prefer the old way, where the mines fall anywhere and luck plays a part, set Guessing to <strong>Classic</strong>. Stuck? <strong>Hint</strong> marks one square that’s certain to be safe and shows the numbers that prove it.</p>
 
   <h2>Quick tips for clearing the field</h2>
   <ul>
     <li><strong>Start with the 1s.</strong> A 1 with only one covered square next to it means that square is a mine.</li>
     <li><strong>Count what’s already flagged.</strong> If a 2 already has two flags around it, every other square around it is safe.</li>
     <li><strong>Look at pairs of numbers.</strong> Two numbers side by side share most of their neighbours. Comparing them often shows which squares are safe.</li>
-    <li><strong>Guess only when you have to.</strong> Sometimes the numbers truly can’t tell you, often in the last few squares. Then it’s a coin flip.</li>
+    <li><strong>Don’t guess: look again.</strong> There’s always a certain square somewhere. Only a Classic field can leave you with a true coin flip.</li>
   </ul>
 
   <div class="callout card">
@@ -336,7 +361,11 @@
     <h3>How do I flag a mine on a phone?</h3>
     <p>Press and hold the square for about half a second, or switch the Dig / Flag control to Flag and tap. Switch back to Dig to keep uncovering.</p>
     <h3>Is every game solvable without guessing?</h3>
-    <p>Not always. Like the classic game, mines are placed at random, so now and then you’ll reach a spot where the numbers can’t tell you which square is safe.</p>
+    <p>Yes, unless you choose Classic. Each field is solved by reasoning before you play it, so there’s always a square you can prove is safe. Classic fields are random, like the original game: most Hard ones need at least one guess.</p>
+    <h3>Will my game be saved?</h3>
+    <p>Yes. Your field, flags and time are saved in your browser, so you can close the page and carry on later.</p>
+    <h3>Do hints affect my best time?</h3>
+    <p>Yes. A field cleared with a hint still counts as a win, but best times and friend challenges are only for games without hints.</p>
     <h3>Is Mines free?</h3>
     <p>Yes. Play as many games as you like in your browser on any device, with no download and no account needed.</p>
   </section>
@@ -351,7 +380,7 @@
     </a>
     <a class="related-card card" href="/play/sudoku">
       <b>Sudoku</b>
-      <span>Fill the grid with 1 to 9. Three levels and a daily puzzle.</span>
+      <span>Fill the grid with 1 to 9. Four levels and a daily puzzle.</span>
     </a>
     <a class="related-card card" href="/play/sliding-tiles">
       <b>Sliding Tiles</b>

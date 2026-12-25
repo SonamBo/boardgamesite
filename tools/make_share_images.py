@@ -119,8 +119,8 @@ def sudoku():
 
 def mines():
     rows = [
-        "11100....",
-        "1F21111..",
+        "1110001..",
+        "1F21112..",
         "12F22F1..",
         "0123F21..",
         "001F21...",
@@ -132,7 +132,7 @@ def mines():
             if ch == ".":
                 cells.append("<b></b>")
             elif ch == "F":
-                cells.append('<b class="fl"><svg viewBox="0 0 24 24"><path d="M7 21V4"/><path d="M7 4h10l-2.5 4L17 12H7" fill="#CFAA62"/></svg></b>')
+                cells.append('<b class="fl"><svg viewBox="0 0 24 24"><path d="M7 21V4"/><path d="M7 4h10l-2.5 4L17 12H7" fill="#5C1830"/></svg></b>')
             elif ch == "0":
                 cells.append('<b class="o"></b>')
             else:
@@ -148,19 +148,12 @@ def slide_merge():
 
 def sliding_tiles():
     order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0, 12, 13, 14, 11, 15]
-    return '<div class="st">' + "".join(f'<b class="{"gap" if v == 0 else ""}">{v or ""}</b>' for v in order) + "</div>"
+    return '<div class="st">' + "".join(f'<b class="{"gap" if v == 0 else "home" if v == i + 1 else ""}">{v or ""}</b>' for i, v in enumerate(order)) + "</div>"
 
 
 def picture_logic():
-    pic = [
-        "0011100",
-        "0111110",
-        "1111111",
-        "1101011",
-        "1111111",
-        "0101010",
-        "0100010",
-    ]
+    # the cat from public/assets/js/picture-logic-pictures.js
+    pic = "#........#/##......##/##########/##########/#.######.#/#.######.#/##########/####..####/.########./..######..".replace("#", "1").split("/")
     cells = "".join(f'<b class="{"on" if v == "1" else ""}"></b>' for row in pic for v in row)
     return f'<div class="pl">{cells}</div>'
 
@@ -647,26 +640,27 @@ h1.long {{ font-size: 84px; }}
 .sdk b.mine {{ font: 400 34px 'Fredoka'; color: #E3C37F; }}
 .sdk b.sel {{ background: {MERLOT}; }}
 .mn {{ display: grid; grid-template-columns: repeat(9, 54px); grid-template-rows: repeat(6, 54px); gap: 3px; padding: 8px; border-radius: 14px;
-  background: #2C0A16; box-shadow: 0 0 0 6px #17110F, 0 30px 60px rgba(0,0,0,.55); transform: rotate(-3deg); margin-left: 40px; }}
-.mn b {{ border-radius: 6px; background: linear-gradient(180deg, #5C1830, #4F1428); box-shadow: inset 0 -4px 0 #3D0F1F; display: grid; place-items: center; font: 700 28px 'Nunito'; }}
-.mn b.o {{ background: #1F191B; box-shadow: none; }}
-.mn b svg {{ width: 70%; height: 70%; fill: none; stroke: {GOLD}; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }}
-.mn .n1 {{ color: #8FB8E8; }} .mn .n2 {{ color: #8FD19E; }} .mn .n3 {{ color: #FF9C8A; }}
+  background: #6B4024; box-shadow: 0 0 0 5px #6B4024, 0 30px 60px rgba(0,0,0,.55); transform: rotate(-3deg); margin-left: 40px; }}
+.mn b {{ border-radius: 6px; background: linear-gradient(180deg, #E9BC80, #DBA25C); box-shadow: inset 0 -4px 0 #B97F3E; display: grid; place-items: center; font: 700 28px 'Nunito'; }}
+.mn b.o {{ background: #FFFBF3; box-shadow: none; }}
+.mn b svg {{ width: 70%; height: 70%; fill: none; stroke: #4F1428; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }}
+.mn .n1 {{ color: #1D4F91; }} .mn .n2 {{ color: #1E7436; }} .mn .n3 {{ color: #C0281C; }}
 .mg {{ display: grid; grid-template-columns: repeat(4, 96px); grid-template-rows: repeat(4, 96px); gap: 12px; padding: 12px; border-radius: 18px;
   background: #3D0F1F; box-shadow: 0 0 0 6px #17110F, 0 30px 60px rgba(0,0,0,.55); transform: rotate(-3deg); margin-left: 40px; }}
 .mg b {{ border-radius: 10px; background: #2C0A16; display: grid; place-items: center; font: 700 38px 'Nunito'; color: #3A2A2E; }}
-.mg .v2 {{ background: {IVORY}; }} .mg .v4 {{ background: #E6D3B3; }} .mg .v8 {{ background: #D9A273; color: #FFF8EE; }}
-.mg .v16 {{ background: #C97E5A; color: #FFF8EE; }} .mg .v32 {{ background: #B85C4F; color: #FFF8EE; }}
+.mg .v2 {{ background: {IVORY}; }} .mg .v4 {{ background: #E6D3B3; }} .mg .v8 {{ background: #D9A273; color: #3A2418; }}
+.mg .v16 {{ background: #D08A63; color: #2A1508; }} .mg .v32 {{ background: #B85C4F; color: #FFF8EE; }}
 .mg .v128 {{ background: {GOLD}; color: #2A1D0A; font-size: 32px; }} .mg .v256 {{ background: #E6C88A; color: #2A1D0A; font-size: 32px; }}
-.mg .v1024 {{ background: #9E2E50; color: #FFF4D6; font-size: 26px; }} .mg .v2048 {{ background: {MERLOT}; color: #E6C88A; font-size: 26px; box-shadow: 0 0 0 3px {GOLD}, 0 0 24px rgba(207,170,98,.5); }}
+.mg .v1024 {{ background: #F27C35; color: #2A1306; font-size: 26px; }} .mg .v2048 {{ background: #EE6B1F; color: #2A1306; font-size: 26px; box-shadow: 0 0 0 3px {GOLD}, 0 0 24px rgba(207,170,98,.5); }}
 .st {{ display: grid; grid-template-columns: repeat(4, 100px); grid-template-rows: repeat(4, 100px); gap: 6px; padding: 10px; border-radius: 18px;
   background: #2C0A16; box-shadow: 0 0 0 8px #17110F, 0 30px 60px rgba(0,0,0,.55); transform: rotate(-3deg); margin-left: 40px; }}
 .st b {{ border-radius: 12px; background: linear-gradient(180deg, #F7F0E4, {IVORY}); box-shadow: inset 0 -6px 0 #CDBFA8; display: grid; place-items: center;
-  font: 400 52px 'Fredoka'; color: {MERLOT}; }}
+  font: 400 52px 'Fredoka'; color: #4A2A14; }}
+.st b.home {{ background: linear-gradient(180deg, #EDC67E, #E2B565); box-shadow: inset 0 -6px 0 #B9883A; }}
 .st b.gap {{ background: transparent; box-shadow: none; }}
-.pl {{ display: grid; grid-template-columns: repeat(7, 60px); grid-template-rows: repeat(7, 60px); gap: 2px; padding: 4px; background: #C9BBA6; border-radius: 10px;
+.pl {{ display: grid; grid-template-columns: repeat(10, 42px); grid-template-rows: repeat(10, 42px); gap: 2px; padding: 4px; background: #C9BBA6; border-radius: 10px;
   box-shadow: 0 0 0 6px {MERLOT}, 0 30px 60px rgba(0,0,0,.55); transform: rotate(-3deg); margin-left: 40px; }}
-.pl b {{ background: {IVORY}; }} .pl b.on {{ background: {GOLD}; }}
+.pl b {{ background: {IVORY}; }} .pl b.on {{ background: #6B2A17; }}
 .tm {{ position: relative; width: 470px; height: 380px; margin-left: 60px; margin-top: 40px; }}
 .tm .t {{ position: absolute; width: 86px; height: 110px; border-radius: 10px; background: linear-gradient(160deg, #FFFBF3, #EFE4D2);
   box-shadow: 2px 2px 0 #D6C8B0, 4px 4px 0 #C4B496, 6px 6px 0 #A8977A, 8px 10px 14px rgba(0,0,0,.5); display: grid; place-items: center; }}
@@ -832,10 +826,10 @@ h1.xlong { font-size: 62px; }
 .url { font-weight: 800; color: #B4520F; letter-spacing: .08em; }
 .left .url { position: static; margin-top: auto; padding-top: 18px; }
 /* boards that the site now shows light */
-.sdk { background: #DDBF9F; box-shadow: 0 0 0 5px #EE6B1F, 0 30px 60px rgba(120,70,30,.28); }
-.sdk b { background: #FFFFFF; color: #3A2418; }
-.sdk b.mine { color: #B4520F; }
-.sdk b.sel { background: #FFD2AE; }
+.sdk { background: #DDC3A2; box-shadow: 0 0 0 5px #6B4024, 0 30px 60px rgba(120,70,30,.28); }
+.sdk b { background: #FFFBF3; color: #2E1B10; }
+.sdk b.mine { color: #1D4F91; }
+.sdk b.sel { background: #F29A4A; }
 .wgr b { border-color: #DDBF9F; color: #3A2418; }
 .wgr b.m0 { background: #FBECDD; border-color: #FBECDD; color: #5C4232; }
 .wgr b.m1 { background: #EE6B1F; border-color: #EE6B1F; color: #FFFFFF; }

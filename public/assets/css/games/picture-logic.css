@@ -1,3 +1,3 @@
 /* picture-logic: styles only this game uses (loaded on its page after site.css) */
-.pic-swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--you); }
+.pic-swatch { width: 14px; height: 14px; border-radius: 3px; background: #6B2A17; box-shadow: 0 0 0 1px #C9BBA6; }
 .pic-wrap { max-width: 600px; }

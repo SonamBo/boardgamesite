@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="yandex-verification" content="91f80b62fa92c0fb">
 <title>Picture Logic – Play Nonogram Puzzles Free Online | BoardGameSite</title>
-<meta name="description" content="Use the number clues to fill in a hidden picture. Free nonogram puzzles in 5×5, 10×10 and 15×15, each solvable by logic alone, with undo and best times.">
+<meta name="description" content="Use the number clues to fill in a hidden picture. Free nonogram puzzles in 5×5, 10×10 and 15×15, each solvable by logic alone, with hints, undo and best times.">
 <link rel="canonical" href="https://boardgamesite.com/play/picture-logic">
 
 <meta name="theme-color" content="#FFF7EC">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="BoardGameSite">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Picture Logic – Play Nonogram Puzzles Free Online | BoardGameSite">
-<meta property="og:description" content="Use the number clues to fill in a hidden picture. Free nonogram puzzles in 5×5, 10×10 and 15×15, each solvable by logic alone, with undo and best times.">
+<meta property="og:description" content="Use the number clues to fill in a hidden picture. Free nonogram puzzles in 5×5, 10×10 and 15×15, each solvable by logic alone, with hints, undo and best times.">
 <meta property="og:url" content="https://boardgamesite.com/play/picture-logic">
 <meta property="og:image" content="https://boardgamesite.com/assets/img/og/picture-logic.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Picture Logic on BoardGameSite">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Picture Logic – Play Nonogram Puzzles Free Online | BoardGameSite">
-<meta name="twitter:description" content="Use the number clues to fill in a hidden picture. Free nonogram puzzles in 5×5, 10×10 and 15×15, each solvable by logic alone, with undo and best times.">
+<meta name="twitter:description" content="Use the number clues to fill in a hidden picture. Free nonogram puzzles in 5×5, 10×10 and 15×15, each solvable by logic alone, with hints, undo and best times.">
 <meta name="twitter:image" content="https://boardgamesite.com/assets/img/og/picture-logic.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -45,6 +45,7 @@
 <link rel="modulepreload" href="/assets/js/accounts.js">
 <link rel="modulepreload" href="/assets/js/games-data.js">
 <link rel="modulepreload" href="/assets/js/picture-logic-engine.js">
+<link rel="modulepreload" href="/assets/js/picture-logic-pictures.js">
 <link rel="modulepreload" href="/assets/js/game-ui.js">
 <link rel="modulepreload" href="/assets/js/sound.js">
 <link rel="modulepreload" href="/assets/js/solo.js">
@@ -62,7 +63,7 @@
    "@id": "https://boardgamesite.com/play/picture-logic#game",
    "name": "Picture Logic (Nonograms)",
    "url": "https://boardgamesite.com/play/picture-logic",
-   "description": "Use the number clues to fill in a hidden picture. Free nonogram puzzles in 5×5, 10×10 and 15×15, each solvable by logic alone, with undo and best times.",
+   "description": "Use the number clues to fill in a hidden picture. Free nonogram puzzles in 5×5, 10×10 and 15×15, each solvable by logic alone, with hints, undo and best times.",
    "image": "https://boardgamesite.com/assets/img/og/picture-logic.jpg",
    "genre": [
     "Puzzle",
@@ -153,7 +154,15 @@
      "name": "Will my puzzle be saved?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Your grid and time are saved in your browser, so you can close the page and finish later."
+      "text": "Yes. Your grid, undo steps and time are saved in your browser, so you can close the page and finish later."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do hints affect my best time?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A puzzle finished with Hint or Check still counts as solved, but best times are only for puzzles solved without help."
      }
     },
     {
@@ -257,6 +266,8 @@
         </div>
         <button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
         <button id="clear" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Clear</button>
+        <button id="check" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Check</button>
+        <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Hint</button>
       </div>
       <div class="board-fit pic-wrap">
         <div id="pic-grid" class="pic" role="group" aria-label="Picture grid. Use the arrow keys to move, Enter to fill and X to cross out."></div>
@@ -274,6 +285,11 @@
           <button type="button" data-level="easy">5×5</button>
           <button type="button" data-level="medium">10×10</button>
           <button type="button" data-level="hard">15×15</button>
+        </div>
+        <p class="seg-label">Puzzles</p>
+        <div class="seg" role="group" aria-label="Kind of puzzle (starts a new game)">
+          <button type="button" data-kind="pictures">Pictures</button>
+          <button type="button" data-kind="random">Random patterns</button>
         </div>
       </div>
 
@@ -306,9 +322,11 @@
     <li><strong>Read the clues.</strong> Each number is a run of filled squares in that row or column, in order. A clue of <strong>3 1</strong> means a run of three filled squares, then at least one gap, then a single filled square.</li>
     <li><strong>Fill the squares you’re sure of.</strong> Tap a square to fill it, or drag along a row or column to fill several.</li>
     <li><strong>Cross out squares that must be empty.</strong> Switch to <strong>Cross out</strong>, or right-click, to mark them. Crosses are just notes for you.</li>
-    <li><strong>Finish the picture.</strong> When every row and column matches its clue, the puzzle is solved. Clues turn grey once their line is right.</li>
+    <li><strong>Finish the picture.</strong> When every row and column matches its clue, the puzzle is solved. A clue turns grey once its line has runs of the right lengths. That isn’t proof they’re in the right place, so keep checking against the other lines.</li>
   </ol>
   <p>Every puzzle here can be solved with logic alone, one line at a time. You never need to guess.</p>
+  <p>There are 77 drawings to find: 23 small, 34 medium and 20 big. You get ones you haven’t finished first. When you want more, switch Puzzles to <strong>Random patterns</strong> for an endless supply of shapes that aren’t pictures.</p>
+  <p>Stuck? <strong>Hint</strong> fills in one square and names the row or column that proves it. <strong>Check</strong> marks any wrong squares in red.</p>
 
   <h2>Quick tips for solving</h2>
   <ul>
@@ -332,7 +350,9 @@
     <h3>What do the crosses do?</h3>
     <p>Nothing for the score. They’re notes to remind you which squares must stay empty, which makes the next steps easier to see.</p>
     <h3>Will my puzzle be saved?</h3>
-    <p>Yes. Your grid and time are saved in your browser, so you can close the page and finish later.</p>
+    <p>Yes. Your grid, undo steps and time are saved in your browser, so you can close the page and finish later.</p>
+    <h3>Do hints affect my best time?</h3>
+    <p>Yes. A puzzle finished with Hint or Check still counts as solved, but best times are only for puzzles solved without help.</p>
     <h3>Is Picture Logic free?</h3>
     <p>Yes. Play as many puzzles as you like in your browser on any device. No download and no account needed.</p>
   </section>

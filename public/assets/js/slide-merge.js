@@ -1,9 +1,9 @@
 // Slide & Merge: slide the tiles, merge matching numbers, reach 2048.
 import { store } from './site.js';
-import { setStatus, MASCOT } from './game-ui.js';
+import { setStatus, MASCOT, gameInProgress, confirmNewGame } from './game-ui.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
-import { soloRecord } from './solo.js';
+import { soloRecord, miniStats } from './solo.js';
 
 const $ = (id) => document.getElementById(id);
 const N = 4;
@@ -82,11 +82,13 @@ function canMove() {
 }
 
 function move(dir) {
-  if (over || (won && !keepGoing)) return;
+  // the win pop-up is up: its buttons decide. Closed without choosing, the next slide simply plays on.
+  if (over || document.body.classList.contains('result-open')) return;
   // Where merged tiles came from, so the two parts slide into place before the new tile appears.
   const before = new Map();
   grid.forEach((row, r) => row.forEach((t, c) => { if (t) before.set(t.id, [r, c]); }));
   if (!slide(dir)) return;
+  if (won && !keepGoing) playOn();
   if (!started) { started = true; rec.played(); track('game_start', { game: 'slide-merge' }); }
   // slide the merged pieces to their meeting square first
   grid.forEach((row, r) => row.forEach((t, c) => {
@@ -101,15 +103,26 @@ function move(dir) {
     showResult('win', 'You made 2048!', 'Score ' + score + '. Keep going to beat your best.', 'Keep going');
     play('win', 0.15);
     track('game_end', { game: 'slide-merge', result: 'win', score });
-  } else if (!canMove()) {
-    over = true;
-    const record = rec.score(score, 'top');
-    store.set(SAVE, null);
-    showResult(won ? 'win' : 'lose', 'No moves left', 'Final score ' + score + '. Biggest tile ' + top + '.' + (record ? ' A new best score!' : ''), 'Play again');
-    play('lose');
-    track('game_end', { game: 'slide-merge', result: won ? 'win' : 'lose', score });
-  }
+  } else if (endIfStuck()) { render(); return; }
   save();
+}
+
+// Carry on after 2048. If the board is already stuck, the game is over.
+function playOn() {
+  keepGoing = true;
+  $('result').hidden = true;
+  setStatus('Keep going: how high can you get?', 'neutral');
+}
+function endIfStuck() {
+  if (over || canMove()) return false;
+  const top = Math.max(...grid.flat().filter(Boolean).map((t) => t.v));
+  over = true;
+  const record = rec.score(score, 'top');
+  store.set(SAVE, null);
+  showResult(won ? 'win' : 'lose', 'No moves left', 'Final score ' + score + '. Biggest tile ' + top + '.' + (record ? ' A new best score!' : ''), 'Play again');
+  play('lose');
+  track('game_end', { game: 'slide-merge', result: won ? 'win' : 'lose', score });
+  return true;
 }
 
 const cellPos = () => {
@@ -147,7 +160,7 @@ function render() {
   }
   $('score').textContent = String(score);
   $('best').textContent = String(Math.max(score, rec.best.top || 0));
-  $('undo').disabled = !prev || over;
+  $('undo').disabled = !prev;
   boardEl.setAttribute('aria-label', 'Board: ' + grid.map((row) => row.map((t) => (t ? t.v : 'empty')).join(', ')).join('; '));
 }
 
@@ -183,7 +196,8 @@ function resume() {
   if (!g || !Array.isArray(g.grid) || g.grid.length !== N) return false;
   grid = g.grid.map((row) => row.map((v) => (v ? { id: nextId++, v } : null)));
   if (!grid.flat().some(Boolean)) return false;
-  score = g.score | 0; won = !!g.won; keepGoing = !!g.keepGoing; prev = null; over = false; started = true;
+  score = g.score | 0; won = !!g.won; keepGoing = won;   // reloaded on the win screen: play carries on
+  prev = null; over = false; started = true;
   setStatus('Your game is where you left it', 'neutral');
   render();
   return true;
@@ -208,19 +222,29 @@ boardEl.addEventListener('pointerup', (e) => {
 boardEl.addEventListener('pointercancel', () => { touch = null; });
 document.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => move(b.dataset.dir)));
 $('undo').addEventListener('click', () => {
-  if (!prev || over) return;
+  if (!prev) return;
   grid = prev.grid.map((row) => row.map((t) => (t ? { id: nextId++, v: t.v } : null)));
   score = prev.score; prev = null;
+  // taking back the move that ended the game, or made 2048, puts you back in play
+  if (over) { over = false; $('result').hidden = true; setStatus('Your last move was taken back', 'neutral'); }
+  if (won && !keepGoing) playOn();
   tilesEl.textContent = ''; tileEls.clear();
   play('card');
   render(); save();
 });
-$('new-game').addEventListener('click', newGame);
+$('new-game').addEventListener('click', async () => { if (await confirmNewGame()) newGame(); });
 $('again').addEventListener('click', () => {
-  if (won && !over && !keepGoing) { keepGoing = true; $('result').hidden = true; setStatus('Keep going: how high can you get?', 'neutral'); save(); return; }
+  if (won && !over && !keepGoing) {
+    playOn(); save();
+    setTimeout(() => { if (endIfStuck()) render(); }, 60);   // after the win window has closed, so this one opens
+    return;
+  }
   newGame();
 });
 let raf = 0;
 window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { tileEls.forEach((el) => el.classList.add('still')); render(); requestAnimationFrame(() => tileEls.forEach((el) => el.classList.remove('still'))); }); });
 
 if (!resume()) newGame();
+// a game under way: New game asks first
+gameInProgress(() => started && !over);
+miniStats();
