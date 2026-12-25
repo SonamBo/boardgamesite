@@ -7,7 +7,8 @@ const sq = (n) => (8 - Number(n[1])) * 8 + 'abcdefgh'.indexOf(n[0]);
 const cell = (page, n) => page.locator(`#board [data-i="${sq(n)}"]`);
 const card = (page, r) => page.click(`.resume-card [data-r="${r}"]`);
 const status = (page) => page.locator('#status');
-const myTurn = (page) => expect(status(page)).toContainText('Your turn', { timeout: 15000 });
+// a piece that can move is lit (the page says “Your turn” before its script has loaded, too)
+const myTurn = (page) => page.waitForSelector('#board .can').then(() => expect(status(page)).toContainText('Your turn', { timeout: 15000 }));
 const board = (o) => { const b = Array(64).fill(0); for (const [n, p] of Object.entries(o)) b[sq(n)] = p; return b; };
 // any legal move of yours, all the way through a capture
 const move = (page) => page.waitForSelector('#board .can').then(() => page.evaluate(() => {
