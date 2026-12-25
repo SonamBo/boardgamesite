@@ -37,7 +37,11 @@ export function soloRecord(key, { onPaint } = {}) {
   const bestKey = key + '-best';
   const best = store.get(bestKey, {});
   const paint = () => onPaint && onPaint(stats, best);
-  onProgressLoaded(() => { Object.assign(stats, { played: 0, won: 0, best: null }, store.get(key, {})); paint(); });
+  onProgressLoaded(() => {
+    Object.assign(stats, { played: 0, won: 0, best: null }, store.get(key, {}));
+    Object.keys(best).forEach((k) => delete best[k]); Object.assign(best, store.get(bestKey, {}));
+    paint();
+  });
   paint();
   return {
     stats, best,
@@ -119,6 +123,9 @@ export function miniStats() {
 export function oneTabStop(els, current) {
   els.forEach((el, i) => { const t = i === current ? 0 : -1; if (el.getAttribute('tabindex') !== String(t)) el.tabIndex = t; });
 }
+
+// " 2 hints used.", to follow the result's own line; nothing when there were none.
+export const hintLine = (n) => (n ? ' ' + (n === 1 ? '1 hint used.' : n + ' hints used.') : '');
 
 export function shake(el, play) {
   el.classList.remove('shake');

@@ -45,6 +45,7 @@ def ck_board(gold, black, kings=()):
 
 HEX_IMG = (PUB / "assets" / "img" / "hex").as_uri()
 C4_IMG = (PUB / "assets" / "img" / "c4").as_uri()
+IMG = (PUB / "assets" / "img").as_uri()
 
 
 def checkers():
@@ -175,18 +176,10 @@ def tile_match():
 
 
 def peg_solitaire():
-    holes = []
-    left = {(3, 3), (2, 3), (4, 2), (3, 5)}
-    for r in range(7):
-        for c in range(7):
-            on = r in (2, 3, 4) or c in (2, 3, 4)
-            if not on:
-                holes.append("<b></b>")
-            elif (r, c) in left:
-                holes.append('<b class="h"><i class="p"></i></b>')
-            else:
-                holes.append('<b class="h"><i></i></b>')
-    return f'<div class="pg">{"".join(holes)}</div>'
+    # a game under way: white pegs (c) can jump, black ones (p) can't, as on the page
+    rows = ["  ppp  ", "  p..  ", "pcp..pc", "p.pcppp", "pppccpp", "  ppp  ", "  ppp  "]
+    cell = {" ": "<b></b>", ".": '<b class="h"><i></i></b>', "p": '<b class="h"><i class="p"></i></b>', "c": '<b class="h"><i class="c"></i></b>'}
+    return f'<div class="pg">{"".join(cell[ch] for row in rows for ch in row)}</div>'
 
 
 def light_switch():
@@ -206,7 +199,7 @@ def box_pusher():
 
 def tower_of_hanoi():
     def peg(discs):
-        d = "".join(f'<i style="width:{40 + w * 14}%" class="{"m" if k % 2 else ""}"></i>' for k, w in enumerate(discs))
+        d = "".join(f'<i style="width:{40 + w * 14}%" class="{"m" if w % 2 else ""}"></i>' for w in discs)   # a disc's colour goes with its size
         return f'<div class="peg"><div class="stk">{d}</div></div>'
     return f'<div class="hn">{peg([4, 3])}{peg([1])}{peg([2])}</div>'
 
@@ -666,23 +659,28 @@ h1.long {{ font-size: 84px; }}
   box-shadow: 2px 2px 0 #D6C8B0, 4px 4px 0 #C4B496, 6px 6px 0 #A8977A, 8px 10px 14px rgba(0,0,0,.5); display: grid; place-items: center; }}
 .tm .t svg {{ width: 62%; height: 62%; }}
 .tm .t.sel {{ background: linear-gradient(160deg, #FFF3D3, #E6C88A); box-shadow: 2px 2px 0 #D6C8B0, 4px 4px 0 #C4B496, 6px 6px 0 #A8977A, 0 0 0 4px {GOLD}, 8px 10px 14px rgba(0,0,0,.5); }}
-.pg {{ display: grid; grid-template-columns: repeat(7, 56px); grid-template-rows: repeat(7, 56px); gap: 4px; padding: 40px; border-radius: 50%;
-  background: radial-gradient(circle at 40% 30%, #7A2B44, #5E1530 70%); box-shadow: 0 0 0 10px #17110F, 0 30px 60px rgba(0,0,0,.55); margin-left: 40px; }}
+.pg {{ display: grid; grid-template-columns: repeat(7, 58px); grid-template-rows: repeat(7, 58px); gap: 2px; padding: 38px; border-radius: 50%; margin-left: 30px;
+  background: url("{HEX_IMG}/pine.webp") center / cover #D29A5A; box-shadow: 0 0 0 2px #4C230D, 0 0 0 12px #7B4A29, 0 0 0 13px #60371B, 0 30px 60px rgba(0,0,0,.45); }}
 .pg b {{ display: grid; place-items: center; }}
-.pg b.h i {{ width: 22px; height: 22px; border-radius: 50%; background: #2C0A16; box-shadow: inset 0 3px 5px rgba(0,0,0,.6); }}
-.pg b.h i.p {{ width: 40px; height: 40px; background: radial-gradient(circle at 35% 30%, #E6C88A, {GOLD} 55%, #97793A); box-shadow: 0 3px 0 #6E5626, 0 6px 8px rgba(0,0,0,.4); }}
-.ls {{ display: grid; grid-template-columns: repeat(5, 76px); grid-template-rows: repeat(5, 76px); gap: 12px; padding: 18px; border-radius: 20px;
-  background: #160F11; box-shadow: 0 0 0 6px #17110F, 0 30px 60px rgba(0,0,0,.55); transform: rotate(-3deg); margin-left: 40px; }}
-.ls b {{ border-radius: 22%; background: radial-gradient(circle at 50% 40%, #3A2A2F, #241A1D 70%); box-shadow: inset 0 -4px 0 rgba(0,0,0,.4); }}
-.ls b.on {{ background: radial-gradient(circle at 50% 40%, #FFF3CC, #E6C88A 35%, {GOLD} 70%); box-shadow: inset 0 -4px 0 #97793A, 0 0 26px rgba(207,170,98,.55); }}
+.pg b.h {{ background: url("{C4_IMG}/hole.svg") center / 100% no-repeat; }}
+.pg b.h i {{ width: 100%; height: 100%; }}
+.pg b.h i.p {{ background: url("{C4_IMG}/black.svg") center / 100% no-repeat; }}
+.pg b.h i.c {{ background: url("{C4_IMG}/white.svg") center / 100% no-repeat; }}
+.ls {{ display: grid; grid-template-columns: repeat(5, 76px); grid-template-rows: repeat(5, 76px); gap: 12px; padding: 18px; border-radius: 20px; transform: rotate(-3deg); margin-left: 40px;
+  background: url("{HEX_IMG}/pine.webp") center / cover #D29A5A; box-shadow: 0 0 0 9px #5A2F16, 0 30px 60px rgba(0,0,0,.45); }}
+.ls b {{ border-radius: 22%; background: radial-gradient(circle at 50% 60%, #2B2422, #1A1514 55%, #0D0A09); box-shadow: inset 0 5px 7px rgba(0,0,0,.85), 0 0 0 2px #7A4324; }}
+.ls b.on {{ background: radial-gradient(circle at 50% 42%, #FFFFFF, #FFFBEA 34%, #FFE9A6 70%, #F7C452); box-shadow: inset 0 -5px 0 #D99A2B, 0 0 0 2px #7A4324, 0 0 18px rgba(255,226,140,.85); }}
 .bx {{ display: grid; grid-template-columns: repeat(7, 62px); grid-template-rows: repeat(6, 62px); transform: rotate(-3deg); margin-left: 40px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }}
 .bx b {{ position: relative; }}
-.bx .w {{ background: linear-gradient(180deg, #4A3A30, #2E241E); border-radius: 4px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.35); }}
-.bx .f {{ background: #3D0F1F; }}
-.bx .g::after {{ content: ""; position: absolute; inset: 32%; border-radius: 50%; border: 3px solid {GOLD}; }}
-.bx .b::before {{ content: ""; position: absolute; inset: 7%; border-radius: 12%; background: linear-gradient(160deg, #C79A6B, #95683F); box-shadow: inset 0 0 0 4px #7A5432, 0 4px 6px rgba(0,0,0,.4); z-index: 1; }}
-.bx .h::before {{ background: linear-gradient(160deg, #E6C88A, {GOLD}); box-shadow: inset 0 0 0 4px #97793A, 0 0 14px rgba(207,170,98,.6); }}
-.bx .p::before {{ content: ""; position: absolute; inset: 14%; border-radius: 50%; background: {IVORY}; box-shadow: 0 0 0 4px {MERLOT}; }}
+.bx .w {{ background: #4A2A13; }}
+.bx .w::before {{ content: ""; position: absolute; inset: 0 3px 3px 0; border-radius: 4px; background: linear-gradient(180deg, #683E21, #7D4E2C 34%); box-shadow: inset 0 1px 0 rgba(255,240,215,.18); }}
+.bx .f {{ background: #EADBC0; box-shadow: inset 0 0 0 .5px rgba(90,56,32,.35); }}
+.bx .g::after {{ content: ""; position: absolute; inset: 22%; border-radius: 50%; border: 4px solid {MERLOT}; background: radial-gradient(circle, {MERLOT} 0 28%, transparent 32%); }}
+.bx .b::before {{ content: ""; position: absolute; inset: 7%; border-radius: 12%; background: linear-gradient(160deg, #D9964E, #B26F2C); box-shadow: inset 0 0 0 4px #74421A, 0 4px 6px rgba(0,0,0,.35); z-index: 1; }}
+.bx .b::after {{ content: ""; position: absolute; inset: 29%; border: 3px solid #74421A; border-radius: 4px; background: none; z-index: 2; }}
+.bx .h::before {{ background: linear-gradient(160deg, #4E9B74, #2F7355); box-shadow: inset 0 0 0 4px #1B4A36, 0 4px 6px rgba(0,0,0,.35); }}
+.bx .h::after {{ inset: 26%; border: 0; border-radius: 0; background: #FFFFFF; clip-path: polygon(14% 52%, 0 66%, 40% 100%, 100% 22%, 86% 8%, 38% 70%); }}
+.bx .p::before {{ content: ""; position: absolute; inset: 0; background: url("{IMG}/fox-face-laugh.webp") center / contain no-repeat; }}
 .hn {{ display: grid; grid-template-columns: repeat(3, 160px); gap: 10px; height: 300px; padding: 24px 16px 0; border-radius: 20px; margin-left: 50px;
   background: radial-gradient(ellipse at 50% 20%, #5C1830, #3D0F1F 85%); box-shadow: 0 0 0 6px #17110F, 0 30px 60px rgba(0,0,0,.55); }}
 .hn .peg {{ position: relative; display: flex; align-items: flex-end; justify-content: center; }}
@@ -690,7 +688,7 @@ h1.long {{ font-size: 84px; }}
 .hn .peg::after {{ content: ""; position: absolute; bottom: 0; left: 4%; right: 4%; height: 14px; border-radius: 6px 6px 0 0; background: linear-gradient(#A57B4F, #6B4A2E); }}
 .hn .stk {{ position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column-reverse; align-items: center; gap: 3px; padding-bottom: 14px; }}
 .hn .stk i {{ display: block; height: 28px; border-radius: 999px; background: linear-gradient(180deg, #E6C88A, {GOLD} 60%, #97793A); }}
-.hn .stk i.m {{ background: linear-gradient(180deg, #B0405F, {MERLOT} 60%, #5E1530); }}
+.hn .stk i.m {{ background: linear-gradient(180deg, #B0405F, #EE6B1F 60%, #B84E0E); }}   /* the orange discs on the page */
 
 .wgb {{ display: flex; flex-direction: column; gap: 10px; margin-left: 40px; transform: rotate(-3deg); }}
 .wgr {{ display: flex; gap: 10px; }}

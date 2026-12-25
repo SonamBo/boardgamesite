@@ -2,9 +2,10 @@
 .ls-wrap { max-width: 500px; display: flex; flex-direction: column; gap: 10px; }
 .ls-grid {
   display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(6px, 2vw, 12px); padding: clamp(10px, 3vw, 18px);
-  aspect-ratio: 1; border-radius: 18px; background: #160F11; box-shadow: 0 0 0 6px var(--wood), inset 0 4px 12px rgba(0,0,0,.6), 0 18px 40px rgba(0,0,0,.45);
+  aspect-ratio: 1; margin: 8px; border-radius: 18px; background: url("/assets/img/hex/pine.webp") center / cover #D29A5A; box-shadow: 0 0 0 7px #5A2F16, inset 0 2px 6px rgba(76,35,13,.35), 0 14px 30px rgba(0,0,0,.28);
 }
-.ls-light:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+.ls-light:focus-visible { outline: 3px solid #3A2417; outline-offset: 2px; }
+.ls-light.hint { outline: 4px solid #F05A0C; outline-offset: 1px; }
 .ls-light:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .ls-light { transition: none; } }
 .lo-chart td { font-size: 18px; letter-spacing: 2px; white-space: nowrap; }

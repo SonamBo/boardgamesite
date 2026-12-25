@@ -25,9 +25,10 @@
         <div id="peg-board" class="peg-board" role="group" aria-label="Peg board. Pick a peg, then the hole to jump into."></div>
         <div class="peg-tools">
           <button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+          <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/></svg>Hint</button>
         </div>
       </div>
-      <p class="board-hint">Tap a peg, then the empty hole two spaces away to jump. Pegs that can move are lit. Your record: <span id="record">0 times down to one peg</span></p>
+      <p class="board-hint">Tap a peg, then the empty hole two spaces away to jump. White pegs can jump, black ones can’t yet. Your record: <span id="record">0 times down to one peg</span></p>
     </section>
 
     <aside class="panel">
@@ -40,7 +41,8 @@
         <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
         <p id="result-text" class="big"></p>
         <p id="result-sub" class="text-2" style="font-size: 15px"></p>
-        <button id="again" type="button" class="btn btn-gold raised">Play again</button>
+        <button id="result-undo" type="button" class="btn btn-gold raised">Undo the last jump</button>
+        <button id="again" type="button" class="btn btn-outline">Play again</button>
       </div>
 
       <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">New game</button>
@@ -67,7 +69,7 @@
     <li><strong>Keep jumping.</strong> If the peg you just moved can jump again, it stays selected so you can chain jumps.</li>
     <li><strong>The game ends</strong> when no jump is possible. Leave just one peg to win, and finish in the centre hole for a perfect game.</li>
   </ol>
-  <p>Pegs that can jump are lit. Tap one to see where it can go. <strong>Undo</strong> takes back as many jumps as you like.</p>
+  <p>White pegs can jump, and black ones can’t yet, so a peg changes colour as the board changes. Tap a white peg to see where it can go. <strong>Hint</strong> shows a jump that still leads to one peg, and <strong>Undo</strong> takes back as many jumps as you like, even after the last one.</p>
 
   <h2>Quick tips for finishing with one peg</h2>
   <ul>
@@ -91,7 +93,7 @@
     <h3>Can pegs jump diagonally?</h3>
     <p>No. On the English board, pegs only jump left, right, up or down.</p>
     <h3>Is there an undo?</h3>
-    <p>Yes. You can undo every jump back to the start of the game.</p>
+    <p>Yes. You can undo every jump back to the start of the game, even when no jumps are left or after you come back later.</p>
     <h3>Is Peg Solitaire free?</h3>
     <p>Yes. Play as many games as you like in your browser on any device. No download and no account needed.</p>
   </section>

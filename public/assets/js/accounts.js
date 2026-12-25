@@ -16,7 +16,9 @@ const LEARN_GAMES = ['chess', 'checkers', 'russian-checkers', 'brazilian-checker
 const LEARN_KEYS = LEARN_GAMES.flatMap((g) => ['bgs-learn-' + g, 'bgs-rating-' + g, 'bgs-ladder-' + g]).concat('bgs-activity', 'bgs-puzzles', 'bgs-daily-log');
 // the win/loss record at each computer level (game-ui.js: bgs-<game>-by-level), for games with a win/loss record
 const BY_LEVEL_KEYS = [...new Set(GAMES.filter((g) => g.record === 'wld').map((g) => g.key.replace(/-score$/, '-by-level')))];
-export const SYNC_KEYS = [...new Set(GAMES.map((g) => g.key))].concat('bgs-daily', LEARN_KEYS, BY_LEVEL_KEYS);
+// puzzle records kept outside the played/won count: levels solved, fewest moves or pegs, best times ({ level: lowest number })
+const LOWEST_KEYS = ['bgs-peg-fewest', 'bgs-hanoi-fewest', 'bgs-peg-stats-best', 'bgs-lights-stats-best', 'bgs-hanoi-stats-best', 'bgs-tiles-stats-best'];
+export const SYNC_KEYS = [...new Set(GAMES.map((g) => g.key))].concat('bgs-daily', LEARN_KEYS, BY_LEVEL_KEYS, 'bgs-box-progress', LOWEST_KEYS);
 const AUTH_FLAG = 'bgs-auth'; // set while signed in, so pages only load the sign-in code when needed
 
 let user = null;
@@ -101,6 +103,16 @@ const mergeByLevel = (a, b) => {
   return out;
 };
 BY_LEVEL_KEYS.forEach((k) => { MERGE[k] = mergeByLevel; });
+// The lower of two records: plain numbers, or maps of them
+export const mergeLowest = (a, b) => {
+  if (a == null || b == null) return a ?? b ?? null;
+  if (typeof a !== 'object' || typeof b !== 'object') return typeof a === 'number' && typeof b === 'number' ? Math.min(a, b) : typeof a === 'number' ? a : b;
+  const out = { ...b };
+  for (const k in a) out[k] = typeof out[k] === 'number' ? Math.min(out[k], a[k]) : a[k];
+  return out;
+};
+LOWEST_KEYS.forEach((k) => { MERGE[k] = mergeLowest; });
+MERGE['bgs-box-progress'] = (a, b) => (a || b ? { solved: mergeLowest(a && a.solved, b && b.solved) || {} } : null);
 
 // ---------- Saving changes to the account ----------
 let pending = {};

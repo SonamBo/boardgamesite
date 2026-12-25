@@ -1,5 +1,16 @@
 /* box-pusher: styles only this game uses (loaded on its page after site.css) */
-.bx-player[data-face="left"] svg { transform: translateX(-6%); }
-.bx-player[data-face="right"] svg { transform: translateX(6%); }
-.bx-pad { grid-template-columns: repeat(6, 1fr); }
+.bx-pad { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 @media (prefers-reduced-motion: reduce) { .bx-box, .bx-player { transition: none; } }
+.bx-all { padding: 0 16px; }
+.bx-all summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; cursor: pointer; list-style: none; }
+.bx-all summary::-webkit-details-marker { display: none; }
+.bx-all summary::after { content: ""; margin-left: auto; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2.4px 2.4px 0; transform: rotate(45deg) translate(-3px, -3px); }
+.bx-all[open] summary::after { transform: rotate(225deg) translate(-3px, -3px); }
+.bx-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; padding-bottom: 16px; }
+.bx-list button { min-height: 48px; padding: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; }
+.bx-list small { font-size: 12px; color: var(--muted); }
+.bx-list .done, .bx-list .best { background: #2F7355; border-color: #1B4A36; color: #FFFFFF; }
+.bx-list :is(.done, .best) small { color: #FFFFFF; }
+.bx-list [aria-current] { outline: 3px solid var(--accent-text); outline-offset: 1px; }
+.bx-list button:disabled { opacity: .45; cursor: default; }
+@media (max-width: 360px) { .bx-pad .tool-btn { font-size: 12px; } }

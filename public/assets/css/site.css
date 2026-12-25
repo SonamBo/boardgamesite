@@ -1145,40 +1145,44 @@ body.maxed .sdk-wrap { max-width: none; }
 .tm-bar .tool-btn { flex-direction: row; gap: 6px; min-height: 44px; padding: 0 12px; }
 .tm-wrap { max-width: 720px; padding: 10px; border-radius: 18px; background: radial-gradient(ellipse at 50% 30%, var(--felt-light), var(--felt-dark) 80%); box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.4); }
 .tm-board {
+  isolation: isolate;   /* the tiles' stacking stays inside, so a question card shows above them */
   --tw: calc((100cqi - 14px) / (var(--cols) + .3)); --d: 5px;
   position: relative; width: 100%; aspect-ratio: calc(var(--cols) + .3) / calc(var(--rows) * 1.28 + .35); container-type: inline-size;
 }
 .tm-tile {
   position: absolute; width: var(--tw); aspect-ratio: 1 / 1.28; padding: 0; margin: 0; border: 0; cursor: default;
-  left: calc(var(--tw) * var(--x) + var(--d) * var(--z) * -1 + 10px); top: calc(var(--tw) * 1.28 * var(--y) + var(--d) * var(--z) * -1 + 10px);
+  /* the stack sits in the middle of the table */
+  left: calc(var(--tw) * var(--x) - var(--d) * var(--z) + (100cqi - var(--tw) * var(--cols)) / 2); top: calc(var(--tw) * 1.28 * var(--y) - var(--d) * var(--z) + var(--tw) * .17);
   border-radius: 7px; background: linear-gradient(160deg, #FFFBF3, #EFE4D2); color: #110D0E;
   box-shadow: 1px 1px 0 #D6C8B0, 2px 2px 0 #C4B496, 3px 3px 0 #A8977A, 4px 5px 6px rgba(0,0,0,.45);
   display: flex; align-items: center; justify-content: center; transition: filter .15s, transform .12s;
 }
-.tm-tile svg { width: 66%; height: 66%; }
-.tm-tile:not(.free) { filter: brightness(.68) saturate(.7); }
+.tm-tile svg { width: 74%; height: 74%; }
+.tm-tile:not(.free) { background: linear-gradient(160deg, #CDBEA5, #BBAA8D); }
+.tm-tile:not(.free) svg { filter: brightness(.72); }
 .tm-tile.free { cursor: pointer; }
 .tm-tile.free:hover { filter: brightness(1.04); }
-.tm-tile.sel { background: linear-gradient(160deg, #FFF3D3, var(--you-hi)); transform: translate(-2px, -3px); box-shadow: 1px 1px 0 #D6C8B0, 2px 2px 0 #C4B496, 3px 3px 0 #A8977A, 0 0 0 3px var(--you), 6px 8px 10px rgba(0,0,0,.45); }
-.tm-tile.hint { animation: tm-hint 1s ease-in-out 2; box-shadow: 1px 1px 0 #D6C8B0, 2px 2px 0 #C4B496, 3px 3px 0 #A8977A, 0 0 0 4px var(--accent-text-hi), 4px 5px 6px rgba(0,0,0,.45); }
+.tm-tile:is(.sel, .hint) { z-index: 900 !important; }   /* the ring isn't covered by the next tile */
+.tm-tile.sel { background: linear-gradient(160deg, #FFF3D3, var(--you-hi)); transform: translate(-2px, -3px); box-shadow: 1px 1px 0 #D6C8B0, 2px 2px 0 #C4B496, 3px 3px 0 #A8977A, 0 0 0 4px #EE6B1F, 6px 8px 10px rgba(0,0,0,.45); }
+.tm-tile.hint { animation: tm-hint 1s ease-in-out 2; box-shadow: 1px 1px 0 #D6C8B0, 2px 2px 0 #C4B496, 3px 3px 0 #A8977A, 0 0 0 4px #EE6B1F, 4px 5px 6px rgba(0,0,0,.45); }
 @keyframes tm-hint { 50% { transform: translateY(-4px); } }
 .tm-tile:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .tm-tile { transition: none; } .tm-tile.hint { animation: none; } }
 @media (max-width: 600px) { .tm-board { --d: 3px; } .tm-tile { border-radius: 5px; } .tm-wrap { padding: 6px; } }
 
 /* ---------- Peg Solitaire ---------- */
-.peg-hole { aspect-ratio: 1; border: 0; padding: 0; background: transparent; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: default; }
-.peg-hole::before { content: ""; position: absolute; width: 0; }
-.peg-hole i {
-  width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--felt-deep); box-shadow: inset 0 3px 5px rgba(0,0,0,.6); transition: transform .12s;
+.peg-hole {
+  aspect-ratio: 1; border: 0; padding: 0; border-radius: 50%; display: block; position: relative; cursor: default;
+  background: url("/assets/img/c4/hole.svg") center / 100% 100% no-repeat;
 }
-.peg-hole.on i {
-  width: 70%; background: radial-gradient(circle at 35% 30%, var(--you-hi), var(--you) 55%, var(--you-lo)); box-shadow: 0 3px 0 #6E5626, 0 6px 8px rgba(0,0,0,.4);
-}
-.peg-hole.on:not(.can) i { filter: saturate(.55) brightness(.85); }
+/* two colours of peg, the balls from Four in a Row: white ones can jump, black ones can't yet */
+.peg-hole i { position: relative; display: block; width: 100%; height: 100%; transition: transform .12s; }
+.peg-hole.on i { background: url("/assets/img/c4/black.svg") center / 100% 100% no-repeat; }
+.peg-hole.on.can i { background-image: url("/assets/img/c4/white.svg"); }
 .peg-hole.can, .peg-hole.target { cursor: pointer; }
-.peg-hole.sel i { transform: translateY(-4px) scale(1.06); box-shadow: 0 0 0 3px var(--text-hi), 0 8px 10px rgba(0,0,0,.45); }
-.peg-hole.target i { width: 52%; background: color-mix(in srgb, var(--you) 40%, var(--felt-deep)); box-shadow: 0 0 0 3px var(--you); }
+.peg-hole.sel i { transform: translateY(-4px) scale(1.06); }
+.peg-hole:is(.sel, .target) i::after { content: ""; position: absolute; inset: 1%; border-radius: 50%; border: clamp(2.5px, .5vw, 4px) solid #6E1230; }
+.peg-hole.target i::before { content: ""; position: absolute; inset: 35%; border-radius: 50%; background: #6E1230; }
 .peg-hole:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 0; }
 .peg-hole:disabled { cursor: default; }
 .peg-tools { display: flex; justify-content: center; }
@@ -1188,14 +1192,14 @@ body.maxed .sdk-wrap { max-width: none; }
 /* ---------- Light Switch ---------- */
 .ls-light {
   aspect-ratio: 1; min-width: 0; border: 0; padding: 0; border-radius: 22%; cursor: pointer;
-  background: radial-gradient(circle at 50% 40%, #3A2A2F, #241A1D 70%); box-shadow: inset 0 -4px 0 rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.04);
-  transition: background .18s, box-shadow .18s;
+  background: radial-gradient(circle at 50% 60%, #2B2422 0, #1A1514 55%, #0D0A09 100%);
+  box-shadow: inset 0 5px 7px rgba(0,0,0,.85), inset 0 -1px 0 rgba(255,255,255,.08), 0 0 0 2px #7A4324, 0 3px 0 1px #EFBB82;
 }
 .ls-light.on {
-  background: radial-gradient(circle at 50% 40%, #FFF3CC, var(--you-hi) 35%, var(--you) 70%);
-  box-shadow: inset 0 -4px 0 var(--you-lo), 0 0 22px color-mix(in srgb, var(--you) 55%, transparent);
+  background: radial-gradient(circle at 50% 42%, #FFFFFF 0, #FFFBEA 34%, #FFE9A6 70%, #F7C452 100%);
+  box-shadow: inset 0 -4px 0 #D99A2B, 0 0 0 2px #7A4324, 0 0 16px 4px rgba(255,226,140,.85);
 }
-.ls-light.hint { outline: 3px solid var(--text-hi); outline-offset: 3px; }
+.ls-light.hint { outline: 4px solid #F05A0C; outline-offset: 1px; }
 .solo-stats b { font-size: clamp(24px, 4vw, 32px); }
 
 /* ---------- Tower of Hanoi ---------- */
@@ -1212,7 +1216,9 @@ body.maxed .sdk-wrap { max-width: none; }
   display: block; height: clamp(12px, 3.4vw, 22px); width: calc(var(--w) * 1%); border-radius: 999px; transition: transform .12s;
   background: linear-gradient(180deg, var(--you-hi), var(--you) 60%, var(--you-lo)); box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), 0 2px 3px rgba(0,0,0,.35);
 }
-.hn-disc:nth-child(even) { background: linear-gradient(180deg, #B0405F, var(--brand) 60%, var(--brand-lo)); }
+/* the two colours go by the disc's size, so a disc keeps its colour on every peg */
+.hn-disc.alt { background: linear-gradient(180deg, #B0405F, var(--brand) 60%, var(--brand-lo)); }
+.hn-disc.drag { transition: none; z-index: 5; pointer-events: none; }
 .hn-disc.up { transform: translateY(-24px); box-shadow: 0 0 0 3px var(--text-hi), 0 8px 10px rgba(0,0,0,.4); }
 @media (prefers-reduced-motion: reduce) { .hn-disc { transition: none; } }
 .hn-discs { display: flex; align-items: center; gap: 12px; padding: 12px 18px; }
@@ -1226,21 +1232,27 @@ body.maxed .sdk-wrap { max-width: none; }
   --s: calc(100% / var(--w)); position: relative; width: 100%; aspect-ratio: var(--w) / var(--h); touch-action: none; user-select: none; -webkit-user-select: none;
 }
 .bx-cell, .bx-box, .bx-player { position: absolute; width: calc(100% / var(--w)); height: calc(100% / var(--h)); left: calc(100% / var(--w) * var(--x)); top: calc(100% / var(--h) * var(--y)); }
-.bx-cell.floor { background: var(--felt-dark); box-shadow: inset 0 0 0 .5px rgba(0,0,0,.25); }
-.bx-cell.wall { background: linear-gradient(180deg, #4A3A30, #2E241E); border-radius: 3px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08); }
-.bx-cell.goal::after { content: ""; position: absolute; inset: 32%; border-radius: 50%; border: 2px solid var(--you); box-shadow: 0 0 8px color-mix(in srgb, var(--you) 50%, transparent); }
+.bx-cell.floor { background: #EADBC0; box-shadow: inset 0 0 0 .5px rgba(90,56,32,.28); }
+/* each wall square is a block: the dark brown behind it shows as the same cut to its right and below it */
+.bx-cell.wall { background: #4A2A13; }
+.bx-cell.wall::before { content: ""; position: absolute; inset: 0 max(2px, 4.5%) max(2px, 4.5%) 0; border-radius: 4px; background: linear-gradient(180deg, #683E21 0, #7D4E2C 34%); box-shadow: inset 0 1px 0 rgba(255,240,215,.18), inset 1px 0 0 rgba(255,240,215,.1); }
+.bx-cell.goal::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; border: 3px solid #8A2443; background: radial-gradient(circle, #8A2443 0 28%, transparent 32%); }
 .bx-box, .bx-player { transition: left .1s linear, top .1s linear; }
 .bx-box::before {
-  content: ""; position: absolute; inset: 8%; border-radius: 12%; background: linear-gradient(160deg, #C79A6B, #95683F);
-  box-shadow: inset 0 0 0 3px #7A5432, inset 0 -4px 0 rgba(0,0,0,.25), 0 3px 5px rgba(0,0,0,.4);
+  content: ""; position: absolute; inset: 8%; border-radius: 12%; background: linear-gradient(160deg, #D9964E, #B26F2C);
+  box-shadow: inset 0 0 0 3px #74421A, inset 0 -5px 0 rgba(0,0,0,.18), 0 3px 5px rgba(0,0,0,.35);
 }
-.bx-box::after { content: ""; position: absolute; inset: 28%; border: 2px solid #7A5432; border-radius: 4px; opacity: .7; }
-.bx-box.home::before { background: linear-gradient(160deg, var(--you-hi), var(--you)); box-shadow: inset 0 0 0 3px var(--you-lo), 0 0 12px color-mix(in srgb, var(--you) 60%, transparent); }
-.bx-box.home::after { border-color: var(--you-lo); }
+.bx-box::after { content: ""; position: absolute; inset: 28%; border: 2px solid #74421A; border-radius: 4px; opacity: .9; }
+.bx-box.home::before { background: linear-gradient(160deg, #4E9B74, #2F7355); box-shadow: inset 0 0 0 3px #1B4A36, 0 3px 5px rgba(0,0,0,.35); }
+.bx-box.home::after { border: 0; inset: 26%; border-radius: 0; background: #FFFFFF; opacity: 1; clip-path: polygon(14% 52%, 0 66%, 40% 100%, 100% 22%, 86% 8%, 38% 70%); }
+/* a hint: a ring, and an arrow for the way to push */
+.bx-box[data-push]::before { outline: 4px solid #8A2443; outline-offset: 0; }
+.bx-box[data-push]::after { border: 0; border-radius: 0; inset: 22%; opacity: 1; background: #5C1228; clip-path: polygon(38% 6%, 62% 6%, 62% 52%, 90% 52%, 50% 96%, 10% 52%, 38% 52%); }
+.bx-box[data-push="up"]::after { transform: rotate(180deg); }
+.bx-box[data-push="left"]::after { transform: rotate(90deg); }
+.bx-box[data-push="right"]::after { transform: rotate(-90deg); }
 .bx-player { z-index: 2; display: flex; align-items: center; justify-content: center; }
-.bx-player svg { width: 76%; height: 76%; }
-.bx-player svg circle:first-child { fill: var(--ck-light); stroke: var(--brand); stroke-width: 2; }
-.bx-player svg .eye { fill: var(--brand-lo); }
+.bx-player::before { content: ""; width: 96%; height: 96%; background: url("/assets/img/fox-face-laugh.webp") center / contain no-repeat; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
  .bx-levels { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
 .bx-levels p { flex: 1; text-align: center; display: flex; flex-direction: column; }
 .bx-levels span { color: var(--muted); font-size: 14px; }

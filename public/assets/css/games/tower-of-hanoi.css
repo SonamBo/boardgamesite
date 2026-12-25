@@ -5,5 +5,7 @@
   background: radial-gradient(ellipse at 50% 20%, var(--felt-light), var(--felt-dark) 85%); box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.4);
 }
 .hn-peg:focus-visible { outline: 3px solid var(--accent-text); outline-offset: -3px; }
+.hn-peg { touch-action: none; }
+.hn-peg:has(.drag) { z-index: 3; }
 .hn-peg:disabled { cursor: default; }
 .hn-stack { position: relative; z-index: 1; display: flex; flex-direction: column-reverse; align-items: center; width: 100%; padding-bottom: 12px; gap: 2px; }
