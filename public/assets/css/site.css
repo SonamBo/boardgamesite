@@ -1421,11 +1421,11 @@ body.maxed .wg-wrap .wg-key.wide { max-width: 100px; }
 /* ---------- Word Grid ---------- */
 .wgd-wrap { max-width: 460px; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px 14px; border-radius: 18px;
   background: radial-gradient(ellipse at 50% 30%, var(--felt-light), var(--felt-dark) 85%); box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.4); }
-.wgd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wgd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; container-type: inline-size; touch-action: none; user-select: none; -webkit-user-select: none; }
 .wgd-cell {
-  aspect-ratio: 1; border: 0; border-radius: 16px; padding: 0; cursor: pointer; text-transform: capitalize;
+  aspect-ratio: 1; min-width: 0; border: 0; border-radius: 16px; padding: 0; cursor: pointer; text-transform: capitalize;
   background: linear-gradient(180deg, #F7F0E4, var(--ck-light)); color: #A84A0C;   /* dark orange on cream: 4.7:1 (the brand orange was 2.5:1) */ box-shadow: inset 0 -5px 0 #CDBFA8, 0 4px 8px rgba(0,0,0,.35);
-  font: 700 clamp(28px, 9vw, 44px)/1 var(--body); transition: transform .08s;
+  font: 700 min(clamp(28px, 9vw, 44px), 14cqi)/1 var(--body); transition: transform .08s;
 }
 .wgd-cell.on { background: linear-gradient(180deg, var(--you-hi), var(--you)); color: var(--on-you); box-shadow: inset 0 -5px 0 var(--you-lo), 0 4px 8px rgba(0,0,0,.35); }
 .wgd-cell.last { transform: scale(1.05); }
@@ -1755,10 +1755,13 @@ body.maxed .dice-wrap { max-width: none; }
 .card-area .pc.meld { box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--you) 70%, transparent), 0 1px 2px rgba(0,0,0,.25); }
 
 /* ---------- Chess ---------- */
+/* Boards made of square cells (Chess, Mancala, Go, Five in a Row, Word Grid): the tracks are minmax(0, 1fr), never a
+   plain 1fr. When a phone is turned and the board shrinks, Safari keeps a cell's old size as the smallest a 1fr
+   track may be, and the pieces end up off the board (tests/specs/turn-phone.spec.mjs). */
 /* Chess: light pine and dark walnut squares, like Hex and Reversi; the lessons, the review and the game share it.
    Flat pieces with a bold outline, no shadow. */
-.cs-board { position: relative; background: url("/assets/img/hex/pine.webp") center / 100% 100% #D9A15E; display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 2px #4F2C17, 0 0 0 11px #7B4A2A, 0 0 0 12px #4F2C17, 0 18px 40px rgba(0,0,0,.45); }
-.cs { position: relative; border: 0; padding: 0; margin: 0; aspect-ratio: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.cs-board { position: relative; background: url("/assets/img/hex/pine.webp") center / 100% 100% #D9A15E; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); aspect-ratio: 1; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 2px #4F2C17, 0 0 0 11px #7B4A2A, 0 0 0 12px #4F2C17, 0 18px 40px rgba(0,0,0,.45); }
+.cs { position: relative; border: 0; padding: 0; margin: 0; min-width: 0; min-height: 0; aspect-ratio: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .cs.lt { background: rgba(255,236,205,.5); } .cs.dk { background: rgba(110,62,32,.78); }
 .cs.last { box-shadow: inset 0 0 0 3px #E8590C; }
 .cs.sel { box-shadow: inset 0 0 0 4px #E8590C, inset 0 0 0 60px rgba(232,89,12,.38); }
@@ -1851,11 +1854,11 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 .game-layout:has(.mc-wrap) { --fit-ratio: 3.17; }
 /* The board picture (assets/img/mancala/board.webp, 920 × 290) has the pits and stores carved in: the tracks,
    gaps and padding put each pit button on its hollow. The padding is a share of the board's own width (--mc-w). */
-.mc-board { --mc-w: 100%; display: grid; grid-template-columns: 92.2fr repeat(6, 88.8fr) 92.2fr; grid-template-rows: 1fr 1fr; column-gap: 2.175%; row-gap: 13.09%; aspect-ratio: 920 / 290;
+.mc-board { --mc-w: 100%; display: grid; grid-template-columns: minmax(0, 92.2fr) repeat(6, minmax(0, 88.8fr)) minmax(0, 92.2fr); grid-template-rows: repeat(2, minmax(0, 1fr)); column-gap: 2.175%; row-gap: 13.09%; aspect-ratio: 920 / 290;
   padding: calc(var(--mc-w) * .04565) calc(var(--mc-w) * .0413) calc(var(--mc-w) * .04783) calc(var(--mc-w) * .03913); border-radius: 8.5% / 27%;
   background: url("/assets/img/mancala/board.webp") center / 100% 100% no-repeat; box-shadow: 0 0 0 4px #3A2818, 0 18px 40px rgba(0,0,0,.45); container-type: inline-size; }
 .mc-row { display: contents; }
-.mc-pit { position: relative; aspect-ratio: 1; border: 0; padding: 0; border-radius: 50%; background: transparent; cursor: default; }
+.mc-pit { position: relative; min-width: 0; min-height: 0; aspect-ratio: 1; border: 0; padding: 0; border-radius: 50%; background: transparent; cursor: default; }
 .mc-pit.store { grid-row: 1 / span 2; aspect-ratio: auto; border-radius: 999px; }
 .mc-pit.store[data-i="13"] { grid-column: 1; } .mc-pit.store[data-i="6"] { grid-column: 8; }
 .mc-row.top .mc-pit { grid-row: 1; } .mc-row.bot .mc-pit { grid-row: 2; }
@@ -1881,10 +1884,10 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 
 /* ---------- Five in a Row ---------- */
 /* pine like the Hex board, with the Go game's stones; the lessons and the game review use it too */
-.gm-board { --gm-line: #4A2A12; display: grid; position: relative; grid-template-columns: repeat(15, 1fr); grid-template-rows: repeat(15, 1fr); aspect-ratio: 1; padding: 3.3%; border-radius: 8px;
+.gm-board { --gm-line: #4A2A12; display: grid; position: relative; grid-template-columns: repeat(15, minmax(0, 1fr)); grid-template-rows: repeat(15, minmax(0, 1fr)); aspect-ratio: 1; padding: 3.3%; border-radius: 8px;
   background: url("/assets/img/hex/pine.webp") center / 100% 100% #D9A15E; box-shadow: 0 0 0 2px #4F2C17, 0 0 0 9px #7B4A2A, 0 0 0 10px #4F2C17, 0 18px 40px rgba(0,0,0,.45); }
 .gm-wrap .gm-board { margin: 6px; }
-.gm { position: relative; border: 0; padding: 0; margin: 0; aspect-ratio: 1; background: transparent; cursor: pointer; }
+.gm { position: relative; border: 0; padding: 0; margin: 0; min-width: 0; min-height: 0; aspect-ratio: 1; background: transparent; cursor: pointer; }
 .gm::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--gm-line); opacity: .8; }
 .gm::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--gm-line); opacity: .8; }
 .gm:nth-child(15n+1)::before { left: 50%; } .gm:nth-child(15n)::before { right: 50%; }
@@ -1990,13 +1993,13 @@ html[data-anim="off"] .hx-rail .rim { animation: none !important; }
 
 /* ---------- Go ---------- */
 .go-wrap { max-width: 580px; display: flex; flex-direction: column; gap: 10px; }
-.go-board { display: grid; grid-template-columns: repeat(9, 1fr); aspect-ratio: 1; padding: 7.143%; border-radius: 3.6%;
+.go-board { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr)); aspect-ratio: 1; padding: 7.143%; border-radius: 3.6%;
   background: url("/assets/img/go/board.webp") center / 100% 100% no-repeat; box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.45); }
 /* The board picture (assets/img/go/board.webp) carries the grid and the star points; padding puts each point
    on its lines (first line 11.9% in, 9.52% apart). The lines drawn per point are only for other boards. */
 .go-board .gp:not([data-mark="hint"])::before, .go-board .gp::after { display: none; }
 .go-board .gp.tb::after, .go-board .gp.tw::after { display: none; }
-.gp { position: relative; border: 0; padding: 0; margin: 0; aspect-ratio: 1; background: transparent; cursor: pointer; }
+.gp { position: relative; border: 0; padding: 0; margin: 0; min-width: 0; min-height: 0; aspect-ratio: 1; background: transparent; cursor: pointer; }
 .gp::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(50,30,15,.7); }
 .gp::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(50,30,15,.7); }
 .gp:nth-child(9n+1)::before { left: 50%; } .gp:nth-child(9n)::before { right: 50%; }

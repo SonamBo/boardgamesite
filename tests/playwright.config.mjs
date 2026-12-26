@@ -10,7 +10,11 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:8765',
     viewport: { width: 1074, height: 802 },
-    launchOptions: process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {},
   },
+  projects: [
+    { name: 'chrome', use: { browserName: 'chromium', launchOptions: process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {} } },
+    // Safari's engine, for what it lays out differently. On GitHub, or here with WEBKIT=1 after `npx playwright install webkit`.
+    ...(process.env.CI || process.env.WEBKIT ? [{ name: 'safari', testMatch: /turn-phone/, use: { browserName: 'webkit' } }] : []),
+  ],
   webServer: { command: 'node server.mjs 8765', url: 'http://localhost:8765/', reuseExistingServer: true },
 });
