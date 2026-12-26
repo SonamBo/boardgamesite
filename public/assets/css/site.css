@@ -1886,7 +1886,7 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
 /* pine like the Hex board, with the Go game's stones; the lessons and the game review use it too */
 .gm-board { --gm-line: #4A2A12; display: grid; position: relative; grid-template-columns: repeat(15, minmax(0, 1fr)); grid-template-rows: repeat(15, minmax(0, 1fr)); aspect-ratio: 1; padding: 3.3%; border-radius: 8px;
   background: url("/assets/img/hex/pine.webp") center / 100% 100% #D9A15E; box-shadow: 0 0 0 2px #4F2C17, 0 0 0 9px #7B4A2A, 0 0 0 10px #4F2C17, 0 18px 40px rgba(0,0,0,.45); }
-.gm-wrap .gm-board { margin: 6px; }
+.gm-wrap .gm-board { margin: 6px; width: calc(100% - 12px); }   /* the width is spelled out: Safari takes the height from it without the margins otherwise */
 .gm { position: relative; border: 0; padding: 0; margin: 0; min-width: 0; min-height: 0; aspect-ratio: 1; background: transparent; cursor: pointer; }
 .gm::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--gm-line); opacity: .8; }
 .gm::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--gm-line); opacity: .8; }
@@ -1917,7 +1917,7 @@ svg .hinted, .hinted:is(g, polygon, line, circle) { outline: none; stroke: #3FB6
   .gm-board[data-turn="2"]:not(.wait) .gm:not(.p1, .p2, .preview, .hinted):hover { background-image: url("/assets/img/go/stone-white.webp?v=3"); opacity: .7; }
 }
 /* phones: the frame reaches the edges of the screen, so the points are further apart */
-@media (max-width: 600px) { body:not(.maxed) .gm-wrap .gm-board { margin: 8px -6px; padding: 3.4%; } }
+@media (max-width: 600px) { body:not(.maxed) .gm-wrap .gm-board { margin: 8px -6px; width: calc(100% + 12px); padding: 3.4%; } }
 .gm-players .dot.you { background: url("/assets/img/go/stone-black.webp") center / 108% no-repeat; box-shadow: 0 0 0 2px #E8DCC8; } .gm-players .dot.cpu { background: url("/assets/img/go/stone-white.webp?v=3") center / 108% no-repeat; box-shadow: 0 0 0 1px #8E7E6C; }
 .gm-players .player.turn-you, .gm-players .player.turn-cpu { border-color: #F0782A; }
 
