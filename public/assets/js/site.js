@@ -31,6 +31,23 @@ function applyTheme(light) {
 applyTheme(document.documentElement.dataset.theme === 'light');
 // Animation speed (game-ui.js): Off also turns off the boards' CSS animations (see [data-anim="off"] in site.css)
 document.documentElement.dataset.anim = store.get('bgs-anim', 'normal');
+// ---------- Search ----------
+// The button is a link to /search; with this script it opens the search window instead, as do / and Ctrl or ⌘ K.
+const search = () => import('/assets/js/search.js').then((m) => m.openSearch());
+document.querySelectorAll('[data-search]').forEach((b) => b.addEventListener('click', (e) => {
+  if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // open in a new tab as usual
+  e.preventDefault();
+  search().catch(() => { location.href = b.href; });
+}));
+document.addEventListener('keydown', (e) => {
+  const typing = e.target.closest?.('input, textarea, select, [contenteditable]');
+  const k = e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey;
+  if (!(k || (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey))) return;
+  if (document.querySelector('dialog[open], .onb') || document.body.classList.contains('maxed')) return;
+  e.preventDefault();
+  search().catch(() => {});
+});
+
 document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
   const light = document.documentElement.dataset.theme !== 'light';
   applyTheme(light);

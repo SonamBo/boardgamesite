@@ -11,6 +11,7 @@ Every push to `main` builds the pages and deploys the site and the database rule
 | `src/layout.html` | The shared frame for every page: head tags, menu, footer |
 | `src/pages/*.html` | One file per page (settings lines at the top, then the content). The settings are listed at the top of `build.py` |
 | `src/pages/learn/*.html` | The rules and strategy guides (`/learn/checkers` and so on) |
+| `src/search.json` | The site search: other names for each game (mahjong → Tile Match), extra pages, popular games and its words in six languages. A new game needs a line here; the build says so |
 | `build.py` | Combines layout + pages into `public/` (`python3 build.py`), writes the sitemap and structured data, and checks every page for SEO basics |
 | `tools/make_share_images.py` | Draws each game's link-preview picture into `public/assets/img/og/` |
 | `src/videos.json`, `tools/make_video_stills.py` | The tutorial videos on the guides, and the still picture each one shows. To add one: add it to the file, run the tool, and put `{{video:<game>}}` in the guide |

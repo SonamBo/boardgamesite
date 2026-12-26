@@ -52,9 +52,9 @@ export function runLesson(el, course, lesson, next, index, opts = {}) {
       <div class="lp-card card">
         <div class="lp-head"><img class="lp-fox" src="/assets/img/fox-face-think.webp" alt="" width="64" height="64"><p class="lp-kicker"></p></div>
         <div class="lp-text"></div>
-        <div class="lp-choices"></div>
+        <p class="lp-task" id="lp-task" hidden></p>
+        <div class="lp-choices" role="group" aria-labelledby="lp-task"></div>
         <div class="lp-pips" aria-hidden="true"></div>
-        <p class="lp-task" hidden></p>
         <div class="lp-sheet">
           <div class="lp-sheet-msg"><span class="lp-mark" aria-hidden="true"></span><div><b class="lp-verdict"></b><p class="lp-feedback" role="status" aria-live="polite"></p></div></div>
           <div class="lp-actions">
@@ -124,15 +124,27 @@ export function runLesson(el, course, lesson, next, index, opts = {}) {
   function reveal() {
     const sheet = $('.lp-sheet'), fixed = getComputedStyle(sheet).position === 'fixed';
     const bottom = window.innerHeight - (fixed ? sheet.getBoundingClientRect().height : 0) - 8;
+    // on phones the site's header stays at the top of the window, over the page
+    const head = document.querySelector('.sidebar'), hr = head && head.getBoundingClientRect();
+    const from = fixed && hr && ['sticky', 'fixed'].includes(getComputedStyle(head).position) ? hr.height + 8 : 8;
     const r = boardWrap.getBoundingClientRect();
-    if (r.top >= 8 && r.bottom <= bottom) return;
     let by;
-    if (r.height <= bottom - 8) by = r.top < 8 ? r.top - 8 : r.bottom - bottom;
+    if (fixed && steps[k].type === 'choice') {
+      // a question on a phone: the question and all its options above the sheet (with room for the sheet to
+      // grow when it answers), and as much of the board as fits above them
+      const ask = $('.lp-task').getBoundingClientRect(), end = $('.lp-choices').getBoundingClientRect().bottom;
+      const low = Math.min(bottom, window.innerHeight - 140);
+      const top = boardWrap.hidden ? ask.top : Math.min(r.top, ask.top);
+      if (top >= from && end <= low) return;
+      by = Math.min(end - low, ask.top - from);
+      if (by < 0) by = Math.max(by, top - from);
+    } else if (r.top >= from && r.bottom <= bottom) return;
+    else if (r.height <= bottom - from) by = r.top < from ? r.top - from : r.bottom - bottom;
     else {
       const marked = [...boardWrap.querySelectorAll('[data-mark]:not([data-mark=""])')].map((x) => x.getBoundingClientRect());
-      const top = marked.length ? Math.min(...marked.map((x) => x.top)) : r.top, end = marked.length ? Math.max(...marked.map((x) => x.bottom)) : r.top + bottom - 16;
-      by = top < 8 || end > bottom ? Math.min(top - 8, end - bottom + Math.max(0, (bottom - 8 - (end - top)) / 2)) : 0;
-      if (top - by < 8) by = top - 8;
+      const top = marked.length ? Math.min(...marked.map((x) => x.top)) : r.top, end = marked.length ? Math.max(...marked.map((x) => x.bottom)) : r.top + bottom - from - 8;
+      by = top < from || end > bottom ? Math.min(top - from, end - bottom + Math.max(0, (bottom - from - (end - top)) / 2)) : 0;
+      if (top - by < from) by = top - from;
     }
     if (Math.abs(by) < 2) return;
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.dataset.anim !== 'off';
@@ -185,8 +197,10 @@ export function runLesson(el, course, lesson, next, index, opts = {}) {
     freeTools(false);
     $('.lp-next').disabled = s.type !== 'info';
     $('.lp-next').textContent = k === steps.length - 1 ? 'Finish lesson' : 'Continue';
-    feedback(s.type === 'info' ? '' : s.prompt || '');
-    // the task sits on its own line above the button; on phones the fixed bottom sheet carries it instead
+    // the task sits on its own line under the text, and a question right above its options; on phones the fixed
+    // bottom sheet carries the task instead, except a question, which stays with its options
+    feedback(s.type === 'info' || s.type === 'choice' ? '' : s.prompt || '');
+    $('.lp-card').classList.toggle('asks', s.type === 'choice');
     $('.lp-task').textContent = s.type === 'info' ? '' : s.prompt || '';
     $('.lp-task').hidden = s.type === 'info' || !s.prompt;
     face(s.type === 'info' ? 'surprised' : 'think');
@@ -198,7 +212,7 @@ export function runLesson(el, course, lesson, next, index, opts = {}) {
     board.interactive(false);
     if (s.demo) s.demo.forEach((mv, n) => later(() => board.play(mv), 500 + n * 700));
     // a step that asks you to do something: make sure the board is in view, above the instruction sheet
-    if (s.type !== 'info' && !boardWrap.hidden) requestAnimationFrame(reveal);
+    if (s.type === 'choice' || (s.type !== 'info' && !boardWrap.hidden)) requestAnimationFrame(reveal);
 
     if (s.type === 'info') { board.interactive(false); return; }
 

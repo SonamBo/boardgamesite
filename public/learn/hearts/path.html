@@ -77,7 +77,29 @@
 <link rel="modulepreload" href="/assets/js/confetti.js">
 
 <script type="module" src="/assets/js/path.js"></script>
-
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "VideoObject",
+   "@id": "https://boardgamesite.com/learn/hearts#video",
+   "name": "How to Play Hearts",
+   "description": "Learn how to play Hearts in under 2 minutes.",
+   "thumbnailUrl": [
+    "https://boardgamesite.com/assets/img/video/hearts.webp"
+   ],
+   "uploadDate": "2026-12-26T03:12:25-08:00",
+   "duration": "PT1M58S",
+   "embedUrl": "https://www.youtube.com/embed/iqELoFXyG9s",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://boardgamesite.com/#org"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -87,6 +109,7 @@
     <img src="/assets/img/logo-128.webp" alt="BoardGameSite" width="128" height="128">
     <span>BoardGameSite</span>
   </a>
+  <a class="search-btn on-phone" href="/search" data-search aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
   <a class="stats-chip on-phone" href="/dashboard" data-stats-chip aria-label="Your streak and XP">
     <span class="sc sc-streak" title="Day streak">🔥 <b>0</b></span><span class="sc sc-xp" title="XP from lessons">⭐ <b>0</b></span>
   </a>
@@ -135,6 +158,7 @@
 
 <main class="content" id="main">
   <div class="topbar">
+  <a class="search-btn" href="/search" data-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></a>
   <a class="stats-chip" href="/dashboard" data-stats-chip aria-label="Your streak and XP">
     <span class="sc sc-streak" title="Day streak">🔥 <b>0</b></span><span class="sc sc-xp" title="XP from lessons">⭐ <b>0</b></span>
   </a>
@@ -147,6 +171,16 @@
 <div class="lpath" id="lpath" data-game="hearts">
   <h1 class="sr-only">Hearts learning path</h1>
   <div class="lpath-bar"></div>
+  <div class="lpath-intro"><figure class="guide-video" id="video">
+    <a class="gv-play" href="https://www.youtube.com/watch?v=iqELoFXyG9s" rel="noopener" data-video="iqELoFXyG9s" data-game="hearts" data-name="How to Play Hearts" aria-label="Play video: How to Play Hearts (1:58)">
+      <img src="/assets/img/video/hearts.webp" alt="" width="1280" height="720" loading="lazy">
+      <span class="gv-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg>Play video <small>1:58</small></span>
+    </a>
+    <figcaption>Pressing play loads the video from YouTube.</figcaption>
+  </figure>
+  <script type="module" src="/assets/js/guide-video.js"></script>
+    <p class="lpath-links"><a href="/learn/hearts">Rules and tips: the Hearts guide</a><a href="/play/hearts">Play Hearts</a></p>
+  </div>
   <div class="lpath-body"><noscript><ol><li><a href="/learn/hearts/hearts-aim-and-points">Hearts: the aim and the points</a></li><li><a href="/learn/hearts/passing-cards-in-hearts">Passing three cards</a></li><li><a href="/learn/hearts/following-suit-in-hearts">Following suit and the first trick</a></li><li><a href="/learn/hearts/breaking-hearts">Breaking hearts</a></li><li><a href="/learn/hearts/shooting-the-moon">Shooting the moon</a></li><li><a href="/learn/hearts/hearts-rules-check">Hearts rules check</a></li><li><a href="/learn/hearts/duck-under-in-hearts">Duck under the winning card</a></li><li><a href="/learn/hearts/dump-the-queen-hearts">Dump the queen of spades</a></li><li><a href="/learn/hearts/make-a-void-hearts">Make a void</a></li><li><a href="/learn/hearts/stop-a-moon-hearts">Stopping a moon</a></li></ol></noscript></div>
 </div>
 

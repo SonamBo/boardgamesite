@@ -29,9 +29,9 @@ async function start(el) {
   const render = () => paint(el, game, course);
   render();
   onProgressLoaded(render);
-  // scroll the next lesson into view
+  // scroll the next lesson into view; someone new starts at the top, where the video is
   const cur = el.querySelector('.pnode.cur, .pchest.ready');
-  if (cur) cur.scrollIntoView({ block: 'center' });
+  if (cur && location.hash !== '#video' && (Object.keys(progress(game).done).length || progress(game).jump)) cur.scrollIntoView({ block: 'center' });
   // just finished a lesson: let its node pop
   // arrived from the welcome flow saying they know the rules: offer the jump test to the first strategy unit
   const q = new URLSearchParams(location.search).get('jump');
@@ -73,6 +73,10 @@ function paint(el, game, course) {
     '<span class="lpath-stat" title="Day streak">🔥 <b>' + streak() + '</b></span>' +
     '<span class="lpath-stat" title="' + g.name + ' XP">⭐ <b>' + S.p.xp + '</b> <small>XP</small></span>' +
     (course.ladder ? '<a class="lpath-stat rating" href="#ladder" title="Your ' + g.name + ' BGS Rating">♛ <b>' + (r.n ? show(r) : '–') + '</b></a>' : '');
+
+  // the strip of games is wider than a phone: start it with this game in the middle
+  const strip = el.querySelector('.lpath-games'), mine = strip.querySelector('[aria-current]');
+  if (mine) strip.scrollLeft = mine.offsetLeft - strip.offsetLeft - (strip.clientWidth - mine.offsetWidth) / 2;
 
   // ---- units and nodes ----
   const body = el.querySelector('.lpath-body');

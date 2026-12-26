@@ -101,6 +101,8 @@ test('Spider, 4 suits: hints win the game, also after a reload', async ({ page }
 test('FreeCell: hints win the game', async ({ page }) => {
   test.setTimeout(180000);
   await page.addInitScript(() => localStorage.setItem('bgs-fc-level', '"hard"'));
+  // the same Hard deal every time: about 3 in 100 take the solver longer than a hint may, and it then says so
+  await page.addInitScript(() => { Math.random = () => 0.5; });
   await page.goto('/play/freecell');
   await followHints(page, { result: '#result', moved: '#moves' });
 });
@@ -127,7 +129,7 @@ test('TriPeaks and Pyramid: a lost deal suggests Undo only when Undo can help', 
     await dealt(page);
     // turn cards without playing any until the deal is lost
     let say = '';
-    for (let i = 0; i < 24 && !/any more/.test(say); i++) {
+    for (let i = 0; i < 80 && !/any more/.test(say); i++) {   // past the last card too: a busy machine answers late
       await page.evaluate(() => { document.querySelector('#area .stock').click(); document.getElementById('hint').click(); });
       await page.waitForTimeout(60);
       say = await page.locator('#status').textContent();

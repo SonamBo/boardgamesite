@@ -442,7 +442,7 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
    the title, status and icon buttons share the next row, then the toolbar and the board. */
 .game-main { padding-top: 12px; }
 .game-main .topbar { margin: 0 0 -44px; pointer-events: none; }   /* the back link sits on the same row */
-.game-main .topbar > * { pointer-events: auto; }
+.game-main .topbar > * { pointer-events: auto; position: relative; }   /* above the game page, which starts under this row */
 .game-main .container > .game-page:first-child { margin-top: 0; }
 .game-page { display: flex; flex-direction: column; gap: 8px; }
 .game-page > .back { position: relative; }
@@ -2427,7 +2427,10 @@ canvas.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; z-inde
 .gt-all { align-self: center; min-height: 44px; }
 
 /* ---------- Light / dark toggle ---------- */
-.theme-toggle.on-phone, .stats-chip.on-phone { display: none; }
+.theme-toggle.on-phone, .stats-chip.on-phone, .search-btn.on-phone { display: none; }
+.search-btn { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 16px 0 12px; box-sizing: border-box; border-radius: 14px; border: 2px solid var(--border-strong); background: var(--surface); color: var(--text-2); font: 600 15px/1 var(--body); text-decoration: none; box-shadow: 0 2px 0 var(--border-strong); }
+.search-btn:hover { background: var(--surface-2); color: var(--text); }
+.search-btn svg, .srch-bar > svg { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .theme-toggle { position: relative; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; cursor: pointer;
   border: 2px solid var(--border-strong); background: var(--surface); color: var(--accent-text); box-shadow: 0 3px 0 var(--border); }
 .theme-toggle:hover { background: var(--surface-2); }
@@ -2450,6 +2453,8 @@ canvas.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; z-inde
 @media (max-width: 900px) {
   .topbar { display: none; }
   .theme-toggle.on-phone { display: grid; margin-right: 8px; }
+  .search-btn.on-phone { display: inline-flex; justify-content: center; width: 40px; height: 40px; padding: 0; margin-left: auto; margin-right: 8px; }
+  .search-btn.on-phone + .stats-chip.on-phone { margin-left: 0; }
   .stats-chip.on-phone { display: inline-flex; margin-left: auto; margin-right: 8px; height: 40px; font-size: 14px; }
   .stats-chip.on-phone .sc { padding: 0 6px; }
   .theme-toggle.on-phone { width: 40px; height: 40px; }
@@ -2556,11 +2561,12 @@ body.returning #daily { display: none; }
   body.in-lesson .lp-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; margin: 0; border-radius: 20px 20px 0 0;
     padding: 14px max(16px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     border-top: 1px solid var(--border); box-shadow: 0 -10px 30px var(--shadow); background: var(--side); }
-  body.in-lesson .lp-task { display: none; }
+  body.in-lesson .lp-card:not(.asks) .lp-task { display: none; }
   body.in-lesson .lp-sheet:not(.good):not(.bad) { background: var(--side); padding-top: 14px; }
   body.in-lesson .lp-sheet:not(.good):not(.bad) .lp-sheet-msg { display: flex; }
   body.in-lesson .lp-sheet.good { background: color-mix(in srgb, var(--good) 22%, var(--side)); }
   body.in-lesson .lp-sheet.bad { background: color-mix(in srgb, var(--bad) 20%, var(--side)); }
+  body.in-lesson .lp-card.asks .lp-sheet:not(.good):not(.bad) .lp-sheet-msg { display: none; }   /* the question is above its options */
   body.in-lesson .lp-actions { justify-content: stretch; }
   body.in-lesson .lp-actions .btn { flex: 1; min-height: 52px; font-size: 17px; }
   body.in-lesson .lp-sheet.good, body.in-lesson .lp-sheet.bad { animation: lpsheetup .25s ease-out; }
@@ -2578,7 +2584,7 @@ body.returning #daily { display: none; }
 }
 /* narrow phones: the logo alone, rather than a name cut off to "BoardGame…" (it stays the link's name for screen readers) */
 @media (max-width: 600px) { .hero:not(.learn-hero) .hero-art { display: none; } }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 370px) { .brand span { display: none; } }
@@ -3602,3 +3608,35 @@ body.maxed.has-end-bar .board-head > .status { visibility: hidden; }
 /* buttons with nothing left to do */
 .ended-off { opacity: .32 !important; cursor: default !important; }
 
+
+/* ---------- Search (search.js): a window over any page, and the /search page ---------- */
+dialog.srch { width: min(640px, calc(100vw - 32px)); max-width: none; height: min(620px, calc(100dvh - 80px)); max-height: none; margin: 40px auto auto; padding: 0; border: 1.5px solid var(--border-strong); border-radius: 20px; background: var(--surface); color: var(--text); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+dialog.srch[open] { display: flex; flex-direction: column; }
+dialog.srch::backdrop { background: rgba(20, 12, 8, .5); }
+.srch-bar { flex: none; display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 10px 8px 16px; border-bottom: 1.5px solid var(--border-strong); color: var(--text-2); }
+.srch-bar input { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; text-overflow: ellipsis; background: none; color: var(--text); font: 600 18px/1.2 var(--body); outline: none; }
+.srch-bar input::placeholder { color: var(--muted); opacity: 1; }
+.srch-bar input::-webkit-search-cancel-button { display: none; }
+.srch-bar:focus-within { box-shadow: inset 0 -2px 0 var(--accent-text); }
+.srch-x { flex: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: var(--text-2); font-size: 18px; cursor: pointer; }
+.srch-x:hover { background: var(--surface-2); }
+.srch-say { flex: none; margin: 0; padding: 10px 18px 4px; font-size: 14px; font-weight: 700; color: var(--text-2); }
+.srch-say.none { padding-top: 26px; text-align: center; font-size: 16px; }
+.srch-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 8px 12px; }
+.srch-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 10px; border-radius: 12px; color: var(--text); text-decoration: none; }
+.srch-row:hover, .srch-row[aria-selected="true"] { background: var(--surface-2); }
+.srch-row[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--accent-text); }
+.srch-row img, .srch-ic { flex: none; width: 56px; height: 42px; border-radius: 8px; object-fit: cover; }
+.srch-ic { display: grid; place-items: center; background: var(--surface-2); color: var(--accent-text); }
+.srch-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.srch-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.srch-main b { font-size: 16px; line-height: 1.25; }
+.srch-main small { font-size: 13.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srch-k { flex: none; padding: 4px 9px; border-radius: 99px; background: color-mix(in srgb, var(--accent-text) 12%, transparent); color: var(--accent-text); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.srch-inline { border: 1.5px solid var(--border-strong); border-radius: 20px; background: var(--surface); overflow: hidden; min-height: 420px; }
+@media (max-width: 600px) {
+  dialog.srch { width: 100vw; height: 100dvh; margin: 0; border: 0; border-radius: 0; padding-top: env(safe-area-inset-top); }
+  .srch-bar input { font-size: 17px; }
+  .srch-row { gap: 10px; padding: 6px 8px; } .srch-main b { font-size: 15.5px; }
+  .srch-main small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}
