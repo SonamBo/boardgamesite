@@ -430,7 +430,7 @@ def video_html(game):
     if not (OUT / "assets" / "img" / "video" / f"{game}.webp").exists():
         errors.append(f"src/videos.json: {game} has no still picture (run python3 tools/make_video_stills.py {game})")
     name, length = htmllib.escape(v["name"], quote=True), f"{v['seconds'] // 60}:{v['seconds'] % 60:02d}"
-    return (f'<figure class="guide-video">\n'
+    return (f'<figure class="guide-video" id="video">\n'
             f'    <a class="gv-play" href="https://www.youtube.com/watch?v={v["id"]}" rel="noopener" data-video="{v["id"]}" data-game="{game}" data-name="{name}" aria-label="Play video: {name} ({length})">\n'
             f'      <img src="/assets/img/video/{game}.webp" alt="" width="1280" height="720" loading="lazy">\n'
             f'      <span class="gv-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg>Play video <small>{length}</small></span>\n'
@@ -675,6 +675,9 @@ def lesson_pages():
         body = f"""<div class="lpath" id="lpath" data-game="{game}">
   <h1 class="sr-only">{c["name"]} learning path</h1>
   <div class="lpath-bar"></div>
+  <div class="lpath-intro">{video_html(game) if game in VIDEOS else ""}
+    <p class="lpath-links"><a href="/learn/{game}">Rules and tips: the {c["name"]} guide</a><a href="{c["play"]}">Play {c["name"]}</a></p>
+  </div>
   <div class="lpath-body"><noscript><ol>{rows}</ol></noscript></div>
 </div>"""
         meta = {"_file": f"src/courses/{game}.json (path)", "title": f"Learn {c['name']}: Your Learning Path | BoardGameSite",
@@ -927,3 +930,63 @@ for _f in sorted((OUT / "assets" / "learn").glob("*.json")):
         _outline[_f.stem] = [[l["slug"], l.get("title", "")] for u in _c["units"] for l in u["lessons"]]
 (OUT / "assets" / "learn" / "outline.json").write_text(json.dumps(_outline, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 print("built public/assets/learn/outline.json")
+
+# ---------- The site search: one list per language for assets/js/search.js, from the pages themselves ----------
+def search_index(lang):
+    conf = json.loads((SRC / "search.json").read_text(encoding="utf-8"))
+    for slug in set(GAMES) ^ set(conf["also"]):
+        errors.append(f"src/search.json: 'also' and games.py don't agree on {slug!r}")
+    items = []
+
+    def add(kind, path, title, line="", words="", game=None):
+        here = TRANSLATIONS.get(path, {}).get(lang) if lang != "en" else path
+        it = {"t": htmllib.unescape(title), "u": here or path, "k": kind}
+        if line:
+            it["d"] = htmllib.unescape(line)
+        if words.strip():
+            it["x"] = " ".join(dict.fromkeys(htmllib.unescape(words).split()))
+        if game:
+            it["g"] = game
+        if not here:
+            it["en"] = 1   # on a translated page: this one is in English
+        items.append(it)
+
+    def names(slug):   # everything the game is called, in this language and in English
+        own = f'{gname(slug, lang)} {gname(slug, lang, "full")} ' if slug in TRANSLATED_GAMES[lang] and lang != "en" else ""
+        own += conf["also_in"].get(lang, {}).get(slug, "") + " "
+        return own + f'{GAMES[slug]["name"]} {GAMES[slug]["full"]} {conf["also"][slug]}'
+
+    for slug, g in GAMES.items():
+        mine = lang == "en" or slug in TRANSLATED_GAMES[lang]
+        add("game", f"/play/{slug}", gname(slug, lang) if mine else g["name"], gname(slug, lang, "blurb") if mine else g["blurb"],
+            f'{names(slug)} {" ".join(g["genre"])} {g["cat"]}', slug)
+        if slug in COURSES:
+            count = sum(len(u["lessons"]) for u in COURSES[slug]["units"])
+            add("path", f"/learn/{slug}/path", f'{g["name"]} lessons', f"{count} short lessons, step by step", names(slug), slug)
+        if slug in VIDEOS:
+            v = VIDEOS[slug]
+            add("video", f"/learn/{slug}#video", v["name"], v["description"], names(slug), slug)
+    for _, m, _ in pages:
+        if m.get("lang", "en") != "en":
+            continue
+        if m.get("kind") == "guide":
+            add("guide", m["path"], plain(m["h1"]), GAMES[m["game"]]["tip"], names(m["game"]), m["game"])
+        elif m.get("kind") == "category" and in_cat(m["cat"]):
+            add("type", m["path"], plain(m["h1"]), ", ".join(g["name"] for _, g in in_cat(m["cat"])), m["cat"])
+        elif m.get("kind") == "article":
+            add("article", m["path"], plain(m["h1"]), m["description"])
+        elif m.get("kind") == "lesson":
+            add("lesson", m["path"], plain(m["h1"]), f'{GAMES[m["game"]]["name"]}: {m["description"]}', names(m["game"]), m["game"])
+    for path, title, line, words in conf["pages"]:
+        add("page", path, title, line, words)
+    links = [i["u"] for i in items]
+    pop = [TRANSLATIONS.get(f"/play/{g}", {}).get(lang) or f"/play/{g}" for g in conf["popular"]]
+    for u in [u for u in links if u.split("#")[0] not in built_paths] + [p for p in pop if p not in links]:
+        errors.append(f"search ({lang}): {u} is not a page")
+    return {"ui": conf["ui"][lang], "pop": pop, "items": items}
+
+
+(OUT / "assets" / "search").mkdir(exist_ok=True)
+for _l in LANGS:
+    (OUT / "assets" / "search" / f"{_l}.json").write_text(json.dumps(search_index(_l), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+print("built public/assets/search")

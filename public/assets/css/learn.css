@@ -142,3 +142,9 @@
 .gv-play:hover .gv-btn { background: #FFFFFF; }
 .gv-play:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 .guide-video figcaption { margin-top: 6px; font-size: 14px; color: var(--text-2); }
+
+/* the learning path: the game's video and links to its guide, above the lessons */
+.lpath-intro { margin: 0 0 14px; }
+.lpath-intro .guide-video { max-width: 520px; margin: 0 auto 10px; text-align: center; scroll-margin-top: 80px; }
+.lpath-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 0; }
+.lpath-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-text); font-weight: 700; }

@@ -79,6 +79,7 @@
     <img src="/assets/img/logo-128.webp" alt="BoardGameSite" width="128" height="128">
     <span>BoardGameSite</span>
   </a>
+  <a class="search-btn on-phone" href="/search" data-search aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
   <a class="stats-chip on-phone" href="/dashboard" data-stats-chip aria-label="Your streak and XP">
     <span class="sc sc-streak" title="Day streak">🔥 <b>0</b></span><span class="sc sc-xp" title="XP from lessons">⭐ <b>0</b></span>
   </a>
@@ -127,6 +128,7 @@
 
 <main class="content" id="main">
   <div class="topbar">
+  <a class="search-btn" href="/search" data-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></a>
   <a class="stats-chip" href="/dashboard" data-stats-chip aria-label="Your streak and XP">
     <span class="sc sc-streak" title="Day streak">🔥 <b>0</b></span><span class="sc sc-xp" title="XP from lessons">⭐ <b>0</b></span>
   </a>
@@ -148,6 +150,17 @@
     </div>
   </div>
   <div class="learn-hero-art"><img src="/assets/img/fox-study-sm.webp" alt="" width="280" height="280" fetchpriority="high"></div>
+</section>
+
+<section aria-labelledby="ltypes-h" class="learn-sec">
+  <h2 id="ltypes-h">Browse guides by type</h2>
+  <div class="cats">
+    <a class="cat card" href="#learn-strategy"><img src="/assets/img/cat-strategy.svg" alt="" width="96" height="96"><span><b>Strategy</b><small class="live">13 guides</small></span></a>
+    <a class="cat card" href="#learn-cards"><img src="/assets/img/cat-cards.svg" alt="" width="96" height="96"><span><b>Cards</b><small class="live">10 guides</small></span></a>
+    <a class="cat card" href="#learn-puzzles"><img src="/assets/img/cat-puzzles.svg" alt="" width="96" height="96"><span><b>Puzzles</b><small class="live">10 guides</small></span></a>
+    <a class="cat card" href="#learn-dice"><img src="/assets/img/cat-dice.svg" alt="" width="96" height="96"><span><b>Dice</b><small class="live">10 guides</small></span></a>
+    <a class="cat card" href="#learn-word"><img src="/assets/img/cat-word.svg" alt="" width="96" height="96"><span><b>Word</b><small class="live">10 guides</small></span></a>
+  </div>
 </section>
 
 <section aria-labelledby="paths-h" class="learn-sec">
@@ -299,17 +312,6 @@
     <span class="lpc-bar" aria-hidden="true"><span></span></span><span class="btn btn-gold lpc-btn">Start learning</span></span>
   </a>
 </div>
-</section>
-
-<section aria-labelledby="ltypes-h" class="learn-sec">
-  <h2 id="ltypes-h">Browse guides by type</h2>
-  <div class="cats">
-    <a class="cat card" href="#learn-strategy"><img src="/assets/img/cat-strategy.svg" alt="" width="96" height="96"><span><b>Strategy</b><small class="live">13 guides</small></span></a>
-    <a class="cat card" href="#learn-cards"><img src="/assets/img/cat-cards.svg" alt="" width="96" height="96"><span><b>Cards</b><small class="live">10 guides</small></span></a>
-    <a class="cat card" href="#learn-puzzles"><img src="/assets/img/cat-puzzles.svg" alt="" width="96" height="96"><span><b>Puzzles</b><small class="live">10 guides</small></span></a>
-    <a class="cat card" href="#learn-dice"><img src="/assets/img/cat-dice.svg" alt="" width="96" height="96"><span><b>Dice</b><small class="live">10 guides</small></span></a>
-    <a class="cat card" href="#learn-word"><img src="/assets/img/cat-word.svg" alt="" width="96" height="96"><span><b>Word</b><small class="live">10 guides</small></span></a>
-  </div>
 </section>
 
 <section class="shelf" id="learn-strategy" aria-labelledby="lshelf-strategy">
