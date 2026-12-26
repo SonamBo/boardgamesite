@@ -22,7 +22,8 @@ const measure = () => {
     }
   }
   // a board drawn to one shape keeps it: Mancala's pits can miss their hollows without leaving the board
-  const shapes = frames.filter((f) => f.matches('.cs-board, .mc-board, .gm-board, .go-board')).map((f) => f.getBoundingClientRect()).map((r) => Math.round((r.width / r.height) * 100) / 100);
+  // (long side ÷ short side: in full screen Mancala stands up on an upright phone)
+  const shapes = frames.filter((f) => f.matches('.cs-board, .mc-board, .gm-board, .go-board')).map((f) => f.getBoundingClientRect()).map((r) => Math.round((Math.max(r.width, r.height) / Math.min(r.width, r.height)) * 100) / 100);
   return { shapes, spill: Math.round(spill), piece, frames: frames.map((f) => { const r = f.getBoundingClientRect(); return [r.left, r.top + y, r.width, r.height].map(Math.round); }) };
 };
 const settle = async (page) => {   // measured until two looks agree

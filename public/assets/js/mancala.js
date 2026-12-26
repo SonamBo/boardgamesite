@@ -84,12 +84,26 @@ function render() {
     const what = STORE.includes(i) ? owner + ' store' : owner + ' pit ' + (i <= 5 ? i + 1 : i - 6);
     el.setAttribute('aria-label', what + ', ' + B[i] + (B[i] === 1 ? ' seed' : ' seeds'));
   });
+  sayWho();
   undoBtn.disabled = busy || over || onlineOn || !!L || !(vsCpu() ? history.some((h) => h.turn === 0) : history.length);
   $('score-you').textContent = String(B[STORE[mySide()]]);
   $('score-cpu').textContent = String(B[STORE[1 - mySide()]]);
   $('row-you').classList.toggle('turn-you', turn === 0 && !over);
   $('row-cpu').classList.toggle('turn-cpu', turn === 1 && !over);
 }
+
+// In full screen on a phone the board stands up (mancala.css): your pits run down the left to your store at the
+// bottom. The two names show beside the stores there, and the board's description follows.
+const T = (s) => (window.BGS_T ? window.BGS_T(s) : s);
+const upright = matchMedia('(max-width: 600px) and (orientation: portrait)');
+const flatLabel = document.querySelector('.mc-board').getAttribute('aria-label');
+function sayWho() {
+  const n = onlineOn ? (mySide() === 0 ? ['You', 'Your friend'] : ['Your friend', 'You']) : vsCpu() ? ['You', cpuName] : ['Player 1', 'Player 2'];
+  document.querySelectorAll('.mc-who').forEach((el) => { const t = T(n[Number(el.dataset.s)]); if (el.textContent !== t) el.textContent = t; });
+  const up = upright.matches && document.body.classList.contains('maxed');
+  document.querySelector('.mc-board').setAttribute('aria-label', up ? T('Mancala board. Your pits are on the left; your store is at the bottom.') : flatLabel);
+}
+window.addEventListener('resize', sayWho);
 
 // ---------- Seeds on the move ----------
 const boardEl = document.querySelector('.mc-board');

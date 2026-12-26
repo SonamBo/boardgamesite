@@ -1,3 +1,22 @@
 /* mancala: styles only this game uses (loaded on its page after site.css) */
 .mc-fly { position: absolute; width: clamp(9px, 2.7cqw, 30px); aspect-ratio: 1; margin: calc(clamp(9px, 2.7cqw, 30px) / -2) 0 0 calc(clamp(9px, 2.7cqw, 30px) / -2); border-radius: 50%; pointer-events: none; z-index: 5;
   background: radial-gradient(circle at 35% 30%, hsl(calc(var(--h) * 1deg) 35% 85%), hsl(calc(var(--h) * 1deg) 30% 55%)); box-shadow: 0 2px 4px rgba(0,0,0,.55); }
+/* In full screen on a phone held upright the board stands up, turned a quarter to the right: your pits run down the
+   left to your store at the bottom, the other side's up the right to theirs at the top, and the seeds still go
+   round the same way. --mc-l is the board's long side; board-up.webp is the same picture, turned. */
+.mc-who { display: none; }
+@media (max-width: 600px) and (orientation: portrait) {
+  body.maxed .mc-wrap .mc-board { --mc-l: calc(100dvh - 134px - max(10px, env(safe-area-inset-top)) - env(safe-area-inset-bottom)); width: calc(var(--mc-l) * 290 / 920); margin: 0 auto; aspect-ratio: 290 / 920; border-radius: 27% / 8.5%;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 92.2fr) repeat(6, minmax(0, 88.8fr)) minmax(0, 92.2fr); column-gap: calc(var(--mc-l) * .02903); row-gap: calc(var(--mc-l) * .02);
+    padding: calc(var(--mc-l) * .03913) calc(var(--mc-l) * .04565) calc(var(--mc-l) * .0413) calc(var(--mc-l) * .04783); background-image: url("/assets/img/mancala/board-up.webp"); }
+  body.maxed .mc-wrap .mc-row.bot .mc-pit { grid-column: 1; } body.maxed .mc-wrap .mc-row.top .mc-pit { grid-column: 2; }
+  body.maxed .mc-wrap .mc-row .mc-pit:nth-child(1) { grid-row: 2; } body.maxed .mc-wrap .mc-row .mc-pit:nth-child(2) { grid-row: 3; } body.maxed .mc-wrap .mc-row .mc-pit:nth-child(3) { grid-row: 4; }
+  body.maxed .mc-wrap .mc-row .mc-pit:nth-child(4) { grid-row: 5; } body.maxed .mc-wrap .mc-row .mc-pit:nth-child(5) { grid-row: 6; } body.maxed .mc-wrap .mc-row .mc-pit:nth-child(6) { grid-row: 7; }
+  body.maxed .mc-wrap .mc-pit.store[data-i="13"] { grid-column: 1 / span 2; grid-row: 1; } body.maxed .mc-wrap .mc-pit.store[data-i="6"] { grid-column: 1 / span 2; grid-row: 8; }
+  body.maxed .mc-wrap .mc-pit b { font-size: 14px; } body.maxed .mc-wrap .mc-pit.store b { font-size: 19px; left: auto; right: 9%; bottom: 50%; transform: translateY(50%); }
+  body.maxed .mc-wrap .mc-pit.store .seeds { inset: 10% 34% 10% 8%; } body.maxed .mc-wrap .mc-pit.store .seeds i { width: 15%; }
+  body.maxed .mc-wrap .mc-no { left: auto; right: calc(100% + 6px); top: 50%; transform: translateY(-50%); width: 22px; } body.maxed .mc-wrap .mc-no::before { font-size: 14px; }
+  body.maxed .mc-wrap .mc-fly { width: 15px; margin: -7.5px 0 0 -7.5px; }
+  body.maxed .mc-wrap .mc-who { display: block; position: absolute; left: calc(100% + 12px); max-width: calc((100vw - var(--mc-l) * 290 / 920) / 2 - 26px); font: 700 14px/1.25 var(--body); color: #EBD9BD; }
+  body.maxed .mc-wrap .mc-who[data-s="1"] { top: 4%; } body.maxed .mc-wrap .mc-who[data-s="0"] { bottom: 4%; }
+}

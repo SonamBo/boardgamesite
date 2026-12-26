@@ -123,7 +123,8 @@ test('the score, moves and time can be seen on a phone and in full screen', asyn
     const mini = page.locator('.mini-stats');
     await expect(mini).toBeInViewport({ ratio: 1 });
     await page.evaluate(() => { document.body.classList.add('maxed'); });
-    await expect(mini).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.score-strip')).toBeInViewport({ ratio: 1 });   // full screen has the score strip instead
+    await expect(mini).toBeHidden();
   }
   await page.setViewportSize({ width: 1280, height: 860 });
   await page.goto('/play/slide-merge');

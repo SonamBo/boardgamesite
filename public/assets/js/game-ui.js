@@ -2,6 +2,7 @@
 import { store } from './site.js';
 import { onProgressLoaded } from './store.js';
 import { track } from './firebase.js';
+import { setupStrip } from './score-strip.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -881,6 +882,7 @@ function setupMaximise() {
   paint();
   right.insertBefore(btn, right.querySelector('[data-sound-toggle]'));
 }
+setupStrip();
 setupMaximise();
 
 // ---------- Boards that fit the screen height (pages with data-fit-height, see site.css) ----------
