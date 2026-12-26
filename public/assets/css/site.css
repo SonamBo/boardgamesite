@@ -659,6 +659,7 @@ button.slot:focus-visible { outline: 3px solid var(--brand); outline-offset: 8px
   box-shadow: 0 -1px 2px rgba(0,0,0,.14), 0 1px 2px rgba(0,0,0,.3);   /* a soft edge on top too, so overlapping cards stay apart */
   transition: left .18s ease, top .18s ease, width .18s ease, height .18s ease; will-change: left, top;
 }
+.pc.back { min-height: 0; }   /* a card's back, not the "Back" link: small ones keep their shape */
 :root:not([data-theme="light"]) .pc { box-shadow: 0 -1px 2px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.6); }
 .pc.red { color: #B3122E; }
 .pc .ix { position: absolute; left: max(3px, calc(var(--cw) * 0.05)); top: calc(var(--cw) * 0.04); display: flex; align-items: center; gap: max(1px, calc(var(--ix) * 0.06)); line-height: 1; }
@@ -845,6 +846,12 @@ body.maxed .board-head > .status:empty { display: none; }
 /* the table may scroll in full screen: keep the status (and its hints) pinned in view at the top */
 body.maxed .board-col > .board-head, body.maxed .sol-wrap > .board-head { position: sticky; top: 0; z-index: 50; }
 body.maxed .board-head.stack { grid-template-areas: "status status"; }
+/* a message stays on one line where there's room, wider than the board if it needs to be, so it never pushes the board down */
+@media (min-width: 601px) {
+  body.maxed .board-head { padding-right: 0; justify-items: center; }
+  body.maxed .board-head > .status { width: max-content; max-width: calc(100vw - 250px); }
+  body.maxed .board-col:has(.mini-stats) > .board-head > .status, body.maxed:has(.mini-stats) .board-head > .status { max-width: calc(100vw - 520px); }
+}
 body.maxed .board-hint { display: none; }
 body.maxed .sol-options { display: none; }
 @media (max-width: 600px) { body.maxed .board-head > .status { font-size: 15px; padding: 4px 12px; } }
@@ -868,6 +875,7 @@ body.maxed.max-menu-open .panel .card-dark { display: none; }
 /* Solitaire has no side panel: its Draw and Level switches show under the menu instead */
 body.maxed.max-menu-open .sol-options { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin: 0; position: fixed; z-index: 71;
   right: max(12px, env(safe-area-inset-right)); width: min(340px, calc(100vw - 24px)); top: calc(max(10px, env(safe-area-inset-top)) + 54px + var(--max-menu-h, 112px));
+  max-height: calc(100dvh - max(20px, env(safe-area-inset-top)) - 64px - var(--max-menu-h, 112px)); overflow-y: auto;
   padding: 4px 12px 14px; background: var(--surface); border: 1.5px solid #CFAA62; border-top: 0; border-radius: 0 0 16px 16px; box-shadow: 0 18px 40px rgba(0,0,0,.55); }
 body.maxed.max-menu-open .sol-options .seg { width: 100%; }
 .max-menu-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1529,9 +1537,8 @@ body.maxed .wg-wrap .wg-key.wide { max-width: 100px; }
 .box:focus-visible { outline: 3px solid var(--accent-text); outline-offset: -3px; }
 body.maxed .dice-wrap { max-width: none; }
 /* Five Dice on a phone: the dice stay in view while the scorecard scrolls, and filled boxes can fold away */
-.fd-open-only { display: none; }
+.fd-view { display: none; }
 @media (max-width: 760px) {
-  .fd-open-only { display: inline-flex; align-self: flex-end; min-height: 36px; padding: 0 12px; font-size: 14px; }
   .dice-wrap.open-only .scorecard tr.fd-filled { display: none; }
 }
 @media (max-width: 600px) { .scorecard tbody th small { display: none; } .scorecard thead th.pcol { width: 76px; } .dice-tray { padding: 16px 8px 12px; } }
@@ -2979,6 +2986,7 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
 }
 .ornate .board-head > .status.cpu { color: #8E1A2E; }
 .ornate .board-head > .status.neutral { color: #6A4A3A; }
+body.maxed .ornate .board-head > .status:is(.cpu, .neutral) { color: #F8DE97; }   /* full screen: on dark, not on the cream ribbon */
 
 /* the board: felt, a double gold frame and four corner flourishes */
 .ornate .dice-felt, .ornate .dice-tray, .ornate .ornate-board {
@@ -3092,7 +3100,7 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
   .hd-sheet .ml { font-size: 9.5px; }
   .hd-sheet b { min-width: 60px; font-size: 12px; }
   .hd-chips { gap: 2px; }
-  .ornate .hd-play .btn { min-width: 0; flex: 1; font-size: 18px; padding-inline: 10px; gap: 6px; }
+  .ornate .hd-play .btn { min-width: 0; flex: 1 1 auto; font-size: 17px; padding-inline: 10px; gap: 6px; }
 }
 
 /* Dice Poker: a plaque over each row between gold rules; your dice gold, the computer's ivory */
@@ -3113,7 +3121,8 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
   .ornate .dp-wrap .die { width: 13vw; }
   .ornate .dp-wrap .dice-row { gap: 2.4vw; min-height: calc(13vw + 26px); }
   .ornate .dp-wrap .dice-btns { flex-wrap: nowrap; margin-top: 6px; }
-  .ornate .dp-wrap .dice-btns .btn { width: auto; flex: 1; font-size: 16px; padding-inline: 8px; gap: 6px; }
+  .ornate .dp-wrap .dice-btns .btn { width: auto; flex: 1 1 auto; font-size: 16px; padding-inline: 8px; gap: 6px; }
+  .ornate :is(.dp-wrap .dice-btns, .hd-play) .btn .btn-ico { margin-right: 0; }
 }
 
 /* Ship, Captain and Crew: framed maroon slots joined by gold links, a Cargo rule, the round's results */
@@ -3498,3 +3507,39 @@ html[data-anim="off"] :is(.celebrate, .celebrate .spot, .cele-win img, .cele-los
 #cg-keys .wg-key { position: relative; }
 #cg-keys .wg-key.used::after { content: ""; position: absolute; bottom: 6px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: currentColor; }
 .cg-text:empty { min-height: 210px; }   /* the saying is built by the script: hold its place so the page doesn't jump */
+
+/* ---------- The end bar: what to do next, once the result window is closed (end-bar.js) ---------- */
+.end-bar { display: none; position: fixed; z-index: 70; align-items: center; gap: 8px; box-sizing: border-box; background: #1C0A10; border: 1.5px solid #CFAA62; box-shadow: 0 8px 24px rgba(0,0,0,.45); animation: end-bar-in .25s ease-out; }
+.end-bar b { color: #F8DE97; font-size: 17px; font-weight: 800; }
+.end-bar :is(button, a) { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1.5px solid rgba(248,222,151,.55); background: transparent; color: #FFF3DC; font: 700 15px/1.15 var(--body); text-align: center; text-decoration: none; cursor: pointer; }
+.end-bar :is(button, a):hover { background: rgba(248,222,151,.14); }
+.end-bar .main { border: 0; background: linear-gradient(#F68D45, #EE6B1F); color: #2A1306; font-weight: 800; }
+.end-bar .main:hover { background: linear-gradient(#FA9C58, #F27A30); }
+.end-bar :is(button, a):focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+@keyframes end-bar-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .end-bar { animation: none; } }
+body.result-open .end-bar { display: none !important; }
+/* full screen on a computer: at the top, in the place of the status */
+body.maxed .end-bar { display: flex; top: max(8px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 240px); padding: 3px 4px 3px 18px; border-radius: 999px; }
+body.maxed .end-bar b { margin-right: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.maxed .end-bar :is(button, a) { white-space: nowrap; }
+body.maxed.has-end-bar .board-head > .status { visibility: hidden; }
+@media (max-width: 1100px) { body.maxed.has-end-bar .mini-stats { display: none; } }
+/* phones and tablets: at the bottom, above the tab bar on the page itself */
+@media (max-width: 900px) {
+  body:not(.maxed) .end-bar { display: flex; left: 50%; transform: translateX(-50%); width: min(560px, calc(100vw - 20px)); bottom: calc(74px + env(safe-area-inset-bottom)); padding: 10px 12px; border-radius: 20px; flex-wrap: wrap; justify-content: center; }
+  body:not(.maxed).has-end-bar { padding-bottom: 130px; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  body.maxed .end-bar { top: auto; bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); max-width: none; padding: 10px 12px; border-radius: 20px; flex-wrap: wrap; }
+  body.maxed .end-bar :is(button, a) { white-space: normal; }
+  body.maxed.has-end-bar [data-max-root] { padding-bottom: calc(122px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 700px) {
+  body:not(.maxed) .end-bar b, body.maxed .end-bar b { flex: 1 0 100%; margin: 0; text-align: center; white-space: normal; }
+  .end-bar :is(button, a) { flex: 1 1 auto; min-height: 46px; padding: 0 10px; }
+  .end-bar .main { flex-grow: 1.6; }
+}
+/* buttons with nothing left to do */
+.ended-off { opacity: .32 !important; cursor: default !important; }
+

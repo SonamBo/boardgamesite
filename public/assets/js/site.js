@@ -259,7 +259,8 @@ function loadScene(kind, host) {
 // Every game shows its result in #result. On its own that sits in the side panel (below the board on a phone),
 // so a game could end without the player noticing. When it appears, it now floats over the game in a window,
 // with the board dimmed around it, after a short pause so the last move is seen. The end-of-game scene
-// (fireworks for a win) plays inside that window. "See the board" puts the card back in the panel.
+// (fireworks for a win) plays inside that window. "See the board" puts the card back in the panel,
+// and a bar with Play again, Show result and All games takes its place (end-bar.js).
 // Solitaire keeps its card in #sol-result over the table; it shows that, and the same window pops up.
 const resultBox = document.getElementById('result');
 if (resultBox) {
@@ -284,14 +285,27 @@ if (resultBox) {
   // While it pops up, the card lives at the end of the page: in full screen the side panel it sits in is hidden,
   // and the card must show above the full-screen table. It goes back to its place when docked.
   const home = { parent: resultBox.parentNode, next: resultBox.nextSibling };
+  // over: the game has ended and no new one has started, whether or not the window is open
+  let over = false, bar = null;
+  const endBar = () => (bar ||= import('/assets/js/end-bar.js').catch(() => null));
+  const ended = () => {
+    over = true;
+    endBar().then((m) => { if (m && over) { m.hideBar(); if (!resultBox.dataset.live) m.fadeTools(); } });
+  };
+  const restarted = () => { over = false; if (bar) bar.then((m) => { if (m && !over) { m.hideBar(); m.freeTools(); } }); };
+  // closing the window by hand leaves the finished board: the bar takes over
+  const leave = () => { dock(); if (over) endBar().then((m) => { if (m && over && !resultBox.classList.contains('as-pop')) m.showBar(resultBox, again); }); };
+  const again = () => { if (solWrap) solWrap.hidden = false; else pop(); };
+  let ownHide = 0;   // Solitaire: this file hid the card, so a new game didn't start
   const dock = () => {
     if (resultBox.parentNode === document.body) home.parent.insertBefore(resultBox, home.next && home.next.parentNode === home.parent ? home.next : null);
     resultBox.classList.remove('as-pop', 'cele-win', 'cele-lose', 'cele-draw'); scrim.hidden = true; document.body.classList.remove('result-open');
     if (endScene) { endScene(); endScene = null; }
     // Solitaire's overlay would cover the table again: closing the window shows the board
-    if (solWrap) { solWrap.classList.remove('popped'); if (!solWrap.hidden) solWrap.hidden = true; }
+    if (solWrap) { solWrap.classList.remove('popped'); if (!solWrap.hidden) { ownHide++; solWrap.hidden = true; } }
   };
   const pop = () => {
+    ended();
     if (resultBox.parentNode !== document.body) { home.parent = resultBox.parentNode; home.next = resultBox.nextSibling; document.body.appendChild(resultBox); }
     resultBox.classList.add('as-pop'); scrim.hidden = false; document.body.classList.add('result-open');
     if (solWrap) solWrap.classList.add('popped');
@@ -305,10 +319,11 @@ if (resultBox) {
   new MutationObserver(() => {
     const shown = !trigger.hidden;
     if (shown && !was) pop(); else if (!shown && was) dock();
+    if (!shown) { if (ownHide) ownHide = 0; else restarted(); }
     was = shown;
   }).observe(trigger, { attributes: true, attributeFilter: ['hidden'] });
-  [scrim, peek, close].forEach((el) => el.addEventListener('click', dock));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && resultBox.classList.contains('as-pop')) dock(); });
+  [scrim, peek, close].forEach((el) => el.addEventListener('click', leave));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && resultBox.classList.contains('as-pop')) leave(); });
   // a button inside the card that starts a new game (Play again, Next level...) closes it as well
   resultBox.addEventListener('click', (e) => { if (e.target.closest('.btn')) dock(); });
 }

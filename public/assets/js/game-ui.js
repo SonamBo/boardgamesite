@@ -759,10 +759,18 @@ function setupMaximise() {
   const clearFit = () => {
     if (!col) return;
     for (const k of ['zoom', 'width', 'flex']) col.style[k] = '';
-    if (head) { head.style.zoom = ''; head.style.width = ''; }
+    if (head) for (const k of ['zoom', 'width', 'marginLeft']) head.style[k] = '';
+  };
+  // the status keeps its normal size whatever the scale; on a phone it also keeps the whole width of the screen
+  const headFit = (z, w) => {
+    if (!head) return;
+    const cs = getComputedStyle(root), full = root.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const wide = innerWidth <= 600 ? Math.max(full, w * z) : w * z;
+    head.style.zoom = 1 / z; head.style.width = wide + 'px'; head.style.marginLeft = (w * z - wide) / 2 + 'px';
   };
   const frame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
   let fitRun = 0;
+  let scaled = false;   // the table is scaled as a whole (not a board that stretches by itself)
   const fit = async () => {
     if (!col) return;
     const run = ++fitRun;
@@ -803,16 +811,43 @@ function setupMaximise() {
     }
     // Already fills its space, or is far too tall to shrink without becoming tiny: leave it to scroll. A board a
     // little too tall (Minesweeper, Tile Match on a wide screen) is scaled down to fit.
-    if ((best.z > 0.985 && best.z < 1.06) || best.z < 0.6) { col.style.flex = ''; window.dispatchEvent(new Event('resize')); return; }
+    if ((best.z > 0.985 && best.z < 1.06) || best.z < 0.6) { scaled = false; col.style.flex = ''; window.dispatchEvent(new Event('resize')); return; }
     col.style.flex = '0 0 auto';
     col.style.width = best.w + 'px';
     col.style.zoom = best.z;
-    if (head) { head.style.zoom = 1 / best.z; head.style.width = (best.w * best.z) + 'px'; } // the status keeps its normal size
+    scaled = true;
+    headFit(best.z, best.w);
     // games that fit long columns into the space left re-measure it at the new scale
     window.dispatchEvent(new Event('resize'));
   };
   let fitTimer = 0;
-  const refit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(fit, 60); };
+  const refit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(async () => { fitting = true; await fit(); fitting = false; keepSoon(); }, 60); };
+  // The table can grow while you play (a long column of cards, a longer ladder, a message, a row of buttons):
+  // scale it down until it fits again, and back up once there's clearly more room. Only the scale changes, so
+  // nothing jumps to a new layout.
+  let fitting = false, keepTimer = 0;
+  const keepSoon = () => { clearTimeout(keepTimer); keepTimer = setTimeout(keepFit, 70); };
+  const keepFit = () => {
+    if (!isOn() || fitting || !col) return;
+    const cs = getComputedStyle(root), room = root.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const r = col.getBoundingClientRect(), hh = head ? head.getBoundingClientRect().height : 0;
+    const z = Number(col.style.zoom) || 1, body = Math.max(1, r.height - hh);
+    const over = root.scrollHeight - root.clientHeight;
+    let to = z * (room - hh - 4) / (over > 2 ? Math.max(body, room - hh + over) : body);
+    if (over > 2) { if (to < 0.55) return; } // far too tall to shrink: it scrolls
+    else {
+      to = Math.min(to, scaled ? Math.min(2.4, z * (root.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / r.width) : 1);
+      if (to < z * 1.12) return;
+    }
+    if (Math.abs(to - z) < 0.004) return;
+    const w = r.width / z;
+    col.style.flex = '0 0 auto'; col.style.width = w + 'px'; col.style.zoom = to;
+    headFit(to, w);
+    window.dispatchEvent(new Event('resize'));   // games that fit their columns to the space measure again
+    keepSoon();
+  };
+  if (col && window.ResizeObserver) { const ro = new ResizeObserver(() => { if (isOn()) keepSoon(); }); ro.observe(col); [...col.children].forEach((c) => ro.observe(c)); }
+  window.addEventListener('endbar', () => { if (isOn()) refit(); });
   // full screen is played on the dark table colours, whichever theme the page uses; the theme comes back after
   let wasLight = false;
   const set = (on) => {

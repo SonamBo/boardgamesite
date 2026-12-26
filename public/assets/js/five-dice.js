@@ -113,7 +113,7 @@ const PATTERN = {
 };
 function buildCard() {
   const n = players();
-  $('card-head').innerHTML = '<th scope="col">Box</th><th class="fd-pat-h" aria-hidden="true"></th>' + names().map((nm, p) => '<th scope="col" class="pcol p' + p + '">' + nm + '</th>').join('');
+  $('card-head').innerHTML = '<th scope="col" abbr="Box"><span class="fd-plain">Box</span><button id="fd-open-only" type="button" class="fd-view"><span>Box</span><span class="fd-seg" aria-hidden="true"><i>All</i><i id="fd-open-n"></i></span></button></th><th class="fd-pat-h" aria-hidden="true"></th>' + names().map((nm, p) => '<th scope="col" class="pcol p' + p + '">' + nm + '</th>').join('');
   cardBody.textContent = '';
   const row = (label, help, icon, cls, cells, pat = '') => {
     const tr = document.createElement('tr');
@@ -144,18 +144,29 @@ function buildCard() {
   });
 }
 
-// "Open boxes only" (phones): remembered, on by default
+// On phones the "Box" heading is a switch, All or Open: with Open, the boxes already filled fold away.
+// The choice is remembered (Open by default). It goes by your own boxes against the computer, so the list
+// stays still during its turn, and by the player whose turn it is with two players. A finished card shows all.
 const OPEN_KEY = 'bgs-fd-open-only';
-const openBtn = $('fd-open-only');
+const viewer = () => (mode === 'cpu' ? 0 : turn);
 function paintOpenOnly() {
-  const on = store.get(OPEN_KEY, true) !== false;
-  document.querySelector('.dice-wrap').classList.toggle('open-only', on);
-  if (openBtn) { openBtn.setAttribute('aria-pressed', String(on)); openBtn.textContent = on ? 'Show all boxes' : 'Open boxes only'; }
+  const on = store.get(OPEN_KEY, true) !== false, left = E.CATS.filter((k) => cards[viewer()][k.id] == null).length;
+  const wrap = document.querySelector('.dice-wrap'), b = $('fd-open-only');
+  wrap.classList.toggle('open-only', on && !over);
+  wrap.classList.toggle('fd-over', over);
+  if (!b) return;
+  b.setAttribute('aria-pressed', String(on));
+  b.setAttribute('aria-label', 'Box: show only the open boxes (' + left + ' open)');
+  $('fd-open-n').textContent = 'Open ' + left;
 }
-if (openBtn) openBtn.addEventListener('click', () => { store.set(OPEN_KEY, !(store.get(OPEN_KEY, true) !== false)); paintOpenOnly(); });
-paintOpenOnly();
+$('card-head').addEventListener('click', (e) => {
+  if (!e.target.closest('#fd-open-only')) return;
+  store.set(OPEN_KEY, store.get(OPEN_KEY, true) === false);
+  paintOpenOnly();
+});
 
 function paintCard() {
+  paintOpenOnly();
   const showing = dice.every(Boolean) && rollsLeft < 3 && !over && !busy;
   cardBody.querySelectorAll('.box').forEach((b) => {
     const p = Number(b.dataset.p), id = b.dataset.box;
@@ -169,8 +180,7 @@ function paintCard() {
     b.classList.toggle('fresh', v != null && lastScored && lastScored.p === p && lastScored.id === id);
     b.textContent = v != null ? String(v) : mine ? (zeroAsk === id ? '0?' : String(s)) : '';
     b.disabled = !(v == null && mine);
-    // on a phone, "Open boxes only" folds away the rows already filled for the player whose turn it is
-    if (p === turn) b.closest('tr').classList.toggle('fd-filled', v != null);
+    if (p === viewer()) b.closest('tr').classList.toggle('fd-filled', v != null);
     b.setAttribute('aria-label', boxName(id) + ' for ' + names()[p] + ': ' + (v != null ? v + ' scored' : mine ? (zeroAsk === id ? 'tap again to score 0' : 'score ' + s + ' here') : 'empty'));
   });
   for (let p = 0; p < players(); p++) {

@@ -166,6 +166,7 @@ function render() {
 }
 
 function showResult(kind, text, sub, btn) {
+  if (over) delete $('result').dataset.live; else $('result').dataset.live = '1';   // 2048 made: the game goes on
   $('result-img').src = MASCOT[kind];
   $('result-text').textContent = text;
   $('result-sub').textContent = sub;
