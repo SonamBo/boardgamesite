@@ -49,6 +49,8 @@ test('Five Dice: the switch shows in full screen on a short phone, and not on a 
   await page.goto('/play/five-dice');
   await page.click('#max-btn');
   await expect(page.locator('#fd-open-only')).toBeInViewport({ ratio: 1 });
+  await page.click('#max-exit');   // a full-screen window can't be resized
+  await expect.poll(() => page.evaluate(() => !document.fullscreenElement)).toBe(true);
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(page.locator('#fd-open-only')).toBeHidden();
   await expect(page.locator('#card-head .fd-plain')).toBeVisible();
