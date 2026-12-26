@@ -36,7 +36,7 @@ To change a page, edit its file in `src/pages/` (or `src/layout.html` for the me
 
 ## SEO
 
-- **Every build checks the basics** and stops (so nothing deploys) if a page has a missing or duplicate title or description, more or fewer than one `<h1>`, a link to a page that doesn't exist, an image with no alt text, or a missing share image. Warnings (titles over ~60 characters, very short or long descriptions) are printed but don't stop the build.
+- **Every build checks the basics** and stops (so nothing deploys) if a page has a missing or duplicate title or description, more or fewer than one `<h1>`, a link to a page that doesn't exist, an image with no alt text, or a missing share image. Warnings (titles over ~60 characters, very short or long descriptions) are printed but don't stop the build. A title over 60 characters is built without its " | BoardGameSite" ending, which Google shows separately.
 - **Structured data** (the hidden labels Google reads) is added automatically from each page's settings: the site and organisation on the home page, a free web game on each game page, an article on each guide, breadcrumbs everywhere, and FAQ data from any `<section class="faq">` (pairs of `<h3>` question and `<p>` answer).
 - **The sitemap** lists every page with the date its source file last changed in git.
 - **Adding a game:** add it to `GAMES` in `build.py` and `tools/make_share_images.py`, give its page `kind: game` and `game: <slug>`, write `src/pages/learn/<slug>.html`, run `python3 tools/make_share_images.py`, then `python3 build.py`.
