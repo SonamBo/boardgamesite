@@ -15,7 +15,9 @@ const measure = () => {
     if (r.width < 4 || r.height < 4 || !e.offsetParent || getComputedStyle(e).visibility === 'hidden' || e.closest('.sr-only') || hiddenBy(e)) return false;
     return r.bottom > innerHeight + 6 || r.right > innerWidth + 6 || r.left < -6 || r.top < -6;
   });
-  return { down: root.scrollHeight - root.clientHeight, side: root.scrollWidth - root.clientWidth, off: off.map((e) => (e.getAttribute('aria-label') || e.textContent || e.id).trim().slice(0, 24)).slice(0, 4) };
+  // a part with its own scroll bar hides things just as well
+  const scrolls = [...root.querySelectorAll('*')].filter((e) => e.offsetParent && e.clientHeight > 24 && !e.closest('.panel, .pc, svg') && getComputedStyle(e).overflowY !== 'visible' && (e.scrollHeight > e.clientHeight + 4 || e.scrollWidth > e.clientWidth + 4));
+  return { inner: scrolls.map((e) => (e.id || e.className) + ' ' + e.scrollHeight + '/' + e.clientHeight), down: root.scrollHeight - root.clientHeight, side: root.scrollWidth - root.clientWidth, off: off.map((e) => (e.getAttribute('aria-label') || e.textContent || e.id).trim().slice(0, 24)).slice(0, 4) };
 };
 const settle = async (page) => {   // a resize can take a few steps
   let m;
@@ -33,6 +35,7 @@ for (const [name, width, height] of SIZES) {
       const check = async (slug, when) => {
         const m = await settle(page);
         if (m.down > 5 || m.side > 5 || m.off.length) bad.push(`${slug}, ${when}: ${m.down}px down, ${m.side}px sideways, out of view: ${m.off.join(', ') || '-'}`);
+        if (when === 'at the start' && m.inner.length) bad.push(`${slug}: hidden inside ${m.inner.join(', ')}`);
       };
       for (const { slug } of GAMES.filter((g, i) => i % 2 === half)) {
         await page.goto('/play/' + slug);

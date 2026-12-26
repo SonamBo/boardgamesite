@@ -659,6 +659,7 @@ button.slot:focus-visible { outline: 3px solid var(--brand); outline-offset: 8px
   box-shadow: 0 -1px 2px rgba(0,0,0,.14), 0 1px 2px rgba(0,0,0,.3);   /* a soft edge on top too, so overlapping cards stay apart */
   transition: left .18s ease, top .18s ease, width .18s ease, height .18s ease; will-change: left, top;
 }
+.pc.back { min-height: 0; }   /* a card's back, not the "Back" link: small ones keep their shape */
 :root:not([data-theme="light"]) .pc { box-shadow: 0 -1px 2px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.6); }
 .pc.red { color: #B3122E; }
 .pc .ix { position: absolute; left: max(3px, calc(var(--cw) * 0.05)); top: calc(var(--cw) * 0.04); display: flex; align-items: center; gap: max(1px, calc(var(--ix) * 0.06)); line-height: 1; }
@@ -1536,9 +1537,8 @@ body.maxed .wg-wrap .wg-key.wide { max-width: 100px; }
 .box:focus-visible { outline: 3px solid var(--accent-text); outline-offset: -3px; }
 body.maxed .dice-wrap { max-width: none; }
 /* Five Dice on a phone: the dice stay in view while the scorecard scrolls, and filled boxes can fold away */
-.fd-open-only { display: none; }
+.fd-view { display: none; }
 @media (max-width: 760px) {
-  .fd-open-only { display: inline-flex; align-self: flex-end; min-height: 36px; padding: 0 12px; font-size: 14px; }
   .dice-wrap.open-only .scorecard tr.fd-filled { display: none; }
 }
 @media (max-width: 600px) { .scorecard tbody th small { display: none; } .scorecard thead th.pcol { width: 76px; } .dice-tray { padding: 16px 8px 12px; } }
@@ -2986,6 +2986,7 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
 }
 .ornate .board-head > .status.cpu { color: #8E1A2E; }
 .ornate .board-head > .status.neutral { color: #6A4A3A; }
+body.maxed .ornate .board-head > .status:is(.cpu, .neutral) { color: #F8DE97; }   /* full screen: on dark, not on the cream ribbon */
 
 /* the board: felt, a double gold frame and four corner flourishes */
 .ornate .dice-felt, .ornate .dice-tray, .ornate .ornate-board {
@@ -3099,7 +3100,7 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
   .hd-sheet .ml { font-size: 9.5px; }
   .hd-sheet b { min-width: 60px; font-size: 12px; }
   .hd-chips { gap: 2px; }
-  .ornate .hd-play .btn { min-width: 0; flex: 1; font-size: 18px; padding-inline: 10px; gap: 6px; }
+  .ornate .hd-play .btn { min-width: 0; flex: 1 1 auto; font-size: 17px; padding-inline: 10px; gap: 6px; }
 }
 
 /* Dice Poker: a plaque over each row between gold rules; your dice gold, the computer's ivory */
@@ -3120,7 +3121,8 @@ html[data-anim="off"] .result.as-pop, html[data-anim="off"] .result-scrim { anim
   .ornate .dp-wrap .die { width: 13vw; }
   .ornate .dp-wrap .dice-row { gap: 2.4vw; min-height: calc(13vw + 26px); }
   .ornate .dp-wrap .dice-btns { flex-wrap: nowrap; margin-top: 6px; }
-  .ornate .dp-wrap .dice-btns .btn { width: auto; flex: 1; font-size: 16px; padding-inline: 8px; gap: 6px; }
+  .ornate .dp-wrap .dice-btns .btn { width: auto; flex: 1 1 auto; font-size: 16px; padding-inline: 8px; gap: 6px; }
+  .ornate :is(.dp-wrap .dice-btns, .hd-play) .btn .btn-ico { margin-right: 0; }
 }
 
 /* Ship, Captain and Crew: framed maroon slots joined by gold links, a Cargo rule, the round's results */
