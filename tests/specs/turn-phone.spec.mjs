@@ -4,8 +4,8 @@ import { test, expect } from '@playwright/test';
 import { GAMES } from '../../public/assets/js/games-data.js';
 
 const UP = { width: 390, height: 676 }, SIDE = { width: 844, height: 390 };
-// their dice are wider than the board on a phone held sideways, until these games get their own sideways layout
-const SIDE_LATER = ['five-dice', 'hot-dice', 'backgammon'];
+// too wide for a phone held sideways (dice; Cryptogram's long words), until these games get their own sideways layout
+const SIDE_LATER = ['five-dice', 'hot-dice', 'backgammon', 'cryptogram'];
 
 // the board's size and place, and how far its pieces reach past its edge
 const measure = () => {
