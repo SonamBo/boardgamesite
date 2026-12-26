@@ -20,6 +20,7 @@ import * as BK from './brazilian-checkers-engine.js';
 import * as M from './mancala-rules.js';
 import { RULES } from './lesson-rules.js';
 import * as BGE from './backgammon-engine.js';
+import * as D5 from './dice5-engine.js';
 import { makeDie, paintDie } from './dice-ui.js';   // Go, Reversi, Four in a Row (positions and move names documented there)
 import { play as sound } from './sound.js';
 import { slideIn, popIn } from './game-ui.js';
@@ -402,7 +403,11 @@ function sudokuBoard(el) {
     if (!S.notes || S.g[i]) return '';
     const n = S.notes === 'auto' ? A.candidates(S.g, i).join('') : S.notes[A.name(i)] || '';
     if (!n) return '';
-    return '<span class="notes">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map((v) => '<i>' + (n.includes(String(v)) ? v : '') + '</i>').join('') + '</span>';
+    return '<span class="notes">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map((v) => {
+      if (!n.includes(String(v))) return '<i></i>';
+      const cls = String(S.cut[A.name(i)] || '').includes(v) ? 'out' : S.focus.includes(v) && (S.focus.length === 1 || ['hint', 'good'].includes(b.marks[A.name(i)])) ? 'eye' : '';
+      return '<i' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</i>';
+    }).join('') + '</span>';
   }
   function render() {
     const selVal = sel != null ? S.g[sel] : 0;
@@ -1012,7 +1017,17 @@ function diceBoard(el) {
   return lookBoard(el, 'dice', RULES.dice, (S, b) =>
     (S.label ? '<p class="cl-note">' + S.label + '</p>' : '') +
     '<div class="dl-row">' + S.dice.map((v, k) => dieHtml(v, 'd' + (k + 1), b.marks['d' + (k + 1)])).join('') + '</div>' +
-    (S.kept.length ? '<p class="cl-note">Set aside</p><div class="dl-row">' + S.kept.map((v) => dieHtml(v, '', '', ' held')).join('') + '</div>' : ''));
+    (S.kept.length ? '<p class="cl-note">Set aside</p><div class="dl-row">' + S.kept.map((v) => dieHtml(v, '', '', ' held')).join('') + '</div>' : '') +
+    (S.card ? cardHtml(S, b) : ''));
+}
+// Five Dice's scorecard, small: filled boxes, and in the open ones what the dice would score
+function cardHtml(S, b) {
+  const box = (c) => {
+    const done = S.card[c.id] != null, v = done ? S.card[c.id] : S.scores ? D5.scoreFor(c.id, S.dice, S.card) : '';
+    return '<button type="button" class="d5-box' + (done ? ' done' : '') + '" data-at="' + c.id + '" data-mark="' + (b.marks[c.id] || '') + '" aria-label="' + c.name + ': ' + (done ? v + ' scored' : 'open' + (S.scores ? ', would score ' + v : '')) + '"><span>' + c.name + '</span><b>' + v + '</b></button>';
+  };
+  const up = D5.upperTotal(S.card);
+  return '<div class="d5-card"><div>' + D5.CATS.filter((c) => c.upper).map(box).join('') + '<p class="d5-bonus"><span>Bonus</span><b>' + (up >= D5.UPPER_TARGET ? '35' : up + '/63') + '</b></p></div><div>' + D5.CATS.filter((c) => !c.upper).map(box).join('') + '</div></div>';
 }
 const FLAG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path class="cloth" d="M6 4h11l-3 4 3 4H6z"/></svg>';
 function minesBoard(el) {

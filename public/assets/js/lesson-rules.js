@@ -93,6 +93,7 @@ import * as G from './go-engine.js';
 import * as R from './reversi-engine.js';
 import * as F from './c4-engine.js';
 import * as SU from './sudoku-engine.js';
+import * as D5 from './dice5-engine.js';
 import * as BG from './backgammon-engine.js';
 import * as K from './solitaire-engine.js';
 
@@ -220,7 +221,10 @@ export const sudoku = {
     const g = rows.join('').split('').map((ch) => (ch === '.' ? 0 : Number(ch)));
     if (SU.conflicts(g).size) fail('the grid has a clash at ' + [...SU.conflicts(g)].map(suName).join(' '));
     const notes = typeof p === 'object' && p.notes ? p.notes : null;
-    return { g, notes, side: 0 };
+    // focus: digits whose notes stand out (one digit: all over the grid; several: in the marked cells); cut: notes shown crossed out ({ r1c1: '35' })
+    const focus = (typeof p === 'object' && p.focus) || [], cut = (typeof p === 'object' && p.cut) || {};
+    for (const [n, vs] of Object.entries(cut)) for (const v of String(vs)) if (!candidates(g, suIndex(n)).includes(Number(v))) fail('crossed-out note ' + v + ' in ' + n + ' isn’t one of its candidates');
+    return { g, notes, focus, cut, side: 0 };
   },
   list(s) {
     const out = [];
@@ -235,7 +239,7 @@ export const sudoku = {
     g[x.i] = x.v;
     let notes = s.notes;
     if (notes && notes !== 'auto') { notes = { ...notes }; delete notes[suName(x.i)]; }
-    return { s: { g, notes, side: 0 }, f: { single: cand.length === 1, hidden, solved: g.every(Boolean) } };
+    return { s: { g, notes, focus: s.focus, cut: s.cut, side: 0 }, f: { single: cand.length === 1, hidden, solved: g.every(Boolean) } };
   },
   dests: () => [],
   isSquare: (n) => /^r[1-9]c[1-9]$/.test(n)
@@ -818,8 +822,11 @@ export const freecell = {
 const noMoves = (kind, load, isSquare) => ({ kind, load, list: () => [], find: () => undefined, apply: () => fail('no moves on this board'), dests: () => [], isSquare });
 export const dice = noMoves('dice', (p) => {
   if (!p || !Array.isArray(p.dice) || !p.dice.length || p.dice.length > 6 || p.dice.some((d) => !(d >= 1 && d <= 6))) fail('Dice position needs dice: 1–6 numbers from 1 to 6');
-  return { dice: p.dice.slice(), kept: (p.kept || []).slice(), label: p.label || '', side: 0 };
-}, (n) => /^d[1-6]$/.test(n));
+  // card: Five Dice's scorecard ({ ones: 3, … }, open boxes left out). Open boxes show what the dice would score
+  // there, as in the game, unless scores is false.
+  if (p.card) for (const [k, v] of Object.entries(p.card)) if (!D5.CATS.some((c) => c.id === k) || !Number.isInteger(v)) fail('no scorecard box ' + k + ', or a bad score in it');
+  return { dice: p.dice.slice(), kept: (p.kept || []).slice(), label: p.label || '', card: p.card || null, scores: p.scores !== false, side: 0 };
+}, (n) => /^d[1-6]$/.test(n) || D5.CATS.some((c) => c.id === n));
 export const mines = noMoves('mines', (p) => {
   const rows = Array.isArray(p) ? p : String(p).split('/');
   if (!rows.length || rows.some((r) => r.length !== rows[0].length || /[^.F0-8]/.test(r))) fail('Mines position needs equal rows of . F 0–8');

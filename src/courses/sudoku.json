@@ -3,7 +3,7 @@
  "name": "Sudoku",
  "board": "sudoku",
  "play": "/play/sudoku",
- "intro": "Learn Sudoku from the rules to real solving techniques: cross-hatching, naked and hidden singles, pencil marks, naked pairs and pointing pairs, with no guessing.",
+ "intro": "Learn Sudoku from the rules to expert solving techniques: cross-hatching, naked and hidden singles, pencil marks, pairs, triples, the X-wing and the XY-wing, with no guessing.",
  "units": [
   {
    "id": "basics",
@@ -437,7 +437,7 @@
      "slug": "sudoku-solving-routine",
      "title": "How to solve a Sudoku: a step-by-step routine",
      "summary": "A simple routine for solving any Sudoku: scan for singles, add pencil marks, then look for pairs. Never guess. Learn the order that works.",
-     "wrap": "Singles, notes, pairs, never guess. That’s the Sudoku path complete!",
+     "wrap": "Singles, notes, pairs, never guess: that’s enough for most puzzles. Next: the techniques for Hard and Expert.",
      "icon": "🏁",
      "steps": [
       {
@@ -468,6 +468,609 @@
        ],
        "answer": 0,
        "explain": "A digit that’s already on the grid six or seven times leaves very few places, so cross-hatching finds them fast."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hard-and-expert",
+   "stage": "strategy",
+   "name": "Hard and Expert puzzles",
+   "blurb": "Five techniques for when singles and pairs run out.",
+   "lessons": [
+    {
+     "slug": "sudoku-naked-triples",
+     "title": "Sudoku technique: naked triples",
+     "summary": "A naked triple is three Sudoku cells in one row, column or box that share just three digits. Learn to spot them, even when no cell holds all three.",
+     "wrap": "Three cells, three digits: nobody else in the unit can have them. Next: box-line reduction.",
+     "icon": "③",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "grid": "1..2836.4/..3..1.98/486579321/..8.....9/6......83/7.....162/8..916235/351.2.946/962354817",
+        "notes": "auto",
+        "focus": [
+         2,
+         5,
+         7
+        ]
+       },
+       "marks": {
+        "r4c1": "hint",
+        "r4c6": "hint",
+        "r4c8": "hint"
+       },
+       "text": "<p>You’re stuck: no cell here has only one candidate. But look at the three marked cells in row 4. They hold <strong>2 5</strong>, <strong>2 5 7</strong> and <strong>5 7</strong>: between them, only the digits 2, 5 and 7.</p><p>Three cells must share those three digits, so <strong>no other cell in row 4</strong> can be 2, 5 or 7. That’s a <strong>naked triple</strong>. No cell has to hold all three.</p>"
+      },
+      {
+       "type": "move",
+       "position": {
+        "grid": "1..2836.4/..3..1.98/486579321/..8.....9/6......83/7.....162/8..916235/351.2.946/962354817",
+        "notes": "auto",
+        "focus": [
+         2,
+         5,
+         7
+        ]
+       },
+       "accept": [
+        "r4c7=4"
+       ],
+       "marks": {
+        "r4c1": "hint",
+        "r4c6": "hint",
+        "r4c8": "hint",
+        "r4c7": "target"
+       },
+       "text": "<p>The outlined cell in row 4 could be 4, 5 or 7. Take away the triple’s digits.</p>",
+       "prompt": "Fill the outlined cell.",
+       "wrong": "5 and 7 belong to the triple, so this cell can’t be either.",
+       "done": "4. The triple took the 5 and the 7."
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "grid": "963857.1./.4.6.2.../2.5...7.6/.74589.../..21469.7/...273.4./4.67.8..5/.....5.6./52896..73",
+        "notes": "auto",
+        "focus": [
+         1,
+         2,
+         4
+        ]
+       },
+       "marks": {
+        "r1c7": "hint",
+        "r9c7": "hint"
+       },
+       "targets": [
+        "r7c7"
+       ],
+       "text": "<p>Now column 7. Two cells of a triple are marked: <strong>2 4</strong> and <strong>1 4</strong>.</p>",
+       "prompt": "Tap the third cell of the triple in column 7.",
+       "wrong": "Look down column 7 for a cell with no digits except 1, 2 and 4.",
+       "done": "1 2. Together: 2 4, 1 2 and 1 4. Three cells, three digits."
+      },
+      {
+       "type": "move",
+       "position": {
+        "grid": "963857.1./.4.6.2.../2.5...7.6/.74589.../..21469.7/...273.4./4.67.8..5/.....5.6./52896..73",
+        "notes": "auto",
+        "focus": [
+         1,
+         2,
+         4
+        ]
+       },
+       "accept": [
+        "r8c7=8"
+       ],
+       "marks": {
+        "r1c7": "hint",
+        "r7c7": "hint",
+        "r9c7": "hint",
+        "r8c7": "target"
+       },
+       "text": "<p>The outlined cell could be 1, 2, 4 or 8.</p>",
+       "prompt": "Use the triple to fill it.",
+       "wrong": "The triple uses up 1, 2 and 4 in this column.",
+       "done": "8. Four candidates, down to one."
+      },
+      {
+       "type": "choice",
+       "text": "<p>One more to be sure.</p>",
+       "prompt": "Which three cells in a row make a naked triple?",
+       "options": [
+        "1 2, 2 3 and 1 3",
+        "1 2, 3 4 and 5 6",
+        "1 2 3, 1 2 3 and 4 5"
+       ],
+       "answer": 0,
+       "explain": "1 2, 2 3 and 1 3 share only three digits. The others need more than three digits between them."
+      }
+     ]
+    },
+    {
+     "slug": "sudoku-box-line-reduction",
+     "title": "Sudoku technique: box-line reduction",
+     "summary": "Box-line reduction in Sudoku: when a row or column can only take a digit inside one box, that digit can be crossed out of the rest of the box.",
+     "wrap": "Pointing pairs clear a line; box-line reduction clears a box. Next: hidden pairs.",
+     "icon": "⬓",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "grid": "13.9.6485/986435172/.45.81936/5.4..8793/3....98.4/.983..5.1/679...3.8/8536.72.9/421893657",
+        "notes": "auto",
+        "focus": [
+         2
+        ]
+       },
+       "marks": {
+        "r4c4": "hint",
+        "r4c5": "hint"
+       },
+       "text": "<p>This is a <strong>pointing pair turned round</strong>. Row 4 still needs a 2, and it fits only in the two marked cells. Both are in the <strong>middle box</strong>.</p><p>So the middle box gets its 2 from row 4, whichever cell it is. <strong>No other cell in that box</strong> can be 2.</p>"
+      },
+      {
+       "type": "move",
+       "position": {
+        "grid": "13.9.6485/986435172/.45.81936/5.4..8793/3....98.4/.983..5.1/679...3.8/8536.72.9/421893657",
+        "notes": "auto",
+        "focus": [
+         2
+        ]
+       },
+       "accept": [
+        "r6c6=4"
+       ],
+       "marks": {
+        "r4c4": "hint",
+        "r4c5": "hint",
+        "r6c6": "target"
+       },
+       "text": "<p>The outlined cell is in the same box. It could be 2 or 4.</p>",
+       "prompt": "Fill the outlined cell.",
+       "wrong": "The box’s 2 has to be in row 4, so this cell can’t be 2.",
+       "done": "4. One row told you about the whole box."
+      },
+      {
+       "type": "tap",
+       "position": {
+        "grid": "16..73298/.9.1....3/..2.9.1../.19.35..2/253..19../67.2.9531/547316829/9.1..7365/..695.714",
+        "notes": "auto",
+        "focus": [
+         4
+        ]
+       },
+       "marks": {
+        "r2c6": "hint",
+        "r3c6": "hint"
+       },
+       "targets": [
+        "r1c4",
+        "r2c5",
+        "r3c4"
+       ],
+       "text": "<p>It works with columns too. In column 6, the digit <strong>4</strong> fits only in the two marked cells, both in the top-middle box.</p>",
+       "prompt": "Tap the three other cells in that box that lose their 4.",
+       "wrong": "Look for the cells in the top-middle box with a 4 in their notes, apart from the marked two.",
+       "done": "The box’s 4 is in column 6, so all three lose it."
+      },
+      {
+       "type": "move",
+       "position": {
+        "grid": "16..73298/.9.1....3/..2.9.1../.19.35..2/253..19../67.2.9531/547316829/9.1..7365/..695.714",
+        "notes": "auto",
+        "focus": [
+         4
+        ],
+        "cut": {
+         "r1c4": "4",
+         "r2c5": "4",
+         "r3c4": "4"
+        }
+       },
+       "accept": [
+        "r1c4=5"
+       ],
+       "marks": {
+        "r2c6": "hint",
+        "r3c6": "hint",
+        "r1c4": "target"
+       },
+       "text": "<p>With those 4s crossed out, one cell is ready.</p>",
+       "prompt": "Fill the outlined cell.",
+       "wrong": "Its 4 is crossed out. What’s left?",
+       "done": "5."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Don’t mix the two up.</p>",
+       "prompt": "In row 3, every place for a 6 is inside one box. Where can you cross out 6?",
+       "options": [
+        "In the rest of row 3",
+        "In the rest of that box",
+        "Everywhere on the grid"
+       ],
+       "answer": 1,
+       "explain": "In the rest of the box. The row had to use that box for its 6, so the box can’t have another one."
+      }
+     ]
+    },
+    {
+     "slug": "sudoku-hidden-pairs",
+     "title": "Sudoku technique: hidden pairs",
+     "summary": "A hidden pair is two Sudoku digits that fit in only two cells of a row, column or box. Every other note in those cells can go. Learn how to find them.",
+     "wrap": "Count the places for each digit, not the digits in each cell. Next: the X-wing.",
+     "icon": "◑",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "grid": "53.1..286/186...497/2.7...315/6..8...32/87.43256./352..1.4./46....97./915...62./72...6.54",
+        "notes": "auto",
+        "focus": [
+         2,
+         5
+        ]
+       },
+       "marks": {
+        "r2c4": "hint",
+        "r7c4": "hint"
+       },
+       "text": "<p>So far you’ve looked at which digits fit a cell. Now turn it round: which <strong>cells fit a digit</strong>?</p><p>In column 4, the digits <strong>2 and 5</strong> each fit in only two cells, and they’re the <strong>same two</strong> cells. One will be 2 and the other 5, so <strong>every other note in those two cells can go</strong>. That’s a <strong>hidden pair</strong>: it was hiding behind the 3s.</p>"
+      },
+      {
+       "type": "move",
+       "position": {
+        "grid": "53.1..286/186...497/2.7...315/6..8...32/87.43256./352..1.4./46....97./915...62./72...6.54",
+        "notes": "auto",
+        "focus": [
+         2,
+         5
+        ],
+        "cut": {
+         "r2c4": "3",
+         "r7c4": "3"
+        }
+       },
+       "accept": [
+        "r2c6=3"
+       ],
+       "marks": {
+        "r2c4": "hint",
+        "r7c4": "hint",
+        "r2c6": "target"
+       },
+       "text": "<p>The 3s are crossed out of the pair. Now look along <strong>row 2</strong>: with 3 gone from the marked cell, only one place is left for it.</p>",
+       "prompt": "Put the 3 in row 2.",
+       "wrong": "Which empty cell in row 2 still has a 3 that isn’t crossed out?",
+       "done": "3. The pair didn’t fill itself, but it freed another cell."
+      },
+      {
+       "type": "tap",
+       "position": {
+        "grid": "3..967541/971425..3/6....8729/2..6.9..5/.3...4.9./89...1..7/.638.29.4/4...93.5./..9.46..8",
+        "notes": "auto",
+        "focus": [
+         2,
+         8
+        ]
+       },
+       "targets": [
+        "r1c3",
+        "r8c3"
+       ],
+       "text": "<p>Your turn to find one. In column 3, two digits fit in the same two cells: <strong>2 and 8</strong>.</p>",
+       "prompt": "Tap the two cells of the hidden pair in column 3.",
+       "wrong": "Look down column 3 for the cells with a 2 or an 8 in their notes.",
+       "done": "2 and 8 have nowhere else to go in column 3."
+      },
+      {
+       "type": "move",
+       "position": {
+        "grid": "3..967541/971425..3/6....8729/2..6.9..5/.3...4.9./89...1..7/.638.29.4/4...93.5./..9.46..8",
+        "notes": "auto",
+        "focus": [
+         2,
+         8
+        ],
+        "cut": {
+         "r8c3": "7"
+        }
+       },
+       "accept": [
+        "r8c4=7"
+       ],
+       "marks": {
+        "r1c3": "hint",
+        "r8c3": "hint",
+        "r8c4": "target"
+       },
+       "text": "<p>So the 7 in the lower cell goes. Look along <strong>row 8</strong> for its new home.</p>",
+       "prompt": "Put the 7 in row 8.",
+       "wrong": "The 7 is crossed out of the marked cell. Where else in row 8 can it go?",
+       "done": "7."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Naked pairs clear the <em>other</em> cells. Hidden pairs are the opposite.</p>",
+       "prompt": "1 and 9 are a hidden pair in a box. What do you cross out?",
+       "options": [
+        "1 and 9 from the other cells in the box",
+        "Everything except 1 and 9 in the pair’s two cells",
+        "Nothing until you know which is which"
+       ],
+       "answer": 1,
+       "explain": "The two cells belong to 1 and 9, so their other notes go. (No other cell in the box had a 1 or a 9 to begin with.)"
+      }
+     ]
+    },
+    {
+     "slug": "sudoku-x-wing",
+     "title": "Sudoku technique: the X-wing",
+     "summary": "The X-wing explained: one digit, two rows and the same two columns make a rectangle that clears both columns. A key technique for Expert Sudoku.",
+     "wrap": "Two lines, the same two places in each: clear the lines that cross them. Next: the XY-wing.",
+     "icon": "✕",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "grid": "867315924/124968375/..3724168/4..8.3.16/.3645189./.816.2453/618237549/.4.18963./3..546.81",
+        "notes": "auto",
+        "focus": [
+         2
+        ]
+       },
+       "marks": {
+        "r4c3": "hint",
+        "r4c7": "hint",
+        "r9c3": "hint",
+        "r9c7": "hint"
+       },
+       "text": "<p>The X-wing is about <strong>one digit</strong> in <strong>two rows</strong>. Look for 2 in rows 4 and 9: in each row it fits in only two cells, and they’re in the <strong>same two columns</strong>, 3 and 7. The four cells make a rectangle.</p>"
+      },
+      {
+       "type": "info",
+       "position": {
+        "grid": "867315924/124968375/..3724168/4..8.3.16/.3645189./.816.2453/618237549/.4.18963./3..546.81",
+        "notes": "auto",
+        "focus": [
+         2
+        ],
+        "cut": {
+         "r8c3": "2"
+        }
+       },
+       "marks": {
+        "r4c3": "hint",
+        "r4c7": "hint",
+        "r9c3": "hint",
+        "r9c7": "hint",
+        "r8c3": "target"
+       },
+       "text": "<p>If row 4’s 2 is on the left, row 9’s must be on the right, and the other way round. They sit on opposite corners, like the arms of an <strong>X</strong>.</p><p>Either way, <strong>columns 3 and 7 both get their 2 from these rows</strong>. So a 2 anywhere else in those columns can go, like the one crossed out here.</p>"
+      },
+      {
+       "type": "move",
+       "position": {
+        "grid": "867315924/124968375/..3724168/4..8.3.16/.3645189./.816.2453/618237549/.4.18963./3..546.81",
+        "notes": "auto",
+        "focus": [
+         2
+        ],
+        "cut": {
+         "r8c3": "2"
+        }
+       },
+       "accept": [
+        "r8c3=5"
+       ],
+       "marks": {
+        "r4c3": "hint",
+        "r4c7": "hint",
+        "r9c3": "hint",
+        "r9c7": "hint",
+        "r8c3": "target"
+       },
+       "text": "<p>The outlined cell in column 3 has lost its 2.</p>",
+       "prompt": "Fill the outlined cell.",
+       "wrong": "Its 2 is crossed out. What’s left?",
+       "done": "5. No pair or pointing number could have told you that."
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "grid": "4163....9/573429618/82961..4./638251794/951.4...6/7429.6.51/397564182/28519.46./164..29.5",
+        "notes": "auto",
+        "focus": [
+         7
+        ]
+       },
+       "marks": {
+        "r1c5": "hint",
+        "r1c8": "hint",
+        "r9c5": "hint"
+       },
+       "targets": [
+        "r9c8"
+       ],
+       "text": "<p>It also works with two <strong>columns</strong> and the same two rows. Here’s the digit <strong>7</strong> in columns 5 and 8. Three corners are marked.</p>",
+       "prompt": "Tap the fourth corner of the X-wing.",
+       "wrong": "It’s in the same row as one marked corner and the same column as another.",
+       "done": "Columns 5 and 8, rows 1 and 9."
+      },
+      {
+       "type": "move",
+       "position": {
+        "grid": "4163....9/573429618/82961..4./638251794/951.4...6/7429.6.51/397564182/28519.46./164..29.5",
+        "notes": "auto",
+        "focus": [
+         7
+        ],
+        "cut": {
+         "r1c6": "7",
+         "r9c4": "7"
+        }
+       },
+       "accept": [
+        "r9c4=8"
+       ],
+       "marks": {
+        "r1c5": "hint",
+        "r1c8": "hint",
+        "r9c5": "hint",
+        "r9c8": "hint",
+        "r9c4": "target"
+       },
+       "text": "<p>This time the <strong>rows</strong> are cleared: any other 7 in rows 1 and 9 goes.</p>",
+       "prompt": "Fill the outlined cell.",
+       "wrong": "The 7 in row 9 must be at one of the corners.",
+       "done": "8."
+      },
+      {
+       "type": "choice",
+       "text": "<p>The key to finding one:</p>",
+       "prompt": "A digit fits in exactly two cells in row 2, and exactly two in row 6. When is that an X-wing?",
+       "options": [
+        "Always",
+        "When the cells are in the same two columns",
+        "When the cells are in the same box"
+       ],
+       "answer": 1,
+       "explain": "The columns must match. Then the 4 cells make a rectangle, and both columns can be cleared."
+      }
+     ]
+    },
+    {
+     "slug": "sudoku-xy-wing",
+     "title": "Sudoku technique: the XY-wing",
+     "summary": "The XY-wing uses three Sudoku cells with two candidates each. Whichever way the middle one goes, a digit is ruled out. Learn to spot it step by step.",
+     "wrap": "A pivot, two wings and one digit gone. You now know the main methods for Hard and Expert puzzles. That’s the whole Sudoku path!",
+     "icon": "Y",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "grid": ".829.4516/.9.2.6784/64..85392/234857961/958461237/176392458/823649175/46...3829/.19.28643",
+        "notes": "auto"
+       },
+       "marks": {
+        "r8c3": "hint",
+        "r2c3": "hint",
+        "r8c5": "hint"
+       },
+       "text": "<p>An XY-wing needs three cells with <strong>two notes each</strong>. The <strong>pivot</strong> is the marked cell in row 8, column 3: <strong>5 7</strong>. It sees two <strong>wings</strong>: <strong>1 5</strong> in its column and <strong>1 7</strong> in its row.</p><p>Each wing shares one digit with the pivot, and both wings have a <strong>1</strong>.</p>"
+      },
+      {
+       "type": "info",
+       "position": {
+        "grid": ".829.4516/.9.2.6784/64..85392/234857961/958461237/176392458/823649175/46...3829/.19.28643",
+        "notes": "auto",
+        "focus": [
+         1
+        ],
+        "cut": {
+         "r2c5": "1"
+        }
+       },
+       "marks": {
+        "r2c3": "hint",
+        "r8c5": "hint",
+        "r8c3": "hint",
+        "r2c5": "target"
+       },
+       "text": "<p>Try both ways:</p><p>If the pivot is <strong>5</strong>, the wing above must be <strong>1</strong>.<br>If the pivot is <strong>7</strong>, the wing beside it must be <strong>1</strong>.</p><p>So one of the wings is 1, whatever happens. Any cell that <strong>sees both wings</strong> can’t be 1. The outlined cell shares row 2 with one wing and column 5 with the other.</p>"
+      },
+      {
+       "type": "move",
+       "position": {
+        "grid": ".829.4516/.9.2.6784/64..85392/234857961/958461237/176392458/823649175/46...3829/.19.28643",
+        "notes": "auto",
+        "focus": [
+         1
+        ],
+        "cut": {
+         "r2c5": "1"
+        }
+       },
+       "accept": [
+        "r2c5=3"
+       ],
+       "marks": {
+        "r8c3": "hint",
+        "r2c3": "hint",
+        "r8c5": "hint",
+        "r2c5": "target"
+       },
+       "text": "<p>The outlined cell could be 1 or 3.</p>",
+       "prompt": "Fill the outlined cell.",
+       "wrong": "One of the wings is 1, and this cell sees both.",
+       "done": "3. You didn’t need to know which wing was the 1."
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "grid": "294781365/187563294/356492781/.38917..2/7.12589../925346817/..2139.78/.798241../813675429",
+        "notes": "auto",
+        "focus": [
+         5
+        ]
+       },
+       "marks": {
+        "r4c8": "hint",
+        "r8c1": "hint"
+       },
+       "targets": [
+        "r4c1"
+       ],
+       "text": "<p>Here are two wings, <strong>4 5</strong> and <strong>5 6</strong>. They share the 5.</p>",
+       "prompt": "Tap the pivot: the cell that sees both wings and holds their other two digits.",
+       "wrong": "The pivot has the notes 4 and 6. It shares a row with one wing and a column or box with the other.",
+       "done": "4 6. If it’s 4, one wing is 5. If it’s 6, the other is."
+      },
+      {
+       "type": "move",
+       "position": {
+        "grid": "294781365/187563294/356492781/.38917..2/7.12589../925346817/..2139.78/.798241../813675429",
+        "notes": "auto",
+        "focus": [
+         5
+        ],
+        "cut": {
+         "r8c8": "5"
+        }
+       },
+       "accept": [
+        "r8c8=3"
+       ],
+       "marks": {
+        "r4c1": "hint",
+        "r4c8": "hint",
+        "r8c1": "hint",
+        "r8c8": "target"
+       },
+       "text": "<p>The outlined cell sees both wings.</p>",
+       "prompt": "Fill the outlined cell.",
+       "wrong": "One of the wings is 5, so this cell can’t be.",
+       "done": "3."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Last question.</p>",
+       "prompt": "A pivot holds 2 8. Its wings are 2 9 and 8 9. Which digit can you cross out of cells that see both wings?",
+       "options": [
+        "2",
+        "8",
+        "9"
+       ],
+       "answer": 2,
+       "explain": "9: the digit the wings share. Whichever way the pivot goes, one wing becomes 9."
       }
      ]
     }

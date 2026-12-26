@@ -194,8 +194,9 @@ function recommendations(st) {
         spider: 'Learn same-suit runs and how to use empty columns.',
         'hot-dice': 'Learn the scoring combos and when to bank.',
         'dice-poker': 'Learn the hand rankings, what to keep and when to stand.',
+        'five-dice': 'What each box scores and the 35-point bonus, then which dice to keep, which box to fill and what to give up.',
         cryptogram: 'Learn letter frequency and common words.',
-        sudoku: 'From the one rule to real techniques: cross-hatching, singles, pencil marks and pairs. No guessing.',
+        sudoku: 'From the one rule to real techniques: cross-hatching, singles, pencil marks, pairs and the X-wing. No guessing.',
         backgammon: 'Dice, hitting and bearing off, then the best opening moves, safe play, primes and the pip count.',
         solitaire: 'Klondike from the layout up, then the habits that win more games: dig out hidden cards and use Kings well.' }[g] });
   }

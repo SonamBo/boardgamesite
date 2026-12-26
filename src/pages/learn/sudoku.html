@@ -1,5 +1,5 @@
 <!-- title: Sudoku Rules and Solving Techniques | BoardGameSite -->
-<!-- description: Learn how to play Sudoku and the techniques that crack harder puzzles: scanning, single candidates, pencil marks, pairs and pointing numbers. -->
+<!-- description: Learn how to play Sudoku and the techniques that crack harder puzzles: scanning, single candidates, pencil marks, pairs, pointing numbers, the X-wing and more. -->
 <!-- path: /learn/sudoku -->
 <!-- out: learn/sudoku.html -->
 <!-- nav: learn -->
@@ -39,11 +39,18 @@
   <h2>Technique 5: pointing numbers</h2>
   <p>Suppose that inside one box, the only places a 4 can go are all in the same row. The 4 for that box must be in that row, so no other square in the row, outside the box, can be a 4. This one trick unlocks many hard puzzles.</p>
 
+  <h2>Technique 6: triples and hidden pairs</h2>
+  <p>Three squares that share just three numbers work like a pair: those numbers are used up for the rest of the row, column or box. The three squares might hold 1 2, 2 3 and 1 3, so look for the set, not for three identical notes. A <strong>hidden pair</strong> is the other way round: two numbers that fit in only the same two squares, so every other note in those squares can go. The lessons on <a href="/learn/sudoku/sudoku-naked-triples">naked triples</a> and <a href="/learn/sudoku/sudoku-hidden-pairs">hidden pairs</a> show both on a real grid.</p>
+
+  <h2>Technique 7: the X-wing and other Expert methods</h2>
+  <p>Expert puzzles ask for more. In an <a href="/learn/sudoku/sudoku-x-wing">X-wing</a>, a number has only two places in each of two rows, and they’re in the same two columns. Those rows fill both columns, so the number can be crossed out everywhere else in them. <a href="/learn/sudoku/sudoku-box-line-reduction">Box-line reduction</a> and the <a href="/learn/sudoku/sudoku-xy-wing">XY-wing</a> have lessons too. Together they solve every Hard puzzle here and about half of the Expert ones.</p>
+
   <h2>A good order to work in</h2>
   <ol>
     <li>Scan every number across every box.</li>
     <li>Fill in any square with only one possible number.</li>
-    <li>Add notes, then look for pairs and pointing numbers.</li>
+    <li>Add notes, then look for pairs, triples and pointing numbers.</li>
+    <li>Still stuck on an Expert puzzle? Try box-line reduction, hidden pairs, the X-wing and the XY-wing.</li>
     <li>Go back to scanning after each breakthrough.</li>
   </ol>
   <p>If you get truly stuck, a <strong>Hint</strong> fills in the next square that logic can reach and tells you why it goes there. It’s a good way to learn where you should have looked.</p>
