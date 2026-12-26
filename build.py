@@ -16,6 +16,7 @@ Each page file starts with a few settings lines, then its content:
     <!-- game: checkers -->             (game and guide pages: which game, see GAMES below)
     <!-- image: /assets/img/og/x.png --> (optional: link-preview image; game pages default to their game's)
     <!-- published: 2026-10-26 -->      (guide and article pages: first published date)
+    <!-- verify: alldle-verify=CODE --> (optional: a site-ownership tag that only this page needs)
 
 Inside a page's content:
     {{related:checkers}}   a "More games" strip: games in the same category first, then others
@@ -753,6 +754,11 @@ for page, meta, body in pages:
     if meta.get("kind") == "category" and not in_cat(meta["cat"]):
         robots = "noindex"   # nothing to list yet
     html = html.replace("{{robots}}", robots)
+    verify = ""
+    if meta.get("verify"):
+        name, code = meta["verify"].split("=", 1)
+        verify = f'\n<meta name="{htmllib.escape(name, quote=True)}" content="{htmllib.escape(code, quote=True)}">'
+    html = html.replace("{{verify}}", verify)
     html = html.replace("{{ogtype}}", "article" if meta.get("kind") in ("guide", "article", "lesson") else "website")
     html = html.replace("{{image}}", SITE + image)
     html = html.replace("{{imagealt}}", htmllib.escape(plain(meta["h1"]) + " on " + SITE_NAME, quote=True))
