@@ -417,6 +417,45 @@ def gamegrid_html(cat):
     return '<div class="games">\n' + "\n".join(game_card(s, g) for s, g in games) + "\n</div>"
 
 
+# ---------- Tutorial videos on the guides (src/videos.json; stills from tools/make_video_stills.py) ----------
+VIDEOS = json.loads((SRC / "videos.json").read_text(encoding="utf-8"))
+
+
+def video_html(game):
+    """A still picture that is a plain link to YouTube; guide-video.js plays the video in its place when pressed.
+    Nothing is loaded from YouTube before that."""
+    if game not in VIDEOS:
+        sys.exit(f"{{{{video:{game}}}}}: not in src/videos.json")
+    v = VIDEOS[game]
+    if not (OUT / "assets" / "img" / "video" / f"{game}.webp").exists():
+        errors.append(f"src/videos.json: {game} has no still picture (run python3 tools/make_video_stills.py {game})")
+    name, length = htmllib.escape(v["name"], quote=True), f"{v['seconds'] // 60}:{v['seconds'] % 60:02d}"
+    return (f'<figure class="guide-video">\n'
+            f'    <a class="gv-play" href="https://www.youtube.com/watch?v={v["id"]}" rel="noopener" data-video="{v["id"]}" data-game="{game}" data-name="{name}" aria-label="Play video: {name} ({length})">\n'
+            f'      <img src="/assets/img/video/{game}.webp" alt="" width="1280" height="720" loading="lazy">\n'
+            f'      <span class="gv-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg>Play video <small>{length}</small></span>\n'
+            f'    </a>\n'
+            f'    <figcaption>Pressing play loads the video from YouTube.</figcaption>\n'
+            f'  </figure>\n'
+            f'  <script type="module" src="/assets/js/guide-video.js"></script>')
+
+
+def video_data(game):
+    v = VIDEOS[game]
+    return {
+        "@type": "VideoObject",
+        "@id": f"{SITE}/learn/{game}#video",
+        "name": v["name"],
+        "description": v["description"],
+        "thumbnailUrl": [f"{SITE}/assets/img/video/{game}.webp"],
+        "uploadDate": v["uploaded"],
+        "duration": f"PT{v['seconds'] // 60}M{v['seconds'] % 60}S",
+        "embedUrl": f"https://www.youtube.com/embed/{v['id']}",
+        "inLanguage": "en",
+        "publisher": {"@id": SITE + "/#org"},
+    }
+
+
 def structured_data(meta, body, image, modified):
     page_url = url_for(meta["path"])
     lang = meta.get("lang", "en")
@@ -501,6 +540,8 @@ def structured_data(meta, body, image, modified):
             "publisher": {"@id": SITE + "/#org"},
             "mainEntityOfPage": page_url,
         })
+    if 'class="guide-video"' in body:
+        graph.append(video_data(meta["game"]))
     if kind in ("game", "guide", "article", "lesson"):
         graph.append(ORG)   # the publisher the game/article points at
 
@@ -676,6 +717,7 @@ for page, lang in SOURCES:
     body = re.sub(r"\{\{related:([a-z0-9-]+)\}\}", lambda m: related_html(m.group(1), lang), body)
     body = re.sub(r"\{\{gamegrid:([a-z0-9-]+)\}\}", lambda m: gamegrid_html(m.group(1)), body)
     body = body.replace("{{cats}}", cats_html()).replace("{{shelves}}", shelves_html()).replace("{{gamecount}}", str(len(GAMES)))
+    body = re.sub(r"\{\{video:([a-z0-9-]+)\}\}", lambda m: video_html(m.group(1)), body)
     body = re.sub(r"\{\{course:([a-z0-9-]+)\}\}", lambda m: course_html(m.group(1)), body)
     body = re.sub(r"\{\{cards:([a-z0-9,-]+)\}\}", lambda m: cards_html(m.group(1), lang), body)
     body = re.sub(r"\{\{articles(?::(\d+))?\}\}", lambda m: articles_html(int(m.group(1)) if m.group(1) else None), body)

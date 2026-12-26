@@ -131,3 +131,14 @@
 @media (prefers-reduced-motion: reduce) { .tiles-lesson .st-tile { transition: none; } }
 /* free play until the goal is met: Start over and Hint take the place of Continue */
 .lp-sheet.free .lp-next { display: none; }
+
+/* Tutorial video on a guide: a still picture with a play button, then YouTube's player (guide-video.js) */
+.guide-video { margin: 12px 0 8px; max-width: 720px; }
+.guide-video .gv-play, .guide-video iframe { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 18px; overflow: hidden; background: #2A0E17; }
+.guide-video img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gv-btn { position: absolute; left: 5%; bottom: 8%; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: #FFF7EC; color: #3A2119; font-weight: 800; font-size: 16px; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+.gv-btn svg { width: 20px; height: 20px; fill: #B84E0E; }
+.gv-btn small { font-size: 14px; font-weight: 600; }
+.gv-play:hover .gv-btn { background: #FFFFFF; }
+.gv-play:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.guide-video figcaption { margin-top: 6px; font-size: 14px; color: var(--text-2); }
