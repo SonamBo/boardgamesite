@@ -96,6 +96,7 @@ test('the search button is on every kind of page, on phones and computers, clear
       const b = page.locator('[data-search]:visible');
       await expect(b, url).toHaveCount(1);
       const bad = await b.evaluate((e) => {
+        scrollTo({ top: 0, behavior: 'instant' });   // a lesson scrolls to its board, taking the page's top links under the header
         const r = e.getBoundingClientRect(), hit = [];
         if (r.left < 0 || r.right > innerWidth || r.width < 38 || r.height < 38) hit.push('off the screen or too small');
         document.querySelectorAll('.brand, .stats-chip, .theme-toggle, .menu-toggle, .crumbs a, .back-link, .game-back, h1').forEach((o) => {
