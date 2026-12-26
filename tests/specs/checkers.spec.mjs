@@ -143,7 +143,7 @@ test('translated Checkers pages offer your colour and say who starts', async ({ 
   for (const [url, words] of [['/de/spielen/dame', 'Schwarz, die dunklere Seite, fängt an'], ['/es/jugar/damas', 'Empiezan las negras'], ['/fr/jouer/dames', 'commencent'], ['/pt/jogar/damas', 'As pretas, o lado mais escuro, começam']]) {
     await page.goto(url);
     await expect(page.locator('[data-side]')).toHaveCount(2);
-    await expect(page.locator('.game-guide > p').first()).toContainText(words);
+    await expect(page.locator('.game-guide > ol').first().locator('xpath=preceding-sibling::p').filter({ hasText: words })).toBeVisible();   // before the numbered rules
     await expect(page.locator('#resign')).toBeVisible();
   }
 });

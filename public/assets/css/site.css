@@ -488,6 +488,10 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
    dice tumbling while they roll repeat. Animation speed: Off (game-ui.js) stops the boards' own CSS animations too, as reduced motion does */
 [data-anim="off"] .game-layout *, [data-anim="off"] .lp-board * { animation: none !important; transition: none !important; }
 .board-hint { color: var(--muted); font-size: 14px; }
+/* a link to another version of the game, on its own row under the status line */
+.board-head > .board-alt { grid-column: 1 / -1; margin: 0 0 4px; font-size: 14px; line-height: 1.4; color: var(--text-2); }
+@media (max-width: 380px) { .board-head > .board-alt { font-size: 13px; } }
+body.maxed .board-alt { display: none; }
 
 .panel { flex: 1 1 280px; max-width: 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .players { display: flex; flex-direction: column; gap: 10px; padding: 18px; }
