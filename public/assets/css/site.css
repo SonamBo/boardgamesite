@@ -850,7 +850,7 @@ body.maxed .board-head.stack { grid-template-areas: "status status"; }
 @media (min-width: 601px) {
   body.maxed .board-head { padding-right: 0; justify-items: center; }
   body.maxed .board-head > .status { width: max-content; max-width: calc(100vw - 250px); }
-  body.maxed .board-col:has(.mini-stats) > .board-head > .status, body.maxed:has(.mini-stats) .board-head > .status { max-width: calc(100vw - 520px); }
+  @media (min-width: 1101px) { body.maxed.has-strip .board-head > .status { max-width: calc(100vw - 640px); } }
 }
 body.maxed .board-hint { display: none; }
 body.maxed .sol-options { display: none; }
@@ -956,6 +956,35 @@ body.maxed [data-fit-height] .board-col > .board-head + *, body.maxed [data-fit-
 @media (max-width: 900px) { .mini-stats { display: flex; } body:not(.maxed) .game-layout:has(.mini-stats) .solo-stats { display: none; } }
 body.maxed .mini-stats { display: flex; position: fixed; z-index: 60; top: max(14px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); padding: 5px 14px; border-radius: 999px; background: rgba(0,0,0,.35); color: #EBD9BD; }
 body.maxed .mini-stats b { color: #F8DE97; }
+body.maxed.has-strip .mini-stats { display: none; }   /* the score strip has it */
+/* The score strip (score-strip.js): the panel's scores, moves or clock in full screen, in the free corner */
+.score-strip { display: none; }
+body.maxed .score-strip:not([hidden]) { display: flex; position: fixed; z-index: 61; top: max(11px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); height: 42px; box-sizing: border-box; max-width: calc(100vw - 142px);
+  overflow: hidden; border-radius: 12px; border: 1.5px solid rgba(207,170,98,.55); background: rgba(20,5,8,.6); color: #EBD9BD; font: 600 13px/1 var(--body); }
+.score-strip span { display: flex; align-items: center; gap: 6px; padding: 0 11px; white-space: nowrap; min-width: 0; }
+.score-strip span + span { border-left: 1px solid rgba(207,170,98,.35); }
+.score-strip .lead { color: #CDB892; }
+.score-strip em { font-style: normal; overflow: hidden; text-overflow: ellipsis; }
+.score-strip b { font: 700 18px/1 var(--display); color: #F8DE97; font-variant-numeric: tabular-nums; }
+.score-strip .side { flex: none; width: 13px; height: 13px; border-radius: 50%; background-size: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.55); }
+.score-strip .on { background: #CFAA62; color: #2A150A; }
+.score-strip .on b { color: #2A150A; }
+.score-strip.bare .lead { display: none; }
+.score-strip.bare .lead + span { border-left: 0; }
+.score-strip.tight span { padding: 0 7px; gap: 5px; font-size: 12px; }
+.score-strip.tight b { font-size: 16px; }
+.score-strip.tiny span { padding: 0 5px; gap: 3px; font-size: 11px; }
+.score-strip.tiny b { font-size: 14px; }
+.score-strip.tiny .side { width: 9px; height: 9px; }
+/* room for it: the message goes under it on narrow screens, and between it and the menu on wide ones */
+@media (max-width: 1100px) and (min-height: 501px) { body.maxed.has-strip [data-max-root] { padding-top: calc(62px + env(safe-area-inset-top)); } }
+@media (max-width: 600px) { body.maxed.has-strip .board-head { padding-right: 0; } }
+/* a phone held sideways: the strip runs down the left edge, clear of the board */
+@media (max-height: 500px) and (orientation: landscape) {
+  body.maxed .score-strip:not([hidden]) { flex-direction: column; height: auto; max-width: 150px; }
+  .score-strip span { min-height: 32px; justify-content: space-between; }
+  .score-strip span + span { border-left: 0; border-top: 1px solid rgba(207,170,98,.35); }
+}
 .solo-stats b { font-family: var(--display); font-weight: 600; font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .board-fit { width: 100%; max-width: 560px; }
 .tool-btn {
@@ -2879,6 +2908,12 @@ body.returning #daily { display: none; }
     background: var(--bg); padding: 8px 0; margin-block: -8px; box-shadow: 0 -10px 12px -12px rgba(0,0,0,.35); }
 }
 
+/* full screen has no tab bar to stay clear of: standing 64px up, these covered the board's last row there */
+@media (max-width: 900px) {
+  body.maxed :is(.lt-dock, .hg-keys, #cg-keys) { bottom: 0; }
+  body.maxed .lt-dock { background: none; box-shadow: none; }
+}
+
 /* Reduced motion: selected or picked things don't grow or lift; a still outline or ring marks them instead
    (most of these already have a ring or a colour change, which stays) */
 @media (prefers-reduced-motion: reduce) {
@@ -3527,7 +3562,7 @@ body.maxed .end-bar { display: flex; top: max(8px, env(safe-area-inset-top)); le
 body.maxed .end-bar b { margin-right: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body.maxed .end-bar :is(button, a) { white-space: nowrap; }
 body.maxed.has-end-bar .board-head > .status { visibility: hidden; }
-@media (max-width: 1100px) { body.maxed.has-end-bar .mini-stats { display: none; } }
+@media (min-width: 701px) and (max-width: 1250px), (max-height: 500px) and (orientation: landscape) { body.maxed.has-end-bar .score-strip { display: none !important; } }
 /* phones and tablets: at the bottom, above the tab bar on the page itself */
 @media (max-width: 900px) {
   body:not(.maxed) .end-bar { display: flex; left: 50%; transform: translateX(-50%); width: min(560px, calc(100vw - 20px)); bottom: calc(74px + env(safe-area-inset-bottom)); padding: 10px 12px; border-radius: 20px; flex-wrap: wrap; justify-content: center; }

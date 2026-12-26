@@ -3,7 +3,7 @@
 import { test, expect } from '@playwright/test';
 import { GAMES } from '../../public/assets/js/games-data.js';
 
-const SIZES = [['laptop', 1280, 720], ['short laptop window', 1280, 620], ['large screen', 1920, 1080], ['phone', 390, 844], ['small phone', 360, 640]];
+const SIZES = [['laptop', 1280, 720], ['short laptop window', 1280, 620], ['large screen', 1920, 1080], ['phone', 390, 844], ['phone in a browser', 390, 676], ['small phone', 360, 640]];
 const LONG = 'One peg isn’t possible from here. Undo 12 jumps to get it back';
 
 // how far the table reaches past the window, and the buttons that can't be seen
