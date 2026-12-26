@@ -54,6 +54,18 @@ export const stackMin = (cw) => Math.round(cw * 0.04) + Math.max(11, Math.round(
 
 export const suitIcon = (s, cls = '') => '<svg class="' + cls + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#suit-' + s + '"/></svg>';
 
+// The games lay the cards out again when the window changes size. The table can also get wider or narrower on its
+// own: styles that arrive late, or a turned phone that settles after the window said it had. Same answer then.
+export function watchWidth(area) {
+  if (typeof ResizeObserver === 'undefined') return;
+  let seen = area.clientWidth;
+  new ResizeObserver(() => {
+    if (!area.clientWidth || area.clientWidth === seen) return;
+    seen = area.clientWidth;
+    window.dispatchEvent(new Event('resize'));
+  }).observe(area);
+}
+
 // A card table: one element per card, placed by x/y in pixels inside `area`.
 export class Table {
   constructor(area, { count = 52, ids = null } = {}) {
@@ -62,6 +74,7 @@ export class Table {
     this.els = new Map();
     this.idOf = new WeakMap();   // element → card id (a face-down card carries no id or face in the page)
     keyNav(area);
+    watchWidth(area);
     const list = ids || Array.from({ length: count }, (_, i) => i);
     for (const id of list) {
       const el = document.createElement('div');

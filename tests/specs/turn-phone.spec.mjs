@@ -79,3 +79,17 @@ for (const full of [false, true]) {
     });
   }
 }
+
+test('cards are laid out again when their table changes width without the window changing', async ({ page }) => {
+  await page.addInitScript(() => { localStorage.setItem('bgs-consent', '"no"'); localStorage.setItem('bgs-anim', '"fast"'); });
+  for (const slug of ['freecell', 'spider', 'solitaire', 'crazy-eights', 'gin-rummy', 'hearts', 'spades', 'tripeaks', 'pyramid', 'golf']) {
+    await page.goto('/play/' + slug);
+    await expect(page.locator('#area[data-dealt="0"]')).toHaveCount(0, { timeout: 30000 });
+    const before = await settle(page);
+    await page.locator('.card-table, .sol-table').first().evaluate((e) => { e.parentElement.style.boxSizing = 'border-box'; e.parentElement.style.paddingRight = '60px'; });
+    await page.waitForTimeout(300);
+    const after = await settle(page);
+    expect(after.frames[0][2], slug).toBeLessThan(before.frames[0][2] - 40);
+    expect(after.spill, slug + ': ' + after.piece).toBeLessThanOrEqual(before.spill + 8);
+  }
+});

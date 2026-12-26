@@ -1,6 +1,6 @@
 // Klondike Solitaire page: tap a card to auto-move it, or drag it.
 import * as S from './solitaire-engine.js';
-import { faceHTML, faceClass, stackUp, stackDown, stackMin, roomBelow, fitWidth, fitColumns, keyNav } from './cards.js';
+import { faceHTML, faceClass, stackUp, stackDown, stackMin, roomBelow, fitWidth, fitColumns, keyNav, watchWidth } from './cards.js';
 import { store } from './site.js';
 import { onProgressLoaded } from './store.js';
 import { setStatus, confirmNewGame, gameInProgress, levelSwitch, hintButton, stuckBar } from './game-ui.js';
@@ -492,6 +492,7 @@ window.addEventListener('resize', () => {
   cancelAnimationFrame(resizeRaf);
   resizeRaf = requestAnimationFrame(() => { measure(); render(); });
 });
+watchWidth(area);
 
 measure();
 paintRecord();
