@@ -805,7 +805,11 @@ for page, meta, body in pages:
     html = html.replace("{{image}}", SITE + image)
     html = html.replace("{{imagealt}}", htmllib.escape(plain(meta["h1"]) + " on " + SITE_NAME, quote=True))
     html = html.replace("{{jsonld}}", structured_data(meta, body, image, modified))
-    html = html.replace("{{title}}", meta["title"])
+    # Google shows the site name above each result, so a long title drops it to make room for the useful words
+    title = meta["title"]
+    if len(htmllib.unescape(title)) > 60:
+        title = title.removesuffix(" | " + SITE_NAME)
+    html = html.replace("{{title}}", title)
     html = html.replace("{{description}}", meta["description"])
     html = html.replace("{{path}}", "" if meta["path"] == "/" else meta["path"])
     html = html.replace("{{body}}", body)
@@ -829,15 +833,15 @@ for page, meta, body in pages:
         errors.append(f"{meta['_file']}: unfilled placeholder {re.search(r'{{[^}]*}}', html).group(0)}")
 
     # SEO checks
-    t, d = meta["title"], meta["description"]
+    t, d = title, meta["description"]
     if "noindex" not in robots:
         if t in titles:
             errors.append(f"{meta['_file']}: same title as {titles[t]}")
         if d in descriptions:
             errors.append(f"{meta['_file']}: same description as {descriptions[d]}")
         titles[t], descriptions[d] = meta["_file"], meta["_file"]
-        if len(t) > 65:
-            warnings.append(f"{meta['_file']}: title is {len(t)} characters; Google may cut it off after about 60")
+        if len(htmllib.unescape(t)) > 65:
+            warnings.append(f"{meta['_file']}: title is {len(htmllib.unescape(t))} characters; Google may cut it off after about 60")
         if not 40 <= len(d) <= 170:
             warnings.append(f"{meta['_file']}: description is {len(d)} characters; aim for 70–160")
     for tag in re.findall(r"<img\b[^>]*>", body):
