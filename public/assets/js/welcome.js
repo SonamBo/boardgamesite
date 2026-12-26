@@ -32,8 +32,9 @@ const GAMES = [
   { id: 'spider', name: 'Spider Solitaire', blurb: 'Build in suit and win empty columns.' },
   { id: 'hot-dice', name: 'Hot Dice', blurb: 'Score every combo and know when to stop.' },
   { id: 'dice-poker', name: 'Dice Poker', blurb: 'Keep the right dice and know when to stand.' },
+  { id: 'five-dice', name: 'Five Dice', blurb: 'What to keep, which box to fill, and the bonus.' },
   { id: 'cryptogram', name: 'Cryptogram', blurb: 'Crack codes with common words and letter counts.' },
-  { id: 'sudoku', name: 'Sudoku', blurb: 'From the rules to pairs and pointing pairs.' },
+  { id: 'sudoku', name: 'Sudoku', blurb: 'From the rules to pairs, triples and the X-wing.' },
   { id: 'backgammon', name: 'Backgammon', blurb: 'Dice, hitting, bearing off and opening moves.' },
   { id: 'solitaire', name: 'Solitaire', blurb: 'Win more Klondike games with a few habits.' }
 ];

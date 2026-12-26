@@ -1,0 +1,1004 @@
+{
+ "game": "five-dice",
+ "name": "Five Dice",
+ "board": "dice",
+ "play": "/play/five-dice",
+ "intro": "Learn Five Dice from the first roll to a winning plan: what each box scores, the 35-point bonus, which dice to keep and which box to fill, all checked against the best possible play.",
+ "units": [
+  {
+   "id": "basics",
+   "stage": "rules",
+   "name": "How Five Dice works",
+   "blurb": "Turns, boxes and the bonus.",
+   "lessons": [
+    {
+     "slug": "five-dice-how-a-turn-works",
+     "title": "How a Five Dice turn works",
+     "icon": "⚄",
+     "summary": "A Five Dice turn: roll five dice up to three times, keep the ones you like, then fill one box on the scorecard. Learn how a turn works in two minutes.",
+     "wrap": "Up to three rolls, then one box. Next: what the boxes score.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "dice": [
+         4,
+         6,
+         4,
+         2,
+         4
+        ],
+        "label": "Your first roll"
+       },
+       "text": "<p>Five Dice has <strong>13 turns</strong> and <strong>13 boxes</strong> to fill. On each turn you roll five dice, then you may roll again <strong>twice more</strong>, keeping any dice you like each time.</p><p>Then you score the dice in <strong>one empty box</strong>. Each box can be used only once, and the highest total wins.</p>"
+      },
+      {
+       "type": "tap",
+       "position": {
+        "dice": [
+         4,
+         6,
+         4,
+         2,
+         4
+        ],
+        "label": "Your first roll"
+       },
+       "targets": [
+        "d1",
+        "d3",
+        "d5"
+       ],
+       "text": "<p>You rolled three 4s. Keep them, and roll the other two dice again.</p>",
+       "prompt": "Tap the three dice to keep.",
+       "wrong": "Keep all the 4s.",
+       "done": "Now you’d roll the 6 and the 2 again, up to twice."
+      },
+      {
+       "type": "choice",
+       "position": {
+        "dice": [
+         5,
+         2,
+         2,
+         2,
+         6
+        ],
+        "label": "After your second roll"
+       },
+       "text": "<p>You kept a 5 after your first roll. The second roll gave you 2, 2, 2 and 6.</p>",
+       "prompt": "Can you let the 5 go now and keep the 2s?",
+       "options": [
+        "Yes, you can choose again after every roll",
+        "No, a die you kept stays kept"
+       ],
+       "answer": 0,
+       "explain": "Yes. Before each roll you choose afresh which dice to keep."
+      },
+      {
+       "type": "choice",
+       "position": {
+        "dice": [
+         2,
+         3,
+         4,
+         5,
+         6
+        ],
+        "label": "Your first roll"
+       },
+       "text": "<p>You don’t have to use all three rolls.</p>",
+       "prompt": "You roll 2, 3, 4, 5, 6 straight away. What can you do?",
+       "options": [
+        "You must roll again",
+        "Stop and score it"
+       ],
+       "answer": 1,
+       "explain": "Stop whenever you like. This is a large straight, worth 40: you can’t do better in that box."
+      }
+     ]
+    },
+    {
+     "slug": "five-dice-scoring-boxes",
+     "title": "What each box scores",
+     "icon": "▤",
+     "summary": "Every Five Dice box explained: the six number boxes, three and four of a kind, full house, straights, five of a kind and Chance, with practice rolls.",
+     "wrap": "Numbers on the left, patterns on the right. Next: the 35-point bonus.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "dice": [
+         3,
+         3,
+         3,
+         5,
+         1
+        ],
+        "label": "Your roll",
+        "card": {}
+       },
+       "marks": {
+        "threes": "hint",
+        "three": "hint",
+        "chance": "hint"
+       },
+       "text": "<p>On the left, <strong>Ones to Sixes</strong> add up only the dice with that number. Three 3s score 9 in Threes.</p><p>On the right are the patterns:</p><p><strong>Three of a kind, Four of a kind, Chance</strong>: the total of all five dice.<br><strong>Full house</strong> (three of one, two of another): 25.<br><strong>Small straight</strong> (four in a row): 30.<br><strong>Large straight</strong> (five in a row): 40.<br><strong>Five of a kind</strong>: 50.</p>"
+      },
+      {
+       "type": "choice",
+       "position": {
+        "dice": [
+         4,
+         4,
+         4,
+         1,
+         5
+        ],
+        "label": "Your roll",
+        "card": {},
+        "scores": false
+       },
+       "text": "<p>Read the roll.</p>",
+       "prompt": "What do these dice score in Three of a kind?",
+       "options": [
+        "12",
+        "18",
+        "25"
+       ],
+       "answer": 1,
+       "explain": "All five dice count: 4 + 4 + 4 + 1 + 5 = 18. In Fours they’d score only the 4s: 12."
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "dice": [
+         2,
+         2,
+         5,
+         2,
+         5
+        ],
+        "label": "Your roll",
+        "card": {},
+        "scores": false
+       },
+       "targets": [
+        "full"
+       ],
+       "text": "<p>Three 2s and two 5s.</p>",
+       "prompt": "Tap the box where this roll scores 25.",
+       "wrong": "Three of one number and two of another. What’s that called?",
+       "done": "A full house: always 25, whatever the numbers."
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "dice": [
+         6,
+         1,
+         3,
+         5,
+         4
+        ],
+        "label": "Your roll",
+        "card": {},
+        "scores": false
+       },
+       "targets": [
+        "small"
+       ],
+       "text": "<p>Straights can be in any order. Here there’s 3, 4, 5, 6, and a 1 that doesn’t join on.</p>",
+       "prompt": "Tap the box that scores best here.",
+       "wrong": "Four in a row, but not five.",
+       "done": "A small straight: 30."
+      },
+      {
+       "type": "choice",
+       "text": "<p>If a roll doesn’t fit a box, it scores 0 there.</p>",
+       "prompt": "Nothing fits any open box. What happens?",
+       "options": [
+        "You skip the turn",
+        "You must still fill a box, with a 0 if need be",
+        "You roll again"
+       ],
+       "answer": 1,
+       "explain": "Every turn fills one box, so sometimes you take a zero. Choosing where is part of the game."
+      }
+     ]
+    },
+    {
+     "slug": "five-dice-upper-bonus",
+     "title": "The 35-point bonus",
+     "icon": "★",
+     "summary": "Score 63 or more in Ones to Sixes and you get 35 extra points. Learn why 63 means three of each number, and how four of a kind helps you get there.",
+     "wrap": "Three of each number makes 63. Next: a quick rules check.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "dice": [
+         6,
+         6,
+         6,
+         1,
+         6
+        ],
+        "label": "Your roll",
+        "card": {
+         "ones": 3,
+         "twos": 6,
+         "threes": 9,
+         "fours": 12,
+         "fives": 15
+        },
+        "scores": false
+       },
+       "text": "<p>Reach <strong>63 or more</strong> in the six number boxes and you get <strong>35 extra points</strong>.</p><p>63 is exactly <strong>three of each number</strong>: 3 + 6 + 9 + 12 + 15 + 18. This card has three of everything so far: 45, and only Sixes is left.</p>"
+      },
+      {
+       "type": "choice",
+       "position": {
+        "dice": [
+         6,
+         6,
+         6,
+         1,
+         6
+        ],
+        "label": "Your roll",
+        "card": {
+         "ones": 3,
+         "twos": 6,
+         "threes": 9,
+         "fours": 12,
+         "fives": 15
+        },
+        "scores": false
+       },
+       "text": "<p>Look at the dice.</p>",
+       "prompt": "How much will Sixes add, and do you get the bonus?",
+       "options": [
+        "18, and yes",
+        "24, and yes",
+        "24, and no"
+       ],
+       "answer": 1,
+       "explain": "Four 6s score 24. 45 + 24 = 69, which is over 63."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Not every box has to have three.</p>",
+       "prompt": "You put only one 1 in Ones. Which of these makes up for it?",
+       "options": [
+        "Four 2s in Twos",
+        "Two 6s in Sixes",
+        "Nothing, the bonus is gone"
+       ],
+       "answer": 0,
+       "explain": "You’re 2 points short, and a fourth 2 is worth 2 more than three of them."
+      },
+      {
+       "type": "choice",
+       "text": "<p>One more.</p>",
+       "prompt": "What’s the bonus worth, next to other scores?",
+       "options": [
+        "A little less than a large straight",
+        "About the same as Ones",
+        "More than Five of a kind"
+       ],
+       "answer": 0,
+       "explain": "35 points: more than a small straight (30), a little less than a large one (40)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules-check",
+   "stage": "check",
+   "name": "Rules check",
+   "blurb": "Five questions on the rules. Pass to unlock the strategy.",
+   "lessons": [
+    {
+     "slug": "five-dice-rules-check",
+     "xp": 40,
+     "title": "Five Dice rules check",
+     "icon": "🏆",
+     "summary": "Test your Five Dice rules: how many rolls you get, what a full house and straights score, the 63-point target and what to do when nothing fits.",
+     "wrap": "Rules check passed. Now for the strategy.",
+     "steps": [
+      {
+       "type": "choice",
+       "position": {
+        "dice": [
+         2,
+         5,
+         1,
+         3,
+         6
+        ],
+        "label": "Your first roll"
+       },
+       "text": "<p>Question 1.</p>",
+       "prompt": "How many times can you roll in one turn?",
+       "options": [
+        "Once",
+        "Twice",
+        "Up to three times"
+       ],
+       "answer": 2,
+       "explain": "The first roll, then up to two more with the dice you choose."
+      },
+      {
+       "type": "choice",
+       "position": {
+        "dice": [
+         5,
+         5,
+         3,
+         5,
+         5
+        ],
+        "label": "Your roll",
+        "card": {},
+        "scores": false
+       },
+       "text": "<p>Question 2.</p>",
+       "prompt": "What does this roll score in Four of a kind?",
+       "options": [
+        "20",
+        "23",
+        "40"
+       ],
+       "answer": 1,
+       "explain": "All five dice count: 5 + 5 + 3 + 5 + 5 = 23."
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "dice": [
+         3,
+         4,
+         5,
+         2,
+         6
+        ],
+        "label": "Your roll",
+        "card": {},
+        "scores": false
+       },
+       "targets": [
+        "large"
+       ],
+       "text": "<p>Question 3.</p>",
+       "prompt": "Tap the box where this roll scores most.",
+       "wrong": "Put the dice in order: 2, 3, 4, 5, 6.",
+       "done": "Five in a row: a large straight, 40."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Question 4.</p>",
+       "prompt": "How many points do you need in Ones to Sixes for the bonus?",
+       "options": [
+        "50",
+        "63",
+        "100"
+       ],
+       "answer": 1,
+       "explain": "63, the same as three of each number. The bonus is 35."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Question 5.</p>",
+       "prompt": "You already filled Chance. Can you use it again?",
+       "options": [
+        "Yes",
+        "No, each box is used once"
+       ],
+       "answer": 1,
+       "explain": "Each of the 13 boxes is filled once."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strategy",
+   "stage": "strategy",
+   "name": "Keeping, scoring and bad luck",
+   "blurb": "Which dice to keep, which box to fill and what to give up.",
+   "lessons": [
+    {
+     "slug": "what-to-keep-in-five-dice",
+     "title": "What to keep: pairs and threes",
+     "icon": "✓",
+     "summary": "Which dice should you keep in Five Dice? Start with your biggest matching set and roll the rest. Learn when two pair and a spare high die are traps.",
+     "wrap": "Keep the biggest set of matching dice and roll everything else. Next: straights.",
+     "steps": [
+      {
+       "type": "tap",
+       "position": {
+        "dice": [
+         4,
+         4,
+         2,
+         1,
+         6
+        ],
+        "label": "Two rolls left"
+       },
+       "targets": [
+        "d1",
+        "d2"
+       ],
+       "text": "<p>At the start of the game, matching dice are your best friends. They help the number boxes, the of-a-kind boxes and the bonus.</p>",
+       "prompt": "Tap the dice to keep.",
+       "wrong": "Keep only the matching dice.",
+       "done": "The pair of 4s. Keeping the 6 as well looks tempting, but it costs you a die to roll."
+      },
+      {
+       "type": "tap",
+       "position": {
+        "dice": [
+         5,
+         5,
+         5,
+         1,
+         2
+        ],
+        "label": "Two rolls left"
+       },
+       "targets": [
+        "d1",
+        "d2",
+        "d3"
+       ],
+       "text": "<p>With three of a kind it’s even clearer.</p>",
+       "prompt": "Tap the dice to keep.",
+       "wrong": "Keep the three matching dice and roll the other two.",
+       "done": "With two dice and two rolls you have a better than even chance of a fourth 5."
+      },
+      {
+       "type": "tap",
+       "position": {
+        "dice": [
+         6,
+         6,
+         2,
+         2,
+         5
+        ],
+        "label": "Two rolls left"
+       },
+       "targets": [
+        "d1",
+        "d2"
+       ],
+       "text": "<p>Two pair, early in the game. You could keep all four and hope for a full house, but only one die would be rolling.</p>",
+       "prompt": "Tap the pair to keep.",
+       "wrong": "One pair is better than two here. Which is worth more?",
+       "done": "Keep the 6s and roll three. That leaves Sixes, the of-a-kind boxes and a full house all possible."
+      },
+      {
+       "type": "tap",
+       "position": {
+        "dice": [
+         1,
+         1,
+         6,
+         6,
+         2
+        ],
+        "label": "Two rolls left"
+       },
+       "targets": [
+        "d3",
+        "d4"
+       ],
+       "text": "<p>The same choice with a low pair.</p>",
+       "prompt": "Tap the pair to keep.",
+       "wrong": "Which pair is worth more?",
+       "done": "The 6s. Ones is the least valuable box on the card."
+      },
+      {
+       "type": "choice",
+       "position": {
+        "dice": [
+         4,
+         4,
+         4,
+         2,
+         2
+        ],
+        "label": "Two rolls left"
+       },
+       "text": "<p>One surprise.</p>",
+       "prompt": "It’s your first turn and you roll 4, 4, 4, 2, 2, with two rolls left. Every box is open. What’s best on average?",
+       "options": [
+        "Stop: a full house is 25",
+        "Keep the three 4s and roll the 2s"
+       ],
+       "answer": 1,
+       "explain": "Rolling on is better by about 6 points on average. A fourth 4 is worth a lot early on, and a full house is one of the easier boxes to fill later. With one roll left it’s much closer."
+      }
+     ]
+    },
+    {
+     "slug": "five-dice-straights",
+     "title": "Going for a straight",
+     "icon": "↗",
+     "summary": "When to go for a straight in Five Dice: keep four in a row that’s open at both ends, and learn why a gap in the middle halves your chances.",
+     "wrap": "Open at both ends: go for it. Next: which box to fill.",
+     "steps": [
+      {
+       "type": "choice",
+       "position": {
+        "dice": [
+         2,
+         3,
+         4,
+         5,
+         5
+        ],
+        "label": "Two rolls left"
+       },
+       "text": "<p>2, 3, 4, 5 is <strong>open at both ends</strong>: a 1 or a 6 makes a large straight. You also have a pair of 5s.</p>",
+       "prompt": "Two rolls left. What do you keep?",
+       "options": [
+        "2, 3, 4, 5",
+        "The two 5s",
+        "Nothing"
+       ],
+       "answer": 0,
+       "explain": "Keep the run. You already have a small straight (30), and with two rolls you’ll hit a 1 or a 6 more than half the time (5 in 9)."
+      },
+      {
+       "type": "choice",
+       "position": {
+        "dice": [
+         3,
+         4,
+         5,
+         6,
+         6
+        ],
+        "label": "One roll left"
+       },
+       "text": "<p>Here the run is at the end of the line: 3, 4, 5, 6. Only a <strong>2</strong> helps now.</p>",
+       "prompt": "What’s the chance of a 2 with one roll of one die?",
+       "options": [
+        "1 in 6",
+        "1 in 3",
+        "1 in 2"
+       ],
+       "answer": 0,
+       "explain": "One number out of six. An open run has two numbers that work, so it’s twice as good."
+      },
+      {
+       "type": "tap",
+       "position": {
+        "dice": [
+         3,
+         4,
+         5,
+         6,
+         6
+        ],
+        "label": "Two rolls left"
+       },
+       "targets": [
+        "d4",
+        "d5"
+       ],
+       "text": "<p>So with <strong>3, 4, 5, 6 and another 6</strong>, two rolls left and an open card, the pair is better than chasing one number.</p>",
+       "prompt": "Tap the dice to keep.",
+       "wrong": "The run needs exactly a 2. What else do you have?",
+       "done": "The pair of 6s. They can grow into a big score in Sixes."
+      },
+      {
+       "type": "choice",
+       "position": {
+        "dice": [
+         3,
+         4,
+         5,
+         6,
+         6
+        ],
+        "label": "One roll left"
+       },
+       "text": "<p>The same dice, but with only <strong>one roll left</strong>.</p>",
+       "prompt": "What do you keep now?",
+       "options": [
+        "The two 6s",
+        "3, 4, 5, 6, and roll the spare 6"
+       ],
+       "answer": 1,
+       "explain": "Now it’s the run: it already scores 30 as a small straight, so that’s safe, and a 2 would make 40. There’s no time left for the 6s to grow."
+      },
+      {
+       "type": "choice",
+       "position": {
+        "dice": [
+         1,
+         2,
+         3,
+         4,
+         5
+        ],
+        "label": "Two rolls left"
+       },
+       "text": "<p>And if you have it all?</p>",
+       "prompt": "You roll 1, 2, 3, 4, 5 with two rolls left. What now?",
+       "options": [
+        "Keep the 5 and hope for more",
+        "Score 40 and stop"
+       ],
+       "answer": 1,
+       "explain": "Stop. 40 points are too good to risk."
+      }
+     ]
+    },
+    {
+     "slug": "five-dice-which-box",
+     "title": "Which box to fill",
+     "icon": "⌖",
+     "summary": "Three 4s could go in Fours, Three of a kind or Chance. Learn which Five Dice box to choose, and why the number boxes usually come first.",
+     "wrap": "Three or more of a number: use the number box. Next: Chance and zeros.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "dice": [
+         4,
+         4,
+         4,
+         1,
+         6
+        ],
+        "label": "No rolls left",
+        "card": {}
+       },
+       "marks": {
+        "fours": "hint",
+        "three": "hint",
+        "chance": "hint"
+       },
+       "text": "<p>The number in each open box shows what this roll scores there. <strong>Three of a kind</strong> and <strong>Chance</strong> offer 19, and Fours only 12.</p><p>But think of the bonus: you need three 4s in Fours, and here they are. Three of a kind is easier to fill later, with any number.</p>"
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "dice": [
+         4,
+         4,
+         4,
+         1,
+         6
+        ],
+        "label": "No rolls left",
+        "card": {}
+       },
+       "targets": [
+        "fours"
+       ],
+       "text": "<p>So on the first turn:</p>",
+       "prompt": "Tap the best box.",
+       "wrong": "The bonus needs three of each number.",
+       "done": "Fours. It scores 7 less now, but on average you finish about 4 points better off."
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "dice": [
+         6,
+         6,
+         6,
+         6,
+         2
+        ],
+        "label": "No rolls left",
+        "card": {}
+       },
+       "targets": [
+        "sixes"
+       ],
+       "text": "<p>Four 6s! Four of a kind would score 26, Sixes 24.</p>",
+       "prompt": "Tap the best box.",
+       "wrong": "Four 6s is one more than you need for the bonus.",
+       "done": "Sixes. You’re now 6 points ahead for the bonus, which can cover a weak box later."
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "dice": [
+         4,
+         4,
+         4,
+         4,
+         3
+        ],
+        "label": "No rolls left",
+        "card": {
+         "ones": 2,
+         "fours": 16,
+         "threes": 9
+        }
+       },
+       "targets": [
+        "four"
+       ],
+       "text": "<p>The same kind of roll later on: Fours is already full.</p>",
+       "prompt": "Tap the best box.",
+       "wrong": "Which open box is hard to fill any other way?",
+       "done": "Four of a kind. Three of a kind and Chance score the same 19, but four matching dice are rarer. Don’t waste them."
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "dice": [
+         3,
+         3,
+         3,
+         2,
+         1
+        ],
+        "label": "No rolls left",
+        "card": {}
+       },
+       "targets": [
+        "threes"
+       ],
+       "text": "<p>Even low numbers count.</p>",
+       "prompt": "Tap the best box.",
+       "wrong": "Three of a number: which box did the bonus lesson talk about?",
+       "done": "Threes: 9 points and right on target for the bonus. 12 in Three of a kind would be a poor score for that box."
+      }
+     ]
+    },
+    {
+     "slug": "five-dice-chance-and-zeros",
+     "title": "Bad rolls: Chance, Ones and zeros",
+     "icon": "0",
+     "summary": "Every Five Dice game has bad turns. Learn when to use Ones or Chance, and which box to give up when only a zero is left: not the straights.",
+     "wrap": "Low junk goes in Ones, high junk in Chance, and zeros where a box was a long shot. Next: more than one five of a kind.",
+     "steps": [
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "dice": [
+         5,
+         3,
+         2,
+         1,
+         1
+        ],
+        "label": "No rolls left",
+        "card": {}
+       },
+       "targets": [
+        "ones"
+       ],
+       "text": "<p>Three rolls and nothing. It happens.</p>",
+       "prompt": "This roll adds up to only 12. Tap the box where it hurts least.",
+       "wrong": "Chance is best saved for a higher total. Which box is worth least anyway?",
+       "done": "Ones. Even a perfect Ones is only worth 5, so a weak score there costs very little."
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "dice": [
+         6,
+         6,
+         5,
+         4,
+         3
+        ],
+        "label": "No rolls left",
+        "card": {
+         "ones": 2,
+         "small": 30
+        }
+       },
+       "targets": [
+        "chance"
+       ],
+       "text": "<p>Now the total is 24, and Ones and the small straight are gone.</p>",
+       "prompt": "Tap the best box.",
+       "wrong": "Two 6s are too few for the Sixes box. Where do all the dice count?",
+       "done": "Chance: 24 is a good score for it. The average roll adds up to 17 or 18."
+      },
+      {
+       "type": "info",
+       "position": {
+        "dice": [
+         6,
+         5,
+         3,
+         2,
+         1
+        ],
+        "label": "No rolls left",
+        "card": {
+         "ones": 1,
+         "twos": 6,
+         "threes": 9,
+         "three": 20,
+         "small": 30,
+         "chance": 22
+        }
+       },
+       "marks": {
+        "five": "hint",
+        "four": "hint"
+       },
+       "text": "<p>Here the easy boxes are used up. Something has to take a very low score or a zero.</p><p>Ask: <strong>which box was I least likely to fill?</strong> Five of a kind turns up in fewer than 1 turn in 20, even if you try for it every time. <strong>Four of a kind</strong> is next.</p>"
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "dice": [
+         6,
+         5,
+         3,
+         2,
+         1
+        ],
+        "label": "No rolls left",
+        "card": {
+         "ones": 1,
+         "twos": 6,
+         "threes": 9,
+         "three": 20,
+         "four": 22,
+         "small": 30,
+         "chance": 22
+        }
+       },
+       "targets": [
+        "five"
+       ],
+       "text": "<p>Now Four of a kind is filled too. Don’t throw away Fives or Sixes for a 5 or a 6: the bonus is still alive.</p>",
+       "prompt": "Tap the box to give up.",
+       "wrong": "Which box pays only when all five dice match?",
+       "done": "A zero in Five of a kind. It’s the biggest box, but you’d probably never fill it."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Which zero hurts most?</p>",
+       "prompt": "You have to put a 0 somewhere. Which of these should you protect?",
+       "options": [
+        "Five of a kind",
+        "Four of a kind",
+        "Large straight"
+       ],
+       "answer": 2,
+       "explain": "The large straight: 40 points, and if you go for it you’ll make one about 1 turn in 4."
+      }
+     ]
+    },
+    {
+     "slug": "five-dice-extra-fives",
+     "title": "More than one five of a kind",
+     "icon": "🃏",
+     "summary": "Roll a second five of a kind in Five Dice and you get a 100-point bonus, plus a joker for a full house or a straight. Learn the rule and how to use it.",
+     "wrap": "You know the rules and the plan. That’s the whole Five Dice path: go and beat 200!",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "dice": [
+         5,
+         5,
+         5,
+         5,
+         5
+        ],
+        "label": "Your roll",
+        "card": {
+         "ones": 2,
+         "fives": 20,
+         "five": 50
+        }
+       },
+       "marks": {
+        "full": "hint",
+        "small": "hint",
+        "large": "hint"
+       },
+       "text": "<p>If <strong>Five of a kind</strong> already holds 50 and you roll another one, you get <strong>100 bonus points</strong>. You still fill a box as usual.</p><p>The roll is also a <strong>joker</strong>: it counts as a full house (25), a small straight (30) or a large straight (40), even though the dice all match.</p>"
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "dice": [
+         5,
+         5,
+         5,
+         5,
+         5
+        ],
+        "label": "Your roll",
+        "card": {
+         "ones": 2,
+         "fives": 20,
+         "five": 50
+        }
+       },
+       "targets": [
+        "large"
+       ],
+       "text": "<p>Fives is already full, so use the joker.</p>",
+       "prompt": "Tap the best box.",
+       "wrong": "The joker pays full value in three boxes. Which is worth most?",
+       "done": "40 for the large straight, plus the 100 bonus: 140 points in one turn."
+      },
+      {
+       "type": "tap",
+       "pick": true,
+       "position": {
+        "dice": [
+         5,
+         5,
+         5,
+         5,
+         5
+        ],
+        "label": "Your roll",
+        "card": {
+         "ones": 2,
+         "five": 50
+        }
+       },
+       "targets": [
+        "fives"
+       ],
+       "text": "<p>This time Fives is still open.</p>",
+       "prompt": "Tap the best box.",
+       "wrong": "Five 5s are 10 points more than the bonus needs from this box.",
+       "done": "25 in Fives, plus the 100, and you’re 10 ahead for the 35-point bonus. A large straight can still come later."
+      },
+      {
+       "type": "choice",
+       "position": {
+        "dice": [
+         3,
+         3,
+         3,
+         3,
+         3
+        ],
+        "label": "Your roll",
+        "card": {
+         "ones": 2,
+         "five": 0
+        }
+       },
+       "text": "<p>One catch.</p>",
+       "prompt": "You put a 0 in Five of a kind earlier. Now you roll five 3s. What do you get?",
+       "options": [
+        "The 100 bonus and a joker",
+        "A joker, but no 100 bonus",
+        "Nothing special"
+       ],
+       "answer": 1,
+       "explain": "The 100 bonus needs a 50 in the box. The joker still works, so a straight or a full house is yours."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

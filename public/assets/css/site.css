@@ -2707,6 +2707,18 @@ body.returning #daily { display: none; }
 .dice-lesson [data-mark="bad"] .face { box-shadow: 0 0 0 4px #D2564B; }
 .dice-lesson [data-mark="hint"] .face { box-shadow: 0 0 0 4px var(--accent-text); }
 .dice-lesson [data-mark]::before { display: none; }
+/* Five Dice lessons: the scorecard under the dice */
+.d5-card { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; width: 100%; max-width: 460px; }
+.d5-card > div { display: flex; flex-direction: column; background: linear-gradient(180deg, #FCF5E4, #F3E5C6); border: 2px solid #C9A35A; border-radius: 10px; overflow: hidden; }
+.d5-box, .d5-bonus { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex: 1; min-height: 36px; margin: 0; padding: 0 10px; border: 0; border-bottom: 1px solid rgba(74,16,32,.15); background: none; color: #4A1020; font: 700 13px/1.15 var(--body); text-align: left; white-space: nowrap; }
+.d5-card > div > :last-child { border-bottom: 0; }
+.d5-box b { font-style: italic; font-weight: 400; color: #8C5A14; font-variant-numeric: tabular-nums; }
+.d5-box.done { background: rgba(74,16,32,.08); } .d5-box.done b { font-style: normal; font-weight: 700; color: #4A1020; }
+.d5-bonus { background: linear-gradient(180deg, #F7E3AE, #EFD18A); }
+.dice-lesson .d5-box[data-mark="good"], .dice-lesson .d5-box[data-mark="target"] { box-shadow: inset 0 0 0 3px #3F7F4B; }
+.dice-lesson .d5-box[data-mark="bad"] { box-shadow: inset 0 0 0 3px #C0392B; }
+.dice-lesson .d5-box[data-mark="hint"] { box-shadow: inset 0 0 0 3px #C2540F; }
+.d5-box:focus-visible { outline: 3px solid #8E1A2E; outline-offset: -3px; }
 .lp-board.mines-lesson { width: 100%; max-width: 420px; margin: 0 auto; padding: 8px; }
 .mines-lesson .mn { position: relative; }
 .mines-lesson .mn[data-mark]::before { display: none; }
@@ -2762,6 +2774,11 @@ body.returning #daily { display: none; }
 .sdk-lesson .sdk-cell.bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, var(--surface)); }
 .sdk-lesson .sdk-cell[data-mark="hint"] { background: color-mix(in srgb, var(--accent-text) 18%, var(--surface)); }
 .sdk-lesson .sdk-cell[data-mark="hint"]::before { display: none; }
+/* notes that matter for the technique, and the ones it rules out */
+.sdk-lesson .notes .eye { color: var(--accent-text); font-weight: 800; }
+.sdk-lesson .notes .out { position: relative; color: var(--bad); font-weight: 800; }
+.sdk-lesson .notes .out::after { content: ''; position: absolute; left: 50%; top: 50%; width: 1.25em; height: 1px; background: currentColor; transform: translate(-50%, -50%) rotate(-38deg); }
+.sdk-lesson .sdk-cell[data-mark="target"] .notes { inset: 12%; }
 .sdk-lesson .sdk-pad.off { opacity: .45; pointer-events: none; }
 .sdk-lesson .pad-num { min-height: 46px; }
 /* Backgammon lesson board */
