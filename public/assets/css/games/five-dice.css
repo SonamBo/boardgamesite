@@ -8,3 +8,12 @@
 .ornate .fd-name { display: flex; align-items: center; gap: 10px; }
 .ornate .fd-star { font-style: normal; font-size: 22px; color: #E3A81F; text-shadow: 0 1px 0 #8C5A14; }
 @media (max-width: 760px) { .ornate .fd-pat, .ornate .fd-pat-h { display: none; } }
+/* full screen on a phone: shorter rows and a shorter dice tray, so the whole scorecard is in view */
+@media (max-width: 600px) and (max-height: 760px) and (orientation: portrait) { body.maxed .fd-mode, body.maxed .fd-open-only { display: none; } }
+@media (max-width: 600px) and (orientation: portrait) {
+  body.maxed .ornate .dice-wrap .dice-tray { padding: 14px 12px 12px; gap: 8px; }
+  body.maxed .ornate .score-scroll { min-height: 0; }
+  body.maxed .ornate .scorecard :is(th, td) { height: 28px; min-height: 0; padding-top: 0; padding-bottom: 0; line-height: 1.1; }
+  body.maxed .ornate .scorecard tr:has(.fd-star) :is(th, td) { height: 34px; line-height: 1; }
+  body.maxed .ornate .scorecard :is(th, td) button { min-height: 28px; height: 28px; padding-top: 0; padding-bottom: 0; }
+}
