@@ -3,12 +3,12 @@ import { test, expect } from '@playwright/test';
 
 const open = async (page, slug, extra = {}) => {
   await page.addInitScript((x) => {
+    Element.prototype.requestFullscreen = undefined;   // the page itself fills the window: a real full-screen window can't be resized
     if (sessionStorage.getItem('seeded')) return;
     sessionStorage.setItem('seeded', '1');
     localStorage.setItem('bgs-consent', '"no"');
     localStorage.setItem('bgs-anim', '"fast"');
     for (const [k, v] of Object.entries(x)) localStorage.setItem(k, JSON.stringify(v));
-    Element.prototype.requestFullscreen = undefined;
   }, extra);
   await page.goto('/play/' + slug);
   await page.waitForTimeout(250);
