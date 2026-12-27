@@ -1199,7 +1199,8 @@ body.maxed .sdk-wrap { max-width: none; }
   [lang="ru"] .hx-tools .tool-btn svg { width: 18px; height: 18px; }
   [lang="ru"] .sdk-tools .tool-btn { padding-inline: 2px; font-size: 12px; }
 }
-@media (max-width: 340px) { [lang="ru"] .seg button { padding: 0 8px; } }
+@media (max-width: 380px) { [lang="ru"] .panel .seg button { padding: 0 4px; } }
+@media (max-width: 340px) { [lang="ru"] .panel .seg button { font-size: 14px; } [lang="ru"] .sdk-tools .tool-btn { min-width: 0; padding-inline: 0; font-size: 11px; } }
 .tm-wrap { max-width: 720px; padding: 10px; border-radius: 18px; background: radial-gradient(ellipse at 50% 30%, var(--felt-light), var(--felt-dark) 80%); box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.4); }
 .tm-board {
   isolation: isolate;   /* the tiles' stacking stays inside, so a question card shows above them */

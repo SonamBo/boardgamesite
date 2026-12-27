@@ -33,7 +33,7 @@ for (const [slug, h1] of Object.entries(GAMES)) {
     await page.reload();
     for (const width of [375, 320]) {
       await page.setViewportSize({ width, height: 700 });
-      // Russian letters come from the device's own font, which can be wider or narrower: 'Verdana'-like widths have to fit too
+      // Russian letters come from the device's own font, which can be wider or narrower, so spaced-out letters have to fit too
       for (const spacing of ['0', '0.06em']) {
         await page.evaluate((v) => { document.body.style.letterSpacing = v; document.querySelectorAll('button').forEach((b) => { b.style.letterSpacing = v; }); }, spacing);
         await page.waitForTimeout(200);
