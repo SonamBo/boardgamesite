@@ -45,7 +45,7 @@
 <link rel="modulepreload" href="/assets/js/accounts.js">
 <link rel="modulepreload" href="/assets/js/games-data.js">
 
-
+<script type="module" src="/assets/js/learn-path.js"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -57,7 +57,7 @@
    "description": "Learn how to play Pyramid solitaire and the strategy for clearing it: the pairs that make 13, which cards to free first and using the deck wisely.",
    "image": "https://boardgamesite.com/assets/img/og/pyramid.jpg",
    "datePublished": "2026-10-28",
-   "dateModified": "2026-12-26",
+   "dateModified": "2026-12-27",
    "inLanguage": "en",
    "author": {
     "@id": "https://boardgamesite.com/#org"
@@ -239,6 +239,30 @@
     <figcaption>Pressing play loads the video from YouTube.</figcaption>
   </figure>
   <script type="module" src="/assets/js/guide-video.js"></script>
+<section class="path" id="path" data-path="pyramid" aria-labelledby="path-h">
+  <h2 id="path-h">Learn Pyramid Solitaire step by step</h2>
+  <p class="text-2">Learn Pyramid Solitaire in five short lessons: which cards are free, the pairs that make 13, using the deck, choosing the right partner and spotting blocked cards.</p>
+  <div class="path-cta card"><img class="path-cta-fox" src="/assets/img/fox-point.webp" alt="" width="280" height="280"><div><b>Learn Pyramid Solitaire step by step</b><span class="text-2">5 hands-on lessons, unlock as you go.</span></div><a class="btn btn-gold btn-lg" href="/learn/pyramid/path" data-path-cta>Start the Pyramid Solitaire path</a></div>
+  <div class="path-meter"><div class="lp-bar" aria-hidden="true"><span></span></div><span class="path-count muted">5 lessons</span></div>
+  <details class="path-all"><summary>See all 5 lessons</summary>
+  <div class="path-unit"><h3>Rules: How Pyramid works</h3><p>Free cards, pairs that make 13, and the deck.</p>
+    <ol class="path-list">
+      <li><a href="/learn/pyramid/pyramid-free-cards" data-lesson="pyramid-free-cards"><span class="n">1</span><span class="t">Free cards and pairs</span></a></li>
+      <li><a href="/learn/pyramid/pyramid-pairs-and-deck" data-lesson="pyramid-pairs-and-deck"><span class="n">2</span><span class="t">Every pair, and the deck</span></a></li>
+    </ol>
+  </div>
+  <div class="path-unit"><h3>Rules check</h3><p>Five questions on the rules. Pass to unlock the strategy.</p>
+    <ol class="path-list">
+      <li><a href="/learn/pyramid/pyramid-rules-check" data-lesson="pyramid-rules-check"><span class="n">3</span><span class="t">Pyramid rules check</span></a></li>
+    </ol>
+  </div>
+  <div class="path-unit"><h3>Strategy: Clear more pyramids</h3><p>Choosing partners, blocked cards and planning ahead.</p>
+    <ol class="path-list">
+      <li><a href="/learn/pyramid/pyramid-which-partner" data-lesson="pyramid-which-partner"><span class="n">4</span><span class="t">Choose the right partner</span></a></li>
+      <li><a href="/learn/pyramid/pyramid-blocked-cards" data-lesson="pyramid-blocked-cards"><span class="n">5</span><span class="t">Blocked cards and counting</span></a></li>
+    </ol>
+  </div>
+</details></section>
 
   <h2>The layout</h2>
   <p>Pyramid uses one standard deck of 52 cards. <strong>28 cards</strong> are dealt face up in a pyramid of seven rows: one card at the top, two below it, and so on down to seven in the bottom row. Each card is partly covered by the two cards in the row below it. The other <strong>24 cards</strong> form the deck.</p>
@@ -271,7 +295,7 @@
 
   <h2>Strategy: think before you pair</h2>
   <p>Pairing two pyramid cards clears two at once, which is usually best. But sometimes a card has two possible partners: one in the pyramid and one coming from the deck. Before you use a pyramid card, ask whether its partner is buried somewhere you can’t reach. If so, save the free partner for that buried card.</p>
-  <p><strong>Watch out for same-value blocks.</strong> If a 4 sits on top of the only 9 that could clear it, that 4 needs a 9 from somewhere else. Spot these early.</p>
+  <p><strong>Watch out for cards that cover their own partner.</strong> If a 4 sits on top of a 9, those two can’t go together, so the 4 needs a 9 from somewhere else. Spot these early.</p>
 
   <h2>Strategy: count the cards</h2>
   <p>There are four of each rank. Keep a rough count of what’s gone. If three 6s have been used, there is only one 6 left to pair with every remaining 7. If that 6 is at the top of the pyramid, the 7s below it have nowhere to go, and you need to plan the order carefully.</p>

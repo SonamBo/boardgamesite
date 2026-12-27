@@ -3,7 +3,7 @@
  "name": "Spider Solitaire",
  "board": "spider",
  "play": "/play/spider",
- "intro": "A short path through Spider Solitaire: building down, moving same-suit runs and dealing, then why building in suit and emptying columns win games.",
+ "intro": "Learn Spider Solitaire step by step: building down, moving same-suit runs and dealing, then empty columns, hidden cards, the order of moves, and playing with two and four suits.",
  "units": [
   {
    "id": "basics",
@@ -197,7 +197,7 @@
    "id": "strategy",
    "stage": "strategy",
    "name": "Strategy",
-   "blurb": "Same-suit runs and empty columns.",
+   "blurb": "Same-suit runs, empty columns, hidden cards, the order of moves and when to deal.",
    "lessons": [
     {
      "slug": "build-in-suit-spider",
@@ -267,7 +267,7 @@
      "title": "Empty columns",
      "icon": "∅",
      "summary": "An empty column is the most powerful thing in Spider. Learn to win one, why Kings need one, and why you shouldn’t waste it on a low card.",
-     "wrap": "Win empty columns and spend them well. Make your useful moves before you deal. You’re ready to play.",
+     "wrap": "Win empty columns and spend them well. Next: turning over hidden cards.",
      "steps": [
       {
        "type": "info",
@@ -331,6 +331,398 @@
        ],
        "answer": 1,
        "explain": "An empty column is worth more empty. Fill it with a King, or with a card that frees something useful."
+      }
+     ]
+    },
+    {
+     "slug": "uncover-hidden-cards-spider",
+     "title": "Turn hidden cards over",
+     "icon": "↻",
+     "summary": "44 of Spider’s 54 dealt cards start face down. Learn to choose moves that turn one over, and which column to open first.",
+     "wrap": "Turn cards over, shortest column first. Next: the order you move in.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "tab": [
+         "#5S #2H #KH 9S",
+         "#7H #4H 10S",
+         "#QS #4H #AS 8H",
+         "#JH 6H",
+         "#6S #3S #9H 7S",
+         "#2S #8S KS QS",
+         "#3H #AH 2H",
+         "#10H #5H 4S",
+         "#JS #7S AS",
+         "#9S #6S KH"
+        ],
+        "deals": 4
+       },
+       "text": "<p>A game of Spider starts with 54 cards on the table, and <strong>44 of them are face down</strong>. You can’t plan with cards you can’t see.</p><p>So when several moves are possible, prefer one that turns a card over.</p>"
+      },
+      {
+       "type": "choice",
+       "marks": {
+        "9S": "target",
+        "6H": "target"
+       },
+       "text": "<p>A column with few hidden cards is quicker to open, and to empty.</p>",
+       "prompt": "The 9♠ in column 1 and the 6♥ in column 4 can both move. Which has fewer hidden cards under it?",
+       "options": [
+        "The 9♠",
+        "The 6♥"
+       ],
+       "answer": 1,
+       "explain": "The 6♥ has only one. The 9♠ has three."
+      },
+      {
+       "type": "move",
+       "accept": [
+        "6H-t5"
+       ],
+       "text": "<p>Both would turn a card over. Start with the shorter column.</p>",
+       "prompt": "Move the 6♥.",
+       "wrong": "A 6 goes on a 7. Look for the 7♠.",
+       "done": "A Jack turned up, and it’s the last card in its column."
+      },
+      {
+       "type": "move",
+       "goal": "empty",
+       "text": "<p>One more move and the column is empty.</p>",
+       "prompt": "Empty that column.",
+       "wrong": "The J♥ can go on a Queen.",
+       "done": "Two moves, one empty column. Starting on the 9♠ would have left two cards still face down there."
+      }
+     ]
+    },
+    {
+     "slug": "order-of-moves-spider",
+     "title": "The order you move in",
+     "icon": "1 2",
+     "summary": "In Spider the same two moves can work in one order and fail in the other. Learn to start with the higher card and to borrow an empty column.",
+     "wrap": "High cards first, and give the empty column back. Next: when to deal.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "tab": [
+         "#5S #2H 9S",
+         "#7H 10H",
+         "#QS #4H 8H",
+         "#JH #3S 6H",
+         "#6S #9H 4S",
+         "#8S KS",
+         "#3H #AH KH",
+         "#10S #5H 2S",
+         "#JS #7S AS",
+         "#9S #6S 6S"
+        ],
+        "deals": 4
+       },
+       "text": "<p>The 8♥ can go on the 9♠. The 9♠ can go on the 10♥. You’d like to do <strong>both</strong>.</p><p>But an 8♥ on a 9♠ is a mixed pair, and a mixed pair can’t move together.</p>"
+      },
+      {
+       "type": "move",
+       "accept": [
+        "9S-t2"
+       ],
+       "text": "<p>So which move comes first?</p>",
+       "prompt": "Make the move that lets you do both.",
+       "wrong": "Now the 9♠ is stuck under a heart. Move the 9♠ first.",
+       "done": "Now the 9♠ is where it should be."
+      },
+      {
+       "type": "move",
+       "accept": [
+        "8H-t2"
+       ],
+       "text": "<p>And now the other one.</p>",
+       "prompt": "Move the 8♥ onto the 9♠.",
+       "wrong": "The 9♠ is on the 10♥ now.",
+       "done": "Both done, and two cards turned over. Start with the higher card."
+      },
+      {
+       "type": "move",
+       "position": {
+        "tab": [
+         "#4S JS 10H",
+         "#7H 8S",
+         "#QS #4H QH",
+         "#9H #3S 6H",
+         "#6S #9H 4S",
+         "#8S KS",
+         "",
+         "#10S #5H 2S",
+         "#JS #7S AS",
+         "#9S #6S 4H"
+        ],
+        "deals": 3
+       },
+       "accept": [
+        "10H-t7"
+       ],
+       "text": "<p>An empty column lets you take a mixed run apart. Here the J♠ would fit on the Q♥, but the 10♥ is in the way.</p>",
+       "prompt": "Park the 10♥ in the empty column.",
+       "wrong": "Move just the 10♥, into column 7.",
+       "done": "Now the Jack can move."
+      },
+      {
+       "type": "move",
+       "accept": [
+        "JS-t3"
+       ],
+       "text": "<p>The Jack’s turn.</p>",
+       "prompt": "Move the J♠ onto the Queen.",
+       "wrong": "A Jack goes on a Queen.",
+       "done": "That turned a card over."
+      },
+      {
+       "type": "move",
+       "accept": [
+        "10H-t3"
+       ],
+       "text": "<p>Don’t leave the 10♥ sitting there.</p>",
+       "prompt": "Put the 10♥ back on the Jack.",
+       "wrong": "The J♠ is in column 3 now.",
+       "done": "The run has moved, a card is turned over, and the column is empty again. You only borrowed it."
+      }
+     ]
+    },
+    {
+     "slug": "when-to-deal-spider",
+     "title": "When to deal",
+     "icon": "▦",
+     "summary": "A new row in Spider covers every column at once. Learn what to do before you deal, why no column may be empty, and when it’s time.",
+     "wrap": "Useful moves first, fill the gap well, then deal. Next: two suits.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "tab": [
+         "#7H 6H",
+         "#8S 5H",
+         "",
+         "#9S 3S",
+         "#8H KH QH JH",
+         "#4H AS",
+         "#2S KS",
+         "#10S JS",
+         "#6S 3H",
+         "#9S 5S"
+        ],
+        "deals": 2,
+        "rows": [
+         "4H 7S 10H 2S 7H QS 9H 10S 2H 4S"
+        ]
+       },
+       "text": "<p>Dealing puts a new card on <strong>every column</strong>. Whatever you’ve tidied gets covered, so make your useful moves first.</p><p>There are only five deals in a game.</p>"
+      },
+      {
+       "type": "move",
+       "accept": [
+        "5H-t1"
+       ],
+       "text": "<p>There’s still a move that keeps a suit together and turns a card over.</p>",
+       "prompt": "Make it before you deal.",
+       "wrong": "Look for a card that can go on the next one up in its own suit.",
+       "done": "5♥ on 6♥, and a new card to look at."
+      },
+      {
+       "type": "move",
+       "accept": [
+        "KH-t3"
+       ],
+       "text": "<p>You <strong>can’t deal while a column is empty</strong>. So choose what goes there: a King with its run is best, because a King can’t go anywhere else.</p>",
+       "prompt": "Fill the empty column with the best run.",
+       "wrong": "Look for the King that already has a run under it, all in hearts.",
+       "done": "A home for the King, and it turned over another card."
+      },
+      {
+       "type": "move",
+       "accept": [
+        "deal"
+       ],
+       "text": "<p>Every column has a card, and nothing useful is left to do.</p>",
+       "prompt": "Deal a row.",
+       "wrong": "Tap “Deal a row”.",
+       "done": "Ten new cards. Now look for moves again, in suit first."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Some players put off dealing as long as they can.</p>",
+       "prompt": "What’s a good moment to deal?",
+       "options": [
+        "When no useful move is left",
+        "As soon as you can",
+        "Never, if you can help it"
+       ],
+       "answer": 0,
+       "explain": "Moving cards back and forth doesn’t help. Once the useful moves are done, you need new cards."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "more-suits",
+   "stage": "strategy",
+   "name": "Two and four suits",
+   "blurb": "What changes when there’s more than one suit.",
+   "lessons": [
+    {
+     "slug": "two-suit-spider",
+     "title": "Playing with two suits",
+     "icon": "♠♥",
+     "summary": "Two-suit Spider is a real step up from one suit. Learn when a mixed move is worth it, how to choose between two homes, and how to finish a run.",
+     "wrap": "In suit first, mixed moves with a reason. Next: all four suits.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "tab": [
+         "#5S 7H",
+         "#4H #9H 8S",
+         "#JS 8H",
+         "#3S #2S QS",
+         "#AH KH",
+         "#6H 3S",
+         "#10S JH",
+         "#7S 5S",
+         "#QH AS",
+         "#2H 10H"
+        ],
+        "deals": 4
+       },
+       "text": "<p>With one suit, every run you build can move. With two, <strong>about half</strong> the cards that fit are the wrong suit.</p><p>Each mixed join has to be taken apart later, so make it only for a good reason.</p>"
+      },
+      {
+       "type": "move",
+       "accept": [
+        "7H-t3"
+       ],
+       "text": "<p>The 7♥ fits on both 8s.</p>",
+       "prompt": "Move it to the one that keeps the suit.",
+       "wrong": "Hearts go on hearts if they can.",
+       "done": "7♥ on 8♥ can move as a pair later."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Good reasons for a mixed move are: it turns over a card, it empties a column, or it frees a card for a move in suit.</p>",
+       "prompt": "A mixed move only moves a card from one face-up card to another. Should you make it?",
+       "options": [
+        "No, it gains nothing",
+        "Yes, every move helps"
+       ],
+       "answer": 0,
+       "explain": "You’d swap one join for another. Wait until it leads somewhere."
+      },
+      {
+       "type": "move",
+       "position": {
+        "tab": [
+         "#JS KH QH JH 10H 9H 8H 7H 6H 5H",
+         "#3S 4H 3H 2H AH",
+         "#5S 8S",
+         "#9H 7S",
+         "#4S KS",
+         "#2H QS",
+         "#6S JS",
+         "#10H 3S",
+         "#7H 9S",
+         "#QH 6S"
+        ],
+        "deals": 1,
+        "done": 3
+       },
+       "goal": "complete",
+       "text": "<p>This hearts run goes from the King down to the 5. The rest is waiting in the next column.</p>",
+       "prompt": "Finish the run.",
+       "wrong": "Move the 4♥ and everything below it onto the 5♥.",
+       "done": "King to Ace in one suit: cleared away. Four runs done."
+      }
+     ]
+    },
+    {
+     "slug": "four-suit-spider",
+     "title": "Playing with four suits",
+     "icon": "♠♥♦♣",
+     "summary": "Four-suit Spider is the hardest. Learn to pick the one home in three that’s right, to value empty columns, and to use Hint and Undo to learn.",
+     "wrap": "That’s the whole course. Try two suits first, then four.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "tab": [
+         "#5S 6D",
+         "#4H 7S",
+         "#JC 7D",
+         "#3S 7H",
+         "#AH KC",
+         "#6H 3S",
+         "#10S JH",
+         "#7S 9C",
+         "#QH AS",
+         "#2H 10H"
+        ],
+        "deals": 4
+       },
+       "text": "<p>With four suits, only <strong>one card in four</strong> that fits is the right suit. Full runs come late, and empty columns matter even more.</p><p>Every deal here can be won, but it takes patience.</p>"
+      },
+      {
+       "type": "move",
+       "accept": [
+        "6D-t3"
+       ],
+       "text": "<p>The 6♦ fits on three different 7s.</p>",
+       "prompt": "Choose the right one.",
+       "wrong": "Only one of those 7s is a diamond.",
+       "done": "6♦ on 7♦. In a four-suit game, take a chance like that whenever you can."
+      },
+      {
+       "type": "move",
+       "position": {
+        "tab": [
+         "#QS #5D 9S 8H",
+         "#4H 10S",
+         "#JC KC",
+         "#3S 9H",
+         "#AH 5C",
+         "#6H 3S",
+         "#10D QD",
+         "",
+         "#QH AS",
+         "#2H 6S"
+        ],
+        "deals": 3
+       },
+       "accept": [
+        "8H-t4"
+       ],
+       "text": "<p>The 9♠ belongs on the 10♠, but the 8♥ is lying on it. You could park the 8♥ in the empty column. Is there anything better?</p>",
+       "prompt": "Move the 8♥ out of the way without using the empty column.",
+       "wrong": "Keep the empty column. The 8♥ has a home in its own suit: look for the 9♥.",
+       "done": "In suit, and the empty column is still empty."
+      },
+      {
+       "type": "move",
+       "accept": [
+        "9S-t2"
+       ],
+       "text": "<p>Now the way is clear.</p>",
+       "prompt": "Join the two spades.",
+       "wrong": "The 10♠ is in column 2.",
+       "done": "Two joins in suit, and a card turned over."
+      },
+      {
+       "type": "choice",
+       "text": "<p><strong>Hint</strong> shows the next step of a way to win. If your game can’t be won any more, it tells you.</p>",
+       "prompt": "Hint says the game can’t be won from here. What now?",
+       "options": [
+        "Undo until it can be, and try another way",
+        "Deal another row and hope"
+       ],
+       "answer": 0,
+       "explain": "Undo as far as you like. Seeing where it went wrong is the best way to learn."
       }
      ]
     }

@@ -8,7 +8,7 @@
 //   move    make the right move: "accept" (move names), "goal" (check, mate, capture, castle, promote, king, again)
 //           or "line" (a sequence: your move, the reply, your move…)
 //           "free": true lets the person make any moves until the goal is met, with Hint and Start over;
-//           "max" is the most slides it may take (Sliding Tiles)
+//           "max" is the most slides it may take (Sliding Tiles); a card or tile game with no moves left starts over
 //   choice  a multiple-choice question
 import { makeBoard } from './learn-boards.js';
 import { complete, isDone } from './learn-progress.js';
@@ -166,18 +166,18 @@ export function runLesson(el, course, lesson, next, index, opts = {}) {
     $('.lp-retry').onclick = () => { again(); note(s.prompt); };
     $('.lp-hint').onclick = () => {
       const name = board.hint && board.hint();
-      if (name) { board.mark({ [name]: 'hint' }); note('Slide the marked tile.'); } else note('You’re a long way from the goal now. Start over and try a shorter way.');
+      if (name) { board.mark(Object.fromEntries(name.split('+').map((n) => [n, 'hint']))); note(board.hintText ? board.hintText(name) : 'Slide the marked tile.'); } else note(board.hintText ? 'It can’t be cleared from here any more. Start over and try another way.' : 'You’re a long way from the goal now. Start over and try a shorter way.');
     };
     board.interactive(true);
     board.onMove((name, facts) => {
       used += facts.slides || 1;
       if (facts[s.goal] && !(s.max && used > s.max)) { ready(s.done); return true; }
-      if (s.max && used >= s.max) {
+      if ((s.max && used >= s.max) || facts.stuck) {
         tries++; mistakes++;
         play('error');
-        feedback(s.wrong || 'That’s ' + s.max + ' slides, and it isn’t done yet. Try again from the start.', 'bad');
+        feedback(s.wrong || (facts.stuck ? 'No moves left. Try again from the start.' : 'That’s ' + s.max + ' slides, and it isn’t done yet. Try again from the start.'), 'bad');
         board.interactive(false);
-        later(() => { again(); $('.lp-task').textContent = s.prompt; board.interactive(true); }, 900);
+        later(() => { again(); $('.lp-task').textContent = s.prompt; board.interactive(true); }, facts.stuck ? 1800 : 900);
         return true;
       }
       note(s.max ? used + ' of ' + s.max + ' slides used.' : s.prompt);

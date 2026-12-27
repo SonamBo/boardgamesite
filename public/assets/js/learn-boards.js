@@ -28,6 +28,7 @@ import { hexBoardSvg } from './hex-board.js';
 import { squareLabels, pointLabels, columnLabels, pitLabels, GO_LETTERS } from './board-labels.js';
 import * as MORRIS from './morris-board.js';
 import { dotsSvg } from './dots-board.js';
+import { faceHtml as tileFace, NAMES as TILE_NAMES } from './tile-faces.js';
 import { faceHTML, faceClass } from './cards.js';   // the same card faces as the card games   // moves slide and stones pop in, as in the games
 
 const FILES = 'abcdefgh';
@@ -1255,8 +1256,127 @@ function tilesBoard(el) {
   });
 }
 
+// ---------- Golf, TriPeaks and Pyramid ----------
+// One table for the three: tap a card to play it, or in Pyramid two cards that make 13; tap the deck to draw.
+function peaksBoard(el, game) {
+  const b = base(el);
+  const A = RULES[game], pyr = game === 'pyramid', step = game === 'golf' ? 0.42 : pyr ? 0.66 : 0.72;
+  let S, sel = null, lastCard = null;
+  el.className = 'sol-lesson pk-lesson lp-board pk-' + game;
+  el.innerHTML = '<div class="pk-area"></div><div class="pk-foot"></div>';
+  const live = (id, i) => (i < 0 ? S.waste.slice(-2).includes(id) : A.free(S, i));
+  function render() {
+    const back = '<span class="pc back"></span>';
+    let low = 0;
+    const cards = S.cards.map((c, i) => {
+      if (S.gone[i]) return '';
+      const code = A.cardCode(c.id), up = game !== 'tripeaks' || A.free(S, i), y = c.y * step;
+      low = Math.max(low, y);
+      return '<div class="sl-card" style="left:calc(var(--cw) * ' + c.x + ');top:calc(var(--cw) * ' + y.toFixed(2) + ')">' +
+        (up ? cardFace(c.id, code, b, (sel === code ? ' sel' : '') + (A.free(S, i) ? '' : ' covered')) : back) + '</div>';
+    }).join('');
+    const area = el.querySelector('.pk-area');
+    if (game === 'golf') area.style.width = 'calc(var(--cw) * ' + (Math.max(...S.cards.map((c) => c.x)) + 1) + ')';   // a small table sits in the middle
+    area.style.height = 'calc(var(--cw) * ' + (low + 1.4).toFixed(2) + ')';
+    area.innerHTML = cards;
+    // the waste: in Pyramid its top two cards are both in play, so both show
+    const w = S.waste.slice(pyr ? -2 : -1), n = S.stock.length, again = !n && S.passes && S.waste.length;
+    el.querySelector('.pk-foot').innerHTML =
+      '<button type="button" class="pk-deck' + (n ? ' pc back' : ' sl-slot') + '" data-at="draw" data-mark="' + (b.marks.draw || '') + '" aria-label="Deck: ' + (n ? n + ' left, tap to draw' : again ? 'turn the waste over' : 'empty') + '"' + (n || again || b.tapFn ? '' : ' disabled') + '>' + (n || !again ? '' : '↻') + '</button>' +
+      '<div class="pk-waste">' + (w.length ? w.map((id) => { const code = A.cardCode(id); return cardFace(id, code, b, (sel === code ? ' sel' : '') + (lastCard === code ? ' moved' : '')); }).join('') : '<span class="sl-slot" aria-label="No waste cards"></span>') + '</div>' +
+      '<span class="cl-note">' + (n ? 'Deck: ' + n + (n === 1 ? ' card' : ' cards') : again ? 'Tap to go through the deck again' : 'The deck is empty') + '</span>';
+  }
+  const shake = (at) => { const t = el.querySelector('[data-at="' + at + '"]'); if (t) { t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); } sound('error'); };
+  function doMove(x, fromPerson) {
+    const prev = { S, lastCard }, r = A.apply(S, x);
+    S = r.s; sel = null; lastCard = S.waste.length ? A.cardCode(S.waste[S.waste.length - 1]) : null;
+    if (fromPerson) b.marks = {};
+    sound(x.draw ? 'card' : 'found');
+    render();
+    if (fromPerson && b.moveFn && b.moveFn(x.name, r.f) === false) setTimeout(() => { ({ S, lastCard } = prev); render(); }, 650);
+    return r.f;
+  }
+  function tap(at) {
+    if (b.tapFn) return b.tapFn(at);
+    if (!b.live) return;
+    const all = A.list(S), one = all.find((x) => x.name === at);
+    if (one) return doMove(one, true);
+    if (!pyr || at === 'draw') return shake(at);
+    if (sel && sel !== at) {
+      const m = all.find((x) => x.name === sel + '+' + at || x.name === at + '+' + sel);
+      if (m) return doMove(m, true);
+      sel = null; render();
+      return shake(at);
+    }
+    const i = S.cards.findIndex((c, k) => !S.gone[k] && A.cardCode(c.id) === at), id = i >= 0 ? S.cards[i].id : S.waste.find((c) => A.cardCode(c) === at);
+    if (!live(id, i)) return shake(at);
+    sel = sel === at ? null : at;
+    sound('select');
+    render();
+  }
+  el.addEventListener('click', (e) => { const t = e.target.closest('[data-at]'); if (t) { const at = t.dataset.at; tap(at); el.querySelector('[data-at="' + at + '"]')?.focus({ preventScroll: true }); } });
+  return Object.assign(b, {
+    set(p) { S = A.load(p); sel = null; lastCard = null; render(); },
+    play(name) { const x = A.find(S, name); return x ? doMove(x, false) : null; },
+    moves: () => A.list(S).map((x) => x.name),
+    hint() { const way = A.solve(S); return way && way[0]; },
+    hintText: (name) => (name === 'draw' ? (S.stock.length ? 'Draw a card from the deck.' : 'Turn the deck over.') : name.includes('+') ? 'Take the two marked cards.' : 'Play the marked card.'),
+    mark(map) { b.marks = map || {}; render(); },
+    interactive(on) { b.live = on; if (!on) sel = null; render(); },
+    side: () => 0
+  });
+}
+
+// ---------- Tile Match ----------
+// Tap two free tiles with the same picture, as in the game. Free tiles are lit, blocked ones dim.
+function tileMatchBoard(el) {
+  const b = base(el);
+  const A = RULES.tilematch;
+  let S, sel = null;
+  el.className = 'lp-board tm-lesson';
+  function render() {
+    el.innerHTML = '<div class="tm-wrap" style="--span:' + S.cols + '"><div class="tm-board" style="--cols:' + S.cols + ';--rows:' + S.rows + '">' + S.slots.map((t, i) => {
+      if (!S.present[i]) return '';
+      const free = A.free(S, i);
+      return '<button type="button" class="tm-tile z' + t.z + (free ? ' free' : '') + (sel === t.name ? ' sel' : '') + '" data-at="' + t.name + '" data-mark="' + (b.marks[t.name] || '') + '" style="--x:' + t.x + ';--y:' + t.y + ';--z:' + t.z + ';z-index:' + (t.z * 100 + Math.round(t.y * 2) * 10 + Math.round(t.x)) + '" aria-label="' + TILE_NAMES[t.f] + (free ? ', free' : ', blocked') + (sel === t.name ? ', selected' : '') + '">' + tileFace(t.f) + '</button>';
+    }).join('') + '</div></div>';
+  }
+  const shake = (at) => { const t = el.querySelector('[data-at="' + at + '"]'); if (t) t.classList.add('shake'); sound('error'); };
+  function doMove(x, fromPerson) {
+    const prev = S, r = A.apply(S, x);
+    S = r.s; sel = null;
+    if (fromPerson) b.marks = {};
+    sound('capture');
+    render();
+    if (fromPerson && b.moveFn && b.moveFn(x.name, r.f) === false) setTimeout(() => { S = prev; render(); }, 650);
+    return r.f;
+  }
+  function tap(at) {
+    if (b.tapFn) return b.tapFn(at);
+    if (!b.live) return;
+    const i = S.slots.findIndex((t) => t.name === at);
+    if (!A.free(S, i)) return shake(at);
+    const m = sel && A.list(S).find((x) => x.name === sel + '+' + at || x.name === at + '+' + sel);
+    if (m) return doMove(m, true);
+    sel = sel === at ? null : at;   // a different picture: that one is picked up instead, as in the game
+    sound('select');
+    render();
+  }
+  el.addEventListener('click', (e) => { const t = e.target.closest('[data-at]'); if (t) { const at = t.dataset.at; tap(at); el.querySelector('[data-at="' + at + '"]')?.focus({ preventScroll: true }); } });
+  return Object.assign(b, {
+    set(p) { S = A.load(p); sel = null; render(); },
+    play(name) { const x = A.find(S, name); return x ? doMove(x, false) : null; },
+    moves: () => A.list(S).map((x) => x.name),
+    hint() { const way = A.solve(S); return way && way[0]; },
+    hintText: () => 'Take the two marked tiles.',
+    mark(map) { b.marks = map || {}; render(); },
+    interactive(on) { b.live = on; if (!on) sel = null; render(); },
+    side: () => 0
+  });
+}
+
 export function makeBoard(kind, el) {
-  const board = kind === 'chess' ? chessBoard(el) : kind === 'checkers' ? checkersBoard(el) : kind === 'russian-checkers' ? checkersBoard(el, RK) : kind === 'brazilian-checkers' ? checkersBoard(el, BK) : kind === 'hex' ? hexBoard(el) : kind === 'morris' ? morrisBoard(el) : kind === 'dots' ? dotsBoard(el) : kind === 'tricks' ? tricksBoard(el) : kind === 'gin' ? ginBoard(el) : kind === 'freecell' ? freecellBoard(el) : kind === 'spider' ? spiderBoard(el) : kind === 'dice' ? diceBoard(el) : kind === 'mines' ? minesBoard(el) : kind === 'nonogram' ? nonogramBoard(el) : kind === 'merge' ? mergeBoard(el) : kind === 'tiles' ? tilesBoard(el) : kind === 'cryptogram' ? cryptogramBoard(el) : kind === 'mancala' ? mancalaBoard(el) : kind === 'sudoku' ? sudokuBoard(el) : kind === 'backgammon' ? backgammonBoard(el) : kind === 'solitaire' ? solitaireBoard(el) : ruleBoard(kind, el);
+  const board = kind === 'golf' || kind === 'tripeaks' || kind === 'pyramid' ? peaksBoard(el, kind) : kind === 'tilematch' ? tileMatchBoard(el) : kind === 'chess' ? chessBoard(el) : kind === 'checkers' ? checkersBoard(el) : kind === 'russian-checkers' ? checkersBoard(el, RK) : kind === 'brazilian-checkers' ? checkersBoard(el, BK) : kind === 'hex' ? hexBoard(el) : kind === 'morris' ? morrisBoard(el) : kind === 'dots' ? dotsBoard(el) : kind === 'tricks' ? tricksBoard(el) : kind === 'gin' ? ginBoard(el) : kind === 'freecell' ? freecellBoard(el) : kind === 'spider' ? spiderBoard(el) : kind === 'dice' ? diceBoard(el) : kind === 'mines' ? minesBoard(el) : kind === 'nonogram' ? nonogramBoard(el) : kind === 'merge' ? mergeBoard(el) : kind === 'tiles' ? tilesBoard(el) : kind === 'cryptogram' ? cryptogramBoard(el) : kind === 'mancala' ? mancalaBoard(el) : kind === 'sudoku' ? sudokuBoard(el) : kind === 'backgammon' ? backgammonBoard(el) : kind === 'solitaire' ? solitaireBoard(el) : ruleBoard(kind, el);
   board.onMove = (fn) => { board.moveFn = fn; };
   // boards that disable squares outside tap mode need a repaint when tap mode starts or ends
   board.onTap = (fn) => { const was = !!board.tapFn; board.tapFn = fn; if (was !== !!fn) board.mark(board.marks); };
