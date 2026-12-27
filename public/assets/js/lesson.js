@@ -7,10 +7,11 @@
 //   tap     tap every target square (or, with "pick": true, the one right answer)
 //   move    make the right move: "accept" (move names), "goal" (check, mate, capture, castle, promote, king, again)
 //           or "line" (a sequence: your move, the reply, your move…)
+//           or "points" (Letter Tiles: a play that scores at least this many)
 //           "free": true lets the person make any moves until the goal is met, with Hint and Start over;
 //           "max" is the most slides it may take (Sliding Tiles); a card or tile game with no moves left starts over
 //   choice  a multiple-choice question
-import { makeBoard } from './learn-boards.js';
+import { makeBoard, readyBoard } from './learn-boards.js';
 import { complete, isDone } from './learn-progress.js';
 import { track } from './firebase.js';
 import { play } from './sound.js';
@@ -24,6 +25,7 @@ async function start(el) {
   let course;
   try {
     course = await (await fetch('/assets/learn/' + game + '.json')).json();
+    await readyBoard(course.board);
   } catch (e) {
     el.innerHTML = '<p class="muted">The interactive lesson couldn’t load. Check your connection and refresh.</p>';
     return;
@@ -257,7 +259,7 @@ export function runLesson(el, course, lesson, next, index, opts = {}) {
       board.onMove((name, facts) => {
         const want = line ? line[at] : null;
         const ok = line ? name === want || name === want + 'q'
-          : (s.accept && s.accept.includes(name)) || (s.goal && (s.goal === 'any' || facts[s.goal]));
+          : (s.accept && s.accept.includes(name)) || (s.points && facts.score >= s.points && (!s.goal || facts[s.goal])) || (!s.points && s.goal && (s.goal === 'any' || facts[s.goal]));
         if (!ok) {
           tries++; mistakes++;
           play('error');
@@ -312,6 +314,7 @@ export function runLesson(el, course, lesson, next, index, opts = {}) {
 
   function wrongText(s, facts) {
     if (facts && facts.clash) return 'That number is already in the same row, column or box. Try again.';
+    if (s.points && facts) return 'That scores ' + facts.score + '. ' + (s.wrong || 'There’s a better play.');
     if (s.wrong) return s.wrong;
     if (s.goal === 'mate' && facts.stalemate) return 'That’s stalemate: Black has no legal move but isn’t in check, so it’s a draw. Find the mate.';
     if (s.goal === 'mate') return facts.check ? 'Check, but not mate: the king can still escape. Look again.' : 'That isn’t checkmate. Look for a move that leaves the king nowhere to go.';

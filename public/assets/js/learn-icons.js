@@ -30,10 +30,12 @@ export const LEARN_ICONS = [
   { game: 'tripeaks', name: 'TriPeaks', icon: '▲' },
   { game: 'pyramid', name: 'Pyramid Solitaire', icon: '13' },
   { game: 'golf', name: 'Golf Solitaire', icon: '⛳' },
+  { game: 'crazy-eights', name: 'Crazy Eights', icon: '8♣' },
   { game: 'hot-dice', name: 'Hot Dice', icon: 'die:5' },
   { game: 'dice-poker', name: 'Dice Poker', icon: 'die:6' },
   { game: 'five-dice', name: 'Five Dice', icon: 'die:4' },
   { game: 'cryptogram', name: 'Cryptogram', icon: 'A?' },
+  { game: 'letter-tiles', name: 'Letter Tiles', icon: 'OX' },
   { game: 'sudoku', name: 'Sudoku', icon: 'sdk' },
   { game: 'backgammon', name: 'Backgammon', icon: 'bgm' },
   { game: 'solitaire', name: 'Solitaire', icon: 'card' }

@@ -3,7 +3,7 @@
  "name": "Chess",
  "board": "chess",
  "play": "/play/chess",
- "intro": "Learn chess from zero: how every piece moves, check and checkmate, the special moves, then the tactics and checkmate patterns that win games. Every lesson is hands-on, on a real board.",
+ "intro": "Learn chess from zero: how every piece moves, check and checkmate, the special moves, then the tactics, checkmate patterns, endings and a first opening. Every lesson is hands-on, on a real board.",
  "ladder": [
   {
    "id": "penny",
@@ -883,7 +883,7 @@
    "id": "tactics",
    "stage": "strategy",
    "name": "Winning material",
-   "blurb": "Forks, pins, skewers and free pieces: the tactics that decide most games.",
+   "blurb": "Forks, pins, skewers, discovered attacks and free pieces: the tactics that decide most games.",
    "lessons": [
     {
      "slug": "free-pieces",
@@ -972,7 +972,7 @@
      "slug": "pins-and-skewers",
      "title": "Pins and skewers in chess",
      "summary": "A pin stops a piece moving because something more valuable is behind it. A skewer is the reverse. Learn both with puzzles.",
-     "wrap": "Pins and skewers come from bishops, rooks and queens on long lines. Next: checkmate patterns.",
+     "wrap": "Pins and skewers come from bishops, rooks and queens on long lines. Next: discovered attacks.",
      "steps": [
       {
        "type": "info",
@@ -1019,6 +1019,122 @@
       }
      ],
      "icon": "📌"
+    },
+    {
+     "slug": "discovered-attack",
+     "title": "Discovered attacks in chess",
+     "icon": "↯",
+     "summary": "In a discovered attack one piece steps aside and the piece behind it attacks. Learn to spot them in chess and win a queen with one.",
+     "wrap": "Look for your own pieces standing in each other’s way. Next: removing the defender.",
+     "steps": [
+      {
+       "type": "info",
+       "position": "6k1/pp3ppp/2pq4/8/8/3B4/PPP2PPP/3R2K1 w - - 0 1",
+       "marks": {
+        "d1": "hint",
+        "d3": "target",
+        "d6": "bad"
+       },
+       "text": "<p>Sometimes your own piece is blocking your rook, bishop or queen. When it moves away, the piece behind it attacks. That’s a <strong>discovered attack</strong>.</p><p>Here the bishop on d3 stands between the rook on d1 and the black queen on d6.</p>"
+      },
+      {
+       "type": "move",
+       "position": "6k1/pp3ppp/2pq4/8/8/3B4/PPP2PPP/3R2K1 w - - 0 1",
+       "line": [
+        "d3h7",
+        "g8h7",
+        "d1d6"
+       ],
+       "text": "<p>If the bishop moves away with <strong>check</strong>, Black has no time to save the queen.</p>",
+       "prompt": "Move the bishop with check.",
+       "good": "Check! Black has to deal with that first…",
+       "next": "Now the rook’s path is open.",
+       "done": "You gave a bishop for a pawn and won a queen."
+      },
+      {
+       "type": "move",
+       "position": "3qk3/pp3ppp/8/4N3/8/8/5PPP/4R1K1 w - - 0 1",
+       "line": [
+        "e5c6",
+        "e8f8",
+        "c6d8"
+       ],
+       "text": "<p>A <strong>discovered check</strong> is even stronger. When the knight moves, the rook gives check, so the knight can go almost anywhere safely.</p>",
+       "prompt": "Move the knight to attack the queen.",
+       "good": "Check from the rook, and the knight attacks the queen. The king steps aside…",
+       "next": "Collect the queen.",
+       "done": "Queen won. The knight had a free move."
+      },
+      {
+       "type": "choice",
+       "text": "<p>The piece that steps aside can be anything, even a pawn or the king.</p>",
+       "prompt": "Which pieces can be the hidden attacker behind it?",
+       "options": [
+        "Rook, bishop and queen",
+        "Knight and king"
+       ],
+       "answer": 0,
+       "explain": "Only pieces that move along lines can attack once the line opens."
+      }
+     ]
+    },
+    {
+     "slug": "removing-the-defender",
+     "title": "Removing the defender in chess",
+     "icon": "✂",
+     "summary": "Many chess pieces and squares are guarded by just one defender. Learn to capture it or chase it away, then take what it was guarding.",
+     "wrap": "Ask what each enemy piece is guarding. Next: checkmate patterns.",
+     "steps": [
+      {
+       "type": "info",
+       "position": "2r3k1/pp3ppp/5n2/3b2B1/8/8/PP3PPP/3RN1K1 w - - 0 1",
+       "marks": {
+        "f6": "target",
+        "d5": "bad"
+       },
+       "text": "<p>The bishop on d5 looks safe: the knight on f6 protects it. But the knight is its <strong>only</strong> defender, and your bishop on g5 can take that knight.</p>"
+      },
+      {
+       "type": "move",
+       "position": "2r3k1/pp3ppp/5n2/3b2B1/8/8/PP3PPP/3RN1K1 w - - 0 1",
+       "line": [
+        "g5f6",
+        "g7f6",
+        "d1d5"
+       ],
+       "text": "<p>First the defender, then the piece it was guarding.</p>",
+       "prompt": "Take the defender.",
+       "good": "Black takes back…",
+       "next": "Now nothing protects the bishop.",
+       "done": "You traded a bishop for a knight, and then won a bishop for nothing."
+      },
+      {
+       "type": "move",
+       "position": "r4rk1/ppp1qppp/4bn2/6B1/8/3Q4/PPB2PPP/R4RK1 w - - 0 1",
+       "line": [
+        "g5f6",
+        "e7f6",
+        "d3h7"
+       ],
+       "goal": "mate",
+       "text": "<p>A defender can guard a <strong>square</strong> too. Your queen and bishop both aim at h7, and only the knight on f6 stops mate there.</p>",
+       "prompt": "Remove the defender of h7.",
+       "good": "Black takes back with the queen, and forgets about h7…",
+       "next": "Now finish the game.",
+       "done": "Checkmate. Black had to give up the knight instead."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Capturing isn’t the only way to deal with a defender.</p>",
+       "prompt": "What else can you do?",
+       "options": [
+        "Attack it, so that it has to move away",
+        "Ignore it and take anyway"
+       ],
+       "answer": 0,
+       "explain": "A pawn is perfect for this: when it attacks the defender, the defender usually has to move."
+      }
+     ]
     }
    ]
   },
@@ -1112,7 +1228,7 @@
      "slug": "ladder-mate-with-two-rooks",
      "title": "The ladder mate with two rooks",
      "summary": "Two rooks can checkmate a lone king without help, taking turns to push it to the edge. Learn the ladder mate step by step.",
-     "wrap": "Two rooks climb the ladder in turns. The same idea works with a queen and a rook.",
+     "wrap": "Two rooks climb the ladder in turns. The same idea works with a queen and a rook. Next: four more mates.",
      "steps": [
       {
        "type": "info",
@@ -1141,6 +1257,206 @@
       }
      ],
      "icon": "piece:R"
+    },
+    {
+     "slug": "common-checkmates",
+     "title": "Common checkmate patterns",
+     "icon": "#",
+     "summary": "Four chess checkmates that come up again and again: the smothered mate, the queen beside the king, the rook with a knight, and a famous sacrifice.",
+     "wrap": "Learn the pictures and you’ll see them coming. Next: endings.",
+     "steps": [
+      {
+       "type": "info",
+       "position": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+       "text": "<p>Strong players recognise mates by their <strong>shape</strong>. In a smothered mate the king is boxed in by its own pieces, and only a knight can reach it.</p>"
+      },
+      {
+       "type": "move",
+       "goal": "mate",
+       "text": "<p>The rook and the pawns take every square the king could go to.</p>",
+       "prompt": "Checkmate in one move.",
+       "wrong": "Only the knight can give check here. Which square?",
+       "done": "Smothered mate."
+      },
+      {
+       "type": "move",
+       "position": "5rk1/5p1p/5PpQ/8/8/8/8/6K1 w - - 0 1",
+       "goal": "mate",
+       "text": "<p>A queen right in front of the king is mate, if something protects her. Here the pawn on f6 does.</p>",
+       "prompt": "Checkmate in one move.",
+       "wrong": "Put the queen next to the king, where the pawn protects her.",
+       "done": "The queen covers every square, and the king can’t take her."
+      },
+      {
+       "type": "move",
+       "position": "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1",
+       "goal": "mate",
+       "text": "<p>A rook and a knight work well together too. The knight guards the rook and the one square left for the king.</p>",
+       "prompt": "Checkmate in one move.",
+       "wrong": "The rook has to give check from a square the knight protects.",
+       "done": "The knight protects the rook and covers g8."
+      },
+      {
+       "type": "move",
+       "position": "5r1k/6pp/7N/8/2Q5/8/8/6K1 w - - 0 1",
+       "line": [
+        "c4g8",
+        "f8g8",
+        "h6f7"
+       ],
+       "goal": "mate",
+       "text": "<p>Now a famous one. Give up your queen so that Black’s own rook shuts the king in.</p>",
+       "prompt": "Give check on g8 with the queen.",
+       "good": "The king can’t take her, because the knight protects g8. The rook must…",
+       "next": "Every square is blocked. You know this shape.",
+       "done": "Smothered mate, with a queen sacrifice."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "endgames",
+   "stage": "strategy",
+   "name": "Endings",
+   "blurb": "Finishing with one rook, and turning a pawn into a queen.",
+   "lessons": [
+    {
+     "slug": "checkmate-with-rook-and-king",
+     "title": "How to checkmate with one rook",
+     "icon": "piece:R",
+     "summary": "King and rook against king is a win you need to know in chess. Learn the box, the waiting move and the final mate at the edge.",
+     "wrap": "Shrink the box, bring your king, wait, mate. Next: king and pawn endings.",
+     "steps": [
+      {
+       "type": "info",
+       "position": "3k4/8/3K4/8/8/8/8/7R w - - 0 1",
+       "text": "<p>One rook can’t do it alone. The rook <strong>cuts the king off</strong>, your own king comes close, and together they push the king to the edge.</p><p>This is the shape you want: the kings <strong>face each other</strong>, and the rook gives check from the side.</p>"
+      },
+      {
+       "type": "move",
+       "goal": "mate",
+       "text": "<p>Your king covers all three squares in front of the black king.</p>",
+       "prompt": "Checkmate in one move.",
+       "wrong": "Give check along the back row.",
+       "done": "That’s the mate you’re always aiming for."
+      },
+      {
+       "type": "move",
+       "position": "8/8/8/3k4/8/3K4/8/7R w - - 0 1",
+       "accept": [
+        "h1h4"
+       ],
+       "text": "<p>How do you get there? Think of a <strong>box</strong>. The rook makes a wall the king can’t cross.</p>",
+       "prompt": "Put the rook on the 4th row, so the black king can’t come down.",
+       "wrong": "That’s allowed, but it doesn’t shut the king in on the top half. Use the 4th row.",
+       "done": "The king has only the top half of the board now. Next you bring your king up and make the box smaller."
+      },
+      {
+       "type": "move",
+       "position": "1k6/7R/2K5/8/8/8/8/8 w - - 0 1",
+       "accept": [
+        "h7g7",
+        "h7f7",
+        "h7e7"
+       ],
+       "text": "<p>Here the king is at the edge, but the kings don’t face each other yet. Checking now would let it out through a7. So <strong>wait</strong>: move the rook along its row and let Black move.</p>",
+       "prompt": "Make a quiet rook move along the 7th row, away from the kings.",
+       "wrong": "Stay on the 7th row and keep well clear of the kings: e7, f7 or g7.",
+       "done": "Black has to move, and one of the two squares walks straight into mate."
+      },
+      {
+       "type": "move",
+       "position": "2k5/6R1/2K5/8/8/8/8/8 w - - 0 1",
+       "goal": "mate",
+       "text": "<p>The king stepped to c8, and now the kings face each other.</p>",
+       "prompt": "Finish it.",
+       "wrong": "The back row again.",
+       "done": "Checkmate. If the king goes to a8 instead, bring your king to b6 first, and mate comes one move later."
+      }
+     ]
+    },
+    {
+     "slug": "king-and-pawn-endings",
+     "title": "King and pawn endings",
+     "icon": "piece:P",
+     "summary": "One extra pawn can win a chess game if you turn it into a queen. Learn to lead with your king, to face the other king and to use the square rule.",
+     "wrap": "King first, then the pawn. Next: opening principles.",
+     "steps": [
+      {
+       "type": "info",
+       "position": "8/4k3/8/3K4/4P3/8/8/8 w - - 0 1",
+       "text": "<p>With few pieces left, the king is a <strong>strong piece</strong>. Bring him out and use him.</p><p>To queen a pawn against a king, your king goes <strong>in front</strong> and clears the way. The pawn follows.</p>"
+      },
+      {
+       "type": "move",
+       "accept": [
+        "d5e5"
+       ],
+       "text": "<p>Two kings facing each other with one square between them is called <strong>the opposition</strong>. The one who has to move must give way.</p>",
+       "prompt": "Move your king so that Black has to give way.",
+       "wrong": "That lets Black hold the draw. Stand right in front of the black king, one square apart.",
+       "done": "Black has to step aside, and your king goes further up the board."
+      },
+      {
+       "type": "move",
+       "position": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+       "line": [
+        "e6d6",
+        "e8d8",
+        "e5e6",
+        "d8e8",
+        "e6e7",
+        "e8f7",
+        "d6d7"
+       ],
+       "text": "<p>Your king has reached the 6th row in front of the pawn. That wins, unless it’s a pawn at the edge of the board. Either side works; let’s go left.</p>",
+       "prompt": "Move the king to d6.",
+       "good": "The black king comes across…",
+       "next": "Keep going: push the pawn, then clear the way with your king.",
+       "done": "Nothing can stop the pawn now. Next move it’s a queen."
+      },
+      {
+       "type": "info",
+       "position": "8/8/8/3k3P/8/8/8/6K1 b - - 0 1",
+       "marks": {
+        "e5": "target",
+        "e8": "target",
+        "h8": "target",
+        "h5": "hint"
+       },
+       "text": "<p>Can a king catch a pawn on its own? Draw a <strong>square</strong> from the pawn to the last row, as wide as it is long.</p><p>If the king is inside the square, or can step into it on his move, he catches the pawn.</p>"
+      },
+      {
+       "type": "choice",
+       "marks": {
+        "e5": "target",
+        "e8": "target",
+        "h8": "target",
+        "h5": "hint"
+       },
+       "text": "<p>The square reaches from h5 across to e5 and up to e8.</p>",
+       "prompt": "It’s Black’s move. Can the king catch the pawn?",
+       "options": [
+        "Yes, he steps into the square",
+        "No, the pawn is too far ahead"
+       ],
+       "answer": 0,
+       "explain": "He steps onto e5 or e6 and is inside. On c5 he would be too late."
+      },
+      {
+       "type": "choice",
+       "position": "4k3/4P3/4K3/8/8/8/8/8 b - - 0 1",
+       "text": "<p>Be careful near the end.</p>",
+       "prompt": "It’s Black’s move. What’s the result?",
+       "options": [
+        "White wins",
+        "A draw"
+       ],
+       "answer": 1,
+       "explain": "Stalemate: the black king can’t move and isn’t in check. That’s why your king should lead, not the pawn."
+      }
+     ]
     }
    ]
   },
@@ -1148,7 +1464,7 @@
    "id": "openings",
    "stage": "strategy",
    "name": "Opening principles",
-   "blurb": "How to start a game well, and the trap every beginner falls into.",
+   "blurb": "How to start a game well, a trap to avoid and a first opening to play.",
    "lessons": [
     {
      "slug": "chess-opening-principles",
@@ -1212,7 +1528,7 @@
      "slug": "scholars-mate",
      "title": "Scholar’s mate and how to stop it",
      "summary": "Scholar’s mate is the four-move checkmate that catches beginners. Learn how it works and the simple move that stops it.",
-     "wrap": "Now you know the trap from both sides. Time to test yourself against the practice bots.",
+     "wrap": "Now you know the trap from both sides. Next: an opening of your own.",
      "steps": [
       {
        "type": "info",
@@ -1250,6 +1566,79 @@
       }
      ],
      "icon": "🎓"
+    },
+    {
+     "slug": "italian-game-opening",
+     "title": "Your first opening: the Italian Game",
+     "icon": "piece:B",
+     "summary": "The Italian Game is one of the oldest chess openings and one of the easiest to play. Learn White’s first five moves and the idea behind each.",
+     "wrap": "You have an opening. Time to try it against the practice bots.",
+     "steps": [
+      {
+       "type": "move",
+       "position": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+       "accept": [
+        "e2e4"
+       ],
+       "text": "<p>An opening is just a good set of first moves. This one has been played for over 400 years, and every move follows the principles you know.</p>",
+       "prompt": "Start with the king’s pawn: two squares forward.",
+       "wrong": "That’s a real move, but the Italian Game starts with the king’s pawn, to e4.",
+       "done": "A pawn in the centre, and the bishop and queen can come out."
+      },
+      {
+       "type": "move",
+       "position": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+       "accept": [
+        "g1f3"
+       ],
+       "text": "<p>Black does the same with e5. Now develop a piece <strong>and</strong> attack something.</p>",
+       "prompt": "Bring out the knight that attacks the e5 pawn.",
+       "wrong": "Which knight move attacks e5?",
+       "done": "Developing with a threat. Black usually defends with the knight to c6."
+      },
+      {
+       "type": "move",
+       "position": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+       "accept": [
+        "f1c4"
+       ],
+       "text": "<p>Now the move that gives the opening its name. The bishop goes to c4, aiming at <strong>f7</strong>, the square only the king protects.</p>",
+       "prompt": "Play the bishop to c4.",
+       "wrong": "A good square, but the Italian bishop goes to c4.",
+       "done": "That’s the Italian Game."
+      },
+      {
+       "type": "move",
+       "position": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+       "goal": "castle",
+       "text": "<p>Black copies you with the bishop. Your king’s side is empty, so you know what to do.</p>",
+       "prompt": "Get your king safe.",
+       "wrong": "Two squares towards the rook.",
+       "done": "Four moves: a centre pawn, two pieces out and the king safe."
+      },
+      {
+       "type": "move",
+       "position": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+       "accept": [
+        "d2d3"
+       ],
+       "text": "<p>Black attacks your e4 pawn with the other knight.</p>",
+       "prompt": "Protect it with the d-pawn.",
+       "wrong": "Move the d-pawn one square, to d3.",
+       "done": "The pawn is safe and your other bishop can come out. From here you’re in a good, solid game."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Your opponent won’t always play these moves.</p>",
+       "prompt": "Black plays something you haven’t seen. What now?",
+       "options": [
+        "Go back to the principles: centre, develop, castle",
+        "Play your planned moves whatever happens"
+       ],
+       "answer": 0,
+       "explain": "And check first whether the new move threatens anything, or leaves something free."
+      }
+     ]
     }
    ]
   }
