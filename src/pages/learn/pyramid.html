@@ -5,6 +5,7 @@
 <!-- nav: learn -->
 <!-- kind: guide -->
 <!-- game: pyramid -->
+<!-- script: /assets/js/learn-path.js -->
 <!-- published: 2026-10-28 -->
 <article class="page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/learn">Learn</a><span aria-hidden="true">/</span><span aria-current="page">Pyramid Solitaire</span></nav>
@@ -17,6 +18,7 @@
   </div>
 
   {{video:pyramid}}
+{{course:pyramid}}
 
   <h2>The layout</h2>
   <p>Pyramid uses one standard deck of 52 cards. <strong>28 cards</strong> are dealt face up in a pyramid of seven rows: one card at the top, two below it, and so on down to seven in the bottom row. Each card is partly covered by the two cards in the row below it. The other <strong>24 cards</strong> form the deck.</p>
@@ -49,7 +51,7 @@
 
   <h2>Strategy: think before you pair</h2>
   <p>Pairing two pyramid cards clears two at once, which is usually best. But sometimes a card has two possible partners: one in the pyramid and one coming from the deck. Before you use a pyramid card, ask whether its partner is buried somewhere you can’t reach. If so, save the free partner for that buried card.</p>
-  <p><strong>Watch out for same-value blocks.</strong> If a 4 sits on top of the only 9 that could clear it, that 4 needs a 9 from somewhere else. Spot these early.</p>
+  <p><strong>Watch out for cards that cover their own partner.</strong> If a 4 sits on top of a 9, those two can’t go together, so the 4 needs a 9 from somewhere else. Spot these early.</p>
 
   <h2>Strategy: count the cards</h2>
   <p>There are four of each rank. Keep a rough count of what’s gone. If three 6s have been used, there is only one 6 left to pair with every remaining 7. If that 6 is at the top of the pyramid, the 7s below it have nowhere to go, and you need to plan the order carefully.</p>

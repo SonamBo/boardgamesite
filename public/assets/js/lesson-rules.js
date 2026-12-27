@@ -96,6 +96,7 @@ import * as SU from './sudoku-engine.js';
 import * as D5 from './dice5-engine.js';
 import * as BG from './backgammon-engine.js';
 import * as K from './solitaire-engine.js';
+import { NAMES, neighbours, isFree as tileFree } from './tile-faces.js';
 
 const fail = (msg) => { throw new Error(msg); };
 
@@ -949,7 +950,10 @@ export const spider = {
     if (!p || !Array.isArray(p.tab) || p.tab.length !== 10) fail('Spider position needs tab: 10 columns');
     const tab = p.tab.map((col) => cardList(col).map((t) => ({ c: cardNum(t.replace('#', '')), up: !t.startsWith('#') })));
     tab.forEach((col, i) => { if (col.length && !col[col.length - 1].up) fail('column ' + (i + 1) + ' ends with a face-down card'); });
-    return { tab, deals: p.deals || 0, done: p.done || 0, side: 0 };
+    // rows: the cards the deck deals next, ten to a row, for a lesson that deals
+    const rows = (p.rows || []).map((r) => cardList(r).map(cardNum));
+    if (rows.some((r) => r.length !== 10)) fail('a dealt row needs 10 cards');
+    return { tab, rows, deals: p.deals || 0, done: p.done || 0, side: 0 };
   },
   list(s) {
     const out = [];
@@ -973,7 +977,10 @@ export const spider = {
   apply(s, x) {
     const tab = s.tab.map((c) => c.map((y) => ({ ...y })));
     const f = { insuit: false, reveal: false, empty: false, complete: false, deal: !!x.deal };
-    if (x.deal) return { s: { ...s, tab, deals: s.deals - 1 }, f };   // the dealt cards aren't known in a lesson
+    if (x.deal) {
+      if (s.rows.length) s.rows[0].forEach((c, i) => tab[i].push({ c, up: true }));
+      return { s: { ...s, tab, rows: s.rows.slice(1), deals: s.deals - 1 }, f };
+    }
     const moving = tab[x.from].splice(x.k);
     const dest = tab[x.to];
     f.insuit = dest.length > 0 && csuit(dest[dest.length - 1].c) === csuit(moving[0].c);
@@ -990,10 +997,182 @@ export const spider = {
         if (t.length && !t[t.length - 1].up) { t[t.length - 1].up = true; f.reveal = true; }
       }
     }
-    return { s: { tab, deals: s.deals, done, side: 0 }, f };
+    return { s: { tab, rows: s.rows, deals: s.deals, done, side: 0 }, f };
   },
   dests: () => [],
   isSquare: (n) => /^(A|[2-9]|10|J|Q|K)[SHDC]$/.test(n) || /^(t([1-9]|10)|deal)$/.test(n)
 };
 
-export const RULES = { go, reversi, c4, sudoku, backgammon, solitaire, gomoku, hex, morris, dots, tricks, gin, freecell, spider, dice, mines, nonogram, cryptogram, merge, tiles };
+// ---------- Golf, TriPeaks and Pyramid: one adapter, three sets of rules ----------
+// Positions (cards are '7H', '10S'…; every card at most once)
+//   Golf      { cols: ['KS 5H 7D', …up to 7, bottom card last], waste: '6C', stock: '9H 3D' (in the order drawn), easy }
+//   TriPeaks  { rows: [3, 6, 9 and 10 cards, top row first, '.' for a card already played], waste, stock }
+//   Pyramid   { rows: [1 to 7 cards, '.' for gone], waste: '7H 6S' (top card last), stock, passes: turns of the waste still allowed }
+// Moves: a card's name plays it ('7D'); in Pyramid two cards go together, lower one first ('6S+7H'); 'draw'.
+// Facts: draw, uncover (a covered card is free now), clear (no cards left), stuck (no moves, some left),
+//        best (the fewest cards that could be left after this move is no more than before it, worked out in full).
+const wrapNear = (a, b) => { const d = Math.abs(crank(a) - crank(b)); return d === 1 || d === 12; };
+const PEAK_XS = [[1.5, 4.5, 7.5], [1, 2, 4, 5, 7, 8], [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]];
+// The fewest cards or tiles that can be left from here, or null if it's too far to work out. Used by `best` and `solve`.
+function fewestLeft(A, s, cap = 300000) {
+  const seen = new Map();
+  let nodes = 0;
+  const go = (st) => {
+    const k = A.key(st), was = seen.get(k);
+    if (was !== undefined) return was;
+    if (++nodes > cap) throw new Error('cap');
+    let low = A.left(st);
+    if (low) for (const x of A.list(st)) { low = Math.min(low, go(A.next(st, x))); if (!low) break; }
+    seen.set(k, low);
+    return low;
+  };
+  try { return go(s); } catch (e) { return null; }
+}
+// A way to clear everything, as move names; null if there is none (or it's too far to see)
+function wayToClear(A, s, cap = 300000) {
+  const dead = new Set();
+  let nodes = 0;
+  const go = (st) => {
+    if (!A.left(st)) return [];
+    const k = A.key(st);
+    if (dead.has(k)) return null;
+    if (++nodes > cap) throw new Error('cap');
+    for (const x of A.list(st)) { const r = go(A.next(st, x)); if (r) return [x.name, ...r]; }
+    dead.add(k);
+    return null;
+  };
+  try { return go(s); } catch (e) { return null; }
+}
+const clearingFacts = (A, before, after, f) => {
+  f.clear = A.left(after) === 0;
+  f.stuck = !f.clear && !A.list(after).length;
+  // worked out only when a lesson asks for it
+  Object.defineProperty(f, 'best', { get() { const a = fewestLeft(A, after); return a !== null && a === fewestLeft(A, before); } });
+  return f;
+};
+
+const peaksWith = (game) => ({
+  kind: game,
+  cardCode,
+  load(p) {
+    const golf = game === 'golf', want = golf ? null : game === 'tripeaks' ? [3, 6, 9, 10] : [1, 2, 3, 4, 5, 6, 7];
+    if (!p || !Array.isArray(golf ? p.cols : p.rows)) fail(game + ' position needs ' + (golf ? 'cols' : 'rows'));
+    const cards = [], seen = new Set();
+    const use = (code) => { const n = cardNum(code); if (seen.has(n)) fail('card twice: ' + code); seen.add(n); return n; };
+    if (golf) {
+      if (p.cols.length > 7) fail('Golf has 7 columns');
+      p.cols.forEach((col, i) => cardList(col).forEach((c, k, all) => cards.push({ id: use(c), x: i, y: k, by: k < all.length - 1 ? [cards.length + 1] : [] })));
+    } else {
+      if (p.rows.length !== want.length) fail(game + ' position needs ' + want.length + ' rows');
+      const at = p.rows.map((row, r) => {
+        const list = cardList(row);
+        if (list.length !== want[r]) fail('row ' + (r + 1) + ' needs ' + want[r] + ' cards or dots');
+        return list.map((c, k) => (c === '.' ? -1 : cards.push({ id: use(c), x: game === 'tripeaks' ? PEAK_XS[r][k] : 3 - r / 2 + k, y: r, by: [] }) - 1));
+      });
+      cards.forEach((c) => { c.by = cards.map((d, j) => (d.y === c.y + 1 && Math.abs(d.x - c.x) === 0.5 ? j : -1)).filter((j) => j >= 0); });
+      // a card that has gone can't still be covered
+      at.forEach((row, r) => row.forEach((j, k) => {
+        if (j >= 0) return;
+        const x = game === 'tripeaks' ? PEAK_XS[r][k] : 3 - r / 2 + k;
+        if (cards.some((d) => d.y === r + 1 && Math.abs(d.x - x) === 0.5)) fail('a card is gone from row ' + (r + 1) + ' but one that covered it is still there');
+      }));
+    }
+    const waste = cardList(p.waste).map(use), stock = cardList(p.stock).map(use);
+    if (game !== 'pyramid' && !waste.length) fail(game + ' needs a waste card');
+    return { cards, gone: cards.map(() => false), waste, stock, passes: p.passes || 0, easy: !!p.easy, side: 0 };
+  },
+  free: (s, i) => !s.gone[i] && s.cards[i].by.every((j) => s.gone[j]),
+  left: (s) => s.gone.filter((g) => !g).length,
+  key: (s) => s.gone.map((g) => (g ? 1 : 0)).join('') + '|' + s.stock.length + '|' + s.passes + '|' + (game === 'pyramid' ? s.waste.join(',') + '/' + s.stock.join(',') : crank(s.waste[s.waste.length - 1])),
+  list(s) {
+    const out = [], open = s.cards.map((c, i) => i).filter((i) => this.free(s, i));
+    if (game === 'pyramid') {
+      const all = open.map((i) => ({ id: s.cards[i].id, i })).concat(s.waste.slice(-2).map((id) => ({ id, i: -1 })));
+      all.forEach((a, k) => {
+        if (crank(a.id) === 13) out.push({ name: cardCode(a.id), take: [a] });
+        for (const b of all.slice(k + 1)) if (crank(a.id) + crank(b.id) === 13) { const [lo, hi] = crank(a.id) < crank(b.id) ? [a, b] : [b, a]; out.push({ name: cardCode(lo.id) + '+' + cardCode(hi.id), take: [lo, hi] }); }
+      });
+      if (s.stock.length || (s.passes && s.waste.length)) out.push({ name: 'draw', draw: true });
+      return out;
+    }
+    const top = s.waste[s.waste.length - 1];
+    for (const i of open) {
+      const id = s.cards[i].id;
+      if (game === 'tripeaks' || s.easy ? wrapNear(id, top) : crank(top) !== 13 && Math.abs(crank(id) - crank(top)) === 1) out.push({ name: cardCode(id), take: [{ id, i }] });
+    }
+    if (s.stock.length) out.push({ name: 'draw', draw: true });
+    return out;
+  },
+  find(s, name) { return this.list(s).find((x) => x.name === name); },
+  next(s, x) {
+    const n = { ...s, gone: s.gone.slice(), waste: s.waste.slice(), stock: s.stock.slice() };
+    if (x.draw) {
+      if (n.stock.length) n.waste.push(n.stock.shift());
+      else { n.stock = n.waste; n.waste = []; n.passes--; }
+      return n;
+    }
+    for (const c of x.take) {
+      if (c.i >= 0) n.gone[c.i] = true; else n.waste.splice(n.waste.lastIndexOf(c.id), 1);
+      if (game !== 'pyramid') n.waste.push(c.id);
+    }
+    return n;
+  },
+  apply(s, x) {
+    const n = this.next(s, x);
+    return { s: n, f: clearingFacts(this, s, n, { draw: !!x.draw, uncover: s.cards.some((c, i) => this.free(n, i) && !this.free(s, i)) }) };
+  },
+  solve(s) { return wayToClear(this, s); },
+  dests: () => [],
+  isSquare: (n) => /^(A|[2-9]|10|J|Q|K)[SHDC]$/.test(n) || n === 'draw'
+});
+export const golf = peaksWith('golf');
+export const tripeaks = peaksWith('tripeaks');
+export const pyramid = peaksWith('pyramid');
+
+// ---------- Tile Match ----------
+// Position: { layers: [{ x, y, rows: ['star moon . sun', …] }, …] }, the bottom layer first. x and y say where a
+// layer's first tile sits, in tiles (halves allowed); '.' is an empty space. Pictures are the names in tile-faces.js,
+// with 'note' for the music note. A tile's name is its picture and a number, counted in reading order from the
+// bottom layer up ('star1', 'star2'…). A move is a pair, 'star1+star3'.
+// Facts: frees (how many tiles it sets free), most (no other pair frees more), clear, stuck, best (as above).
+const PICS = NAMES.map((n) => n.split(' ').pop());
+export const tilematch = {
+  kind: 'tilematch',
+  load(p) {
+    if (!p || !Array.isArray(p.layers) || !p.layers.length) fail('Tile Match position needs layers');
+    const slots = [], count = {};
+    p.layers.forEach((L, z) => L.rows.forEach((row, r) => row.trim().split(/\s+/).forEach((w, c) => {
+      if (w === '.') return;
+      const f = PICS.indexOf(w);
+      if (f < 0) fail('no such tile picture: ' + w);
+      count[w] = (count[w] || 0) + 1;
+      slots.push({ x: (L.x || 0) + c, y: (L.y || 0) + r, z, f, name: w + count[w] });
+    })));
+    for (const w in count) { if (count[w] % 2 && !p.part) fail('an odd number of ' + w + ' tiles'); if (count[w] > 4) fail('more than four ' + w + ' tiles'); }
+    const cols = Math.max(...slots.map((t) => t.x)) + 1, rows = Math.max(...slots.map((t) => t.y)) + 1;
+    slots.forEach((t) => {
+      if (t.z && ![0, 1].every((dx) => [0, 1].every((dy) => slots.some((u) => u.z === t.z - 1 && t.x + dx * 0.98 + 0.01 >= u.x && t.x + dx * 0.98 + 0.01 <= u.x + 1 && t.y + dy * 0.98 + 0.01 >= u.y && t.y + dy * 0.98 + 0.01 <= u.y + 1)))) fail(t.name + ' has nothing under one of its corners');
+    });
+    return { slots, near: neighbours(slots), present: slots.map(() => true), cols, rows, side: 0 };
+  },
+  free: (s, i) => tileFree(i, s.present, s.near),
+  left: (s) => s.present.filter(Boolean).length,
+  key: (s) => s.present.map((x) => (x ? 1 : 0)).join(''),
+  list(s) {
+    const open = s.slots.map((t, i) => i).filter((i) => this.free(s, i)), out = [];
+    open.forEach((i, k) => open.slice(k + 1).forEach((j) => { if (s.slots[i].f === s.slots[j].f) out.push({ name: s.slots[i].name + '+' + s.slots[j].name, take: [i, j] }); }));
+    return out;
+  },
+  find(s, name) { return this.list(s).find((x) => x.name === name); },
+  next(s, x) { const present = s.present.slice(); x.take.forEach((i) => { present[i] = false; }); return { ...s, present }; },
+  freed(s, x) { const n = this.next(s, x); return s.slots.filter((t, i) => this.free(n, i) && !this.free(s, i)).length; },
+  apply(s, x) {
+    const n = this.next(s, x), frees = this.freed(s, x);
+    return { s: n, f: clearingFacts(this, s, n, { frees, most: this.list(s).every((y) => this.freed(s, y) <= frees) }) };
+  },
+  solve(s) { return wayToClear(this, s); },
+  dests: () => [],
+  isSquare: (n) => { const m = /^([a-z]+)([1-4])$/.exec(n); return !!m && PICS.includes(m[1]); }
+};
+
+export const RULES = { go, reversi, c4, sudoku, backgammon, solitaire, gomoku, hex, morris, dots, tricks, gin, freecell, spider, dice, mines, nonogram, cryptogram, merge, tiles, golf, tripeaks, pyramid, tilematch };
