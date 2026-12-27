@@ -1,7 +1,7 @@
 {
  "ui": {
   "Skip to content": "Перейти к содержимому",
-    "Search": "Поиск",
+  "Search": "Поиск",
   "Your streak and XP": "Ваша серия и XP",
   "Day streak": "Дней подряд",
   "XP from lessons": "XP за уроки",
@@ -43,7 +43,10 @@
   "3 min": "3 мин",
   "5 min": "5 мин",
   "10 min": "10 мин",
-  "For teachers": "Для учителей"
+  "For teachers": "Для учителей",
+  "8 min": "8 мин",
+  "15 min": "15 мин",
+  "20 min": "20 мин"
  },
  "games": {
   "solitaire": {
@@ -57,6 +60,36 @@
    "full": "Сапёр",
    "card": "Тот самый Сапёр: откройте все безопасные клетки по цифрам-подсказкам и отметьте мины флажками. Первый ход всегда безопасен.",
    "blurb": "Разминируйте поле по цифрам и не подорвитесь."
+  },
+  "chess": {
+   "name": "Шахматы",
+   "full": "Шахматы",
+   "card": "Главная стратегическая игра по всем правилам. Играйте с компьютером на четырёх уровнях или с другом.",
+   "blurb": "Поставьте мат королю соперника."
+  },
+  "russian-checkers": {
+   "name": "Русские шашки",
+   "full": "Русские шашки",
+   "card": "Те самые шашки: бить обязательно, простые бьют и назад, а дамка ходит через всю доску. Три уровня компьютера и игра вдвоём.",
+   "blurb": "Обязательное взятие, бой назад и дальнобойные дамки."
+  },
+  "sudoku": {
+   "name": "Судоку",
+   "full": "Судоку",
+   "card": "Заполните строки, столбцы и блоки цифрами от 1 до 9. Четыре уровня, заметки, подсказки и судоку дня.",
+   "blurb": "Поле 9×9, четыре уровня и судоку дня."
+  },
+  "spider": {
+   "name": "Паук",
+   "full": "Пасьянс Паук",
+   "card": "Собирайте цепочки одной масти от короля до туза. Одна, две или четыре масти, и каждый расклад можно выиграть.",
+   "blurb": "Пасьянс Паук в одну, две или четыре масти."
+  },
+  "tile-match": {
+   "name": "Маджонг",
+   "full": "Пасьянс Маджонг",
+   "card": "Разберите пирамиду из 72 фишек, убирая одинаковые свободные фишки парами. С подсказками и перемешиванием.",
+   "blurb": "Убирайте одинаковые фишки парами, пока стол не опустеет."
   }
  },
  "runtime": {
@@ -183,7 +216,7 @@
     "Rules": "Правила",
     "Menu": "Меню",
     "Game menu": "Меню игры",
-    "Show hint": "Показать подсказку",
+    "Show hint": "Подсказка",
     "Hints are for your turn": "Подсказки — в ваш ход",
     "Hint: try the highlighted move": "Подсказка: попробуйте отмеченный ход",
     "Hint: move the highlighted card to the highlighted place": "Подсказка: переложите выделенную карту на выделенное место",
@@ -196,12 +229,121 @@
     "Shuffling a deal that can be won…": "Тасую расклад, который можно выиграть…",
     "Tap where it goes, or tap it again": "Нажмите, куда положить, или нажмите на карту ещё раз",
     "Your game is where you left it": "Ваша игра там, где вы её оставили",
-    "Your record:": "Ваш счёт:",
+    "Your record:": "Ваша статистика:",
     "Total": "Итого",
     "Cancel": "Отмена",
     "A new best time!": "Новый рекорд времени!",
     "Start a new game?": "Начать новую игру?",
-    "Your current game will be lost.": "Текущая игра будет потеряна."
+    "Your current game will be lost.": "Текущая игра будет потеряна.",
+    "Player 3": "Игрок 3",
+    "Player 4": "Игрок 4",
+    "Computer 1": "Компьютер 1",
+    "Computer 2": "Компьютер 2",
+    "Computer 3": "Компьютер 3",
+    "The computer won": "Компьютер победил",
+    "Your friend wins": "Ваш друг победил",
+    "You resigned": "Вы сдались",
+    "Computer is thinking…": "Компьютер думает…",
+    "Computer is thinking": "Компьютер думает",
+    "Waiting for your friend": "Ждём вашего друга",
+    "White": "Белые",
+    "Black": "Чёрные",
+    "Gold": "Золотые",
+    "Play a friend online": "Сыграть с другом онлайн",
+    "Get a link to send to a friend. You’ll play on separate devices.": "Создайте ссылку и отправьте её другу. Каждый будет играть на своём устройстве.",
+    "Create a game link": "Создать ссылку на игру",
+    "Creating a game…": "Создаём игру…",
+    "Connecting…": "Подключаемся…",
+    "Couldn’t start online play. Check your connection and try again": "Не удалось начать игру онлайн. Проверьте связь и попробуйте снова",
+    "Copy link": "Скопировать ссылку",
+    "Link copied. Send it to your friend": "Ссылка скопирована. Отправьте её другу",
+    "Send this link. The game starts when they open it.": "Отправьте эту ссылку. Игра начнётся, когда друг её откроет.",
+    "Send this link. The game starts when they open it on their device (logged out, or with their own account, not yours).": "Отправьте эту ссылку. Игра начнётся, когда друг откроет её на своём устройстве (без входа в аккаунт или под своим аккаунтом, а не под вашим).",
+    "Online game": "Игра онлайн",
+    "Resign": "Сдаться",
+    "Leave": "Выйти",
+    "Rematch": "Реванш",
+    "Play someone else": "Сыграть с кем-то ещё",
+    "Their move": "Ход соперника",
+    "Your friend": "Ваш друг",
+    "Friend": "Друг",
+    "You are": "Ваша сторона:",
+    "against": "· Соперник:",
+    "Lost the connection to the online game": "Потеряна связь с онлайн-игрой",
+    "Please log in to play online": "Войдите в аккаунт, чтобы играть онлайн",
+    "Log in to play online": "Войдите в аккаунт, чтобы играть онлайн",
+    "Log in (it’s free) to play online, then tap Try again.": "Войдите в аккаунт (это бесплатно), чтобы играть онлайн, а затем нажмите «Попробовать снова».",
+    "Sign up or log in": "Войти или зарегистрироваться",
+    "Try again": "Попробовать снова",
+    "Play here instead": "Играть на этом устройстве",
+    "Couldn’t connect to the online game": "Не удалось подключиться к онлайн-игре",
+    "Couldn’t connect to the online game. Check your connection and try again.": "Не удалось подключиться к онлайн-игре. Проверьте связь и попробуйте снова.",
+    "That game link isn’t valid any more": "Эта ссылка на игру больше не действует",
+    "That game link isn’t valid any more. Ask your friend for a new one.": "Эта ссылка на игру больше не действует. Попросите у друга новую.",
+    "This game already has two players": "В этой игре уже два игрока",
+    "This game already has two players.": "В этой игре уже два игрока.",
+    "Your last move didn’t reach your friend. Reload to get both boards back in step.": "Ваш последний ход не дошёл до друга. Обновите страницу, чтобы позиция на обеих досках снова совпала.",
+    "Reload": "Обновить",
+    "That move didn’t reach your friend": "Этот ход не дошёл до друга",
+    "Your friend joined. Your move": "Друг подключился. Ваш ход",
+    "Your friend joined. Their move": "Друг подключился. Его ход",
+    "Your friend joined.": "Друг подключился.",
+    ", move here": ", можно пойти сюда",
+    "It will count as a loss.": "Она будет засчитана как поражение.",
+    "It will count as played, not won.": "Она будет засчитана как сыгранная, но не выигранная.",
+    "Game link": "Ссылка на игру",
+    "Play me online": "Сыграй со мной онлайн",
+    "Easy: makes beginner mistakes": "Лёгкий: ошибается, как новичок",
+    "Medium: plays solidly, sometimes misses a trick": "Средний: играет уверенно, но иногда что-то упускает",
+    "Hard: plays its best": "Сложный: играет в полную силу",
+    "Expert": "Эксперт",
+    "Expert: the Stockfish engine, very strong": "Эксперт: движок Stockfish, играет очень сильно",
+    "Review game": "Разобрать партию",
+    "Game review": "Разбор партии",
+    "The fox is reviewing your game…": "Лис разбирает вашу партию…",
+    "Your moves": "Ваши ходы",
+    "Analysis by": "Анализ:",
+    "Brilliant game!": "Блестящая партия!",
+    "Great game!": "Отличная партия!",
+    "Good game, with a few slips.": "Хорошая партия, хотя и с промахами.",
+    "Lots to learn from this one.": "Из этой партии можно многое вынести.",
+    "accuracy": "точность",
+    "Better was": "Лучше было",
+    "Try it yourself": "Найти лучший ход",
+    "Next moment": "Следующий момент",
+    "First moment": "Первый момент",
+    "Find a better move than the one you played.": "Найдите более сильный ход, чем тот, что вы сделали.",
+    "Your turn: find the better move.": "Ваш ход: найдите более сильный.",
+    "That’s it! The fox approves.": "Верно! Лис доволен.",
+    "Not that one. Look again.": "Есть более сильный ход. Посмотрите ещё раз.",
+    "No real mistakes to show. Nicely played!": "Серьёзных ошибок нет. Отлично сыграно!",
+    "good": "хорошо",
+    "inaccuracy": "неточность",
+    "mistake": "ошибка",
+    "blunder": "зевок",
+    "Best": "Лучший ход",
+    "Good": "Хороший ход",
+    "Inaccuracy": "Неточность",
+    "Mistake": "Ошибка",
+    "Blunder": "Зевок",
+    "You played": "Вы сыграли",
+    "Resign this game?": "Сдаться в этой партии?",
+    "Keep playing": "Играть дальше",
+    "Resume your game?": "Продолжить партию?",
+    "Resume game": "Продолжить",
+    "Score": "Счёт",
+    "Moves": "Ходы",
+    "Moves so far": "Сделанные ходы",
+    "Replay": "Просмотр партии",
+    "Forward": "Вперёд",
+    "Start": "Начало",
+    "Animation speed": "Скорость анимации",
+    "Off": "Выкл.",
+    "Normal": "Обычная",
+    "Fast": "Быстрая",
+    "Today’s challenges": "Задачи дня",
+    "Sound: on": "Звук: включён",
+    "Sound: off": "Звук: выключен"
    },
    "patterns": [
     [
@@ -266,11 +408,11 @@
     ],
     [
      "(\\d+) wins? · (\\d+) loss(?:es)? · (\\d+) draws?",
-     "Победы: {1} · Поражения: {2} · Ничьи: {3}"
+     "победы: {1} · поражения: {2} · ничьи: {3}"
     ],
     [
      "(\\d+) wins? · (\\d+) loss(?:es)?",
-     "Победы: {1} · Поражения: {2}"
+     "победы: {1} · поражения: {2}"
     ],
     [
      "Welcome back\\. (.+)",
@@ -311,6 +453,94 @@
     [
      "Time (\\d+:\\d\\d)\\.",
      "Время {1}."
+    ],
+    [
+     "Move (\\d+) of (\\d+)",
+     "Ход {1} из {2}"
+    ],
+    [
+     "Key moment (\\d+) of (\\d+)",
+     "Ключевой момент {1} из {2}"
+    ],
+    [
+     "Your move (\\d+): red is what you played, green is better\\.",
+     "Ваш ход {1}: красным показано, как вы сыграли, зелёным — как лучше."
+    ],
+    [
+     "Your move (\\d+): best\\.",
+     "Ваш ход {1}: лучший."
+    ],
+    [
+     "Your move (\\d+): (good|inaccuracy|mistake|blunder)\\. Best was (.+)\\.",
+     "Ваш ход {1}: {2}. Лучше было {3}."
+    ],
+    [
+     "(\\d+) best",
+     "Лучших ходов: {1}"
+    ],
+    [
+     "(\\d+) good",
+     "Хороших ходов: {1}"
+    ],
+    [
+     "(\\d+) (?:inaccuracy|inaccuracies)",
+     "Неточностей: {1}"
+    ],
+    [
+     "(\\d+) mistakes?",
+     "Ошибок: {1}"
+    ],
+    [
+     "(\\d+) blunders?",
+     "Зевков: {1}"
+    ],
+    [
+     "Player (\\d)’s turn",
+     "Ход игрока {1}"
+    ],
+    [
+     "Player (\\d) (?:wins!|won)",
+     "Игрок {1} победил!"
+    ],
+    [
+     "Waiting for (.+)",
+     "Ждём хода соперника ({1})"
+    ],
+    [
+     "(.+) wins!",
+     "{1}: победа!"
+    ],
+    [
+     "(.+) won",
+     "{1}: победа"
+    ],
+    [
+     "(.+) resigned",
+     "Соперник сдался ({1})"
+    ],
+    [
+     "(.+) is thinking…?",
+     "{1} думает…"
+    ],
+    [
+     "Three wins in a row on (.+)\\. Ready for (.+)\\?",
+     "Три победы подряд на уровне «{1}». Попробуете «{2}»?"
+    ],
+    [
+     "A tough run on (.+)\\. (.+) might be more fun\\.",
+     "На уровне «{1}» пока трудно. Возможно, «{2}» подойдёт лучше."
+    ],
+    [
+     "Try (Easy|Medium|Hard|Expert)",
+     "Перейти на «{1}»"
+    ],
+    [
+     "(\\d+)-day streak",
+     "Дней подряд: {1}"
+    ],
+    [
+     "(\\d+)-day streak: play today to keep it",
+     "Дней подряд: {1}. Сыграйте сегодня, чтобы не прервать серию"
     ]
    ]
   },
@@ -374,7 +604,9 @@
     "Hint: the marked flag is wrong.": "Подсказка: отмеченный флажок стоит неверно.",
     "There’s no mine there.": "Там нет мины.",
     "Best times are for games won without hints.": "Лучшее время засчитывается только без подсказок.",
-    "Your game is where you left it": "Ваша игра там, где вы остановились"
+    "Your game is where you left it": "Ваша игра там, где вы остановились",
+    "See the board": "Посмотреть поле",
+    "Close and see the board": "Закрыть и посмотреть поле"
    },
    "patterns": [
     [
@@ -432,6 +664,510 @@
     [
      "(Easy|Medium|Hard) best (\\d+:\\d\\d)",
      "Рекорд ({1}): {2}"
+    ]
+   ]
+  },
+  "chess": {
+   "exact": {
+    "Check!": "Шах!",
+    "Checkmate": "Мат",
+    "Checkmate!": "Мат!",
+    "Checkmate! You won": "Мат! Вы победили",
+    "Checkmate. You lost": "Мат. Вы проиграли",
+    "You’re in check: save your king": "Вам шах: защитите короля",
+    "You’re in check: that piece can’t help": "Вам шах: эта фигура не поможет",
+    "1 move played.": "Сделан 1 ход.",
+    "White wins!": "Белые победили!",
+    "Black wins!": "Чёрные победили!",
+    "That piece can’t move": "Эта фигура не может ходить",
+    "White to move": "Ход белых",
+    "Black to move": "Ход чёрных",
+    "White": "Белые",
+    "Black": "Чёрные",
+    "stalemate": "пат",
+    "the 50-move rule": "правило 50 ходов",
+    "not enough pieces to checkmate": "недостаточно фигур для мата",
+    "threefold repetition": "троекратное повторение позиции",
+    "Queen": "Ферзь",
+    "Rook": "Ладья",
+    "Bishop": "Слон",
+    "Knight": "Конь",
+    "See the board": "Посмотреть доску",
+    "Close and see the board": "Закрыть и посмотреть доску"
+   },
+   "patterns": [
+    [
+     "Checkmate\\. The computer won",
+     "Мат. Компьютер победил"
+    ],
+    [
+     "White wins by checkmate!",
+     "Белые поставили мат!"
+    ],
+    [
+     "Black wins by checkmate!",
+     "Чёрные поставили мат!"
+    ],
+    [
+     "Draw by (.+)",
+     "Ничья: {1}"
+    ],
+    [
+     "By (.+)\\.",
+     "Причина: {1}."
+    ],
+    [
+     "(\\d+) moves played\\.",
+     "Сделано ходов: {1}."
+    ],
+    [
+     "Checkmate\\. (.+) won",
+     "Мат. {1}: победа"
+    ],
+    [
+     "(.+) \\(White\\)",
+     "{1} (белые)"
+    ],
+    [
+     "(.+) \\(Black\\)",
+     "{1} (чёрные)"
+    ],
+    [
+     "([a-h]\\d), white pawn(, move here)?",
+     "{1}, белая пешка{2}"
+    ],
+    [
+     "([a-h]\\d), black pawn(, move here)?",
+     "{1}, чёрная пешка{2}"
+    ],
+    [
+     "([a-h]\\d), white knight(, move here)?",
+     "{1}, белый конь{2}"
+    ],
+    [
+     "([a-h]\\d), black knight(, move here)?",
+     "{1}, чёрный конь{2}"
+    ],
+    [
+     "([a-h]\\d), white bishop(, move here)?",
+     "{1}, белый слон{2}"
+    ],
+    [
+     "([a-h]\\d), black bishop(, move here)?",
+     "{1}, чёрный слон{2}"
+    ],
+    [
+     "([a-h]\\d), white rook(, move here)?",
+     "{1}, белая ладья{2}"
+    ],
+    [
+     "([a-h]\\d), black rook(, move here)?",
+     "{1}, чёрная ладья{2}"
+    ],
+    [
+     "([a-h]\\d), white queen(, move here)?",
+     "{1}, белый ферзь{2}"
+    ],
+    [
+     "([a-h]\\d), black queen(, move here)?",
+     "{1}, чёрный ферзь{2}"
+    ],
+    [
+     "([a-h]\\d), white king(, move here)?",
+     "{1}, белый король{2}"
+    ],
+    [
+     "([a-h]\\d), black king(, move here)?",
+     "{1}, чёрный король{2}"
+    ],
+    [
+     "([a-h]\\d), move here",
+     "{1}, можно пойти сюда"
+    ]
+   ]
+  },
+  "russian-checkers": {
+   "exact": {
+    "Nicely played. New game?": "Отлично сыграно. Ещё одну партию?",
+    "The same position came up three times.": "Одна и та же позиция повторилась три раза.",
+    "15 moves each with only kings moving and nothing captured.": "По 15 ходов только дамками и без взятий.",
+    "Keep capturing, or tap your piece to start again": "Бейте дальше или нажмите на свою шашку, чтобы начать заново",
+    "You must capture: use a ringed piece": "Бить обязательно: ходите шашкой, обведённой кружком",
+    "That piece can’t move": "Эта шашка не может ходить",
+    "Gold resigned.": "Золотые сдались.",
+    "Black resigned.": "Чёрные сдались.",
+    "Gold (moves first)": "золотые (ходят первыми)",
+    "Black (moves first)": "чёрные (ходят первыми)",
+    "Gold": "Золотые",
+    "Black": "Чёрные",
+    "Gold wins!": "Золотые победили!",
+    "Black wins!": "Чёрные победили!",
+    "Gold’s turn": "Ход золотых",
+    "Black’s turn": "Ход чёрных",
+    "Gold’s turn: you must capture": "Ход золотых: бить обязательно",
+    "Black’s turn: you must capture": "Ход чёрных: бить обязательно",
+    "Russian Checkers board. You play gold from the bottom.": "Доска для русских шашек. Вы играете золотыми, они внизу.",
+    "Russian Checkers board. You play black from the bottom.": "Доска для русских шашек. Вы играете чёрными, они внизу.",
+    "Russian Checkers board. Gold starts at the bottom.": "Доска для русских шашек. Золотые внизу.",
+    "Computer, Easy, you play gold": "Компьютер, лёгкий уровень, вы играете золотыми",
+    "Computer, Easy, you play black": "Компьютер, лёгкий уровень, вы играете чёрными",
+    "Computer, Medium, you play gold": "Компьютер, средний уровень, вы играете золотыми",
+    "Computer, Medium, you play black": "Компьютер, средний уровень, вы играете чёрными",
+    "Computer, Hard, you play gold": "Компьютер, сложный уровень, вы играете золотыми",
+    "Computer, Hard, you play black": "Компьютер, сложный уровень, вы играете чёрными",
+    "See the board": "Посмотреть доску",
+    "Close and see the board": "Закрыть и посмотреть доску"
+   },
+   "patterns": [
+    [
+     "(\\d+) pieces?",
+     "Шашек: {1}"
+    ],
+    [
+     "Your (?:move|turn): you must capture",
+     "Ваш ход: бить обязательно"
+    ],
+    [
+     "Pieces gold has taken: (\\d+)",
+     "Золотые взяли шашек: {1}"
+    ],
+    [
+     "Pieces black has taken: (\\d+)",
+     "Чёрные взяли шашек: {1}"
+    ],
+    [
+     "([a-h]\\d), (?:your|gold) piece, captured",
+     "{1}, золотая шашка, взята"
+    ],
+    [
+     "([a-h]\\d), (?:your|gold) king, captured",
+     "{1}, золотая дамка, взята"
+    ],
+    [
+     "([a-h]\\d), (?:your|gold) piece(, move here)?",
+     "{1}, золотая шашка{2}"
+    ],
+    [
+     "([a-h]\\d), (?:your|gold) king(, move here)?",
+     "{1}, золотая дамка{2}"
+    ],
+    [
+     "([a-h]\\d), (?:computer|black) piece, captured",
+     "{1}, чёрная шашка, взята"
+    ],
+    [
+     "([a-h]\\d), (?:computer|black) king, captured",
+     "{1}, чёрная дамка, взята"
+    ],
+    [
+     "([a-h]\\d), (?:computer|black) piece(, move here)?",
+     "{1}, чёрная шашка{2}"
+    ],
+    [
+     "([a-h]\\d), (?:computer|black) king(, move here)?",
+     "{1}, чёрная дамка{2}"
+    ],
+    [
+     "([a-h]\\d), empty",
+     "{1}, пусто"
+    ],
+    [
+     "([a-h]\\d), move here",
+     "{1}, можно пойти сюда"
+    ]
+   ]
+  },
+  "sudoku": {
+   "exact": {
+    "Pick a square first": "Сначала выберите клетку",
+    "Every square is full, but something clashes": "Все клетки заполнены, но где-то цифры повторяются",
+    "Solved!": "Решено!",
+    "Puzzle solved!": "Судоку решено!",
+    "Daily puzzle solved!": "Судоку дня решено!",
+    "New puzzle": "Новое судоку",
+    "Play a classic puzzle": "Решить обычное судоку",
+    "Solved today. Come back tomorrow": "Сегодня решено. Возвращайтесь завтра",
+    "You’ve solved today’s puzzle": "Сегодняшнее судоку решено",
+    "A new daily puzzle arrives at midnight. Until then, try a classic puzzle.": "Новое судоку дня появится в полночь. А пока попробуйте обычное.",
+    "A new puzzle arrives at midnight.": "Новое судоку появится в полночь.",
+    "Welcome back. Your puzzle is where you left it": "С возвращением. Можно продолжить с того же места",
+    "Your puzzle is where you left it": "Можно продолжить с того же места",
+    "On": "Вкл.",
+    "Off": "Выкл.",
+    "Daily": "Судоку дня",
+    "Daily puzzle": "Судоку дня",
+    "Easy puzzle": "Лёгкое судоку",
+    "Medium puzzle": "Среднее судоку",
+    "Hard puzzle": "Сложное судоку",
+    "Expert puzzle": "Судоку уровня «Эксперт»",
+    "Easy: scan the boxes one number at a time": "Лёгкий: просматривайте блоки по одной цифре",
+    "Medium: check rows, columns and single squares too": "Средний: проверяйте ещё строки, столбцы и отдельные клетки",
+    "Hard: you’ll need pairs and pointing numbers": "Сложный: понадобятся пары и указывающие цифры",
+    "Expert: needs advanced methods, like the X-wing": "Эксперт: нужны продвинутые приёмы, например X-Wing",
+    "It’s the only number that fits there.": "Другая цифра туда не подходит.",
+    "Best times are for puzzles solved without hints.": "Лучшее время засчитывается только без подсказок.",
+    "Expert": "Эксперт",
+    "row": "строка",
+    "column": "столбец",
+    "box": "блок",
+    "pointing numbers": "указывающие цифры",
+    "colouring": "раскраска",
+    "a naked pair": "открытая пара",
+    "a naked triple": "открытая тройка",
+    "a hidden pair": "скрытая пара",
+    "a hidden triple": "скрытая тройка",
+    "a box-line reduction": "сокращение «линия — блок»",
+    "an X-wing": "X-Wing",
+    "a swordfish": "«рыба-меч»",
+    "an XY-wing": "XY-Wing",
+    "See the board": "Посмотреть поле",
+    "Close and see the board": "Закрыть и посмотреть поле"
+   },
+   "patterns": [
+    [
+     "Hint: (\\d) goes in row (\\d), column (\\d)\\.",
+     "Подсказка: строка {2}, столбец {3} — цифра {1}."
+    ],
+    [
+     "Hint: row (\\d), column (\\d) was wrong\\.",
+     "Подсказка: в клетке «строка {1}, столбец {2}» была ошибка."
+    ],
+    [
+     "It’s (\\d)\\.",
+     "Там должна стоять цифра {1}."
+    ],
+    [
+     "It’s the only place for (\\d) in this box\\.",
+     "В этом блоке для цифры {1} есть только одно место."
+    ],
+    [
+     "It’s the only place for (\\d) in this row\\.",
+     "В этой строке для цифры {1} есть только одно место."
+    ],
+    [
+     "It’s the only place for (\\d) in this column\\.",
+     "В этом столбце для цифры {1} есть только одно место."
+    ],
+    [
+     "Key step: (.+) in (row|column|box) (\\d)\\.",
+     "Ключевой шаг: {1} ({2} {3})."
+    ],
+    [
+     "Key step: (.+)\\.",
+     "Ключевой шаг: {1}."
+    ],
+    [
+     "Solved in (\\d+:\\d\\d) with (\\d+) hints?\\.",
+     "Решено за {1}, подсказок: {2}."
+    ],
+    [
+     "Solved in (\\d+:\\d\\d)\\.",
+     "Решено за {1}."
+    ],
+    [
+     "A new best time for (Easy|Medium|Hard|Expert)!",
+     "Новый рекорд времени! Уровень: {1}."
+    ],
+    [
+     "Streak: (\\d+) days?\\.",
+     "Дней подряд: {1}."
+    ],
+    [
+     "Daily puzzle #(\\d+)",
+     "Судоку дня № {1}"
+    ],
+    [
+     "Enter (\\d)",
+     "Вписать {1}"
+    ],
+    [
+     "row (\\d), column (\\d): empty",
+     "строка {1}, столбец {2}: пусто"
+    ],
+    [
+     "row (\\d), column (\\d): (\\d), clashes",
+     "строка {1}, столбец {2}: {3}, повторяется"
+    ],
+    [
+     "row (\\d), column (\\d): (\\d)",
+     "строка {1}, столбец {2}: {3}"
+    ],
+    [
+     "(\\d+) puzzles? solved",
+     "решено судоку: {1}"
+    ],
+    [
+     "(Easy|Medium|Hard|Expert) best (\\d+:\\d\\d)",
+     "рекорд ({1}): {2}"
+    ],
+    [
+     "(\\d*1\\d|\\d*[05-9]) days?",
+     "{1} дней"
+    ],
+    [
+     "(\\d*1) days?",
+     "{1} день"
+    ],
+    [
+     "(\\d*[2-4]) days?",
+     "{1} дня"
+    ]
+   ]
+  },
+  "spider": {
+   "exact": {
+    "1 suit": "1 масть",
+    "2 suits": "2 масти",
+    "4 suits": "4 масти",
+    "Deal a new row": "Раздать новый ряд",
+    "Hint: deal a new row": "Подсказка: раздайте новый ряд",
+    "No place to put that": "Эту карту некуда положить",
+    "Fill every column before dealing": "Перед раздачей заполните пустые столбцы",
+    "Only a same-suit run can move together": "Вместе переносятся только карты одной масти, лежащие по порядку",
+    "All eight runs cleared!": "Все восемь цепочек собраны!",
+    "The solver couldn’t see a way through from here.": "Решатель не видит пути отсюда.",
+    "Keep building same-suit runs": "Собирайте цепочки одной масти",
+    "No more moves and nothing left to deal.": "Ходов больше нет, и раздавать больше нечего.",
+    "You won!": "Пасьянс сошёлся!",
+    "Undo 1 move to get back to a way that wins": "Отмените 1 ход, чтобы вернуться на выигрышный путь",
+    "Easy: a fairly direct way to win": "Лёгкий: довольно прямой путь к победе",
+    "Medium: needs some rearranging": "Средний: карты придётся перекладывать",
+    "Hard: needs a lot of rearranging": "Сложный: перекладывать придётся много"
+   },
+   "patterns": [
+    [
+     "(1 suit|2 suits|4 suits), Easy: build King to Ace in one suit",
+     "{1}, лёгкий расклад: собирайте цепочки одной масти от короля до туза"
+    ],
+    [
+     "(1 suit|2 suits|4 suits), Easy, (\\d+) moves in (\\d+:\\d\\d)\\.",
+     "{1}, лёгкий расклад. Ходов: {2}, время: {3}."
+    ],
+    [
+     "(1 suit|2 suits|4 suits), Medium: build King to Ace in one suit",
+     "{1}, средний расклад: собирайте цепочки одной масти от короля до туза"
+    ],
+    [
+     "(1 suit|2 suits|4 suits), Medium, (\\d+) moves in (\\d+:\\d\\d)\\.",
+     "{1}, средний расклад. Ходов: {2}, время: {3}."
+    ],
+    [
+     "(1 suit|2 suits|4 suits), Hard: build King to Ace in one suit",
+     "{1}, сложный расклад: собирайте цепочки одной масти от короля до туза"
+    ],
+    [
+     "(1 suit|2 suits|4 suits), Hard, (\\d+) moves in (\\d+:\\d\\d)\\.",
+     "{1}, сложный расклад. Ходов: {2}, время: {3}."
+    ],
+    [
+     "Deal (\\d+) more cards \\((\\d+) deals? left\\)",
+     "Раздать карты: {1} (осталось раздач: {2})"
+    ],
+    [
+     "Empty column (\\d+)",
+     "Пустой столбец {1}"
+    ],
+    [
+     "(\\d+) of (\\d+) games? won",
+     "выиграно {1} из {2}"
+    ],
+    [
+     "(1 suit|2 suits|4 suits) best (\\d+:\\d\\d)",
+     "рекорд ({1}): {2}"
+    ],
+    [
+     "Undo (\\d+) moves to get back to a way that wins",
+     "Отмените ходы ({1}), чтобы вернуться на выигрышный путь"
+    ]
+   ]
+  },
+  "tile-match": {
+   "exact": {
+    "circle": "круг",
+    "diamond": "ромб",
+    "triangle": "треугольник",
+    "star": "звезда",
+    "heart": "сердце",
+    "moon": "луна",
+    "sun": "солнце",
+    "leaf": "лист",
+    "flower": "цветок",
+    "lightning": "молния",
+    "drop": "капля",
+    "crown": "корона",
+    "square": "квадрат",
+    "gem": "драгоценный камень",
+    "ring": "кольцо",
+    "cross": "крест",
+    "hexagon": "шестиугольник",
+    "music note": "нота",
+    "Match pairs of free tiles": "Находите пары одинаковых свободных фишек",
+    "No pairs left. Undo, or shuffle the tiles": "Пар не осталось. Отмените ход или перемешайте фишки",
+    "Blocked: free tiles have an open side": "Эта фишка закрыта: у свободной открыт край",
+    "Table cleared!": "Пирамида разобрана!",
+    "1 shuffle used.": "Перемешиваний: 1.",
+    "Shuffled, and laid out flat": "Фишки перемешаны и разложены в один слой",
+    "Shuffled. Keep going": "Фишки перемешаны. Продолжайте",
+    "Your table is where you left it": "Можно продолжить с того же места",
+    "Take the marked pair": "Возьмите отмеченную пару",
+    "You can take this pair, but the table may need a shuffle": "Эту пару можно взять, но потом, возможно, придётся перемешать"
+   },
+   "patterns": [
+    [
+     "(.+), free, selected",
+     "{1}: свободна, выбрана"
+    ],
+    [
+     "(.+), free",
+     "{1}: свободна"
+    ],
+    [
+     "(.+), blocked",
+     "{1}: закрыта"
+    ],
+    [
+     "(\\d+) tiles to go",
+     "Осталось фишек: {1}"
+    ],
+    [
+     "All 72 tiles in (\\d+:\\d\\d)\\. (\\d+) shuffles? used\\. (\\d+) hints? used\\.",
+     "Все 72 фишки за {1}. Перемешиваний: {2}. Подсказок: {3}."
+    ],
+    [
+     "All 72 tiles in (\\d+:\\d\\d)\\. (\\d+) shuffles? used\\.",
+     "Все 72 фишки за {1}. Перемешиваний: {2}."
+    ],
+    [
+     "All 72 tiles in (\\d+:\\d\\d)\\. (\\d+) hints? used\\.",
+     "Все 72 фишки за {1}. Подсказок: {2}."
+    ],
+    [
+     "All 72 tiles in (\\d+:\\d\\d)\\.",
+     "Все 72 фишки за {1}."
+    ],
+    [
+     "A new best time! (\\d+) shuffles? used\\. (\\d+) hints? used\\.",
+     "Новый рекорд времени! Перемешиваний: {1}. Подсказок: {2}."
+    ],
+    [
+     "A new best time! (\\d+) shuffles? used\\.",
+     "Новый рекорд времени! Перемешиваний: {1}."
+    ],
+    [
+     "A new best time! (\\d+) hints? used\\.",
+     "Новый рекорд времени! Подсказок: {1}."
+    ],
+    [
+     "A new best time!",
+     "Новый рекорд времени!"
+    ],
+    [
+     "(\\d+) of (\\d+) tables? cleared",
+     "разобрано {1} из {2}"
+    ],
+    [
+     "best time (\\d+:\\d\\d)",
+     "лучшее время {1}"
     ]
    ]
   }

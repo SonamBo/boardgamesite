@@ -1,0 +1,134 @@
+<!-- title: Судоку онлайн бесплатно: от лёгких до сложных | BoardGameSite -->
+<!-- description: Судоку онлайн бесплатно: четыре уровня от лёгкого до эксперта, заметки, подсказки с объяснением, отмена ходов и судоку дня. Без скачивания и регистрации. -->
+<!-- path: /ru/igry/sudoku -->
+<!-- out: ru/igry/sudoku.html -->
+<!-- alt: /play/sudoku -->
+<!-- nav: play -->
+<!-- script: /assets/js/sudoku.js -->
+<!-- kind: game -->
+<!-- game: sudoku -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Все игры
+  </a>
+
+  <div class="game-layout" data-max-root data-fit-height style="--board-ratio: .78; --fit-ratio: 1; --fit-extra: 158px">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Судоку</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Звук" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Заполните строки, столбцы и блоки цифрами от 1 до 9</p>
+      </div>
+      <div class="board-fit sdk-wrap">
+        <div id="grid" class="sdk" role="group" aria-label="Поле судоку. Стрелки перемещают по клеткам, клавиши от 1 до 9 вписывают цифру."></div>
+        <div class="sdk-tools">
+          <button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Отменить</button>
+          <button id="erase" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9l-5-5 10-10 7 7-6 6"/><path d="M7 12l6 6"/></svg>Стереть</button>
+          <button id="notes-btn" type="button" class="tool-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Заметки <small>Выкл.</small></button>
+          <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Подсказка</button>
+        </div>
+        <div id="pad" class="sdk-pad" role="group" aria-label="Цифры"></div>
+      </div>
+      <p class="board-hint">Нажмите на клетку, а затем на цифру. Включите «Заметки», чтобы отмечать возможные варианты. Ваша статистика: <span id="record">решено судоку: 0</span></p>
+    </section>
+
+    <aside class="panel">
+      <nav class="mode-tabs" aria-label="Режим игры">
+        <a href="/play/sudoku" data-mode-link="classic">Играть</a>
+        <a href="/play/sudoku?mode=daily" data-mode-link="daily">Судоку дня</a>
+      </nav>
+
+      <div class="players card solo-stats">
+        <p><span>Время</span><b id="time">0:00</b></p>
+        <p><span>Подсказки</span><b id="hints-used">0</b></p>
+      </div>
+
+      <div id="level-box" style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Сложность</p>
+        <div class="seg" role="group" aria-label="Сложность (начнётся новое судоку)">
+          <button type="button" data-level="easy">Лёгкий</button>
+          <button type="button" data-level="medium">Средний</button>
+          <button type="button" data-level="hard">Сложный</button>
+          <button type="button" data-level="expert">Эксперт</button>
+        </div>
+      </div>
+
+      <div id="daily-panel" class="panel-box card" hidden>
+        <div style="display: flex; align-items: center; gap: 14px">
+          <img src="/assets/img/flame.svg" alt="" width="96" height="96" style="width: 40px">
+          <div>
+            <p class="muted" style="font-size: 14px">Ваша серия</p>
+            <p id="daily-streak" style="font-family: var(--display); font-size: 34px; line-height: 1.1; color: var(--text)">0 дней</p>
+          </div>
+        </div>
+        <p><b id="daily-title" style="color: var(--text)">Судоку дня</b>. Сегодня у всех одно и то же судоку среднего уровня. Новое появится в полночь.</p>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Новое судоку</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Новое судоку</button>
+
+      <div class="panel-box card-dark">
+        <h2>Как играть</h2>
+        <p>Заполните поле так, чтобы в каждой строке, каждом столбце и каждом блоке 3×3 цифры от 1 до 9 встречались ровно по одному разу. Повторяющиеся цифры становятся красными.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Создайте бесплатный аккаунт, чтобы ваша статистика была доступна на любом устройстве.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Бесплатная регистрация</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Правила судоку</h2>
+  <p>Поле судоку — это сетка 9×9, разделённая на девять блоков 3×3. В некоторых клетках уже стоят цифры. Ваша задача — заполнить остальные.</p>
+  <ol>
+    <li><strong>Строки.</strong> В каждой строке должны стоять все цифры от 1 до 9, без повторов.</li>
+    <li><strong>Столбцы.</strong> То же самое верно для каждого из девяти столбцов.</li>
+    <li><strong>Блоки.</strong> И для каждого из девяти блоков 3×3, которые выделены более толстыми линиями.</li>
+    <li><strong>Угадывать не нужно.</strong> У каждого судоку здесь ровно одно решение, и мы проверяем, что к нему можно прийти логически.</li>
+  </ol>
+  <p>Нажмите на клетку, а затем на цифру, чтобы вписать её. С клавиатуры: стрелки перемещают по клеткам, клавиши от 1 до 9 вписывают цифру, Backspace стирает. Если такая цифра уже есть в той же строке, столбце или блоке, обе станут красными.</p>
+
+  <h2>Заметки, подсказки и отмена</h2>
+  <p>Включите <strong>Заметки</strong> (или нажмите клавишу N), чтобы записывать в клетку мелкими цифрами возможные варианты. Когда вы вписываете цифру, она сама исчезает из заметок в той же строке, столбце и блоке. <strong>Подсказка</strong> заполняет одну клетку (выбранную вами или следующую, до которой можно дойти логически) и объясняет, почему там стоит именно эта цифра. Кнопка <strong>Отменить</strong> возвращает столько ходов, сколько нужно.</p>
+
+  <h2>Судоку дня</h2>
+  <p>Каждый день появляется новое <a href="/play/sudoku?mode=daily">судоку дня</a> среднего уровня, одно и то же для всех. Решите его, чтобы продлить свою серию, и возвращайтесь завтра за следующим.</p>
+
+  <h2>Как решать судоку быстрее</h2>
+  <ul>
+    <li><strong>Начинайте с самых заполненных строк, столбцов и блоков.</strong> Чем больше цифр уже стоит, тем меньше остаётся вариантов.</li>
+    <li><strong>Ищите единственное место для цифры.</strong> Возьмите цифру и блок и исключите все клетки, где она повторилась бы. Часто остаётся только одна.</li>
+    <li><strong>Ищите единственную цифру для клетки.</strong> Посмотрите, какие из цифр от 1 до 9 уже есть в её строке, столбце и блоке.</li>
+    <li><strong>В сложных судоку делайте заметки.</strong> Когда варианты записаны, видны закономерности, которые трудно удержать в голове.</li>
+  </ul>
+
+  <h2>Частые вопросы о судоку</h2>
+  <section class="faq">
+    <h3>Можно играть в судоку бесплатно?</h3>
+    <p>Да. Решайте сколько угодно судоку и каждый день новое судоку дня, бесплатно и прямо в браузере, на телефоне, планшете или компьютере. Ничего не нужно скачивать, регистрация не требуется.</p>
+    <h3>У каждого судоку одно решение?</h3>
+    <p>Да. При создании каждое судоку решается шаг за шагом, поэтому заполнить поле правильно можно только одним способом и угадывать никогда не придётся.</p>
+    <h3>Чем отличаются уровни?</h3>
+    <p>Уровень определяется приёмами, которые понадобятся, а не только числом заполненных клеток. Лёгкие судоку решаются просмотром блоков 3×3. В средних нужно проверять ещё строки, столбцы и отдельные клетки. В сложных понадобятся пары, тройки или указывающие цифры. На уровне «Эксперт» нужны продвинутые приёмы, например X-Wing и XY-Wing.</p>
+    <h3>Влияют ли подсказки на лучшее время?</h3>
+    <p>Да. Судоку, решённое с подсказкой, всё равно считается решённым, но для рекордов времени и вызовов друзьям учитываются только судоку, решённые без подсказок.</p>
+    <h3>Пропадёт ли судоку, если закрыть страницу?</h3>
+    <p>Нет. Цифры, заметки и время сохраняются в браузере, и можно продолжить с того же места.</p>
+    <h3>Нужно ли знать математику?</h3>
+    <p>Нет. В судоку есть цифры, но считать ничего не надо. Вместо них могли бы быть девять букв или цветов. Это логическая головоломка.</p>
+  </section>
+</section>
+
+{{related:sudoku}}

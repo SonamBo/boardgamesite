@@ -523,6 +523,8 @@ body.maxed .board-alt { display: none; }
 .seg button:hover { color: var(--text); }
 /* the option that is on: a solid dark pill in the light theme, a light one in the dark theme (well over 3:1 against the track) */
 .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+/* Russian words are longer: four levels go two by two where they don't fit in a row, and bars of buttons may wrap */
+[lang="ru"] .panel .seg:has(> :nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; border-radius: 26px; }
 .seg-label { font-size: 13px; color: var(--muted); font-weight: 500; margin-bottom: -8px; }
 /* what the chosen computer level is like (game-ui.js), and the result panel's "try the next level" tip */
 .level-note { font-size: 13px; color: var(--muted); margin: -6px 0 0; }
@@ -1184,6 +1186,18 @@ body.maxed .sdk-wrap { max-width: none; }
 /* ---------- Tile Match ---------- */
 .tm-bar { display: flex; align-items: center; gap: 6px; }
 .tm-bar .tool-btn { flex-direction: row; gap: 6px; min-height: 44px; padding: 0 12px; }
+@media (max-width: 420px) {
+  [lang="ru"] .tm-bar .tool-btn { padding: 0 6px; gap: 4px; }
+  [lang="ru"] .tm-bar .btn { padding: 0 10px; font-size: 14px; }
+  [lang="ru"] .tm-bar svg { display: none; }
+  [lang="ru"] .card-bar { flex-wrap: wrap; }
+  [lang="ru"] .card-bar .sol-stats { flex: 1 0 100%; flex-direction: row; justify-content: space-between; margin: 0; font-size: 13px; }
+  [lang="ru"] .hx-tools { gap: 0; }
+  [lang="ru"] .hx-tools .tool-btn { padding: 0 7px; gap: 4px; min-width: 0; }
+  [lang="ru"] .hx-tools .tool-btn svg { width: 18px; height: 18px; }
+  [lang="ru"] .sdk-tools .tool-btn { padding-inline: 2px; font-size: 12px; }
+}
+@media (max-width: 340px) { [lang="ru"] .seg button { padding: 0 8px; } }
 .tm-wrap { max-width: 720px; padding: 10px; border-radius: 18px; background: radial-gradient(ellipse at 50% 30%, var(--felt-light), var(--felt-dark) 80%); box-shadow: 0 0 0 6px var(--wood), 0 18px 40px rgba(0,0,0,.4); }
 .tm-board {
   isolation: isolate;   /* the tiles' stacking stays inside, so a question card shows above them */
