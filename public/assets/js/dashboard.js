@@ -170,7 +170,7 @@ function recommendations(st) {
     const first = lessonsOf(g)[0];
     out.push({ tag: 'Learning path · ' + st[g].all.length + ' lessons', name: NAME[g], cta: 'Start learning',
       href: first ? '/learn/' + g + '/' + first.slug : '/learn/' + g,
-      why: { chess: 'The world’s favourite strategy game. Start with how the pieces move, finish with checkmate patterns and a BGS Rating.',
+      why: { chess: 'The world’s favourite strategy game. Start with how the pieces move, finish with checkmates, endings, an opening and a BGS Rating.',
         checkers: 'Learn the rules in five minutes, then the forcing jumps that win games. Quick to learn, deep to master.',
         'russian-checkers': 'Checkers with flying kings and backward captures. Learn the Russian rules, then combinations and the main road.',
         'brazilian-checkers': 'Damas in twelve short lessons: the law of the majority, flying kings and crowning, then shots and the long diagonal.',
@@ -199,6 +199,8 @@ function recommendations(st) {
         'hot-dice': 'Learn the scoring combos and when to bank.',
         'dice-poker': 'Learn the hand rankings, what to keep and when to stand.',
         'five-dice': 'What each box scores and the 35-point bonus, then which dice to keep, which box to fill and what to give up.',
+        'crazy-eights': 'When to play an eight, changing suit by number and watching the other cards.',
+        'letter-tiles': 'Bonus squares, two-letter words, which letters to keep and when to swap.',
         cryptogram: 'Learn letter frequency and common words.',
         sudoku: 'From the one rule to real techniques: cross-hatching, singles, pencil marks, pairs and the X-wing. No guessing.',
         backgammon: 'Dice, hitting and bearing off, then the best opening moves, safe play, primes and the pip count.',

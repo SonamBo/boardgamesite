@@ -8,7 +8,7 @@ import { track } from './firebase.js';
 import { GAMES as ALL } from './games-data.js';
 
 const GAMES = [
-  { id: 'chess', name: 'Chess', blurb: 'The classic. 23 lessons from the moves to mating patterns.' },
+  { id: 'chess', name: 'Chess', blurb: 'The classic. 29 lessons, from the moves to a first opening.' },
   { id: 'checkers', name: 'Checkers', blurb: 'Quick to learn, full of clever jumps.' },
   { id: 'russian-checkers', name: 'Russian Checkers', blurb: 'Flying kings and captures in every direction.' },
   { id: 'brazilian-checkers', name: 'Brazilian Checkers', blurb: 'Flying kings, and you must take the biggest capture.' },
@@ -34,10 +34,12 @@ const GAMES = [
   { id: 'tripeaks', name: 'TriPeaks', blurb: 'Plan long chains and clear three peaks.' },
   { id: 'pyramid', name: 'Pyramid Solitaire', blurb: 'Pairs that make 13, and the right partner.' },
   { id: 'golf', name: 'Golf Solitaire', blurb: 'Longer runs for a lower score.' },
+  { id: 'crazy-eights', name: 'Crazy Eights', blurb: 'When to play an eight, and which suit to name.' },
   { id: 'hot-dice', name: 'Hot Dice', blurb: 'Score every combo and know when to stop.' },
   { id: 'dice-poker', name: 'Dice Poker', blurb: 'Keep the right dice and know when to stand.' },
   { id: 'five-dice', name: 'Five Dice', blurb: 'What to keep, which box to fill, and the bonus.' },
   { id: 'cryptogram', name: 'Cryptogram', blurb: 'Crack codes with common words and letter counts.' },
+  { id: 'letter-tiles', name: 'Letter Tiles', blurb: 'Short words, bonus squares and big scores.' },
   { id: 'sudoku', name: 'Sudoku', blurb: 'From the rules to pairs, triples and the X-wing.' },
   { id: 'backgammon', name: 'Backgammon', blurb: 'Dice, hitting, bearing off and opening moves.' },
   { id: 'solitaire', name: 'Solitaire', blurb: 'Win more Klondike games with a few habits.' }

@@ -66,7 +66,5 @@ test('the Sliding Tiles page leads to its lessons', async ({ page }) => {
 test('the jump test over the first two units works', async ({ page }) => {
   await page.goto('/learn/sliding-tiles/path');
   await page.getByText(/jump here/i).first().click();
-  const start = page.getByRole('button', { name: /start|jump/i }).last();
-  if (await start.isVisible()) await start.click();
-  await expect(page.locator('.tiles-lesson .st-tile').first()).toBeVisible();
+  await expect(page.locator('.jtest .tiles-lesson .st-tile').first()).toBeVisible();
 });

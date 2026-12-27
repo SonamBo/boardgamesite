@@ -7,6 +7,7 @@ import { ratingOf, show, BOTS, botRating, beatenBots } from './rating.js';
 import { iconHtml, LEARN_ICONS as GAMES } from './learn-icons.js';
 export { iconHtml };
 import { runLesson } from './lesson.js';
+import { readyBoard } from './learn-boards.js';
 import { confetti, countUp } from './confetti.js';
 import { track } from './firebase.js';
 import { onProgressLoaded } from './store.js';
@@ -138,7 +139,8 @@ function paint(el, game, course) {
 
 // ---- taps: a lesson card, a chest, or a jump test ----
 function onTap(e, el, game, course) {
-  const node = e.target.closest('.pnode, .pchest');
+  // the Start, Next and Jump here? labels belong to the button they point at
+  const node = e.target.closest('.pnode, .pchest') || e.target.closest('.pbubble')?.parentElement.querySelector('.pnode');
   const old = el.querySelector('.ppop');
   if (old && !e.target.closest('.ppop')) { const was = old.dataset.for; old.remove(); if (node && node.dataset.i === was) return; }
   if (!node) return;
@@ -182,7 +184,8 @@ function chest(el, game, course, node) {
 }
 
 // "Jump here?": a short test from the units being skipped. Pass it and those units count as done.
-function jumpTest(el, game, course, unitIndex) {
+async function jumpTest(el, game, course, unitIndex) {
+  await readyBoard(course.board);
   const pool = [];
   course.units.slice(0, unitIndex).forEach((u) => u.lessons.forEach((l) => l.steps.forEach((s) => {
     if (s.type !== 'info' && s.position !== undefined && !(s.type === 'tap' && s.targets.length > 6)) pool.push(s);

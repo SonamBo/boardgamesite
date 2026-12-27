@@ -129,7 +129,9 @@ test('TriPeaks and Pyramid: a lost deal suggests Undo only when Undo can help', 
     await dealt(page);
     // turn cards without playing any until the deal is lost
     let say = '';
-    for (let i = 0; i < 80 && !/any more/.test(say); i++) {   // past the last card too: a busy machine answers late
+    // (a Hard deal can take seconds to find, so this waits for its cards, and goes by time, not by the number of taps)
+    await expect(page.locator('#area .pc:not(.back)').first()).toBeVisible({ timeout: 60000 });
+    for (const end = Date.now() + 40000; Date.now() < end && !/any more/.test(say);) {
       await page.evaluate(() => { document.querySelector('#area .stock').click(); document.getElementById('hint').click(); });
       await page.waitForTimeout(60);
       say = await page.locator('#status').textContent();

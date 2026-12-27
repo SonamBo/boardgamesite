@@ -1,0 +1,378 @@
+{
+ "game": "crazy-eights",
+ "name": "Crazy Eights",
+ "board": "eights",
+ "play": "/play/crazy-eights",
+ "intro": "Learn Crazy Eights in five short lessons: matching by suit or number, when to play an eight, changing suit without one, and watching the other player’s cards.",
+ "units": [
+  {
+   "id": "basics",
+   "stage": "rules",
+   "name": "How Crazy Eights works",
+   "blurb": "Matching cards, wild eights and drawing.",
+   "lessons": [
+    {
+     "slug": "crazy-eights-rules",
+     "title": "Suit, number or an eight",
+     "icon": "8",
+     "summary": "In Crazy Eights you match the top card by suit or number, and eights go on anything. Learn the moves, choosing a suit and when you draw.",
+     "wrap": "Suit, number, or an eight. Next: a quick rules check.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "hand": "9C 2H KH 8D 4S",
+        "top": "9H",
+        "others": [
+         5
+        ]
+       },
+       "text": "<p>Your cards are at the bottom. The face-up card in the middle is the one to match, with the draw pile beside it.</p><p>The first player to <strong>get rid of every card</strong> wins.</p>"
+      },
+      {
+       "type": "move",
+       "accept": [
+        "9C",
+        "2H",
+        "KH"
+       ],
+       "text": "<p>Play a card of the <strong>same suit</strong> (a heart on a heart) or the <strong>same number</strong> (a 9 on a 9).</p>",
+       "prompt": "Play a card that matches the 9♥.",
+       "wrong": "Look for a heart, or another 9.",
+       "done": "Your card is now the one to match."
+      },
+      {
+       "type": "move",
+       "position": {
+        "hand": "2H KH 8D 4S",
+        "top": "JC",
+        "others": [
+         5
+        ]
+       },
+       "accept": [
+        "8D:H"
+       ],
+       "text": "<p><strong>Eights are wild.</strong> An eight goes on anything, and then you choose the suit the next player must follow.</p>",
+       "prompt": "Nothing else fits the J♣. Play your eight and choose hearts.",
+       "wrong": "Tap the 8♦, then tap the heart.",
+       "done": "The next player needs a heart, or an eight."
+      },
+      {
+       "type": "move",
+       "position": {
+        "hand": "2H KH 4S",
+        "top": "JC",
+        "others": [
+         5
+        ],
+        "draws": "5C"
+       },
+       "accept": [
+        "draw"
+       ],
+       "text": "<p>If nothing fits, you draw one card. You can play it straight away if it fits. If it doesn’t, your turn is over.</p>",
+       "prompt": "Nothing here fits the J♣. Draw a card.",
+       "wrong": "No club, no Jack and no eight. Tap the draw pile.",
+       "done": "The 5♣ fits, so you could play it now."
+      },
+      {
+       "type": "choice",
+       "text": "<p>You’re also allowed to draw when you <strong>could</strong> play, but you only get one card each turn.</p>",
+       "prompt": "Who wins?",
+       "options": [
+        "The first to play their last card",
+        "The one with the fewest cards when the pile runs out"
+       ],
+       "answer": 0,
+       "explain": "The first to run out of cards. If the draw pile runs out, the played cards are shuffled and used again."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules-check",
+   "stage": "check",
+   "name": "Rules check",
+   "blurb": "Five questions on the rules. Pass to unlock the strategy.",
+   "lessons": [
+    {
+     "slug": "crazy-eights-rules-check",
+     "xp": 40,
+     "title": "Crazy Eights rules check",
+     "icon": "🏆",
+     "summary": "Test your Crazy Eights rules: which cards match, what an eight can do, when you may draw and how the game is won.",
+     "wrap": "Rules check passed. Now for winning more hands.",
+     "steps": [
+      {
+       "type": "choice",
+       "position": {
+        "hand": "9C 10C",
+        "top": "9H",
+        "others": [
+         5
+        ]
+       },
+       "text": "<p>Question 1.</p>",
+       "prompt": "Which of these fits on the 9♥?",
+       "options": [
+        "The 9♣",
+        "The 10♣"
+       ],
+       "answer": 0,
+       "explain": "Same number. A heart or an eight would fit too."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Question 2.</p>",
+       "prompt": "What can you play an eight on?",
+       "options": [
+        "Only another eight",
+        "Anything"
+       ],
+       "answer": 1,
+       "explain": "Anything, even another eight."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Question 3.</p>",
+       "prompt": "You play an eight. Who chooses the next suit?",
+       "options": [
+        "You do",
+        "The next player"
+       ],
+       "answer": 0,
+       "explain": "You choose the suit that must be followed."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Question 4.</p>",
+       "prompt": "Nothing in your hand fits. What do you do?",
+       "options": [
+        "Draw one card",
+        "Draw until something fits"
+       ],
+       "answer": 0,
+       "explain": "One card. Play it if it fits, or your turn passes."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Question 5.</p>",
+       "prompt": "How do you win?",
+       "options": [
+        "Play your last card first",
+        "Collect all four eights"
+       ],
+       "answer": 0,
+       "explain": "Empty your hand before anyone else."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strategy",
+   "stage": "strategy",
+   "name": "Win more hands",
+   "blurb": "Eights, changing suit and watching the other cards.",
+   "lessons": [
+    {
+     "slug": "when-to-play-an-eight",
+     "title": "When to play an eight",
+     "icon": "♣8",
+     "summary": "An eight gets you out of any trouble in Crazy Eights, so don’t waste it. Learn when to hold it, when to play it and which suit to name.",
+     "wrap": "Hold it while you can, then name your longest suit. Next: changing suit for free.",
+     "steps": [
+      {
+       "type": "move",
+       "position": {
+        "hand": "8C 5H KS 3S JD",
+        "top": "9H",
+        "others": [
+         5
+        ]
+       },
+       "accept": [
+        "5H"
+       ],
+       "text": "<p>Two cards fit here: the 5♥ and the 8♣. An eight will fit <strong>any time</strong>. The 5♥ may not.</p>",
+       "prompt": "Play the right one.",
+       "wrong": "Keep the eight. It will still be good when nothing else is.",
+       "done": "The eight stays in your hand for an emergency."
+      },
+      {
+       "type": "move",
+       "position": {
+        "hand": "8C KS 7S 3D",
+        "top": "9H",
+        "others": [
+         3
+        ]
+       },
+       "accept": [
+        "8C:S"
+       ],
+       "text": "<p>Now only the eight fits, and the other player is down to three cards. It’s time to use it.</p>",
+       "prompt": "Play the 8♣ and name the suit that helps you most.",
+       "wrong": "Name the suit you have most of, so you can follow it yourself.",
+       "done": "You can follow with two more spades. The other player may have none."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Sometimes it’s early in the hand, and you both still hold five or more cards.</p>",
+       "prompt": "Only your eight fits. Could you draw instead?",
+       "options": [
+        "Yes, and that’s often just as good",
+        "No, you must play it"
+       ],
+       "answer": 0,
+       "explain": "Drawing is allowed, and it keeps your eight. But once either of you is down to about three cards, play it: a wasted turn costs too much."
+      },
+      {
+       "type": "move",
+       "position": {
+        "hand": "8D 4S",
+        "top": "9S",
+        "others": [
+         3
+        ]
+       },
+       "accept": [
+        "4S"
+       ],
+       "text": "<p>Two cards left. Both of them fit on the 9♠.</p>",
+       "prompt": "Which one do you play first?",
+       "wrong": "Then your last card might not fit. Which card always fits?",
+       "done": "Your last card is an eight, and it fits whatever comes. The other player still has three cards, so you win next turn."
+      }
+     ]
+    },
+    {
+     "slug": "change-suit-by-number",
+     "title": "Change suit by number",
+     "icon": "5→5",
+     "summary": "You don’t need an eight to change the suit in Crazy Eights. Match by number, move to your longest suit and get rid of cards that are hard to play.",
+     "wrap": "Match the number to change the suit. Next: watching the other player.",
+     "steps": [
+      {
+       "type": "info",
+       "position": {
+        "hand": "5S KS 10S 2S QH",
+        "top": "5H",
+        "others": [
+         5
+        ]
+       },
+       "text": "<p>You hold four spades and one heart. Hearts are being played. Your <strong>5♠ matches the 5♥</strong> by number, so it can turn the game to spades.</p>"
+      },
+      {
+       "type": "move",
+       "accept": [
+        "5S"
+       ],
+       "text": "<p>The Q♥ and the 5♠ both fit.</p>",
+       "prompt": "Play the card that takes the game to your long suit.",
+       "wrong": "That keeps hearts going, and you’d have no more of them.",
+       "done": "Now you have three more spades to play, and you didn’t need an eight."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Matching by number works both ways: the other player can use it to get away from your suit.</p>",
+       "prompt": "You have three clubs. Which club do you play first?",
+       "options": [
+        "Any of them, it makes no difference",
+        "One whose number you don’t think they have"
+       ],
+       "answer": 1,
+       "explain": "If you’ve already seen three 6s, nobody can answer your 6♣ with another 6."
+      },
+      {
+       "type": "choice",
+       "text": "<p>Some cards are harder to get rid of than others.</p>",
+       "prompt": "Which card is most likely to get stuck in your hand?",
+       "options": [
+        "Your only diamond",
+        "One of your four spades"
+       ],
+       "answer": 0,
+       "explain": "A lone card needs its suit or number to come up. If you get the chance to play it safely, take it."
+      }
+     ]
+    },
+    {
+     "slug": "watch-the-other-player",
+     "title": "Watch the other player’s cards",
+     "icon": "👁",
+     "summary": "When someone draws in Crazy Eights, they tell you what they haven’t got. Learn to remember it and to steer towards the suit they can’t follow.",
+     "wrap": "Remember what they couldn’t follow, and go there. You’re ready to play.",
+     "steps": [
+      {
+       "type": "choice",
+       "position": {
+        "hand": "7H 7S QS JH",
+        "top": "9S",
+        "others": [
+         2
+        ]
+       },
+       "text": "<p>Spades were being played, and the other player <strong>drew a card and passed</strong>.</p>",
+       "prompt": "What does that tell you?",
+       "options": [
+        "They probably have no spades",
+        "They’re saving their spades"
+       ],
+       "answer": 0,
+       "explain": "A player with a spade would nearly always play it. Remember that until they draw a few more cards."
+      },
+      {
+       "type": "move",
+       "position": {
+        "hand": "7H 7S QS JH",
+        "top": "7D",
+        "others": [
+         1
+        ]
+       },
+       "accept": [
+        "7S"
+       ],
+       "text": "<p>Now they have <strong>one card left</strong>. A few turns ago they couldn’t follow a spade. Both your 7s fit on the 7♦.</p>",
+       "prompt": "Play the 7 that’s hardest for them.",
+       "wrong": "That lets them out if their last card is a heart. Which suit couldn’t they follow?",
+       "done": "They need a spade or a 7, and they had no spades."
+      },
+      {
+       "type": "move",
+       "position": {
+        "hand": "9H 4S KC 2C",
+        "top": "9S",
+        "others": [
+         1
+        ]
+       },
+       "accept": [
+        "9H"
+       ],
+       "text": "<p>A different hand. This time they couldn’t follow <strong>hearts</strong>, and they’re down to one card.</p>",
+       "prompt": "Make the safest play.",
+       "wrong": "You’d be staying in spades. Can you change the suit by number?",
+       "done": "Back to hearts, the suit they didn’t have."
+      },
+      {
+       "type": "choice",
+       "text": "<p>With one card left, the other player might win on their next turn.</p>",
+       "prompt": "You hold an eight and a card that fits. Can it be right to play the eight now?",
+       "options": [
+        "Yes, if it’s the only way to a suit they can’t follow",
+        "No, always keep the eight"
+       ],
+       "answer": 0,
+       "explain": "Stopping them matters more than saving a card. An eight you never get to play is worth nothing."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

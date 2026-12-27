@@ -1375,8 +1375,69 @@ function tileMatchBoard(el) {
   });
 }
 
+// ---------- Crazy Eights ----------
+// Tap a card to play it, the deck to draw; an eight asks which suit to follow.
+const SUIT_WORD = ['spades', 'hearts', 'diamonds', 'clubs'];
+function eightsBoard(el) {
+  const b = base(el);
+  const A = RULES.eights;
+  let S, choosing = null, played = null;
+  el.className = 'card-lesson ce-lesson lp-board';
+  const ic = (s) => suitIcon(s, 'ce-ic' + (s === 1 || s === 2 ? ' red' : ''));
+  function render() {
+    const wild = S.top % 13 === 7;
+    el.innerHTML = '<div class="cel-others">' + S.others.map((n, k) => '<div><span class="cel-fan">' + '<span class="pc back"></span>'.repeat(Math.min(n, 7)) + '</span><p class="cl-note">' + (S.others.length > 1 ? 'Player ' + (k + 2) : 'Computer') + ' · ' + n + (n === 1 ? ' card' : ' cards') + '</p></div>').join('') + '</div>' +
+      '<div class="cel-mid"><button type="button" class="pc back" data-at="draw" data-mark="' + (b.marks.draw || '') + '" aria-label="Draw pile: tap to draw a card"></button>' + cardFace(S.top, A.cardCode(S.top), b, played ? ' moved' : '') +
+      (wild ? '<span class="ce-suit" aria-label="Suit to follow: ' + SUIT_WORD[S.suit] + '">' + ic(S.suit) + SUIT_WORD[S.suit] + '</span>' : '') + '</div>' +
+      (choosing != null ? '<div class="cel-pick" role="group" aria-label="Choose the suit to follow"><span class="cl-note">Which suit next?</span>' + SUIT_WORD.map((w, s) => '<button type="button" class="btn btn-outline" data-suit="' + s + '" aria-label="' + w + '">' + ic(s) + '</button>').join('') + '</div>' : '') +
+      '<div class="cl-hand">' + S.hand.map((c) => cardFace(c, A.cardCode(c), b, (b.live ? ' can' : '') + (choosing === c ? ' sel' : ''))).join('') + '</div>';
+  }
+  const shake = (at) => { const t = el.querySelector('.cl-hand [data-at="' + at + '"]'); if (t) { t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); } sound('error'); };
+  function doMove(x, fromPerson) {
+    const prev = { S, played }, r = A.apply(S, x);
+    S = r.s; choosing = null; played = !x.draw;
+    if (fromPerson) b.marks = {};
+    sound(r.f.eight ? 'king' : x.draw ? 'flip' : 'card');
+    render();
+    if (fromPerson && b.moveFn && b.moveFn(x.name, r.f) === false) setTimeout(() => { ({ S, played } = prev); render(); }, 800);
+    return r.f;
+  }
+  el.addEventListener('click', (e) => {
+    const su = e.target.closest('[data-suit]');
+    if (su && choosing != null) return doMove(A.list(S).find((x) => x.card === choosing && x.u === Number(su.dataset.suit)), true);
+    const t = e.target.closest('[data-at]');
+    if (!t) return;
+    const at = t.dataset.at;
+    if (b.tapFn) return b.tapFn(at);
+    if (!b.live) return;
+    const all = A.list(S), m = all.find((x) => x.name === at);
+    if (m) return doMove(m, true);
+    const c = S.hand.find((x) => A.cardCode(x) === at);
+    if (c == null) return;
+    if (c % 13 !== 7) return shake(at);
+    choosing = choosing === c ? null : c;
+    sound('select');
+    render();
+    el.querySelector('[data-suit]')?.focus({ preventScroll: true });
+  });
+  return Object.assign(b, {
+    set(p) { S = A.load(p); choosing = null; played = null; render(); },
+    play(name) { const x = A.find(S, name); return x ? doMove(x, false) : null; },
+    moves: () => A.list(S).map((x) => x.name),
+    mark(map) { b.marks = map || {}; render(); },
+    interactive(on) { b.live = on; if (!on) choosing = null; render(); },
+    side: () => 0
+  });
+}
+
+// Boards in files of their own, fetched before a lesson that needs them starts
+const MORE = {};
+export async function readyBoard(kind) {
+  if (kind === 'letters' && !MORE.letters) { const m = await import('./lesson-letters.js'); MORE.letters = (el) => m.lettersBoard(el, { base, sound }); }
+}
+
 export function makeBoard(kind, el) {
-  const board = kind === 'golf' || kind === 'tripeaks' || kind === 'pyramid' ? peaksBoard(el, kind) : kind === 'tilematch' ? tileMatchBoard(el) : kind === 'chess' ? chessBoard(el) : kind === 'checkers' ? checkersBoard(el) : kind === 'russian-checkers' ? checkersBoard(el, RK) : kind === 'brazilian-checkers' ? checkersBoard(el, BK) : kind === 'hex' ? hexBoard(el) : kind === 'morris' ? morrisBoard(el) : kind === 'dots' ? dotsBoard(el) : kind === 'tricks' ? tricksBoard(el) : kind === 'gin' ? ginBoard(el) : kind === 'freecell' ? freecellBoard(el) : kind === 'spider' ? spiderBoard(el) : kind === 'dice' ? diceBoard(el) : kind === 'mines' ? minesBoard(el) : kind === 'nonogram' ? nonogramBoard(el) : kind === 'merge' ? mergeBoard(el) : kind === 'tiles' ? tilesBoard(el) : kind === 'cryptogram' ? cryptogramBoard(el) : kind === 'mancala' ? mancalaBoard(el) : kind === 'sudoku' ? sudokuBoard(el) : kind === 'backgammon' ? backgammonBoard(el) : kind === 'solitaire' ? solitaireBoard(el) : ruleBoard(kind, el);
+  const board = MORE[kind] ? MORE[kind](el) : kind === 'eights' ? eightsBoard(el) : kind === 'golf' || kind === 'tripeaks' || kind === 'pyramid' ? peaksBoard(el, kind) : kind === 'tilematch' ? tileMatchBoard(el) : kind === 'chess' ? chessBoard(el) : kind === 'checkers' ? checkersBoard(el) : kind === 'russian-checkers' ? checkersBoard(el, RK) : kind === 'brazilian-checkers' ? checkersBoard(el, BK) : kind === 'hex' ? hexBoard(el) : kind === 'morris' ? morrisBoard(el) : kind === 'dots' ? dotsBoard(el) : kind === 'tricks' ? tricksBoard(el) : kind === 'gin' ? ginBoard(el) : kind === 'freecell' ? freecellBoard(el) : kind === 'spider' ? spiderBoard(el) : kind === 'dice' ? diceBoard(el) : kind === 'mines' ? minesBoard(el) : kind === 'nonogram' ? nonogramBoard(el) : kind === 'merge' ? mergeBoard(el) : kind === 'tiles' ? tilesBoard(el) : kind === 'cryptogram' ? cryptogramBoard(el) : kind === 'mancala' ? mancalaBoard(el) : kind === 'sudoku' ? sudokuBoard(el) : kind === 'backgammon' ? backgammonBoard(el) : kind === 'solitaire' ? solitaireBoard(el) : ruleBoard(kind, el);
   board.onMove = (fn) => { board.moveFn = fn; };
   // boards that disable squares outside tap mode need a repaint when tap mode starts or ends
   board.onTap = (fn) => { const was = !!board.tapFn; board.tapFn = fn; if (was !== !!fn) board.mark(board.marks); };

@@ -10,6 +10,7 @@ import * as RK from '../public/assets/js/russian-checkers-engine.js';
 import * as BK from '../public/assets/js/brazilian-checkers-engine.js';
 import * as M from '../public/assets/js/mancala-rules.js';
 import { RULES } from '../public/assets/js/lesson-rules.js';
+import { letters } from '../public/assets/js/lesson-letters.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'src/courses');
@@ -88,7 +89,7 @@ const mancala = {
 };
 // Go, Reversi and Four in a Row: the lesson boards' own rules, so the two can't disagree
 const wrap = (A) => ({ ...A, load(p, where) { try { return A.load(p); } catch (e) { err(where, e.message); return null; } } });
-const ADAPTERS = { chess, checkers, 'russian-checkers': checkersWith(RK), 'brazilian-checkers': checkersWith(BK), mancala, go: wrap(RULES.go), reversi: wrap(RULES.reversi), c4: wrap(RULES.c4), gomoku: wrap(RULES.gomoku), hex: wrap(RULES.hex), morris: wrap(RULES.morris), dots: wrap(RULES.dots), tricks: wrap(RULES.tricks), gin: wrap(RULES.gin), freecell: wrap(RULES.freecell), spider: wrap(RULES.spider), dice: wrap(RULES.dice), mines: wrap(RULES.mines), nonogram: wrap(RULES.nonogram), cryptogram: wrap(RULES.cryptogram), merge: wrap(RULES.merge), tiles: wrap(RULES.tiles), sudoku: wrap(RULES.sudoku), backgammon: wrap(RULES.backgammon), solitaire: wrap(RULES.solitaire), golf: wrap(RULES.golf), tripeaks: wrap(RULES.tripeaks), pyramid: wrap(RULES.pyramid), tilematch: wrap(RULES.tilematch) };
+const ADAPTERS = { chess, checkers, 'russian-checkers': checkersWith(RK), 'brazilian-checkers': checkersWith(BK), mancala, go: wrap(RULES.go), reversi: wrap(RULES.reversi), c4: wrap(RULES.c4), gomoku: wrap(RULES.gomoku), hex: wrap(RULES.hex), morris: wrap(RULES.morris), dots: wrap(RULES.dots), tricks: wrap(RULES.tricks), gin: wrap(RULES.gin), freecell: wrap(RULES.freecell), spider: wrap(RULES.spider), dice: wrap(RULES.dice), mines: wrap(RULES.mines), nonogram: wrap(RULES.nonogram), cryptogram: wrap(RULES.cryptogram), merge: wrap(RULES.merge), tiles: wrap(RULES.tiles), sudoku: wrap(RULES.sudoku), backgammon: wrap(RULES.backgammon), solitaire: wrap(RULES.solitaire), golf: wrap(RULES.golf), tripeaks: wrap(RULES.tripeaks), pyramid: wrap(RULES.pyramid), tilematch: wrap(RULES.tilematch), eights: wrap(RULES.eights), letters: wrap(letters) };
 
 function checkCourse(file) {
   const course = JSON.parse(readFileSync(join(dir, file), 'utf8'));
@@ -147,8 +148,8 @@ function checkCourse(file) {
           else if (!(s.answer >= 0 && s.answer < s.options.length)) err(W, 'answer index out of range');
         }
         if (s.type === 'move') {
-          if (!s.accept && !s.goal && !s.line) return err(W, 'move needs accept, goal or line');
-          if (s.goal && !['check', 'mate', 'capture', 'castle', 'promote', 'king', 'again', 'any', 'win', 'atari', 'saved', 'corner', 'threat', 'double', 'block', 'three', 'bridge', 'connect', 'shorter', 'longer', 'mill', 'removed', 'box', 'gift', 'follow', 'trump', 'duck', 'dump', 'clean', 'best', 'gin', 'knock', 'cell', 'freed', 'insuit', 'complete', 'deal', 'hit', 'entered', 'safe', 'point', 'off', 'single', 'hidden', 'found', 'reveal', 'empty', 'met', 'clear', 'uncover', 'draw', 'most'].includes(s.goal)) err(W, 'unknown goal ' + s.goal);
+          if (!s.accept && !s.goal && !s.line && !s.points) return err(W, 'move needs accept, goal or line');
+          if (s.goal && !['check', 'mate', 'capture', 'castle', 'promote', 'king', 'again', 'any', 'win', 'atari', 'saved', 'corner', 'threat', 'double', 'block', 'three', 'bridge', 'connect', 'shorter', 'longer', 'mill', 'removed', 'box', 'gift', 'follow', 'trump', 'duck', 'dump', 'clean', 'best', 'gin', 'knock', 'cell', 'freed', 'insuit', 'complete', 'deal', 'hit', 'entered', 'safe', 'point', 'off', 'single', 'hidden', 'found', 'reveal', 'empty', 'met', 'clear', 'uncover', 'draw', 'most', 'cross', 'seven', 'out', 'eight', 'switched', 'kept'].includes(s.goal)) err(W, 'unknown goal ' + s.goal);
           const before = state;
           // any moves until the goal is met: it must be reachable, within the limit, and the next step says where it starts
           if (s.free) {
@@ -179,8 +180,9 @@ function checkCourse(file) {
           const all = A.list(before);
           const ok = all.filter((x) => {
             const f = A.apply(before, x).f;
-            return (s.accept && s.accept.some((a) => x.name === a || x.name === a + 'q')) || (s.goal && (s.goal === 'any' || f[s.goal]));
+            return (s.accept && s.accept.some((a) => x.name === a || x.name === a + 'q')) || (s.points && f.score >= s.points && (!s.goal || f[s.goal])) || (!s.points && s.goal && (s.goal === 'any' || f[s.goal]));
           });
+          if (s.points && ok.length) info(W, 'best plays: ' + ok.slice(0, 4).map((x) => x.words.join('+') + ' ' + x.score).join(', '));
           if (s.accept) for (const a of s.accept) if (!A.find(before, a)) err(W, 'accepted move ' + a + ' is not legal. Legal: ' + all.map((y) => y.name).join(' '));
           // the board reports one fixed name per move, so the lesson must use it
           if (s.accept) for (const a of s.accept) { const x = A.find(before, a); if (x && x.name !== a && x.name !== a + 'q') err(W, 'write the move ' + a + ' as ' + x.name); }

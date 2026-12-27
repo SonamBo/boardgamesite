@@ -168,3 +168,31 @@
 .lp-board.tm-lesson { width: 100%; container-type: inline-size; }
 .tm-lesson .tm-wrap { max-width: min(100%, calc(var(--span) * 78px)); margin: 6px auto; }
 .tm-lesson .tm-tile[data-mark="hint"] { z-index: 900 !important; box-shadow: 1px 1px 0 #D6C8B0, 2px 2px 0 #C4B496, 3px 3px 0 #A8977A, 0 0 0 4px #EE6B1F; }
+
+/* Letter Tiles lessons: the game's board and rack, and Play under them */
+.lp-board.lt-lesson { width: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; padding: 6px; box-sizing: border-box; }
+.lt-lesson .lt-rack { margin-top: 4px; gap: clamp(3px, 1vw, 6px); }
+.lt-lesson .lt-rtile { flex: 0 1 52px; width: auto; min-width: 0; }   /* seven tiles always fit the board's width */
+.lt-lesson .lt-board, .lt-lesson .lt-rack { min-width: 0; }
+.lt-lesson .lt-rtile.gone { background: rgba(0,0,0,.18); box-shadow: none; cursor: default; }
+.lt-lesson [data-mark="hint"], .lt-lesson [data-mark="target"] { outline: 3px solid #FFC24B; outline-offset: -1px; z-index: 2; }
+.lt-lesson .lt-rtile[data-mark="good"] { box-shadow: 0 0 0 4px #5FA36B !important; }
+.ltl-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+.ltl-foot .btn { min-height: 44px; }
+.ltl-foot .cl-note { color: var(--text-2); font-weight: 600; }
+/* Crazy Eights lessons */
+.ce-lesson .cel-others { display: flex; justify-content: space-around; text-align: center; }
+.ce-lesson .cel-fan { display: inline-flex; --cw: 32px; }
+.ce-lesson .cel-fan .pc + .pc { margin-left: -16px; }
+.ce-lesson .cel-mid { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: calc(var(--cw) * 1.4); }
+.ce-lesson .cel-mid .pc.back { cursor: pointer; }
+.ce-lesson .ce-suit { color: #fff; font-weight: 700; }
+.ce-lesson .ce-suit .ce-ic, .ce-lesson .ce-suit .ce-ic.red { width: 26px; height: 26px; }
+.ce-lesson .ce-suit .ce-ic { fill: #fff; } .ce-lesson .ce-suit .ce-ic.red { fill: #FF8A78; }
+.ce-lesson .cel-pick { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.ce-lesson .cel-pick .btn { min-width: 52px; min-height: 48px; padding: 0 10px; }
+.ce-lesson .cel-pick .cl-note { width: 100%; text-align: center; color: #fff; font-weight: 700; }
+.ce-lesson .pc.sel { transform: translateY(-6px); outline: 3px solid var(--brand); }
+.ce-lesson .pc.shake { animation: shake .3s; }
+.ce-lesson .cel-pick .btn .ce-ic { fill: var(--text); stroke: none; }
+.ce-lesson .cel-pick .btn .ce-ic.red { fill: #D2453A; }

@@ -1175,4 +1175,37 @@ export const tilematch = {
   isSquare: (n) => { const m = /^([a-z]+)([1-4])$/.exec(n); return !!m && PICS.includes(m[1]); }
 };
 
-export const RULES = { go, reversi, c4, sudoku, backgammon, solitaire, gomoku, hex, morris, dots, tricks, gin, freecell, spider, dice, mines, nonogram, cryptogram, merge, tiles, golf, tripeaks, pyramid, tilematch };
+// ---------- Crazy Eights ----------
+// Position: { hand: '5S 8H QD', top: '9H', suit: 'S' (the suit to follow, if the top card is an eight), others: [5]
+// (how many cards each other player holds), draws: '4C' (the card you'd draw next, if the lesson needs one) }.
+// Moves: '5S'; an eight with the suit you choose, '8H:S'; 'draw'. Facts: eight, draw, out (your last card),
+// switched (the suit to follow has changed), kept (you still hold an eight).
+export const eights = {
+  kind: 'eights',
+  cardCode,
+  load(p) {
+    const [hand, top, draws] = cardsOnce(p.hand, p.top, p.draws);
+    if (!hand.length || top.length !== 1) fail('Crazy Eights position needs a hand and one top card');
+    const wild = crank(top[0]) === 8;
+    if (wild !== !!p.suit || (p.suit && !SUITL.includes(p.suit))) fail('Crazy Eights: give the suit to follow when the top card is an eight, and only then');
+    return { hand, top: top[0], suit: wild ? SUITL.indexOf(p.suit) : csuit(top[0]), others: p.others || [7], draws, side: 0 };
+  },
+  fits: (s, c) => crank(c) === 8 || csuit(c) === s.suit || crank(c) === crank(s.top),
+  list(s) {
+    const out = [];
+    for (const c of s.hand) if (this.fits(s, c)) for (const u of crank(c) === 8 ? [0, 1, 2, 3] : [-1]) out.push({ name: cardCode(c) + (u < 0 ? '' : ':' + SUITL[u]), card: c, u });
+    out.push({ name: 'draw', draw: true });
+    return out;
+  },
+  find(s, name) { return this.list(s).find((x) => x.name === name); },
+  apply(s, x) {
+    const has8 = (h) => h.some((c) => crank(c) === 8);
+    if (x.draw) { const hand = s.hand.concat(s.draws.slice(0, 1)); return { s: { ...s, hand, draws: s.draws.slice(1) }, f: { draw: true, eight: false, out: false, switched: false, kept: has8(hand) } }; }
+    const hand = s.hand.filter((c) => c !== x.card), suit = x.u >= 0 ? x.u : csuit(x.card);
+    return { s: { ...s, hand, top: x.card, suit }, f: { draw: false, eight: x.u >= 0, out: !hand.length, switched: suit !== s.suit, kept: has8(hand) } };
+  },
+  dests: () => [],
+  isSquare: (n) => /^(A|[2-9]|10|J|Q|K)[SHDC]$/.test(n) || n === 'draw'
+};
+
+export const RULES = { go, reversi, c4, sudoku, backgammon, solitaire, gomoku, hex, morris, dots, tricks, gin, freecell, spider, dice, mines, nonogram, cryptogram, merge, tiles, golf, tripeaks, pyramid, tilematch, eights };
