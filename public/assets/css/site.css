@@ -1187,12 +1187,14 @@ body.maxed .sdk-wrap { max-width: none; }
 .tm-bar { display: flex; align-items: center; gap: 6px; }
 .tm-bar .tool-btn { flex-direction: row; gap: 6px; min-height: 44px; padding: 0 12px; }
 @media (max-width: 420px) {
+  [lang="ru"] .tm-bar { flex-wrap: wrap; }
   [lang="ru"] .tm-bar .tool-btn { padding: 0 6px; gap: 4px; }
   [lang="ru"] .tm-bar .btn { padding: 0 10px; font-size: 14px; }
   [lang="ru"] .tm-bar svg { display: none; }
   [lang="ru"] .card-bar { flex-wrap: wrap; }
   [lang="ru"] .card-bar .sol-stats { flex: 1 0 100%; flex-direction: row; justify-content: space-between; margin: 0; font-size: 13px; }
-  [lang="ru"] .hx-tools { gap: 0; }
+  [lang="ru"] .hx-tools { gap: 0; flex-wrap: wrap; justify-content: center; }
+  [lang="ru"] .cs-wrap .hx-tools { width: auto; left: 0; transform: none; }
   [lang="ru"] .hx-tools .tool-btn { padding: 0 7px; gap: 4px; min-width: 0; }
   [lang="ru"] .hx-tools .tool-btn svg { width: 18px; height: 18px; }
   [lang="ru"] .sdk-tools .tool-btn { padding-inline: 2px; font-size: 12px; }
