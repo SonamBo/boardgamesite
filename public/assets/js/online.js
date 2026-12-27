@@ -1,7 +1,7 @@
 // Online play with a friend: one Firestore document per game (rooms/{id}), see docs/ONLINE.md.
 // A game page calls online(slug, adapter) and gets back helpers. Firestore loads only when used.
 import { firestore, ensureUser, track } from './firebase.js';
-import { setStatus } from './game-ui.js';
+import { setStatus, MASCOT } from './game-ui.js';
 import { play } from './sound.js';
 
 const params = new URLSearchParams(location.search);
@@ -34,7 +34,7 @@ function fakeBackend() {
     create: async (id, data) => write(id, { ...data, c: Date.now(), u: Date.now() }),
     update: async (id, data) => write(id, { ...read(id), ...data, u: Date.now() }),
     get: async (id) => read(id),
-    watch: (id, cb) => { const f = () => cb(read(id)); window.addEventListener('storage', f); window.addEventListener('fake-room', f); f(); return () => {}; }
+    watch: (id, cb) => { const f = () => cb(read(id)); window.addEventListener('storage', f); window.addEventListener('fake-room', f); f(); return () => { window.removeEventListener('storage', f); window.removeEventListener('fake-room', f); }; }
   };
 }
 
@@ -57,6 +57,7 @@ function box() {
     apply(token),       play a move from either side (already legal on the other board)
     seatName(seat),     'White' / 'Black' etc.
     over(),             true when the game has ended on this board
+    youOnTop            (optional) true when the players list always starts with your own side
     onlineChanged(on)   (optional) the page switches online mode on/off (hide computer options etc.)
   }
   returns { active(), mySeat(), myTurn(seat), send(token, nextSeat, finished), finish() }
@@ -68,9 +69,42 @@ export function online(slug, adapter) {
   let api = null, room = null, data = null, seat = -1, applied = 0, stop = null, sending = false;
   let problem = null, lost = false; // { text, login, retry }: shown in the box, where the board's own status can't overwrite it
   const el = box();
+  // The same choices in the window that announces the result: the box is far below the board on a phone, and hidden
+  // in full screen. Shown only while an online game is on (.ol-end in site.css), in place of the game's Play again.
+  const result = document.getElementById('result');
+  if (result) {
+    const end = document.createElement('div');
+    end.className = 'ol-end';
+    end.innerHTML = '<button type="button" class="btn btn-gold raised" data-ol="rematch">Rematch</button><button type="button" class="btn btn-outline" data-ol="new">Play someone else</button>';
+    end.addEventListener('click', (e) => { const b = e.target.closest('[data-ol]'); if (b && room) (b.dataset.ol === 'new' ? someoneElse : rematch)(); });
+    const again = result.querySelector('#again');
+    if (again) again.after(end); else result.appendChild(end);
+  }
+  // A resignation ends the game without the board knowing, so its result window is opened from here
+  function resigned(mine, who) {
+    const q = (id) => document.getElementById(id);
+    if (!result || !result.hidden || !q('result-text')) return;
+    if (q('result-img')) q('result-img').src = mine ? MASCOT.lose : MASCOT.win;
+    q('result-text').textContent = mine ? 'You resigned' : 'You win!';
+    if (q('result-sub')) q('result-sub').textContent = mine ? 'Good game.' : who + ' resigned';
+    result.hidden = false;
+  }
+
+  // The players list says You and Friend during an online game. It has the first player on top, unless the game
+  // always puts your own side there (adapter.youOnTop)
+  let before = null;
+  function names() {
+    const rows = ['p1', 'p2'].map((k) => document.querySelector('[data-name="' + k + '"]'));
+    if (!rows[0] || !rows[1]) return;
+    if (room && seat >= 0) {
+      if (!before) before = rows.map((r) => r.textContent);
+      rows.forEach((r, i) => { r.textContent = i === (adapter.youOnTop ? 0 : seat) ? 'You' : 'Friend'; });
+    } else if (before) { rows.forEach((r, i) => { r.textContent = before[i]; }); before = null; }
+  }
 
   const link = () => location.origin + location.pathname + '?room=' + room + (FAKE ? '&fake=1' : '');
   function paint() {
+    names();
     if (!room && problem) {
       el.innerHTML = '<h2>Online game</h2><p class="text-2">' + problem.text + '</p><div class="ol-row">' +
         (problem.login ? '<button type="button" class="btn btn-gold raised" data-open-accounts="online">Sign up or log in</button>' : '') +
@@ -102,11 +136,12 @@ export function online(slug, adapter) {
     }
     const done = data.s === 'done';
     el.innerHTML = '<h2>Online game</h2><p class="text-2">You are <b>' + adapter.seatName(seat) + '</b> against <b>' + escapeHtml(them) + '</b>.</p>' +
-      (done ? '<div class="ol-row"><button type="button" class="btn btn-gold raised" id="ol-rematch">Rematch</button><button type="button" class="btn btn-outline" id="ol-leave">Leave</button></div>'
+      (done ? '<div class="ol-row"><button type="button" class="btn btn-gold raised" id="ol-rematch">Rematch</button><button type="button" class="btn btn-outline" id="ol-new">Play someone else</button><button type="button" class="btn btn-outline" id="ol-leave">Leave</button></div>'
         : '<div class="ol-row"><button type="button" class="btn btn-outline" id="ol-resign">Resign</button><button type="button" class="btn btn-outline" id="ol-leave">Leave</button></div>');
     const q = (id) => el.querySelector(id);
     if (q('#ol-resign')) q('#ol-resign').onclick = resign;
     if (q('#ol-rematch')) q('#ol-rematch').onclick = rematch;
+    if (q('#ol-new')) q('#ol-new').onclick = someoneElse;
     q('#ol-leave').onclick = leave;
   }
   const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -123,7 +158,7 @@ export function online(slug, adapter) {
       await b.create(id, { g: gameOf(), p: [b.uid, ''], n: [b.name, ''], m: [], t: 0, s: 'wait' });
       track('online_create', { game: slug });
       history.replaceState(null, '', location.pathname + '?room=' + id + (FAKE ? '&fake=1' : ''));
-      join(id);
+      await join(id);
     } catch (e) { failed(e, true); }
   }
   async function join(id) {
@@ -155,7 +190,11 @@ export function online(slug, adapter) {
     while (applied < d.m.length) { adapter.apply(d.m[applied]); applied++; }
     if (was && was.s !== d.s && adapter.onlineChanged) adapter.onlineChanged(true);
     if (was && was.s === 'wait' && d.s === 'play') { play('found'); setStatus('Your friend joined. ' + (seat === 0 ? 'Your move' : 'Their move'), ''); }
-    if (d.s === 'done' && typeof d.x === 'number' && !(was && was.s === 'done')) setStatus((d.x === seat ? 'You resigned' : (d.n[d.x] || 'Your friend') + ' resigned'), d.x === seat ? 'cpu' : '');
+    if (d.s === 'done' && typeof d.x === 'number' && !(was && was.s === 'done')) {
+      const who = d.n[d.x] || 'Your friend';
+      setStatus(d.x === seat ? 'You resigned' : who + ' resigned', d.x === seat ? 'cpu' : '');
+      resigned(d.x === seat, who);
+    }
     if (d.r && (!was || was.r !== d.r) && d.r !== room) { location.href = location.pathname + '?room=' + d.r + (FAKE ? '&fake=1' : ''); return; }
     if (lost) { setStatus('That move didn’t reach your friend', 'neutral'); paint(); return; }
     if (d.s === 'play' && !adapter.over()) setStatus(d.t === seat ? 'Your move' : 'Waiting for ' + (d.n[d.t] || 'your friend'), d.t === seat ? '' : 'cpu');
@@ -177,10 +216,19 @@ export function online(slug, adapter) {
     await api.create(id, { g: gameOf(), p: [api.uid, ''], n: [api.name, ''], m: [], t: 0, s: 'wait' });
     await api.update(room, { s: 'done', r: id });
   }
+  // a new game link straight after a game, to send to somebody else; the finished room is left as it is
+  function someoneElse() {
+    track('online_someone_else', { game: slug });
+    leave();
+    // the link to send is in the box beside the board: below it on a phone, and hidden in full screen
+    if (document.body.classList.contains('maxed')) { const b = document.getElementById('max-btn'); if (b) b.click(); }
+    startRoom().then(() => { const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) el.scrollIntoView({ block: 'center' }); });
+  }
   function leave() {
     if (stop) stop();
     room = null; data = null; seat = -1; stop = null;
     history.replaceState(null, '', location.pathname);
+    names();
     if (adapter.onlineChanged) adapter.onlineChanged(false);
     adapter.reset();
     paint();

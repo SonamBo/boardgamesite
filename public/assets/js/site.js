@@ -330,7 +330,7 @@ if (resultBox) {
     const kind = resultKind(resultBox);
     resultBox.classList.add('cele-' + kind);
     loadScene(kind, resultBox).then((stop) => { if (resultBox.classList.contains('as-pop')) endScene = stop; else stop(); });
-    setTimeout(() => (resultBox.querySelector('#again, .btn') || resultBox).focus({ preventScroll: true }), 700);
+    setTimeout(() => ([...resultBox.querySelectorAll('.btn')].find((b) => b.offsetWidth) || resultBox).focus({ preventScroll: true }), 700);
   };
   let was = !trigger.hidden;
   new MutationObserver(() => {

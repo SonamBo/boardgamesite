@@ -255,6 +255,7 @@
     "Black": "Noirs",
     "Gold": "Or",
     "Ivory": "Ivoire",
+    "Player 1 (first)": "Joueur 1 (commence)",
     "Red": "Rouge",
     "Green": "Vert",
     "Yellow": "Jaune",
@@ -272,8 +273,10 @@
     "Resign": "Abandonner",
     "Leave": "Quitter",
     "Rematch": "Revanche",
+    "Play someone else": "Jouer avec quelqu’un d’autre",
     "Their move": "Au tour de l’adversaire",
     "Your friend": "Votre ami",
+    "Friend": "Ami",
     "Lost the connection to the online game": "Connexion à la partie en ligne perdue",
     "Please log in to play online": "Connectez-vous pour jouer en ligne",
     "That game link isn’t valid any more": "Ce lien de partie n’est plus valable",
@@ -670,6 +673,10 @@
     [
      "Try (Easy|Medium|Hard|Expert)",
      "Essayer {1}"
+    ],
+    [
+     "(?!Black|White)(.+) resigned",
+     "{1} a abandonné"
     ]
    ]
   },

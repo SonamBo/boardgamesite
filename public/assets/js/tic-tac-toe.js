@@ -199,13 +199,14 @@ document.addEventListener('keydown', (e) => {
 });
 
 ol = online('tic-tac-toe', {
+  youOnTop: true,
   reset: () => newGame(),
   apply: (tok) => place(Number(tok), true),
   seatName: (seat) => (seat === 0 ? 'X (you go first)' : 'O'),
   over: () => over,
   onlineChanged: (on) => {
     onlineOn = on; document.body.classList.toggle('online', on);
-    if (board && on) { $('mark-you').innerHTML = MARK[seatMark()]; $('mark-cpu').innerHTML = MARK[seatMark() === X ? O : X]; render(); }
+    if (board && on) { $('mark-you').innerHTML = MARK[seatMark()]; $('mark-cpu').innerHTML = MARK[seatMark() === X ? O : X]; render(); if (!over) setTurn(turn === seatMark() ? 'you' : 'cpu'); }
   }
 });
 newGame();
