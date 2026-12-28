@@ -88,8 +88,8 @@ function render() {
   undoBtn.disabled = busy || over || onlineOn || !!L || !(vsCpu() ? history.some((h) => h.turn === 0) : history.length);
   $('score-you').textContent = String(B[STORE[mySide()]]);
   $('score-cpu').textContent = String(B[STORE[1 - mySide()]]);
-  $('row-you').classList.toggle('turn-you', turn === 0 && !over);
-  $('row-cpu').classList.toggle('turn-cpu', turn === 1 && !over);
+  $('row-you').classList.toggle('turn-you', turn === mySide() && !over);
+  $('row-cpu').classList.toggle('turn-cpu', turn === 1 - mySide() && !over);
 }
 
 // In full screen on a phone the board stands up (mancala.css): your pits run down the left to your store at the
@@ -290,9 +290,10 @@ function orient() {
   pitEls.forEach((el) => { const home = Number(el.dataset.home ?? (el.dataset.home = el.dataset.i)); el.dataset.i = String(flip ? (home + 7) % 14 : home); });
 }
 ol = online('mancala', {
+  youOnTop: true,
   reset: () => newGame(),
   apply: (t) => { pending.push(Number(t)); drain(); },
-  seatName: (s) => (s === 0 ? 'Gold (first)' : 'Ivory'),
+  seatName: (s) => (s === 0 ? 'Player 1 (first)' : 'Player 2'),
   over: () => over,
   onlineChanged: (on) => {
     onlineOn = on && !L;

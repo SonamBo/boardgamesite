@@ -255,6 +255,7 @@
     "Black": "Schwarz",
     "Gold": "Gold",
     "Ivory": "Elfenbein",
+    "Player 1 (first)": "Spieler 1 (beginnt)",
     "Red": "Rot",
     "Green": "Grün",
     "Yellow": "Gelb",
@@ -273,8 +274,10 @@
     "Resign": "Aufgeben",
     "Leave": "Verlassen",
     "Rematch": "Revanche",
+    "Play someone else": "Gegen jemand anderen spielen",
     "Their move": "Dein Gegner ist dran",
     "Your friend": "Dein Freund",
+    "Friend": "Freund",
     "Lost the connection to the online game": "Verbindung zum Online-Spiel verloren",
     "Please log in to play online": "Bitte melde dich an, um online zu spielen",
     "Log in to play online": "Melde dich an, um online zu spielen",
@@ -674,6 +677,10 @@
     [
      "Try (Easy|Medium|Hard|Expert)",
      "{1} ausprobieren"
+    ],
+    [
+     "(?!Black|White)(.+) resigned",
+     "{1} hat aufgegeben"
     ]
    ]
   },

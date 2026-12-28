@@ -26,7 +26,9 @@ document.addEventListener('click', (e) => { if (e.target.closest?.('.ended-off')
 
 export function showBar(box, onShowResult) {
   hideBar();
-  const own = box.querySelector('#again') || [...box.querySelectorAll('.btn')].find((b) => !b.hidden);
+  // an online game: Rematch and Play someone else, not the game's own Play again (it would only reset this board)
+  const online = document.body.classList.contains('online') ? [...box.querySelectorAll('.ol-end .btn')] : [];
+  const own = online[0] || box.querySelector('#again') || [...box.querySelectorAll('.btn')].find((b) => !b.hidden);
   bar = document.createElement('div');
   bar.className = 'end-bar';
   bar.setAttribute('role', 'region');
@@ -42,6 +44,7 @@ export function showBar(box, onShowResult) {
     return b;
   };
   const again = own && !own.hidden && add(own.textContent.trim(), 'main', () => own.click());
+  if (online[1]) add(online[1].textContent.trim(), '', () => online[1].click());
   const show = add(T('Show result'), '', onShowResult);
   const daily = new URLSearchParams(location.search).get('mode') === 'daily';
   const all = document.createElement('a');
