@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="91f80b62fa92c0fb">
+<title>Судоку онлайн бесплатно: от лёгких до сложных</title>
+<meta name="description" content="Судоку онлайн бесплатно: четыре уровня от лёгкого до эксперта, заметки, подсказки с объяснением, отмена ходов и судоку дня. Без скачивания и регистрации.">
+<link rel="canonical" href="https://boardgamesite.com/ru/igry/sudoku">
+<link rel="alternate" hreflang="de" href="https://boardgamesite.com/de/spielen/sudoku">
+<link rel="alternate" hreflang="en" href="https://boardgamesite.com/play/sudoku">
+<link rel="alternate" hreflang="es" href="https://boardgamesite.com/es/jugar/sudoku">
+<link rel="alternate" hreflang="fr" href="https://boardgamesite.com/fr/jouer/sudoku">
+<link rel="alternate" hreflang="pt" href="https://boardgamesite.com/pt/jogar/sudoku">
+<link rel="alternate" hreflang="ru" href="https://boardgamesite.com/ru/igry/sudoku">
+<link rel="alternate" hreflang="x-default" href="https://boardgamesite.com/play/sudoku">
+<meta name="theme-color" content="#FFF7EC">
+<script>/* light by default; dark only if the player chose it. Applied before the page paints */(function(){var d=false;try{d=localStorage.getItem('bgs-theme')==='dark'}catch(e){}if(d){document.querySelector('meta[name=theme-color]').content='#1D1411'}else{document.documentElement.dataset.theme='light'}})()</script>
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BoardGameSite">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Судоку онлайн бесплатно: от лёгких до сложных">
+<meta property="og:description" content="Судоку онлайн бесплатно: четыре уровня от лёгкого до эксперта, заметки, подсказки с объяснением, отмена ходов и судоку дня. Без скачивания и регистрации.">
+<meta property="og:url" content="https://boardgamesite.com/ru/igry/sudoku">
+<meta property="og:image" content="https://boardgamesite.com/assets/img/og/sudoku.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Судоку on BoardGameSite">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Судоку онлайн бесплатно: от лёгких до сложных">
+<meta name="twitter:description" content="Судоку онлайн бесплатно: четыре уровня от лёгкого до эксперта, заметки, подсказки с объяснением, отмена ходов и судоку дня. Без скачивания и регистрации.">
+<meta name="twitter:image" content="https://boardgamesite.com/assets/img/og/sudoku.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BoardGameSite">
+<link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.min.css">
+<script type="module" src="/assets/js/site.js"></script>
+<link rel="modulepreload" href="/assets/js/firebase.js">
+<link rel="modulepreload" href="/assets/js/firebase-config.js">
+<link rel="modulepreload" href="/assets/js/store.js">
+<link rel="modulepreload" href="/assets/js/daily.js">
+<link rel="modulepreload" href="/assets/js/learn-progress.js">
+<link rel="modulepreload" href="/assets/js/accounts.js">
+<link rel="modulepreload" href="/assets/js/games-data.js">
+<link rel="modulepreload" href="/assets/js/sudoku-engine.js">
+<link rel="modulepreload" href="/assets/js/game-ui.js">
+<link rel="modulepreload" href="/assets/js/score-strip.js">
+<link rel="modulepreload" href="/assets/js/sound.js">
+<link rel="modulepreload" href="/assets/js/solo.js">
+<link rel="modulepreload" href="/assets/js/challenge.js">
+<script>window.BGS_I18N={"exact":{"Your move":"Ваш ход","Your turn":"Ваш ход","Your turn again":"Снова ваш ход","You":"Вы","Computer":"Компьютер","The computer":"Компьютер","Player":"Игрок","Player 1":"Игрок 1","Player 2":"Игрок 2","You win!":"Вы победили!","You won!":"Вы победили!","Computer wins":"Компьютер победил","It’s a draw":"Ничья","Draw":"Ничья","Good game.":"Хорошая игра.","Nicely played.":"Отлично сыграно.","Have another go?":"Ещё раз?","Welcome back. Your turn":"С возвращением. Ваш ход","Play again":"Играть ещё","New game":"Новая игра","Undo":"Отменить","Full screen":"Во весь экран","Exit full screen":"Выйти из полноэкранного режима","Exit full screen (Esc)":"Выйти из полноэкранного режима (Esc)","Sound":"Звук","Sound on":"Звук включён","Sound off":"Звук выключен","Switch to dark theme":"Включить тёмную тему","Switch to light theme":"Включить светлую тему","Start a streak today":"Начните серию сегодня","Install app":"Установить приложение","Face-down card":"Карта рубашкой вверх","Close":"Закрыть","Easy":"Лёгкий","Medium":"Средний","Hard":"Сложный","Hi! Welcome to BoardGameSite.":"Привет! Добро пожаловать на BoardGameSite.","Welcome to BoardGameSite":"Добро пожаловать на BoardGameSite","What would you like to do today?":"Чем займёмся сегодня?","Play a game now":"Сыграть сейчас","Learn a game":"Научиться игре","Short hands-on lessons for Chess, Go, Sudoku, Solitaire and more.":"Короткие практические уроки по шахматам, го, судоку, пасьянсам и другим играм (на английском).","I just want to look around":"Просто посмотрю","Pick one to start. Every game is on the home page too.":"Выберите игру. Все игры есть и на главной странице.","Let’s play!":"Играем!","Skip":"Пропустить","Back":"Назад","Cookie choice":"Файлы cookie","We use analytics cookies to see which games people enjoy.":"Мы используем аналитические cookie, чтобы понимать, какие игры нравятся людям.","Accept":"Принять","Decline":"Отклонить","Create account":"Создать аккаунт","Create your account":"Создайте аккаунт","Create a free account":"Создать бесплатный аккаунт","Log in":"Войти","Log in to pick up your record and streaks.":"Войдите, чтобы вернуть свою статистику и серии.","Free. Save your wins and streaks, and pick them up on any device.":"Бесплатно. Сохраняйте победы и серии и продолжайте на любом устройстве.","Continue with Google":"Продолжить с Google","or":"или","Email":"Эл. почта","Email address":"Адрес эл. почты","Password":"Пароль","Password (6+ characters)":"Пароль (не меньше 6 символов)","Name shown on leaderboards":"Имя в таблицах рекордов","Your name":"Ваше имя","Forgot your password?":"Забыли пароль?","Already have an account?":"Уже есть аккаунт?","New here?":"Впервые здесь?","Welcome back":"С возвращением","Your account":"Ваш аккаунт","Please enter a valid email address.":"Введите корректный адрес эл. почты.","Please use at least 6 characters for your password.":"Пароль должен быть не короче 6 символов.","Please choose a name. It’s what other players will see.":"Выберите имя. Его увидят другие игроки.","Something went wrong. Please try again.":"Что-то пошло не так. Попробуйте ещё раз.","That email and password don’t match. Check them, or reset your password.":"Почта и пароль не совпадают. Проверьте их или сбросьте пароль.","There’s already an account with this email. Try logging in instead.":"Аккаунт с этой почтой уже есть. Попробуйте войти.","There’s no account with this email yet. Sign up instead?":"Аккаунта с этой почтой пока нет. Зарегистрироваться?","Too many tries. Please wait a few minutes and try again.":"Слишком много попыток. Подождите несколько минут и попробуйте снова.","You seem to be offline. Check your connection and try again.":"Похоже, нет подключения к интернету. Проверьте связь и попробуйте снова.","Ace":"Туз","Jack":"Валет","Queen":"Дама","King":"Король","clubs":"треф","diamonds":"бубен","hearts":"червей","spades":"пик","By continuing you agree to our":"Продолжая, вы принимаете документы:","and":"и","Terms":"Условия","Privacy Policy":"Политика конфиденциальности","You’ve been challenged!":"Вам бросили вызов!","Start on the marked square, so you both get the same opening.":"Начните с отмеченной клетки, чтобы у вас обоих было одинаковое начало.","Play a different game":"Сыграть другую партию","A tie: exactly the same time!":"Ничья: точно такое же время!","Challenge them back":"Бросить ответный вызов","Challenge a friend":"Бросить вызов другу","Try this deal again":"Сыграть этот расклад ещё раз","Try this board again":"Сыграть это поле ещё раз","Try this puzzle again":"Сыграть эту головоломку ещё раз","Challenge link copied. Paste it to a friend.":"Ссылка скопирована. Отправьте её другу.","Download the picture":"Скачать картинку","Can you beat me?":"Сможешь быстрее?","Start on the marked square":"Начните с отмеченной клетки","Send this exact deal to a friend and see who’s faster.":"Отправьте этот расклад другу и узнайте, кто быстрее.","Send this exact board to a friend and see who’s faster.":"Отправьте это поле другу и узнайте, кто быстрее.","Send this exact puzzle to a friend and see who’s faster.":"Отправьте эту головоломку другу и узнайте, кто быстрее.","Try again?":"Ещё раз?","Hint":"Подсказка","Looking for a good move…":"Ищу хороший ход…","Try Hint again":"Попросите подсказку ещё раз","The game is over":"Игра окончена","See the board":"Посмотреть поле","Show result":"Показать результат","All games":"Все игры","Close and see the board":"Закрыть и посмотреть поле","Rules: how to play":"Правила: как играть","How to play":"Как играть","Rules":"Правила","Menu":"Меню","Game menu":"Меню игры","Show hint":"Подсказка","Hints are for your turn":"Подсказки — в ваш ход","Hint: try the highlighted move":"Подсказка: попробуйте отмеченный ход","Hint: move the highlighted card to the highlighted place":"Подсказка: переложите выделенную карту на выделенное место","Hint: move the highlighted cards to the highlighted place":"Подсказка: переложите выделенные карты на выделенное место","Undo some moves, or start a new game.":"Отмените несколько ходов или начните новую игру.","This deal can’t be won from here any more.":"Этот расклад отсюда уже не выиграть.","This game can’t be won from here any more.":"Эту партию отсюда уже не выиграть.","No more moves.":"Ходов больше нет.","No way to win from here":"Отсюда уже не выиграть","Shuffling a deal that can be won…":"Тасую расклад, который можно выиграть…","Tap where it goes, or tap it again":"Нажмите, куда положить, или нажмите на карту ещё раз","Your game is where you left it":"Ваша игра там, где вы её оставили","Your record:":"Ваша статистика:","Total":"Итого","Cancel":"Отмена","A new best time!":"Новый рекорд времени!","Start a new game?":"Начать новую игру?","Your current game will be lost.":"Текущая игра будет потеряна.","Player 3":"Игрок 3","Player 4":"Игрок 4","Computer 1":"Компьютер 1","Computer 2":"Компьютер 2","Computer 3":"Компьютер 3","The computer won":"Компьютер победил","Your friend wins":"Ваш друг победил","You resigned":"Вы сдались","Computer is thinking…":"Компьютер думает…","Computer is thinking":"Компьютер думает","Waiting for your friend":"Ждём вашего друга","White":"Белые","Black":"Чёрные","Gold":"Золотые","Play a friend online":"Сыграть с другом онлайн","Get a link to send to a friend. You’ll play on separate devices.":"Создайте ссылку и отправьте её другу. Каждый будет играть на своём устройстве.","Create a game link":"Создать ссылку на игру","Creating a game…":"Создаём игру…","Connecting…":"Подключаемся…","Couldn’t start online play. Check your connection and try again":"Не удалось начать игру онлайн. Проверьте связь и попробуйте снова","Copy link":"Скопировать ссылку","Link copied. Send it to your friend":"Ссылка скопирована. Отправьте её другу","Send this link. The game starts when they open it.":"Отправьте эту ссылку. Игра начнётся, когда друг её откроет.","Send this link. The game starts when they open it on their device (logged out, or with their own account, not yours).":"Отправьте эту ссылку. Игра начнётся, когда друг откроет её на своём устройстве (без входа в аккаунт или под своим аккаунтом, а не под вашим).","Online game":"Игра онлайн","Resign":"Сдаться","Leave":"Выйти","Rematch":"Реванш","Play someone else":"Сыграть с кем-то ещё","Their move":"Ход соперника","Your friend":"Ваш друг","Friend":"Друг","You are":"Ваша сторона:","against":"· Соперник:","Lost the connection to the online game":"Потеряна связь с онлайн-игрой","Please log in to play online":"Войдите в аккаунт, чтобы играть онлайн","Log in to play online":"Войдите в аккаунт, чтобы играть онлайн","Log in (it’s free) to play online, then tap Try again.":"Войдите в аккаунт (это бесплатно), чтобы играть онлайн, а затем нажмите «Попробовать снова».","Sign up or log in":"Войти или зарегистрироваться","Try again":"Попробовать снова","Play here instead":"Играть на этом устройстве","Couldn’t connect to the online game":"Не удалось подключиться к онлайн-игре","Couldn’t connect to the online game. Check your connection and try again.":"Не удалось подключиться к онлайн-игре. Проверьте связь и попробуйте снова.","That game link isn’t valid any more":"Эта ссылка на игру больше не действует","That game link isn’t valid any more. Ask your friend for a new one.":"Эта ссылка на игру больше не действует. Попросите у друга новую.","This game already has two players":"В этой игре уже два игрока","This game already has two players.":"В этой игре уже два игрока.","Your last move didn’t reach your friend. Reload to get both boards back in step.":"Ваш последний ход не дошёл до друга. Обновите страницу, чтобы позиция на обеих досках снова совпала.","Reload":"Обновить","That move didn’t reach your friend":"Этот ход не дошёл до друга","Your friend joined. Your move":"Друг подключился. Ваш ход","Your friend joined. Their move":"Друг подключился. Его ход","Your friend joined.":"Друг подключился.",", move here":", можно пойти сюда","It will count as a loss.":"Она будет засчитана как поражение.","It will count as played, not won.":"Она будет засчитана как сыгранная, но не выигранная.","Game link":"Ссылка на игру","Play me online":"Сыграй со мной онлайн","Easy: makes beginner mistakes":"Лёгкий: ошибается, как новичок","Medium: plays solidly, sometimes misses a trick":"Средний: играет уверенно, но иногда что-то упускает","Hard: plays its best":"Сложный: играет в полную силу","Expert":"Эксперт","Expert: the Stockfish engine, very strong":"Эксперт: движок Stockfish, играет очень сильно","Review game":"Разобрать партию","Game review":"Разбор партии","The fox is reviewing your game…":"Лис разбирает вашу партию…","Your moves":"Ваши ходы","Analysis by":"Анализ:","Brilliant game!":"Блестящая партия!","Great game!":"Отличная партия!","Good game, with a few slips.":"Хорошая партия, хотя и с промахами.","Lots to learn from this one.":"Из этой партии можно многое вынести.","accuracy":"точность","Better was":"Лучше было","Try it yourself":"Найти лучший ход","Next moment":"Следующий момент","First moment":"Первый момент","Find a better move than the one you played.":"Найдите более сильный ход, чем тот, что вы сделали.","Your turn: find the better move.":"Ваш ход: найдите более сильный.","That’s it! The fox approves.":"Верно! Лис доволен.","Not that one. Look again.":"Есть более сильный ход. Посмотрите ещё раз.","No real mistakes to show. Nicely played!":"Серьёзных ошибок нет. Отлично сыграно!","good":"хорошо","inaccuracy":"неточность","mistake":"ошибка","blunder":"зевок","Best":"Лучший ход","Good":"Хороший ход","Inaccuracy":"Неточность","Mistake":"Ошибка","Blunder":"Зевок","You played":"Вы сыграли","Resign this game?":"Сдаться в этой партии?","Keep playing":"Играть дальше","Resume your game?":"Продолжить партию?","Resume game":"Продолжить","Score":"Счёт","Moves":"Ходы","Moves so far":"Сделанные ходы","Replay":"Просмотр партии","Forward":"Вперёд","Start":"Начало","Animation speed":"Скорость анимации","Off":"Выкл.","Normal":"Обычная","Fast":"Быстрая","Today’s challenges":"Задачи дня","Sound: on":"Звук: включён","Sound: off":"Звук: выключен","Pick a square first":"Сначала выберите клетку","Every square is full, but something clashes":"Все клетки заполнены, но где-то цифры повторяются","Solved!":"Решено!","Puzzle solved!":"Судоку решено!","Daily puzzle solved!":"Судоку дня решено!","New puzzle":"Новое судоку","Play a classic puzzle":"Решить обычное судоку","Solved today. Come back tomorrow":"Сегодня решено. Возвращайтесь завтра","You’ve solved today’s puzzle":"Сегодняшнее судоку решено","A new daily puzzle arrives at midnight. Until then, try a classic puzzle.":"Новое судоку дня появится в полночь. А пока попробуйте обычное.","A new puzzle arrives at midnight.":"Новое судоку появится в полночь.","Welcome back. Your puzzle is where you left it":"С возвращением. Можно продолжить с того же места","Your puzzle is where you left it":"Можно продолжить с того же места","On":"Вкл.","Daily":"Судоку дня","Daily puzzle":"Судоку дня","Easy puzzle":"Лёгкое судоку","Medium puzzle":"Среднее судоку","Hard puzzle":"Сложное судоку","Expert puzzle":"Судоку уровня «Эксперт»","Easy: scan the boxes one number at a time":"Лёгкий: просматривайте блоки по одной цифре","Medium: check rows, columns and single squares too":"Средний: проверяйте ещё строки, столбцы и отдельные клетки","Hard: you’ll need pairs and pointing numbers":"Сложный: понадобятся пары и указывающие цифры","Expert: needs advanced methods, like the X-wing":"Эксперт: нужны продвинутые приёмы, например X-Wing","It’s the only number that fits there.":"Другая цифра туда не подходит.","Best times are for puzzles solved without hints.":"Лучшее время засчитывается только без подсказок.","row":"строка","column":"столбец","box":"блок","pointing numbers":"указывающие цифры","colouring":"раскраска","a naked pair":"открытая пара","a naked triple":"открытая тройка","a hidden pair":"скрытая пара","a hidden triple":"скрытая тройка","a box-line reduction":"сокращение «линия — блок»","an X-wing":"X-Wing","a swordfish":"«рыба-меч»","an XY-wing":"XY-Wing"},"patterns":[["Hint: (\\d) goes in row (\\d), column (\\d)\\.","Подсказка: строка {2}, столбец {3} — цифра {1}."],["Hint: row (\\d), column (\\d) was wrong\\.","Подсказка: в клетке «строка {1}, столбец {2}» была ошибка."],["It’s (\\d)\\.","Там должна стоять цифра {1}."],["It’s the only place for (\\d) in this box\\.","В этом блоке для цифры {1} есть только одно место."],["It’s the only place for (\\d) in this row\\.","В этой строке для цифры {1} есть только одно место."],["It’s the only place for (\\d) in this column\\.","В этом столбце для цифры {1} есть только одно место."],["Key step: (.+) in (row|column|box) (\\d)\\.","Ключевой шаг: {1} ({2} {3})."],["Key step: (.+)\\.","Ключевой шаг: {1}."],["Solved in (\\d+:\\d\\d) with (\\d+) hints?\\.","Решено за {1}, подсказок: {2}."],["Solved in (\\d+:\\d\\d)\\.","Решено за {1}."],["A new best time for (Easy|Medium|Hard|Expert)!","Новый рекорд времени! Уровень: {1}."],["Streak: (\\d+) days?\\.","Дней подряд: {1}."],["Daily puzzle #(\\d+)","Судоку дня № {1}"],["Enter (\\d)","Вписать {1}"],["row (\\d), column (\\d): empty","строка {1}, столбец {2}: пусто"],["row (\\d), column (\\d): (\\d), clashes","строка {1}, столбец {2}: {3}, повторяется"],["row (\\d), column (\\d): (\\d)","строка {1}, столбец {2}: {3}"],["(\\d+) puzzles? solved","решено судоку: {1}"],["(Easy|Medium|Hard|Expert) best (\\d+:\\d\\d)","рекорд ({1}): {2}"],["(\\d*1\\d|\\d*[05-9]) days?","{1} дней"],["(\\d*1) days?","{1} день"],["(\\d*[2-4]) days?","{1} дня"],["Same time, but you used (\\d+) fewer moves\\.","Время то же, но у вас на {1} ход(а) меньше."],["Same time, but they used (\\d+) fewer moves\\.","Время то же, но у соперника на {1} ход(а) меньше."],["Beat (\\d+:\\d\\d) on this exact deal\\.","Побейте время {1} на этом раскладе."],["Beat (\\d+:\\d\\d) on this exact board\\.","Побейте время {1} на этом поле."],["Beat (\\d+:\\d\\d) on this exact puzzle\\.","Побейте время {1} в этой головоломке."],["Their result: (\\d+) moves\\.","Результат соперника — ходов: {1}."],["You beat their time by (\\d+:\\d\\d)!","Вы быстрее на {1}!"],["They were faster by (\\d+:\\d\\d)\\.","Соперник быстрее на {1}."],["I finished (.+) in (\\d+:\\d\\d)\\. Can you beat me on the same deal\\?","Я прошёл «{1}» за {2}. Сможешь быстрее на том же раскладе?"],["I finished (.+) in (\\d+:\\d\\d)\\. Can you beat me on the same board\\?","Я прошёл «{1}» за {2}. Сможешь быстрее на том же поле?"],["I finished (.+) in (\\d+:\\d\\d)\\. Can you beat me on the same puzzle\\?","Я прошёл «{1}» за {2}. Сможешь быстрее в той же головоломке?"],["(\\d+) moves","Ходов: {1}"],["Row (\\d+), column (\\d+): start here","Ряд {1}, столбец {2}: начните здесь"],["(\\d+) free games: cards, strategy, puzzles and words\\. No sign-up\\.","Бесплатных игр: {1}. Карты, стратегии, головоломки и игры со словами. Без регистрации."],["(\\d+)-day streak, (\\d+) XP\\. Open your progress","Дней подряд: {1}, XP: {2}. Открыть прогресс"],["(\\d+) wins? · (\\d+) loss(?:es)? · (\\d+) draws?","победы: {1} · поражения: {2} · ничьи: {3}"],["(\\d+) wins? · (\\d+) loss(?:es)?","победы: {1} · поражения: {2}"],["Welcome back\\. (.+)","С возвращением. {1}"],["Ace of (\\w+)","Туз {1}"],["Jack of (\\w+)","Валет {1}"],["Queen of (\\w+)","Дама {1}"],["King of (\\w+)","Король {1}"],["(\\d+) of (\\w+)","{1} {2}"],["Signed in as (.+)","Вы вошли как {1}"],["Step (\\d+) of (\\d+)","Шаг {1} из {2}"],["(\\d+) hints? used\\.","Подсказок: {1}."],["Time (\\d+:\\d\\d)\\.","Время {1}."],["Move (\\d+) of (\\d+)","Ход {1} из {2}"],["Key moment (\\d+) of (\\d+)","Ключевой момент {1} из {2}"],["Your move (\\d+): red is what you played, green is better\\.","Ваш ход {1}: красным показано, как вы сыграли, зелёным — как лучше."],["Your move (\\d+): best\\.","Ваш ход {1}: лучший."],["Your move (\\d+): (good|inaccuracy|mistake|blunder)\\. Best was (.+)\\.","Ваш ход {1}: {2}. Лучше было {3}."],["(\\d+) best","Лучших ходов: {1}"],["(\\d+) good","Хороших ходов: {1}"],["(\\d+) (?:inaccuracy|inaccuracies)","Неточностей: {1}"],["(\\d+) mistakes?","Ошибок: {1}"],["(\\d+) blunders?","Зевков: {1}"],["Player (\\d)’s turn","Ход игрока {1}"],["Player (\\d) (?:wins!|won)","Игрок {1} победил!"],["Waiting for (.+)","Ждём хода соперника ({1})"],["(.+) wins!","{1}: победа!"],["(.+) won","{1}: победа"],["(.+) resigned","Соперник сдался ({1})"],["(.+) is thinking…?","{1} думает…"],["Three wins in a row on (.+)\\. Ready for (.+)\\?","Три победы подряд на уровне «{1}». Попробуете «{2}»?"],["A tough run on (.+)\\. (.+) might be more fun\\.","На уровне «{1}» пока трудно. Возможно, «{2}» подойдёт лучше."],["Try (Easy|Medium|Hard|Expert)","Перейти на «{1}»"],["(\\d+)-day streak","Дней подряд: {1}"],["(\\d+)-day streak: play today to keep it","Дней подряд: {1}. Сыграйте сегодня, чтобы не прервать серию"]]}</script>
+<script src="/assets/js/i18n.js"></script>
+<script type="module" src="/assets/js/sudoku.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "VideoGame",
+    "WebApplication"
+   ],
+   "@id": "https://boardgamesite.com/ru/igry/sudoku#game",
+   "name": "Судоку",
+   "url": "https://boardgamesite.com/ru/igry/sudoku",
+   "description": "Судоку онлайн бесплатно: четыре уровня от лёгкого до эксперта, заметки, подсказки с объяснением, отмена ходов и судоку дня. Без скачивания и регистрации.",
+   "image": "https://boardgamesite.com/assets/img/og/sudoku.jpg",
+   "genre": [
+    "Puzzle",
+    "Logic puzzle"
+   ],
+   "gamePlatform": "Web browser",
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Any",
+   "playMode": "SinglePlayer",
+   "inLanguage": "ru",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://boardgamesite.com/#org"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://boardgamesite.com/#org",
+   "name": "Pixel Art Games",
+   "url": "https://boardgamesite.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://boardgamesite.com/assets/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.youtube.com/@Pixel-Art-Games-000"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Главная",
+     "item": "https://boardgamesite.com/ru"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Судоку",
+     "item": "https://boardgamesite.com/ru/igry/sudoku"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Можно играть в судоку бесплатно?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да. Решайте сколько угодно судоку и каждый день новое судоку дня, бесплатно и прямо в браузере, на телефоне, планшете или компьютере. Ничего не нужно скачивать, регистрация не требуется."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "У каждого судоку одно решение?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да. При создании каждое судоку решается шаг за шагом, поэтому заполнить поле правильно можно только одним способом и угадывать никогда не придётся."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чем отличаются уровни?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Уровень определяется приёмами, которые понадобятся, а не только числом заполненных клеток. Лёгкие судоку решаются просмотром блоков 3×3. В средних нужно проверять ещё строки, столбцы и отдельные клетки. В сложных понадобятся пары, тройки или указывающие цифры. На уровне «Эксперт» нужны продвинутые приёмы, например X-Wing и XY-Wing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Влияют ли подсказки на лучшее время?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да. Судоку, решённое с подсказкой, всё равно считается решённым, но для рекордов времени и вызовов друзьям учитываются только судоку, решённые без подсказок."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Пропадёт ли судоку, если закрыть страницу?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Нет. Цифры, заметки и время сохраняются в браузере, и можно продолжить с того же места."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Нужно ли знать математику?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Нет. В судоку есть цифры, но считать ничего не надо. Вместо них могли бы быть девять букв или цветов. Это логическая головоломка."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<div class="layout">
+<header class="sidebar">
+  <a class="brand" href="/ru">
+    <img src="/assets/img/logo-128.webp" alt="BoardGameSite" width="128" height="128">
+    <span>BoardGameSite</span>
+  </a>
+  <a class="search-btn on-phone" href="/search" data-search aria-label="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+  <a class="stats-chip on-phone" href="/dashboard" data-stats-chip aria-label="Ваша серия и XP">
+    <span class="sc sc-streak" title="Дней подряд">🔥 <b>0</b></span><span class="sc sc-xp" title="XP за уроки">⭐ <b>0</b></span>
+  </a>
+  <button type="button" class="theme-toggle on-phone" data-theme-toggle aria-label="Включить светлую тему" title="Светлая или тёмная">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Меню">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="nav" id="site-nav" aria-label="Главное меню">
+    <a href="/ru" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+      Играть
+    </a>
+    <a href="/daily">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+      Задача дня
+    </a>
+    <a href="/learn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
+      Учиться
+    </a>
+    <a href="/dashboard">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      Мой прогресс
+    </a>
+    <a href="https://www.youtube.com/@Pixel-Art-Games-000" rel="noopener" target="_blank" class="ext">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>
+      Смотреть на YouTube<span class="sr-only"> (откроется в новой вкладке)</span>
+      <svg class="ext-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg>
+    </a>
+    <a href="/about">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+      О сайте
+    </a>
+    <div class="nav-divider"></div>
+    <button type="button" class="btn btn-gold" data-open-accounts="sidebar-signup">Регистрация</button>
+    <button type="button" class="btn btn-outline" data-open-accounts="sidebar-login" style="margin-top: 6px">Войти</button>
+    <button type="button" class="btn btn-outline" id="install-app" hidden style="margin-top: 6px">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      Установить приложение
+    </button>
+  </nav>
+</header>
+
+<main class="content game-main" id="main">
+  <div class="topbar">
+  <a class="search-btn" href="/search" data-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Поиск</span></a>
+  <a class="stats-chip" href="/dashboard" data-stats-chip aria-label="Ваша серия и XP">
+    <span class="sc sc-streak" title="Дней подряд">🔥 <b>0</b></span><span class="sc sc-xp" title="XP за уроки">⭐ <b>0</b></span>
+  </a>
+  <button type="button" class="theme-toggle" data-theme-toggle aria-label="Включить светлую тему" title="Светлая или тёмная">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+<div class="container">
+<div class="game-page">
+  <a class="back" href="/ru">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Все игры
+  </a>
+
+  <div class="game-layout" data-max-root data-fit-height style="--board-ratio: .78; --fit-ratio: 1; --fit-extra: 158px">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Судоку</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Заполните строки, столбцы и блоки цифрами от 1 до 9</p>
+      </div>
+      <div class="board-fit sdk-wrap">
+        <div id="grid" class="sdk" role="group" aria-label="Поле судоку. Стрелки перемещают по клеткам, клавиши от 1 до 9 вписывают цифру."></div>
+        <div class="sdk-tools">
+          <button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Отменить</button>
+          <button id="erase" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9l-5-5 10-10 7 7-6 6"/><path d="M7 12l6 6"/></svg>Стереть</button>
+          <button id="notes-btn" type="button" class="tool-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Заметки <small>Выкл.</small></button>
+          <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Подсказка</button>
+        </div>
+        <div id="pad" class="sdk-pad" role="group" aria-label="Цифры"></div>
+      </div>
+      <p class="board-hint">Нажмите на клетку, а затем на цифру. Включите «Заметки», чтобы отмечать возможные варианты. Ваша статистика: <span id="record">решено судоку: 0</span></p>
+    </section>
+
+    <aside class="panel">
+      <nav class="mode-tabs" aria-label="Режим игры">
+        <a href="/ru/igry/sudoku" data-mode-link="classic">Играть</a>
+        <a href="/ru/igry/sudoku?mode=daily" data-mode-link="daily">Судоку дня</a>
+      </nav>
+
+      <div class="players card solo-stats">
+        <p><span>Время</span><b id="time">0:00</b></p>
+        <p><span>Подсказки</span><b id="hints-used">0</b></p>
+      </div>
+
+      <div id="level-box" style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Сложность</p>
+        <div class="seg" role="group" aria-label="Сложность (начнётся новое судоку)">
+          <button type="button" data-level="easy">Лёгкий</button>
+          <button type="button" data-level="medium">Средний</button>
+          <button type="button" data-level="hard">Сложный</button>
+          <button type="button" data-level="expert">Эксперт</button>
+        </div>
+      </div>
+
+      <div id="daily-panel" class="panel-box card" hidden>
+        <div style="display: flex; align-items: center; gap: 14px">
+          <img src="/assets/img/flame.svg" alt="" width="96" height="96" style="width: 40px">
+          <div>
+            <p class="muted" style="font-size: 14px">Ваша серия</p>
+            <p id="daily-streak" style="font-family: var(--display); font-size: 34px; line-height: 1.1; color: var(--text)">0 дней</p>
+          </div>
+        </div>
+        <p><b id="daily-title" style="color: var(--text)">Судоку дня</b>. Сегодня у всех одно и то же судоку среднего уровня. Новое появится в полночь.</p>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy-sm.webp" loading="lazy" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Новое судоку</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Новое судоку</button>
+
+      <div class="panel-box card-dark">
+        <h2>Как играть</h2>
+        <p>Заполните поле так, чтобы в каждой строке, каждом столбце и каждом блоке 3×3 цифры от 1 до 9 встречались ровно по одному разу. Повторяющиеся цифры становятся красными.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Создайте бесплатный аккаунт, чтобы ваша статистика была доступна на любом устройстве.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Бесплатная регистрация</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Правила судоку</h2>
+  <p>Поле судоку — это сетка 9×9, разделённая на девять блоков 3×3. В некоторых клетках уже стоят цифры. Ваша задача — заполнить остальные.</p>
+  <ol>
+    <li><strong>Строки.</strong> В каждой строке должны стоять все цифры от 1 до 9, без повторов.</li>
+    <li><strong>Столбцы.</strong> То же самое верно для каждого из девяти столбцов.</li>
+    <li><strong>Блоки.</strong> И для каждого из девяти блоков 3×3, которые выделены более толстыми линиями.</li>
+    <li><strong>Угадывать не нужно.</strong> У каждого судоку здесь ровно одно решение, и мы проверяем, что к нему можно прийти логически.</li>
+  </ol>
+  <p>Нажмите на клетку, а затем на цифру, чтобы вписать её. С клавиатуры: стрелки перемещают по клеткам, клавиши от 1 до 9 вписывают цифру, Backspace стирает. Если такая цифра уже есть в той же строке, столбце или блоке, обе станут красными.</p>
+
+  <h2>Заметки, подсказки и отмена</h2>
+  <p>Включите <strong>Заметки</strong> (или нажмите клавишу N), чтобы записывать в клетку мелкими цифрами возможные варианты. Когда вы вписываете цифру, она сама исчезает из заметок в той же строке, столбце и блоке. <strong>Подсказка</strong> заполняет одну клетку (выбранную вами или следующую, до которой можно дойти логически) и объясняет, почему там стоит именно эта цифра. Кнопка <strong>Отменить</strong> возвращает столько ходов, сколько нужно.</p>
+
+  <h2>Судоку дня</h2>
+  <p>Каждый день появляется новое <a href="/ru/igry/sudoku?mode=daily">судоку дня</a> среднего уровня, одно и то же для всех. Решите его, чтобы продлить свою серию, и возвращайтесь завтра за следующим.</p>
+
+  <h2>Как решать судоку быстрее</h2>
+  <ul>
+    <li><strong>Начинайте с самых заполненных строк, столбцов и блоков.</strong> Чем больше цифр уже стоит, тем меньше остаётся вариантов.</li>
+    <li><strong>Ищите единственное место для цифры.</strong> Возьмите цифру и блок и исключите все клетки, где она повторилась бы. Часто остаётся только одна.</li>
+    <li><strong>Ищите единственную цифру для клетки.</strong> Посмотрите, какие из цифр от 1 до 9 уже есть в её строке, столбце и блоке.</li>
+    <li><strong>В сложных судоку делайте заметки.</strong> Когда варианты записаны, видны закономерности, которые трудно удержать в голове.</li>
+  </ul>
+
+  <h2>Частые вопросы о судоку</h2>
+  <section class="faq">
+    <h3>Можно играть в судоку бесплатно?</h3>
+    <p>Да. Решайте сколько угодно судоку и каждый день новое судоку дня, бесплатно и прямо в браузере, на телефоне, планшете или компьютере. Ничего не нужно скачивать, регистрация не требуется.</p>
+    <h3>У каждого судоку одно решение?</h3>
+    <p>Да. При создании каждое судоку решается шаг за шагом, поэтому заполнить поле правильно можно только одним способом и угадывать никогда не придётся.</p>
+    <h3>Чем отличаются уровни?</h3>
+    <p>Уровень определяется приёмами, которые понадобятся, а не только числом заполненных клеток. Лёгкие судоку решаются просмотром блоков 3×3. В средних нужно проверять ещё строки, столбцы и отдельные клетки. В сложных понадобятся пары, тройки или указывающие цифры. На уровне «Эксперт» нужны продвинутые приёмы, например X-Wing и XY-Wing.</p>
+    <h3>Влияют ли подсказки на лучшее время?</h3>
+    <p>Да. Судоку, решённое с подсказкой, всё равно считается решённым, но для рекордов времени и вызовов друзьям учитываются только судоку, решённые без подсказок.</p>
+    <h3>Пропадёт ли судоку, если закрыть страницу?</h3>
+    <p>Нет. Цифры, заметки и время сохраняются в браузере, и можно продолжить с того же места.</p>
+    <h3>Нужно ли знать математику?</h3>
+    <p>Нет. В судоку есть цифры, но считать ничего не надо. Вместо них могли бы быть девять букв или цветов. Это логическая головоломка.</p>
+  </section>
+</section>
+
+<section class="related" aria-labelledby="related-h">
+  <h2 id="related-h">Другие игры</h2>
+  <div class="related-grid">
+    <a class="related-card card" href="/ru/igry/pauk">
+      <b>Паук</b>
+      <span>Пасьянс Паук в одну, две или четыре масти.</span>
+    </a>
+    <a class="related-card card" href="/ru/igry/shashki">
+      <b>Русские шашки</b>
+      <span>Обязательное взятие, бой назад и дальнобойные дамки.</span>
+    </a>
+    <a class="related-card card" href="/ru/igry/madzhong">
+      <b>Маджонг</b>
+      <span>Убирайте одинаковые фишки парами, пока стол не опустеет.</span>
+    </a>
+    <a class="related-card card" href="/ru/igry/shahmaty">
+      <b>Шахматы</b>
+      <span>Поставьте мат королю соперника.</span>
+    </a>
+    <a class="related-card card" href="/ru/igry/kosynka">
+      <b>Косынка</b>
+      <span>Пасьянс Косынка по одной или по три карты, с отменой ходов.</span>
+    </a>
+    <a class="related-card card" href="/ru/igry/saper">
+      <b>Сапёр</b>
+      <span>Разминируйте поле по цифрам и не подорвитесь.</span>
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <img src="/assets/img/logo-128.webp" alt="BoardGameSite" width="128" height="128">
+    <div><b>BoardGameSite</b><span>© <span data-year>2026</span> Pixel Art Games</span></div>
+  </div>
+  <nav class="footer-links" aria-label="Подвал сайта">
+    <a href="/about">О сайте</a>
+    <a href="/learn">Правила игр</a>
+    <a href="/teachers">Для учителей</a>
+    <a href="/articles">Статьи</a>
+    <a href="/contact">Контакты</a>
+    <a href="/privacy">Конфиденциальность</a>
+    <a href="/terms">Условия</a>
+  </nav>
+  <nav class="footer-langs" aria-label="Язык"><a href="/play/sudoku" hreflang="en" lang="en">English</a><a href="/es/jugar/sudoku" hreflang="es" lang="es">Español</a><a href="/fr/jouer/sudoku" hreflang="fr" lang="fr">Français</a><a href="/de/spielen/sudoku" hreflang="de" lang="de">Deutsch</a><a href="/pt/jogar/sudoku" hreflang="pt" lang="pt">Português</a><a href="/ru/igry/sudoku" hreflang="ru" lang="ru" aria-current="true">Русский</a>
+  </nav>
+</footer>
+</div>
+</main>
+</div>
+<nav class="tabbar" aria-label="Быстрые ссылки">
+  <a href="/ru" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span>Играть</span></a>
+  <a href="/daily"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.5.6-2.6 1.5-3.5.2 1.5 1 2.3 2 2.5-.5-2.5 0-5 .5-7.5z"/><path d="M6.5 14.5A6 6 0 0 0 12 21a6 6 0 0 0 5.5-6.5"/></svg><span>Задача дня</span></a>
+  <a href="/learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span>Учиться</span></a>
+  <a href="/dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M10 20V7M16 20v-9M22 20H2"/></svg><span>Прогресс</span></a>
+  <a href="/account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Профиль</span></a>
+</nav>
+</body>
+</html>

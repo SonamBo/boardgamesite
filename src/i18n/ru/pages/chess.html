@@ -1,0 +1,137 @@
+<!-- title: Шахматы с компьютером онлайн бесплатно | BoardGameSite -->
+<!-- description: Играйте в шахматы бесплатно в браузере: с компьютером на четырёх уровнях, вдвоём на одном устройстве или с другом онлайн. Без скачивания и регистрации. -->
+<!-- path: /ru/igry/shahmaty -->
+<!-- out: ru/igry/shahmaty.html -->
+<!-- alt: /play/chess -->
+<!-- nav: play -->
+<!-- script: /assets/js/chess.js -->
+<!-- kind: game -->
+<!-- game: chess -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Все игры
+  </a>
+
+  <div class="game-layout" data-max-root data-fit-height style="--board-ratio: 0.9; --fit-extra: 66px">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Шахматы</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Звук" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Ваш ход</p>
+      </div>
+      <div class="board-fit cs-wrap">
+        <div id="chess-board" class="cs-board" role="grid" aria-label="Шахматная доска. Нажмите на фигуру, а затем на поле, куда она должна пойти."><!-- the starting position, drawn before the game script loads (chess.js reuses these squares) --><button type="button" class="cs lt edge-rank" data-file="a" data-rank="8" aria-label="a8, black rook"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><path d="M11 8h4v3h3V8h4v3h3V8h4v6l-3 2v12l3 3H11l3-3V16l-3-2z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk" data-file="b" data-rank="8" aria-label="b8, black knight"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><path d="M13 31c0-6 3-9 6-12-2 0-5 1-7 3l-2-3c3-5 6-9 6-12l2 2c5 0 11 4 12 13l1 9z"/><circle cx="19" cy="11.5" r="1.4" class="eye"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt" data-file="c" data-rank="8" aria-label="c8, black bishop"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><path d="M20 5c-5 4-8 9-8 13 0 4 3 6 8 6s8-2 8-6c0-4-3-9-8-13z"/><path d="M21 9l-4 7" class="cut"/><path d="M15 25h10l2 6H13z"/><circle cx="20" cy="4.5" r="2"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk" data-file="d" data-rank="8" aria-label="d8, black queen"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><path d="M9 13l4 11 3-12 4 11 4-11 3 12 4-11-2 18H11z"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="10.5" r="2"/><circle cx="24" cy="10.5" r="2"/><circle cx="31" cy="12" r="2"/><circle cx="20" cy="9" r="2"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt" data-file="e" data-rank="8" aria-label="e8, black king"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><path d="M18.5 3h3v4h4v3h-4v4h-3v-4h-4V7h4z"/><path d="M12 16c3-2 13-2 16 0l-2 15H14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk" data-file="f" data-rank="8" aria-label="f8, black bishop"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><path d="M20 5c-5 4-8 9-8 13 0 4 3 6 8 6s8-2 8-6c0-4-3-9-8-13z"/><path d="M21 9l-4 7" class="cut"/><path d="M15 25h10l2 6H13z"/><circle cx="20" cy="4.5" r="2"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt" data-file="g" data-rank="8" aria-label="g8, black knight"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><path d="M13 31c0-6 3-9 6-12-2 0-5 1-7 3l-2-3c3-5 6-9 6-12l2 2c5 0 11 4 12 13l1 9z"/><circle cx="19" cy="11.5" r="1.4" class="eye"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk" data-file="h" data-rank="8" aria-label="h8, black rook"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><path d="M11 8h4v3h3V8h4v3h3V8h4v6l-3 2v12l3 3H11l3-3V16l-3-2z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk edge-rank" data-file="a" data-rank="7" aria-label="a7, black pawn"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt" data-file="b" data-rank="7" aria-label="b7, black pawn"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk" data-file="c" data-rank="7" aria-label="c7, black pawn"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt" data-file="d" data-rank="7" aria-label="d7, black pawn"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk" data-file="e" data-rank="7" aria-label="e7, black pawn"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt" data-file="f" data-rank="7" aria-label="f7, black pawn"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk" data-file="g" data-rank="7" aria-label="g7, black pawn"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt" data-file="h" data-rank="7" aria-label="h7, black pawn"><svg viewBox="0 0 40 40" class="pz b" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt edge-rank" data-file="a" data-rank="6" aria-label="a6"></button><button type="button" class="cs dk" data-file="b" data-rank="6" aria-label="b6"></button><button type="button" class="cs lt" data-file="c" data-rank="6" aria-label="c6"></button><button type="button" class="cs dk" data-file="d" data-rank="6" aria-label="d6"></button><button type="button" class="cs lt" data-file="e" data-rank="6" aria-label="e6"></button><button type="button" class="cs dk" data-file="f" data-rank="6" aria-label="f6"></button><button type="button" class="cs lt" data-file="g" data-rank="6" aria-label="g6"></button><button type="button" class="cs dk" data-file="h" data-rank="6" aria-label="h6"></button><button type="button" class="cs dk edge-rank" data-file="a" data-rank="5" aria-label="a5"></button><button type="button" class="cs lt" data-file="b" data-rank="5" aria-label="b5"></button><button type="button" class="cs dk" data-file="c" data-rank="5" aria-label="c5"></button><button type="button" class="cs lt" data-file="d" data-rank="5" aria-label="d5"></button><button type="button" class="cs dk" data-file="e" data-rank="5" aria-label="e5"></button><button type="button" class="cs lt" data-file="f" data-rank="5" aria-label="f5"></button><button type="button" class="cs dk" data-file="g" data-rank="5" aria-label="g5"></button><button type="button" class="cs lt" data-file="h" data-rank="5" aria-label="h5"></button><button type="button" class="cs lt edge-rank" data-file="a" data-rank="4" aria-label="a4"></button><button type="button" class="cs dk" data-file="b" data-rank="4" aria-label="b4"></button><button type="button" class="cs lt" data-file="c" data-rank="4" aria-label="c4"></button><button type="button" class="cs dk" data-file="d" data-rank="4" aria-label="d4"></button><button type="button" class="cs lt" data-file="e" data-rank="4" aria-label="e4"></button><button type="button" class="cs dk" data-file="f" data-rank="4" aria-label="f4"></button><button type="button" class="cs lt" data-file="g" data-rank="4" aria-label="g4"></button><button type="button" class="cs dk" data-file="h" data-rank="4" aria-label="h4"></button><button type="button" class="cs dk edge-rank" data-file="a" data-rank="3" aria-label="a3"></button><button type="button" class="cs lt" data-file="b" data-rank="3" aria-label="b3"></button><button type="button" class="cs dk" data-file="c" data-rank="3" aria-label="c3"></button><button type="button" class="cs lt" data-file="d" data-rank="3" aria-label="d3"></button><button type="button" class="cs dk" data-file="e" data-rank="3" aria-label="e3"></button><button type="button" class="cs lt" data-file="f" data-rank="3" aria-label="f3"></button><button type="button" class="cs dk" data-file="g" data-rank="3" aria-label="g3"></button><button type="button" class="cs lt" data-file="h" data-rank="3" aria-label="h3"></button><button type="button" class="cs lt edge-rank" data-file="a" data-rank="2" aria-label="a2, white pawn"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk" data-file="b" data-rank="2" aria-label="b2, white pawn"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt" data-file="c" data-rank="2" aria-label="c2, white pawn"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk" data-file="d" data-rank="2" aria-label="d2, white pawn"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt" data-file="e" data-rank="2" aria-label="e2, white pawn"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk" data-file="f" data-rank="2" aria-label="f2, white pawn"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt" data-file="g" data-rank="2" aria-label="g2, white pawn"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk" data-file="h" data-rank="2" aria-label="h2, white pawn"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M15.5 17h9l2.5 13h-14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk edge-file edge-rank" data-file="a" data-rank="1" aria-label="a1, white rook"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><path d="M11 8h4v3h3V8h4v3h3V8h4v6l-3 2v12l3 3H11l3-3V16l-3-2z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt edge-file" data-file="b" data-rank="1" aria-label="b1, white knight"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><path d="M13 31c0-6 3-9 6-12-2 0-5 1-7 3l-2-3c3-5 6-9 6-12l2 2c5 0 11 4 12 13l1 9z"/><circle cx="19" cy="11.5" r="1.4" class="eye"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk edge-file" data-file="c" data-rank="1" aria-label="c1, white bishop"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><path d="M20 5c-5 4-8 9-8 13 0 4 3 6 8 6s8-2 8-6c0-4-3-9-8-13z"/><path d="M21 9l-4 7" class="cut"/><path d="M15 25h10l2 6H13z"/><circle cx="20" cy="4.5" r="2"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt edge-file" data-file="d" data-rank="1" aria-label="d1, white queen"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><path d="M9 13l4 11 3-12 4 11 4-11 3 12 4-11-2 18H11z"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="10.5" r="2"/><circle cx="24" cy="10.5" r="2"/><circle cx="31" cy="12" r="2"/><circle cx="20" cy="9" r="2"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk edge-file" data-file="e" data-rank="1" aria-label="e1, white king"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><path d="M18.5 3h3v4h4v3h-4v4h-3v-4h-4V7h4z"/><path d="M12 16c3-2 13-2 16 0l-2 15H14z"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt edge-file" data-file="f" data-rank="1" aria-label="f1, white bishop"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><path d="M20 5c-5 4-8 9-8 13 0 4 3 6 8 6s8-2 8-6c0-4-3-9-8-13z"/><path d="M21 9l-4 7" class="cut"/><path d="M15 25h10l2 6H13z"/><circle cx="20" cy="4.5" r="2"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs dk edge-file" data-file="g" data-rank="1" aria-label="g1, white knight"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><path d="M13 31c0-6 3-9 6-12-2 0-5 1-7 3l-2-3c3-5 6-9 6-12l2 2c5 0 11 4 12 13l1 9z"/><circle cx="19" cy="11.5" r="1.4" class="eye"/><path d="M9 34h22v3H9z"/></svg></button><button type="button" class="cs lt edge-file" data-file="h" data-rank="1" aria-label="h1, white rook"><svg viewBox="0 0 40 40" class="pz w" aria-hidden="true"><path d="M11 8h4v3h3V8h4v3h3V8h4v6l-3 2v12l3 3H11l3-3V16l-3-2z"/><path d="M9 34h22v3H9z"/></svg></button></div>
+        <div id="promo" class="cs-promo" hidden>
+          <span>Превратить пешку в</span>
+          <button type="button" class="btn btn-outline" data-promo="q">Ферзя</button>
+          <button type="button" class="btn btn-outline" data-promo="r">Ладью</button>
+          <button type="button" class="btn btn-outline" data-promo="b">Слона</button>
+          <button type="button" class="btn btn-outline" data-promo="n">Коня</button>
+        </div>
+        <div class="peg-tools hx-tools"><button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Отменить</button><button id="resign" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/></svg>Сдаться</button></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="players card">
+        <div id="row-w" class="player"><span class="dot cs-dot w" aria-hidden="true"></span><b id="name-w">Вы (белые)</b></div>
+        <div id="cap-w" class="cs-cap" aria-label="Фигуры, взятые белыми"></div>
+        <div id="row-b" class="player"><span class="dot cs-dot b" aria-hidden="true"></span><b id="name-b">Компьютер (чёрные)</b></div>
+        <div id="cap-b" class="cs-cap" aria-label="Фигуры, взятые чёрными"></div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p class="seg-label">Соперник</p>
+        <div class="seg" role="group" aria-label="Соперник (начнётся новая игра)">
+          <button type="button" data-opponent="cpu">Компьютер</button>
+          <button type="button" data-opponent="friend">2 игрока</button>
+        </div>
+        <p class="seg-label" data-cpu-only>Вы играете</p>
+        <div class="seg" role="group" aria-label="Ваш цвет (начнётся новая игра)" data-cpu-only>
+          <button type="button" data-side="w">Белыми</button>
+          <button type="button" data-side="b">Чёрными</button>
+        </div>
+        <p class="seg-label" data-cpu-only>Уровень компьютера</p>
+        <div class="seg" role="group" aria-label="Уровень компьютера" data-cpu-only>
+          <button type="button" data-level="easy">Лёгкий</button>
+          <button type="button" data-level="medium">Средний</button>
+          <button type="button" data-level="hard">Сложный</button>
+          <button type="button" data-level="expert">Эксперт</button>
+        </div>
+      </div>
+
+      <div class="panel-box card"><p class="seg-label" style="margin:0">Ходы</p><ol id="moves" class="cs-moves"></ol></div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Играть ещё</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Новая игра</button>
+
+      <div class="panel-box card-dark">
+        <h2>Как играть</h2>
+        <p>Каждая фигура ходит по-своему. Нападите на короля соперника так, чтобы он не мог спастись: это мат, и вы победили.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Создайте бесплатный аккаунт, чтобы ваша статистика была доступна на любом устройстве.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Бесплатная регистрация</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Как играть в шахматы</h2>
+  <p>Шахматы — самая известная стратегическая игра в мире. Друг другу противостоят две армии по 16 фигур, и цель каждой — поставить мат королю соперника. Первыми всегда ходят белые.</p>
+  <ol>
+    <li><strong>Как ходят фигуры.</strong> <strong>Король</strong> ходит на одно поле в любую сторону. <strong>Ферзь</strong> — на любое расстояние по вертикали, горизонтали и диагонали. <strong>Ладья</strong> ходит по вертикалям и горизонталям, <strong>слон</strong> — по диагоналям, а <strong>конь</strong> — буквой «Г» и может перепрыгивать через другие фигуры. <strong>Пешка</strong> ходит вперёд на одно поле (первым ходом можно на два), а бьёт по диагонали.</li>
+    <li><strong>Взятие.</strong> Чтобы взять фигуру соперника, пойдите на поле, где она стоит.</li>
+    <li><strong>Шах.</strong> Если король под ударом, ему объявлен шах. От шаха нужно защититься сразу же, следующим ходом.</li>
+    <li><strong>Мат</strong> — это шах, от которого нет защиты. Кто поставил мат, тот победил.</li>
+    <li><strong>Ничья.</strong> Партия заканчивается вничью при пате (ходов нет, но королю не объявлен шах), при троекратном повторении позиции, по правилу 50 ходов или когда ни у одной из сторон не хватает фигур, чтобы поставить мат.</li>
+  </ol>
+
+  <h2>Особые ходы</h2>
+  <ul>
+    <li><strong>Рокировка.</strong> Король передвигается на два поля в сторону ладьи, а ладья ставится рядом с ним с другой стороны. Рокировка возможна, только если король и эта ладья ещё не ходили, между ними нет фигур, король не стоит под шахом, не проходит через поле, которое бьёт соперник, и не встаёт на такое поле.</li>
+    <li><strong>Взятие на проходе.</strong> Если пешка соперника пошла сразу на два поля и встала рядом с вашей пешкой, её можно взять так, будто она пошла только на одно. Сделать это можно лишь следующим же ходом.</li>
+    <li><strong>Превращение.</strong> Пешка, дошедшая до последней горизонтали, превращается в ферзя, ладью, слона или коня. Выбираете вы.</li>
+  </ul>
+
+  <h2>Советы начинающим</h2>
+  <ul>
+    <li><strong>Боритесь за центр</strong> пешками и фигурами с первых ходов.</li>
+    <li><strong>Выводите коней и слонов,</strong> прежде чем ходить одной и той же фигурой второй раз.</li>
+    <li><strong>Делайте рокировку пораньше,</strong> чтобы король был в безопасности.</li>
+    <li><strong>Проверяйте каждый ход:</strong> чем угрожает соперник и не попадёт ли ваша фигура под бой?</li>
+  </ul>
+
+  <h2>Частые вопросы о шахматах</h2>
+  <section class="faq">
+    <h3>Можно играть в шахматы бесплатно?</h3>
+    <p>Да. Играйте с компьютером или с другом сколько угодно, бесплатно и прямо в браузере. Ничего не нужно скачивать, регистрация не требуется.</p>
+    <h3>Насколько сильно играет компьютер?</h3>
+    <p>Уровней четыре. На лёгком компьютер часто забывает проверить ваш ответ, поэтому победить может и новичок. На среднем он играет уверенно, но иногда что-то упускает. На сложном считает на несколько ходов вперёд, и для большинства игроков это серьёзный соперник. «Эксперт» — это шахматный движок Stockfish, он играет очень сильно. На лёгком и среднем уровнях кнопка «Подсказка» предложит хороший ход.</p>
+    <h3>Можно ли играть чёрными?</h3>
+    <p>Да. В игре с компьютером выберите «Чёрными», и доска повернётся так, чтобы ваши фигуры были внизу.</p>
+    <h3>Есть ли рокировка, взятие на проходе и превращение пешки?</h3>
+    <p>Да. Действуют все правила шахмат, включая ничью при пате, при повторении позиции, по правилу 50 ходов и при нехватке фигур для мата.</p>
+    <h3>Как записаны ходы?</h3>
+    <p>Международной записью с латинскими буквами: K — король, Q — ферзь, R — ладья, B — слон, N — конь. Ход пешки пишется без буквы. Например, Nf3 — это ход конём на f3, по-русски Кf3.</p>
+    <h3>Можно ли отменить ход?</h3>
+    <p>Да. Кнопка «Отменить» возвращает ваш последний ход, а в игре с компьютером — и его ответ. В играх онлайн отмены нет.</p>
+    <h3>Можно ли сыграть в шахматы с другом онлайн?</h3>
+    <p>Да. Нажмите рядом с доской «Создать ссылку на игру» и отправьте ссылку другу. Он откроет её на своём телефоне, планшете или компьютере, и вы сыграете одну партию вдвоём. А чтобы играть вдвоём на одном устройстве, выберите «2 игрока».</p>
+    <h3>Можно ли разобрать сыгранную партию?</h3>
+    <p>Да. После игры с компьютером нажмите «Разобрать партию»: вы увидите оценку каждого своего хода и сможете переиграть ключевые моменты.</p>
+  </section>
+</section>
+
+{{related:chess}}

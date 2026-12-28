@@ -1,0 +1,99 @@
+<!-- title: Маджонг онлайн бесплатно, без регистрации | BoardGameSite -->
+<!-- description: Пасьянс Маджонг онлайн бесплатно: разберите пирамиду из 72 фишек, находя одинаковые пары. Подсказки, отмена ходов и перемешивание. Без скачивания. -->
+<!-- path: /ru/igry/madzhong -->
+<!-- out: ru/igry/madzhong.html -->
+<!-- alt: /play/tile-match -->
+<!-- nav: play -->
+<!-- script: /assets/js/tile-match.js -->
+<!-- kind: game -->
+<!-- game: tile-match -->
+<div class="game-page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Все игры
+  </a>
+
+  <div class="game-layout" data-max-root style="--board-ratio: 1.35">
+    <section class="board-col" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Маджонг</h1>
+        <div class="head-right">
+          <button type="button" class="icon-btn" data-sound-toggle aria-label="Звук" aria-pressed="true"></button>
+        </div>
+        <p id="status" class="status neutral" role="status" aria-live="polite">Находите пары одинаковых свободных фишек</p>
+      </div>
+      <div class="tm-bar">
+        <button id="undo" type="button" class="tool-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Отменить</button>
+        <button id="hint" type="button" class="tool-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Подсказка</button>
+        <button id="shuffle" type="button" class="btn btn-outline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Перемешать</button>
+      </div>
+      <div class="board-fit tm-wrap">
+        <div id="tm-board" class="tm-board" role="group" aria-label="Пирамида из фишек. Брать можно только свободные."></div>
+      </div>
+      <p class="board-hint">Нажмите на две одинаковые свободные фишки, чтобы убрать их. Свободные фишки яркие, закрытые затемнены. Ваша статистика: <span id="record">разобрано 0 из 0</span></p>
+    </section>
+
+    <aside class="panel">
+      <div class="players card solo-stats">
+        <p><span>Осталось фишек</span><b id="left">72</b></p>
+        <p><span>Доступно пар</span><b id="pairs">0</b></p>
+        <p><span>Время</span><b id="time">0:00</b></p>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite">
+        <img id="result-img" src="/assets/img/fox-trophy.webp" alt="" width="280" height="280">
+        <p id="result-text" class="big"></p>
+        <p id="result-sub" class="text-2" style="font-size: 15px"></p>
+        <button id="again" type="button" class="btn btn-gold raised">Играть ещё</button>
+      </div>
+
+      <button id="new-game" type="button" class="btn btn-gold btn-lg raised btn-block">Новая игра</button>
+
+      <div class="panel-box card-dark">
+        <h2>Как играть</h2>
+        <p>Убирайте одинаковые фишки парами. Взять можно только ту, на которой ничего не лежит и у которой открыт левый или правый край. Уберите все 72, чтобы победить.</p>
+      </div>
+
+      <div class="panel-box card-dark">
+        <p>Создайте бесплатный аккаунт, чтобы ваша статистика была доступна на любом устройстве.</p>
+        <button type="button" class="btn btn-outline btn-block" data-open-accounts="game">Бесплатная регистрация</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="page game-guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">Правила пасьянса Маджонг</h2>
+  <p>Пасьянс Маджонг — игра для одного: перед вами пирамида из 72 фишек с картинками, и её нужно разобрать целиком, убирая одинаковые фишки парами.</p>
+  <ol>
+    <li><strong>Найдите две одинаковые фишки.</strong> Каждая картинка встречается четыре раза, то есть это две пары.</li>
+    <li><strong>Обе фишки должны быть свободны.</strong> Фишка свободна, если на ней ничего не лежит, даже частично, и рядом с ней пусто слева или справа. Свободные фишки яркие, закрытые затемнены.</li>
+    <li><strong>Нажмите на обе, чтобы убрать их.</strong> Сначала на одну, затем на её пару. Чтобы снять выбор, нажмите на выбранную фишку ещё раз.</li>
+    <li><strong>Разберите всю пирамиду,</strong> чтобы победить. Если свободных пар не осталось, нажмите <strong>Перемешать</strong>.</li>
+  </ol>
+  <p>Любую раскладку можно разобрать до конца. Застряли? <strong>Подсказка</strong> отмечает пару, после которой пирамиду всё ещё можно разобрать, если такую удаётся найти. Кнопка <strong>Отменить</strong> возвращает сколько угодно пар, даже убранные до перемешивания.</p>
+
+  <h2>Как разобрать пирамиду</h2>
+  <ul>
+    <li><strong>Начинайте с верхних слоёв.</strong> Верхние фишки закрывают больше всего фишек под собой.</li>
+    <li><strong>Разбирайте длинные ряды с краёв.</strong> В длинном ряду с каждой стороны открывается только по одной фишке за раз.</li>
+    <li><strong>Сначала посмотрите, потом берите.</strong> Если свободны три одинаковые фишки, выбирайте ту пару, которая откроет больше других.</li>
+    <li><strong>Следите за числом пар.</strong> Счётчик <strong>Доступно пар</strong> показывает, сколько пар можно взять прямо сейчас.</li>
+  </ul>
+
+  <h2>Частые вопросы о Маджонге</h2>
+  <section class="faq">
+    <h3>Это тот же маджонг, в который играют вчетвером?</h3>
+    <p>Нет. Классический китайский маджонг — игра на четверых, где собирают комбинации. А это пасьянс Маджонг, головоломка для одного: нужно убирать свободные фишки парами. Правила те же, что в других пасьянсах Маджонг, только картинки на фишках наши, а не традиционные китайские.</p>
+    <h3>Всегда ли можно выиграть?</h3>
+    <p>Да. Каждая раскладка составляется в обратном порядке, начиная с пустого стола, поэтому способ разобрать её есть всегда. Но если убирать пары не в том порядке, можно застрять. Тогда помогут кнопки «Отменить» и «Перемешать».</p>
+    <h3>Что делает кнопка «Перемешать»?</h3>
+    <p>Она меняет местами оставшиеся фишки так, чтобы их снова можно было разобрать. Форма пирамиды при этом сохраняется, и только если в самом конце так не получается, последние фишки ложатся в один слой.</p>
+    <h3>Сохранится ли игра?</h3>
+    <p>Да. Раскладка и время сохраняются в браузере: можно закрыть страницу и продолжить позже.</p>
+    <h3>Можно играть в Маджонг бесплатно?</h3>
+    <p>Да. Играйте сколько угодно прямо в браузере, на любом устройстве. Ничего не нужно скачивать, регистрация не требуется.</p>
+  </section>
+</section>
+
+{{related:tile-match}}

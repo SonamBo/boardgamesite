@@ -27,6 +27,11 @@ const measure = () => {
   return { shapes, spill: Math.round(spill), piece, frames: frames.map((f) => { const r = f.getBoundingClientRect(); return [r.left, r.top + y, r.width, r.height].map(Math.round); }) };
 };
 const settle = async (page) => {   // measured until two looks agree
+  // cards glide to their new places: on a slow machine two looks can agree halfway through
+  await page.evaluate(() => Promise.race([
+    new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))).then(() => Promise.allSettled(document.getAnimations().filter((a) => a.transitionProperty).map((a) => a.finished))),
+    new Promise((r) => setTimeout(r, 3000))
+  ]).then(() => null));
   let last = await page.evaluate(measure);
   for (let i = 0; i < 10; i++) {
     await page.waitForTimeout(200);
@@ -73,7 +78,7 @@ for (const full of [false, true]) {
         await page.setViewportSize(UP);
         await page.waitForTimeout(300);
         after = await settle(page);
-        if (after.spill > before.spill + 8 || moved(before, after)) bad.push(`${slug}, turned quickly: ${after.spill}px off the board, ${JSON.stringify(after.frames)}`);
+        if (after.spill > before.spill + 8 || moved(before, after)) bad.push(`${slug}, turned quickly: ${after.piece} is ${after.spill}px off the board, ${JSON.stringify(after.frames)}`);
       }
       expect(bad).toEqual([]);
     });
