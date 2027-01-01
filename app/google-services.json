@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "806887734788",
+    "project_id": "boardgamesite-80e80",
+    "storage_bucket": "boardgamesite-80e80.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:806887734788:android:e92ac2c29f77c7bef6ff51",
+        "android_client_info": {
+          "package_name": "com.pixelartgames.boardgamesite"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "806887734788-lqviqhc9lhfvr4qh7i7bgm8snkguo5a1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTLJHaQlMM44lK83gKmiycU9_saFVjy0c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "806887734788-lqviqhc9lhfvr4qh7i7bgm8snkguo5a1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
