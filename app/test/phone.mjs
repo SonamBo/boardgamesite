@@ -43,6 +43,8 @@ const front = () => adb('shell', 'dumpsys', 'activity', 'activities').match(/(?:
 const open = () => adb('shell', 'am', 'start', '-n', PKG + '/.MainActivity');
 
 try {
+  // the virtual phone's own slow apps must not cover ours with "isn't responding" boxes
+  adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'); adb('shell', 'am', 'broadcast', '-a', 'android.intent.action.CLOSE_SYSTEM_DIALOGS');
   adb('install', '-r', process.argv[2]);
   console.log('permissions: ' + [...new Set(adb('shell', 'dumpsys', 'package', PKG).match(/requested permissions:[\s\S]*?install permissions/)?.[0].match(/[a-zA-Z.]+permission[a-zA-Z._]+/g) || [])].join(', '));
   open();

@@ -156,14 +156,3 @@ jobs:
           name: phone-screens-${{ github.run_number }}
           path: phone-screens/
           retention-days: 14
-      - name: TMP screens
-        if: always()
-        run: |
-          pip install -q pillow
-          python3 - <<'P'
-          import glob,io,base64,textwrap
-          from PIL import Image
-          for f in sorted(glob.glob('phone-screens/*.png')):
-              im=Image.open(f).convert('RGB');im.thumbnail((330,740));b=io.BytesIO();im.save(b,'JPEG',quality=60)
-              print('IMG '+f.split('/')[-1][:-4]);print('\n'.join(textwrap.wrap(base64.b64encode(b.getvalue()).decode(),3000)));print('IMGEND')
-          P
