@@ -8,6 +8,8 @@ const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 64e6
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 mkdirSync('phone-screens', { recursive: true });
 const shot = (name) => writeFileSync('phone-screens/' + name + '.png', execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 64e6 }));
+// colour of the strip behind the clock, straight from the screen
+const strip = () => { const b = execFileSync('adb', ['exec-out', 'screencap'], { maxBuffer: 64e6 }); const w = b.readUInt32LE(0), h = b.readUInt32LE(4), o = b.length - w * h * 4 + (w * 12 + (w >> 1)) * 4; return [b[o], b[o + 1], b[o + 2]]; };
 let failed = 0;
 const check = (name, ok, extra = '') => { console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra !== '' ? '  [' + extra + ']' : '')); if (!ok) failed++; };
 
@@ -53,12 +55,13 @@ try {
   shot('1-welcome');
   await page.run('localStorage.setItem("bgs-onboarded",JSON.stringify("play"));localStorage.setItem("bgs-consent",JSON.stringify("declined"))');
   await go('/'); shot('2-home');
+  let px = strip(); check('the strip behind the clock is cream', px[0] > 240 && px[2] < 240, px.join());
 
   await go('/play/chess');
   const c = await page.run('return {u:location.pathname,sq:document.querySelectorAll("[data-file]").length,bar:document.querySelector(".sidebar").getBoundingClientRect().top,pad:getComputedStyle(document.querySelector(".sidebar")).paddingTop,tab:innerHeight-document.querySelector(".tabbar").getBoundingClientRect().bottom,tabpad:getComputedStyle(document.querySelector(".tabbar")).paddingBottom,wide:document.documentElement.scrollWidth>innerWidth}');
   check('chess opens with its clean address and board', c.u === '/play/chess' && c.sq === 64, JSON.stringify(c)); shot('3-chess');
   check('page fits the screen', !c.wide);
-  await page.run('document.getElementById("max-btn").click()'); await sleep(2500); shot('3b-chess-full'); await back(); check('back closes full screen', (await page.run('return !document.body.classList.contains("maxed")')) && (await where()).endsWith('/play/chess'));
+  await page.run('document.getElementById("max-btn").click()'); await sleep(2500); shot('3b-chess-full'); px = strip(); check('the strip is dark in full screen', px[0] < 80, px.join()); await back(); check('back closes full screen', (await page.run('return !document.body.classList.contains("maxed")')) && (await where()).endsWith('/play/chess'));
   await back('.com/'); check('back from chess goes to Play', (await where()) === 'https://boardgamesite.com/', await where());
   await go('/daily'); shot('4-daily'); await back('.com/'); check('back from a tab goes to Play', (await where()) === 'https://boardgamesite.com/', await where());
 
@@ -97,7 +100,7 @@ try {
   adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable');
 
   // dark theme
-  await page.run('localStorage.setItem("bgs-theme","dark")'); await go('/'); shot('9-dark');
+  await page.run('localStorage.setItem("bgs-theme","dark")'); await go('/'); shot('9-dark'); px = strip(); check('the strip is dark in the dark theme', px[0] < 80, px.join());
   await back(); check('back on Play leaves the app', !front().includes(PKG), front().trim());
   const crash = adb('logcat', '-d', '-b', 'crash'); check('no crashes', !crash.includes(PKG), crash.includes(PKG) ? crash.slice(0, 1500) : '');
 } catch (e) { failed++; console.log('FAIL stopped: ' + e.message); try { shot('error'); } catch (x) { /* */ } }

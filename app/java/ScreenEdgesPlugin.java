@@ -1,7 +1,9 @@
 package com.pixelartgames.boardgamesite;
 
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.view.View;
+import android.view.ViewParent;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -20,9 +22,13 @@ public class ScreenEdgesPlugin extends Plugin {
             return;
         }
         getActivity().runOnUiThread(() -> {
-            getActivity().getWindow().getDecorView().setBackgroundColor(color);
-            View parent = (View) getBridge().getWebView().getParent();
-            if (parent != null) parent.setBackgroundColor(color);
+            // every layer behind the page, up to the window itself: the strips are padding on one of them
+            ViewParent layer = getBridge().getWebView().getParent();
+            while (layer instanceof View) {
+                ((View) layer).setBackgroundColor(color);
+                layer = layer.getParent();
+            }
+            getActivity().getWindow().setBackgroundDrawable(new ColorDrawable(color));
             call.resolve();
         });
     }
