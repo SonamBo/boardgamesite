@@ -1,12 +1,16 @@
 name: Android app
 
-# Builds the Android app (Capacitor) from the same pages as the website.
-# Each run leaves a test APK to download under the run's "Artifacts". See docs/APP.md.
+# Builds the Android app (Capacitor) from the same pages as the website. See docs/APP.md.
+#   build : a test APK, plus a signed APK and the AAB for Google Play once the signing secrets are set.
+#   phone : installs the test APK on a virtual Android phone and checks it (app/test/phone.mjs).
 on:
   push:
     branches: [main, 'app-*']
     paths: ['src/**', 'public/**', 'app/**', 'build.py', 'games.py', '.github/workflows/android.yml']
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: android-${{ github.ref }}
@@ -34,7 +38,19 @@ jobs:
 
       - name: Install Capacitor
         working-directory: app
-        run: npm install --no-audit --no-fund
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+
+      - name: Add Google sign-in (needs app/google-services.json)
+        id: google
+        working-directory: app
+        run: |
+          if [ -f google-services.json ]; then
+            npm install --no-audit --no-fund @capacitor-firebase/authentication@^8.0.0
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::app/google-services.json is not there yet, so this build has no Google sign-in. See docs/APP.md."
+          fi
 
       - name: Copy the pages into the app
         working-directory: app
@@ -47,6 +63,14 @@ jobs:
           npx capacitor-assets generate --android \
             --iconBackgroundColor '#5E1A25' --iconBackgroundColorDark '#5E1A25' \
             --splashBackgroundColor '#FFF7EC' --splashBackgroundColorDark '#1D1411'
+          cp -r res/. android/app/src/main/res/
+          cp java/*.java android/app/src/main/java/com/pixelartgames/boardgamesite/
+          if [ -f google-services.json ]; then
+            cp google-services.json android/app/
+            printf '\next.rgcfaIncludeGoogle = true\n' >> android/variables.gradle
+          fi
+          # the reminders are "about 7 pm", so the exact-alarm permission its plugin asks for is taken out
+          sed -i 's#<manifest xmlns:android="http://schemas.android.com/apk/res/android"#& xmlns:tools="http://schemas.android.com/tools"#; s#</manifest>#    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
           npx cap sync android
 
       - name: Set the version
@@ -65,3 +89,70 @@ jobs:
           name: boardgamesite-test-apk-${{ github.run_number }}
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+
+      - name: Build the signed app for Google Play
+        id: signed
+        working-directory: app/android
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::notice::The signing secrets are not set yet, so there is no build for Google Play. See docs/APP.md."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE" | tr -d ' \n\r' | base64 -d > "$RUNNER_TEMP/upload.p12"
+          ./gradlew bundleRelease assembleRelease --no-daemon \
+            "-Pandroid.injected.signing.store.file=$RUNNER_TEMP/upload.p12" \
+            "-Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD" \
+            "-Pandroid.injected.signing.key.alias=upload" \
+            "-Pandroid.injected.signing.key.password=$KEYSTORE_PASSWORD"
+          keytool -printcert -jarfile app/build/outputs/bundle/release/app-release.aab | grep -E "SHA1|SHA256"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Remove the key file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.p12"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.signed.outputs.ready == 'true'
+        with:
+          name: boardgamesite-for-play-${{ github.run_number }}
+          path: |
+            app/android/app/build/outputs/bundle/release/app-release.aab
+            app/android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 90
+
+  phone:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: boardgamesite-test-apk-${{ github.run_number }}
+          path: apk
+      - name: Allow hardware speed-up for the virtual phone
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Check the app on a virtual phone
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: node app/test/phone.mjs apk/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-screens-${{ github.run_number }}
+          path: phone-screens/
+          retention-days: 14

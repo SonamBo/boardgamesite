@@ -67,8 +67,23 @@ export function onUser(callback) {
   getAuth().then(({ m, auth }) => m.onAuthStateChanged(auth, (u) => callback(u && !u.isAnonymous ? u : null))).catch(() => callback(null));
 }
 
+// In the Android app Google's sign-in page is not allowed, so Android's own account picker is used instead;
+// its token then signs the player in here, to the same account as on the website.
+const nativeAuth = () => (document.documentElement.classList.contains('in-app') && window.Capacitor?.Plugins?.FirebaseAuthentication) || null;
+
 export async function signInWithGoogle() {
   const { m, auth } = await getAuth();
+  const native = nativeAuth();
+  if (native) {
+    let r;
+    try { r = await native.signInWithGoogle(); } catch (err) {
+      if (/cancel/i.test(String(err && (err.message || err.code)))) throw Object.assign(new Error('closed'), { code: 'auth/popup-closed-by-user' });
+      throw err;
+    }
+    const idToken = r && r.credential && r.credential.idToken;
+    if (!idToken) throw new Error('No Google token');
+    return (await m.signInWithCredential(auth, m.GoogleAuthProvider.credential(idToken))).user;
+  }
   const provider = new m.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
   try {
@@ -114,6 +129,7 @@ export async function resendVerification() {
 export async function signOutUser() {
   const { m, auth } = await getAuth();
   await m.signOut(auth);
+  nativeAuth()?.signOut().catch(() => {}); // so the account picker asks again next time
 }
 
 // Deletes the player's saved data, then the account itself.
