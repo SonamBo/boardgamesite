@@ -101,7 +101,9 @@ jobs:
             echo "::notice::The signing secrets are not set yet, so there is no build for Google Play. See docs/APP.md."
             exit 0
           fi
-          printf '%s' "$KEYSTORE" | tr -d ' \n\r' | base64 -d > "$RUNNER_TEMP/upload.p12"
+          python3 ../tools/read-key.py "$RUNNER_TEMP/upload.p12"
+          keytool -list -keystore "$RUNNER_TEMP/upload.p12" -storepass:env KEYSTORE_PASSWORD -alias upload > /dev/null \
+            || { echo "::error::The key is fine but ANDROID_KEYSTORE_PASSWORD does not open it."; exit 1; }
           ./gradlew bundleRelease assembleRelease --no-daemon \
             "-Pandroid.injected.signing.store.file=$RUNNER_TEMP/upload.p12" \
             "-Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD" \
