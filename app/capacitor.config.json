@@ -17,6 +17,20 @@
     "SystemBars": {
       "insetsHandling": "css",
       "style": "LIGHT"
+    },
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": [
+        "google.com"
+      ]
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_knight",
+      "iconColor": "#EE6B1F"
     }
+  },
+  "server": {
+    "hostname": "boardgamesite.com",
+    "androidScheme": "https"
   }
 }

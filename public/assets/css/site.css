@@ -3670,7 +3670,7 @@ html.in-app { --sa-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)
 html.in-app body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
 html.in-app .footer, html.in-app #install-app, html.in-app [data-install-app], html.in-app [data-install-app-box],
 html.in-app .intro, html.in-app #newsletter, html.in-app .watch, html.in-app .nav a.ext,
-html.in-app [data-auth="google"], html.in-app [data-auth="google"] + .or { display: none !important; }
+html.in-app:not(.has-google) [data-auth="google"], html.in-app:not(.has-google) [data-auth="google"] + .or { display: none !important; }
 html.in-app .board-wrap, html.in-app .card-table, html.in-app .sol-table, html.in-app .tabbar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 @media (max-width: 900px) {
   html.in-app .sidebar { padding-top: calc(10px + var(--sa-top)); }
@@ -3679,3 +3679,7 @@ html.in-app .board-wrap, html.in-app .card-table, html.in-app .sol-table, html.i
   html.in-app body.in-lesson, html.in-app body.maxed { padding-bottom: var(--sa-bottom); }
   html.in-app body.maxed .board-col, html.in-app body.in-lesson .lesson { padding-top: var(--sa-top); }
 }
+/* the app's one-time question about reminders (app-reminders.js) */
+.app-ask { position: fixed; z-index: 60; left: 12px; right: 12px; bottom: calc(80px + var(--sa-bottom, 0px)); max-width: 460px; margin: 0 auto; display: flex; gap: 12px; align-items: flex-start; padding: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.28); }
+.app-ask p { margin: 4px 0 12px; font-size: 15px; color: var(--text-2); }
+.app-ask-btns { display: flex; flex-wrap: wrap; gap: 8px; }

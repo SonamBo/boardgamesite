@@ -50,6 +50,19 @@ document.addEventListener('click', (e) => {
   location.href = u.href; // Capacitor hands any page outside the app to the phone's browser
 }, true);
 
+// ---------- Google sign-in ----------
+// The button shows only in builds that include Android's Google sign-in (see docs/APP.md).
+if (P.FirebaseAuthentication) document.documentElement.classList.add('has-google');
+
+// ---------- Sharing ----------
+// Android's web view has no share sheet of its own; the games call navigator.share, so give them the phone's.
+if (!navigator.share && P.Share) {
+  navigator.share = ({ title, text, url } = {}) => P.Share.share({ title, text, url });
+}
+
+// ---------- Reminders ----------
+import('/assets/js/app-reminders.js').then((m) => m.startReminders(P.LocalNotifications)).catch(() => {});
+
 // ---------- Hide the launch screen once the page has drawn ----------
 const hideSplash = () => P.SplashScreen?.hide?.({ fadeOutDuration: 200 }).catch?.(() => {});
 if (document.readyState === 'complete') hideSplash(); else addEventListener('load', hideSplash, { once: true });
