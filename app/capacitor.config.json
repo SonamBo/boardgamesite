@@ -1,0 +1,22 @@
+{
+  "appId": "com.pixelartgames.boardgamesite",
+  "appName": "BoardGameSite",
+  "webDir": "www",
+  "backgroundColor": "#FFF7EC",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2500,
+      "launchAutoHide": false,
+      "backgroundColor": "#FFF7EC",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "LIGHT"
+    }
+  }
+}

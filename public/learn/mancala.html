@@ -10,6 +10,7 @@
 
 <meta name="theme-color" content="#FFF7EC">
 <script>/* light by default; dark only if the player chose it. Applied before the page paints */(function(){var d=false;try{d=localStorage.getItem('bgs-theme')==='dark'}catch(e){}if(d){document.querySelector('meta[name=theme-color]').content='#1D1411'}else{document.documentElement.dataset.theme='light'}})()</script>
+<script>/* inside the Android app: app mode, and page addresses without .html (the app serves files, not the website's clean URLs) */(function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;document.documentElement.classList.add('in-app');var p=location.pathname,q=location.search+location.hash;if(p==='/index.html'){history.replaceState(null,'','/'+q)}else if(/\.html$/.test(p)){history.replaceState(null,'',p.slice(0,-5)+q)}else if(p!=='/'&&!/\.[a-z0-9]+$/i.test(p)){location.replace(p.replace(/\/$/,'')+'.html'+q)}})()</script>
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BoardGameSite">
@@ -57,7 +58,7 @@
    "description": "Learn how to play Mancala with Kalah rules, then the strategy to win: extra turns, captures, defending your pits, hoarding seeds and counting the endgame.",
    "image": "https://boardgamesite.com/assets/img/og/mancala.jpg",
    "datePublished": "2026-10-28",
-   "dateModified": "2026-11-10",
+   "dateModified": "2026-12-07",
    "inLanguage": "en",
    "author": {
     "@id": "https://boardgamesite.com/#org"
