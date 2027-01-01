@@ -146,9 +146,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: |
-            node app/test/debug.mjs apk/app-debug.apk
-            node app/test/phone.mjs apk/app-debug.apk
+          script: node app/test/phone.mjs apk/app-debug.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -158,4 +156,11 @@ jobs:
       - name: TMP screens
         if: always()
         run: |
-          for f in phone-screens/*.png; do echo "IMG $(basename $f .png)"; ffmpeg -v error -i "$f" -vf scale=330:-2 -q:v 8 -f image2pipe -c:v mjpeg - | base64 -w 3000; echo IMGEND; done
+          pip install -q pillow
+          python3 - <<'P'
+          import glob,io,base64,textwrap
+          from PIL import Image
+          for f in sorted(glob.glob('phone-screens/*.png')):
+              im=Image.open(f).convert('RGB');im.thumbnail((330,740));b=io.BytesIO();im.save(b,'JPEG',quality=60)
+              print('IMG '+f.split('/')[-1][:-4]);print('\n'.join(textwrap.wrap(base64.b64encode(b.getvalue()).decode(),3000)));print('IMGEND')
+          P

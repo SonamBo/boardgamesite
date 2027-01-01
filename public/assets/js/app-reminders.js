@@ -38,7 +38,9 @@ async function schedule() {
   await N.createChannel({ id: CHANNEL, name: 'Streaks and daily challenges', importance: 3 }).catch(() => {});
   await N.schedule({ notifications: plan().map((r, i) => ({
     id: IDS[i], title: r.title, body: r.body, channelId: CHANNEL, extra: { url: r.url },
-    schedule: { at: r.when, allowWhileIdle: true }
+    // "about 7 pm" is fine: exact times need a permission that would send the player to Android's settings
+    isExactNotification: false,
+    schedule: { at: r.when, allowWhileIdle: true, isExactNotification: false }
   })) });
 }
 

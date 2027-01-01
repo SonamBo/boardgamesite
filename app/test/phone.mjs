@@ -25,7 +25,7 @@ async function connect() {
         const send = (method, params = {}) => new Promise((r, j) => { const n = ++id; wait.set(n, r); setTimeout(() => j(new Error(method + ' timed out')), 45000); ws.send(JSON.stringify({ id: n, method, params })); });
         return {
           close: () => ws.close(),
-          run: async (js) => { const d = await send('Runtime.evaluate', { expression: '(async()=>{' + js + '})()', awaitPromise: true, returnByValue: true }); if (d.result?.exceptionDetails) throw new Error(d.result.exceptionDetails.exception?.description || 'page error'); return d.result?.result?.value; }
+          run: async (js) => { const d = await send('Runtime.evaluate', { expression: '(async()=>{' + js + '})()', awaitPromise: true, returnByValue: true, userGesture: true }); if (d.result?.exceptionDetails) throw new Error(d.result.exceptionDetails.exception?.description || 'page error'); return d.result?.result?.value; }
         };
       }
     } catch (e) { /* not up yet */ }
@@ -36,12 +36,13 @@ async function connect() {
 let page;
 const go = async (path, ms = 5000) => { await page.run(`setTimeout(()=>{location.href=${JSON.stringify(path)}},50)`); await sleep(ms); };
 const where = () => page.run('return location.origin+location.pathname');
-const back = async () => { adb('shell', 'input', 'keyevent', '4'); await sleep(4000); };
+const back = async (to) => { adb('shell', 'input', 'keyevent', '4'); for (let i = 0; i < 10; i++) { await sleep(1500); if (!to || (await where().catch(() => '')).endsWith(to)) break; } await sleep(1500); };
 const front = () => adb('shell', 'dumpsys', 'activity', 'activities').match(/(?:topResumedActivity|mResumedActivity|ResumedActivity)[^\n]*/)?.[0] || '';
 const open = () => adb('shell', 'am', 'start', '-n', PKG + '/.MainActivity');
 
 try {
   adb('install', '-r', process.argv[2]);
+  console.log('permissions: ' + [...new Set(adb('shell', 'dumpsys', 'package', PKG).match(/requested permissions:[\s\S]*?install permissions/)?.[0].match(/[a-zA-Z.]+permission[a-zA-Z._]+/g) || [])].join(', '));
   open();
   await sleep(1200); shot('0-launch');
   page = await connect(); await sleep(6000);
@@ -58,8 +59,10 @@ try {
   const c = await page.run('return {u:location.pathname,sq:document.querySelectorAll("[data-file]").length,bar:document.querySelector(".sidebar").getBoundingClientRect().top,pad:getComputedStyle(document.querySelector(".sidebar")).paddingTop,tab:innerHeight-document.querySelector(".tabbar").getBoundingClientRect().bottom,tabpad:getComputedStyle(document.querySelector(".tabbar")).paddingBottom,wide:document.documentElement.scrollWidth>innerWidth}');
   check('chess opens with its clean address and board', c.u === '/play/chess' && c.sq === 64, JSON.stringify(c)); shot('3-chess');
   check('page fits the screen', !c.wide);
-  await back(); check('back from chess goes to Play', (await where()) === 'https://boardgamesite.com/', await where());
-  await go('/daily'); shot('4-daily'); await back(); check('back from a tab goes to Play', (await where()) === 'https://boardgamesite.com/', await where());
+  await back('.com/'); check('back from chess goes to Play', (await where()) === 'https://boardgamesite.com/', await where());
+  await go('/daily'); shot('4-daily'); await back('.com/'); check('back from a tab goes to Play', (await where()) === 'https://boardgamesite.com/', await where());
+
+  await go('/learn/chess/path'); await go('/learn/chess/how-the-knight-moves'); await back('/path'); check('back from a lesson goes to its path', (await where()).endsWith('/learn/chess/path'), await where());
 
   // the database key accepts the app: a made-up login must be refused as a wrong password, not as a blocked address
   const login = await page.run('const m=await import("/assets/js/firebase.js");try{await m.signInWithEmail("nobody@example.com","not-a-real-login");return "signed in"}catch(e){return String(e.code||e.message)}');
@@ -68,12 +71,13 @@ try {
   // reminders
   adb('shell', 'pm', 'grant', PKG, 'android.permission.POST_NOTIFICATIONS');
   await page.run('localStorage.setItem("bgs-app-reminders",JSON.stringify("on"))'); await go('/account');
+  check('the app is still in front', front().includes(PKG), front().trim());
   const pend = await page.run('return (await Capacitor.Plugins.LocalNotifications.getPending()).notifications.map(n=>({id:n.id,t:n.title,at:n.schedule&&n.schedule.at}))');
   check('three reminders are planned', pend.length === 3, JSON.stringify(pend));
   check('the Me tab switch is on', await page.run('const b=document.getElementById("app-reminders");return !!b&&b.checked&&b.getClientRects().length>0')); shot('5-me');
-  await page.run('await Capacitor.Plugins.LocalNotifications.schedule({notifications:[{id:999,title:"Your 4-day streak ends tonight",body:"One quick game or puzzle keeps it going.",channelId:"reminders",extra:{url:"/daily"},schedule:{at:new Date(Date.now()+4000),allowWhileIdle:true}}]})');
+  await page.run('await Capacitor.Plugins.LocalNotifications.schedule({notifications:[{id:999,title:"Your 4-day streak ends tonight",body:"One quick game or puzzle keeps it going.",channelId:"reminders",isExactNotification:false,extra:{url:"/daily"},schedule:{at:new Date(Date.now()+4000),allowWhileIdle:true,isExactNotification:false}}]})');
   adb('shell', 'input', 'keyevent', '3');
-  let note = ''; for (let i = 0; i < 30 && !note; i++) { await sleep(3000); const d = adb('shell', 'dumpsys', 'notification', '--noredact'); note = d.includes('pkg=' + PKG) ? (d.match(/icon=Icon\([^)]*\)/)?.[0] || 'shown') : ''; }
+  let note = ''; for (let i = 0; i < 60 && !note; i++) { await sleep(3000); const d = adb('shell', 'dumpsys', 'notification', '--noredact'); note = d.includes('pkg=' + PKG) ? (d.match(/icon=Icon\([^)]*\)/)?.[0] || 'shown') : ''; }
   check('a reminder appears while the app is closed', !!note, note);
   adb('shell', 'cmd', 'statusbar', 'expand-notifications'); await sleep(2000); shot('6-reminder'); adb('shell', 'cmd', 'statusbar', 'collapse');
 
