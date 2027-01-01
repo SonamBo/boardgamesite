@@ -41,10 +41,6 @@ jobs:
         run: |
           if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
 
-      - name: TMP lock
-        working-directory: app
-        run: echo LOCKSTART; xz -9e -c package-lock.json | base64 -w 3000; echo LOCKEND
-
       - name: Add Google sign-in (needs app/google-services.json)
         id: google
         working-directory: app
@@ -150,7 +146,9 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: node app/test/phone.mjs apk/app-debug.apk
+          script: |
+            node app/test/debug.mjs apk/app-debug.apk
+            node app/test/phone.mjs apk/app-debug.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -160,4 +158,4 @@ jobs:
       - name: TMP screens
         if: always()
         run: |
-          for f in phone-screens/*.png; do echo "IMG $(basename $f .png)"; convert "$f" -resize 330x -quality 55 jpg:- | base64 -w 3000; echo IMGEND; done
+          for f in phone-screens/*.png; do echo "IMG $(basename $f .png)"; ffmpeg -v error -i "$f" -vf scale=330:-2 -q:v 8 -f image2pipe -c:v mjpeg - | base64 -w 3000; echo IMGEND; done
