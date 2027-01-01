@@ -64,10 +64,13 @@ jobs:
             --iconBackgroundColor '#5E1A25' --iconBackgroundColorDark '#5E1A25' \
             --splashBackgroundColor '#FFF7EC' --splashBackgroundColorDark '#1D1411'
           cp -r res/. android/app/src/main/res/
+          cp java/*.java android/app/src/main/java/com/pixelartgames/boardgamesite/
           if [ -f google-services.json ]; then
             cp google-services.json android/app/
             printf '\next.rgcfaIncludeGoogle = true\n' >> android/variables.gradle
           fi
+          # the reminders are "about 7 pm", so the exact-alarm permission its plugin asks for is taken out
+          sed -i 's#<manifest xmlns:android="http://schemas.android.com/apk/res/android"#& xmlns:tools="http://schemas.android.com/tools"#; s#</manifest>#    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
           npx cap sync android
 
       - name: Set the version

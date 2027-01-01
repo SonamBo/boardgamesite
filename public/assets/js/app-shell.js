@@ -4,14 +4,25 @@ const C = window.Capacitor;
 const P = (C && C.Plugins) || {};
 const TAB_ROOTS = ['/daily', '/learn', '/dashboard', '/account'];
 
-// ---------- Status and navigation bars follow the site's light / dark theme ----------
+// ---------- The strips behind the phone's status and navigation bars match the page ----------
+// The header's colour normally, the table's in a full-screen game; the clock and icons turn light or dark to suit.
+let lastBar = '';
 function paintBars() {
-  const dark = document.documentElement.dataset.theme !== 'light';
+  const parts = (el) => (el ? getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || [] : []).map(Number);
+  const solid = (c) => c.length >= 3 && (c.length < 4 || c[3] > .9);
+  const full = document.body.classList.contains('maxed') ? parts(document.querySelector('[data-max-root]')) : [];
+  const c = [full, parts(document.querySelector('.sidebar')), parts(document.body), [255, 247, 236]].find(solid);
+  const hex = '#' + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+  if (hex === lastBar) return;
+  lastBar = hex;
+  P.ScreenEdges?.setColor?.({ color: hex })?.catch?.(() => {});
   // DARK = light icons for a dark background, LIGHT = dark icons for a light one
-  P.SystemBars?.setStyle?.({ style: dark ? 'DARK' : 'LIGHT' }).catch?.(() => {});
+  P.SystemBars?.setStyle?.({ style: c[0] * .3 + c[1] * .59 + c[2] * .11 < 140 ? 'DARK' : 'LIGHT' })?.catch?.(() => {});
 }
 paintBars();
-new MutationObserver(paintBars).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+const barWatch = new MutationObserver(() => { paintBars(); setTimeout(paintBars, 400); });
+barWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+barWatch.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
 // ---------- Android back button ----------
 // 1) close whatever is open on top (a dialog, the game-over card, the welcome, full screen);

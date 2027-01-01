@@ -3668,7 +3668,7 @@ dialog.srch::backdrop { background: rgba(20, 12, 8, .5); }
    phone's status and navigation bars (Capacitor fills --safe-area-inset-*; env() is the fallback). */
 html.in-app { --sa-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); --sa-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); }
 html.in-app body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
-html.in-app .footer, html.in-app #install-app, html.in-app [data-install-app], html.in-app [data-install-app-box],
+html.in-app .footer, html.in-app .web-only, html.in-app #install-app, html.in-app [data-install-app], html.in-app [data-install-app-box],
 html.in-app .intro, html.in-app #newsletter, html.in-app .watch, html.in-app .nav a.ext,
 html.in-app:not(.has-google) [data-auth="google"], html.in-app:not(.has-google) [data-auth="google"] + .or { display: none !important; }
 html.in-app .board-wrap, html.in-app .card-table, html.in-app .sol-table, html.in-app .tabbar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

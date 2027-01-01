@@ -49,8 +49,7 @@ try {
   const info = await page.run('return {url:location.href,app:document.documentElement.className,plugins:Object.keys(Capacitor.Plugins),top:getComputedStyle(document.documentElement).getPropertyValue("--safe-area-inset-top"),env:(()=>{const d=document.createElement("div");d.style.paddingTop="env(safe-area-inset-top)";document.body.append(d);const v=getComputedStyle(d).paddingTop;d.remove();return v})(),h:innerHeight,w:innerWidth,ua:navigator.userAgent}');
   console.log(JSON.stringify(info));
   check('opens as boardgamesite.com in app mode', info.url.startsWith('https://boardgamesite.com/') && info.app.includes('in-app'), info.url);
-  for (const p of ['App', 'SplashScreen', 'SystemBars', 'LocalNotifications', 'Share']) check('has ' + p, info.plugins.includes(p));
-  console.log('Google sign-in included: ' + info.plugins.includes('FirebaseAuthentication') + ', button shown: ' + info.app.includes('has-google'));
+  for (const p of ['App', 'SplashScreen', 'SystemBars', 'LocalNotifications', 'Share', 'ScreenEdges']) check('has ' + p, info.plugins.includes(p));
   shot('1-welcome');
   await page.run('localStorage.setItem("bgs-onboarded",JSON.stringify("play"));localStorage.setItem("bgs-consent",JSON.stringify("declined"))');
   await go('/'); shot('2-home');
@@ -59,6 +58,7 @@ try {
   const c = await page.run('return {u:location.pathname,sq:document.querySelectorAll("[data-file]").length,bar:document.querySelector(".sidebar").getBoundingClientRect().top,pad:getComputedStyle(document.querySelector(".sidebar")).paddingTop,tab:innerHeight-document.querySelector(".tabbar").getBoundingClientRect().bottom,tabpad:getComputedStyle(document.querySelector(".tabbar")).paddingBottom,wide:document.documentElement.scrollWidth>innerWidth}');
   check('chess opens with its clean address and board', c.u === '/play/chess' && c.sq === 64, JSON.stringify(c)); shot('3-chess');
   check('page fits the screen', !c.wide);
+  await page.run('document.getElementById("max-btn").click()'); await sleep(2500); shot('3b-chess-full'); await back(); check('back closes full screen', (await page.run('return !document.body.classList.contains("maxed")')) && (await where()).endsWith('/play/chess'));
   await back('.com/'); check('back from chess goes to Play', (await where()) === 'https://boardgamesite.com/', await where());
   await go('/daily'); shot('4-daily'); await back('.com/'); check('back from a tab goes to Play', (await where()) === 'https://boardgamesite.com/', await where());
 
@@ -67,6 +67,9 @@ try {
   // the database key accepts the app: a made-up login must be refused as a wrong password, not as a blocked address
   const login = await page.run('const m=await import("/assets/js/firebase.js");try{await m.signInWithEmail("nobody@example.com","not-a-real-login");return "signed in"}catch(e){return String(e.code||e.message)}');
   check('sign-in server answers the app', /invalid-credential|user-not-found|wrong-password|invalid-login/i.test(login), login);
+
+  const google = await page.run('return {plugin:!!Capacitor.Plugins.FirebaseAuthentication,button:document.documentElement.classList.contains("has-google")}');
+  check('Google button shows only when Google sign-in is built in', google.plugin === google.button, google.plugin ? 'included' : 'not included');
 
   // reminders
   adb('shell', 'pm', 'grant', PKG, 'android.permission.POST_NOTIFICATIONS');
@@ -89,7 +92,7 @@ try {
 
   // no internet
   adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); await sleep(3000);
-  await go('/play/solitaire'); check('Solitaire works offline', await page.run('return document.querySelectorAll(".card, .pcard, [class*=card]").length>20')); shot('7-offline');
+  await go('/play/solitaire'); check('Solitaire works offline', await page.run('return document.querySelectorAll(".pc").length>20')); shot('7-offline');
   await go('/learn/chess/how-the-knight-moves'); check('a lesson works offline', await page.run('return document.querySelectorAll("[data-file], .sq, [data-sq]").length>=60'), await where()); shot('8-lesson');
   adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable');
 
