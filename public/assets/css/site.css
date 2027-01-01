@@ -3662,3 +3662,20 @@ dialog.srch::backdrop { background: rgba(20, 12, 8, .5); }
   .srch-row { gap: 10px; padding: 6px 8px; } .srch-main b { font-size: 15.5px; }
   .srch-main small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 }
+
+/* ---------- Inside the Android app (html.in-app, set in the page head; see app-shell.js) ----------
+   Website-only parts are hidden; the bottom tabs are the whole navigation. Insets keep content clear of the
+   phone's status and navigation bars (Capacitor fills --safe-area-inset-*; env() is the fallback). */
+html.in-app { --sa-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); --sa-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); }
+html.in-app body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+html.in-app .footer, html.in-app #install-app, html.in-app [data-install-app], html.in-app [data-install-app-box],
+html.in-app .intro, html.in-app #newsletter, html.in-app .watch, html.in-app .nav a.ext,
+html.in-app [data-auth="google"], html.in-app [data-auth="google"] + .or { display: none !important; }
+html.in-app .board-wrap, html.in-app .card-table, html.in-app .sol-table, html.in-app .tabbar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (max-width: 900px) {
+  html.in-app .sidebar { padding-top: calc(10px + var(--sa-top)); }
+  html.in-app .tabbar { padding-bottom: calc(6px + var(--sa-bottom)); }
+  html.in-app body { padding-bottom: calc(68px + var(--sa-bottom)); }
+  html.in-app body.in-lesson, html.in-app body.maxed { padding-bottom: var(--sa-bottom); }
+  html.in-app body.maxed .board-col, html.in-app body.in-lesson .lesson { padding-top: var(--sa-top); }
+}

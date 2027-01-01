@@ -6,6 +6,9 @@ import { streak, activeToday, totalXp } from './learn-progress.js';
 import { startAccounts, openAccounts, currentUser } from './accounts.js';
 
 export { store };
+// inside the Android app: back button, system bars, outside links (see app-shell.js)
+if (document.documentElement.classList.contains('in-app')) import('/assets/js/app-shell.js');
+
 const CONTACT_EMAIL = 'pixelartgames000@gmail.com';
 
 export function dateKey(d = new Date()) {
@@ -101,7 +104,7 @@ if (sidebar && toggle) {
 // ---------- Home-screen app ----------
 // Offline helper: only on the real site (not in previews).
 const APP_HOSTS = /(^|\.)boardgamesite\.com$|\.web\.app$|\.firebaseapp\.com$|^localhost$|^127\.0\.0\.1$/;
-if ('serviceWorker' in navigator && APP_HOSTS.test(location.hostname)) {
+if ('serviceWorker' in navigator && APP_HOSTS.test(location.hostname) && !document.documentElement.classList.contains('in-app')) {
   navigator.serviceWorker.register('/sw.js').catch(() => {});
 }
 // "Install app" buttons (sidebar, account page), shown only when the browser offers installing.

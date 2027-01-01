@@ -1,0 +1,67 @@
+name: Android app
+
+# Builds the Android app (Capacitor) from the same pages as the website.
+# Each run leaves a test APK to download under the run's "Artifacts". See docs/APP.md.
+on:
+  push:
+    branches: [main, 'app-*']
+    paths: ['src/**', 'public/**', 'app/**', 'build.py', 'games.py', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # build.py reads git history for the sitemap dates
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Build the website pages
+        run: python3 build.py
+
+      - name: Install Capacitor
+        working-directory: app
+        run: npm install --no-audit --no-fund
+
+      - name: Copy the pages into the app
+        working-directory: app
+        run: node sync-web.mjs
+
+      - name: Make the Android project
+        working-directory: app
+        run: |
+          npx cap add android
+          npx capacitor-assets generate --android \
+            --iconBackgroundColor '#5E1A25' --iconBackgroundColorDark '#5E1A25' \
+            --splashBackgroundColor '#FFF7EC' --splashBackgroundColorDark '#1D1411'
+          npx cap sync android
+
+      - name: Set the version
+        working-directory: app/android/app
+        run: |
+          # versionCode goes up by one every build; versionName is the date, e.g. 2027.01.01
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"$(date -u +%Y.%m.%d)\"/" build.gradle
+          grep -E "versionCode|versionName" build.gradle
+
+      - name: Build the test APK
+        working-directory: app/android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boardgamesite-test-apk-${{ github.run_number }}
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

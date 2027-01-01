@@ -1,0 +1,20 @@
+{
+  "name": "boardgamesite-app",
+  "private": true,
+  "description": "BoardGameSite for Android: the website's built pages packed into a Capacitor app. See docs/APP.md.",
+  "scripts": {
+    "web": "node sync-web.mjs",
+    "sync": "node sync-web.mjs && npx cap sync android",
+    "icons": "npx capacitor-assets generate --android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/splash-screen": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0"
+  }
+}
